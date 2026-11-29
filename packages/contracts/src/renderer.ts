@@ -661,6 +661,7 @@ export {
 } from "./marketplace";
 
 export { compareVersions } from "./update-version";
+export { WRITER_PROJECT_LINKS, type WriterProjectLinks } from "./project-links";
 
 export type { WindowFrameAction, WindowFrameState } from "./window-frame";
 

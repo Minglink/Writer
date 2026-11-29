@@ -2,16 +2,19 @@
 import { createScopedTranslator } from "../i18n";
 import { computed, defineAsyncComponent, nextTick, onMounted, ref } from "vue";
 import type { WindowFrameAction } from "@writer/contracts";
+import { WRITER_PROJECT_LINKS } from "@writer/contracts/renderer";
 import PopupSelect from "./PopupSelect.vue";
 import { buildWindowFrameMenus } from "../composables/buildWindowFrameMenus";
 import type {
   WorkspaceWindowActions,
   WindowFrameMenu
 } from "../composables/windowFrameMenus";
+import { openProjectLink } from "../utils/projectLinks";
 import { uiMessage } from "../ui-feedback";
 
 const t = createScopedTranslator("components.windowMenuBar");
 const frameT = createScopedTranslator("components.windowFrame");
+const foundationT = createScopedTranslator("foundation");
 const WindowHelpDialog = defineAsyncComponent(
   () => import("./WindowHelpDialog.vue")
 );
@@ -70,6 +73,24 @@ const menus = computed<WindowFrameMenu[]>(() => {
             {
               value: "window:help",
               label: t("helpAndAbout")
+            },
+            {
+              value: "project:github",
+              label: foundationT("projectGithub"),
+              description: WRITER_PROJECT_LINKS.githubDisplay
+            },
+            {
+              value: "project:forum",
+              label: foundationT("projectForum"),
+              description: WRITER_PROJECT_LINKS.forumDisplay
+            },
+            {
+              value: "project:releases",
+              label: foundationT("projectReleases")
+            },
+            {
+              value: "project:issues",
+              label: foundationT("projectIssues")
             }
           ]
         : [])
@@ -84,7 +105,15 @@ async function run(menu: WindowFrameMenu, value: string | number) {
     else if (value === "window:help") {
       await nextTick();
       help.value = true;
-    } else await menu.run(String(value));
+    } else if (value === "project:github")
+      openProjectLink(WRITER_PROJECT_LINKS.githubUrl);
+    else if (value === "project:forum")
+      openProjectLink(WRITER_PROJECT_LINKS.forumUrl);
+    else if (value === "project:releases")
+      openProjectLink(WRITER_PROJECT_LINKS.releasesUrl);
+    else if (value === "project:issues")
+      openProjectLink(WRITER_PROJECT_LINKS.issuesUrl);
+    else await menu.run(String(value));
   } catch {
     uiMessage.error(t("actionFailedTryAgain"));
   }

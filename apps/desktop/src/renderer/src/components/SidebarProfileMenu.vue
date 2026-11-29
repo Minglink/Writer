@@ -12,9 +12,14 @@ import {
 import type { UpdateState } from "@writer/contracts";
 import AppIcon from "./AppIcon.vue";
 import { useAnnouncedVersion } from "../composables/useAnnouncedVersion";
+import { getProjectLinkItems } from "../utils/projectLinks";
 import { uiMessage } from "../ui-feedback";
 
 const t = createScopedTranslator("components.sidebarProfileMenu");
+const primaryPromoLinks = computed(() => getProjectLinkItems(false));
+const menuPromoLinks = computed(() =>
+  getProjectLinkItems(true).filter((item) => item.id !== "issues")
+);
 const VersionUpdateDialog = defineAsyncComponent(
   () => import("./VersionUpdateDialog.vue")
 );
@@ -231,7 +236,36 @@ onBeforeUnmount(() => {
               :aria-label="t('updateNotification')"
             />
           </button>
+          <div class="account-menu-divider" role="separator" />
+          <a
+            v-for="item in menuPromoLinks"
+            :key="item.id"
+            role="menuitem"
+            :href="item.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            :title="`${item.label} · ${item.url}`"
+            @click="accountMenuOpen = false"
+          >
+            <AppIcon :name="item.icon" :size="16" />
+            <span>{{ item.label }}</span>
+            <AppIcon class="account-menu-external" name="external" :size="12" />
+          </a>
         </div>
+      </div>
+      <div class="account-promo-links">
+        <a
+          v-for="item in primaryPromoLinks"
+          :key="item.id"
+          class="account-promo-link"
+          :href="item.url"
+          target="_blank"
+          rel="noopener noreferrer"
+          :aria-label="`${item.label} (${item.displayUrl})`"
+          :title="`${item.label} · ${item.url}`"
+        >
+          <AppIcon :name="item.icon" :size="15" />
+        </a>
       </div>
     </div>
   </footer>

@@ -2,9 +2,11 @@
 import { createScopedTranslator } from "../i18n";
 import { onBeforeUnmount, onMounted, ref } from "vue";
 import AppIcon from "./AppIcon.vue";
+import ProjectLinksStrip from "./ProjectLinksStrip.vue";
 import WriterWordmark from "./WriterWordmark.vue";
 
 const t = createScopedTranslator("components.windowHelpDialog");
+const foundationT = createScopedTranslator("foundation");
 const emit = defineEmits<{ close: [] }>();
 const close = ref<HTMLButtonElement | null>(null);
 const appVersion = ref("0.1.0");
@@ -40,7 +42,6 @@ onBeforeUnmount(() => {
         aria-modal="true"
         aria-labelledby="window-help-title"
         @keydown.esc.stop="emit('close')"
-        @keydown.tab.prevent="close?.focus()"
       >
         <header class="about-writer-hero">
           <div class="about-writer-seal" aria-hidden="true">
@@ -75,9 +76,17 @@ onBeforeUnmount(() => {
               {{ t("closingTheWindowFollowsGeneralSettingsWhenTheTray") }}
             </li>
           </ul>
+
+          <section class="about-writer-links">
+            <h3 class="about-writer-links-title">
+              {{ foundationT("projectAndCommunity") }}
+            </h3>
+            <ProjectLinksStrip variant="cards" include-secondary />
+          </section>
         </div>
 
         <footer class="dialog-footer about-writer-footer">
+          <ProjectLinksStrip variant="pills" />
           <button
             ref="close"
             class="primary-button dialog-primary-button about-writer-close"
@@ -94,6 +103,10 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .about-writer-dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(560px, calc(100vw - 32px));
+  max-height: min(680px, calc(100vh - 48px));
   padding: 0;
   overflow: hidden;
   border: 1px solid var(--theme-line);
@@ -166,7 +179,22 @@ onBeforeUnmount(() => {
 .about-writer-body {
   display: grid;
   gap: 12px;
+  min-height: 0;
+  overflow-y: auto;
   padding: 18px 24px 20px;
+}
+
+.about-writer-links {
+  display: grid;
+  gap: 8px;
+}
+
+.about-writer-links-title {
+  margin: 0;
+  color: var(--text-tertiary);
+  font-size: 0.785714rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
 }
 
 .about-writer-lead {
@@ -206,9 +234,10 @@ onBeforeUnmount(() => {
 
 .about-writer-footer {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: flex-end;
-  gap: 16px;
+  justify-content: space-between;
+  gap: 12px 16px;
   padding: 14px 24px;
   border-top: 1px solid var(--theme-line-soft);
   background: var(--surface-raised);

@@ -158,6 +158,8 @@
 - **如何原地让 AI 精修某一段而不动整章？**
   - 在正文区选中目标段落，使用悬浮共创工具条发起「试改此处」，系统会强制走手动 Diff 审阅并激活数字守恒锁，只改选中片段。
 - **如何在线升级到最新版本？**
-  - 打开左下角 **设置 → 通用 → 检查更新**，即可一键检测 GitHub Release 最新版本并自动下载安装。
-- **遇到问题或有建议？**
-  - 欢迎在 [GitHub Issues](https://github.com/Minglink/Writer/issues) 反馈复现步骤或提交功能建议！
+  - 点击左下角账户菜单 → **版本更新**，即可一键检测 GitHub Release 最新版本并自动下载安装；也可以在 **设置 → 常规 → 项目主页与社区** 或 **帮助 → 使用帮助与关于** 中直达发布页。
+- **项目主页、开源地址与技术交流？**
+  - GitHub 项目主页：[https://github.com/Minglink/Writer](https://github.com/Minglink/Writer)（Releases 下载与版本动态见 [Releases](https://github.com/Minglink/Writer/releases)）
+  - AI 技术交流论坛：[https://openorigin.link/](https://openorigin.link/)
+  - 遇到问题或有建议，欢迎在 [GitHub Issues](https://github.com/Minglink/Writer/issues) 反馈复现步骤或提交功能建议！

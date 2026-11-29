@@ -17,6 +17,7 @@ export type IconName =
   | "external"
   | "file"
   | "folder"
+  | "github"
   | "globe"
   | "history"
   | "image"

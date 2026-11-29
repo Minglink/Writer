@@ -15,7 +15,7 @@
 
 `#订阅账号直连` · `#五大创作空间` · `#百万字长篇记忆` · `#限知视角防剧透` · `#拆书炼技` · `#Diff可审阅改稿` · `#6角色编剧室` · `#本地优先`
 
-**简体中文** · [English](./README.en.md) · [图文使用教程](./docs/USER_GUIDE.md) · [立即下载 v0.1.8](https://github.com/Minglink/Writer/releases/tag/v0.1.8)
+**简体中文** · [English](./README.en.md) · [图文使用教程](./docs/USER_GUIDE.md) · [立即下载 v0.1.8](https://github.com/Minglink/Writer/releases/tag/v0.1.8) · [GitHub 主页](https://github.com/Minglink/Writer) · [AI 技术交流论坛](https://openorigin.link/)
 
 </div>
 
@@ -218,6 +218,7 @@ Writer/
 <div align="center">
 
 **愿每一本用心构思的长篇，都不被琐碎的记忆负担与粗糙的工具辜负。**  
-如果 **Writer** 对你的码字与创作有帮助，欢迎点亮右上角的 **Star** 支持项目持续迭代！
+如果 **Writer** 对你的码字与创作有帮助，欢迎点亮右上角的 **Star** 支持项目持续迭代！  
+[GitHub 项目主页](https://github.com/Minglink/Writer) · [Releases 下载](https://github.com/Minglink/Writer/releases) · [问题反馈 (Issues)](https://github.com/Minglink/Writer/issues) · [AI 技术交流论坛](https://openorigin.link/)
 
 </div>

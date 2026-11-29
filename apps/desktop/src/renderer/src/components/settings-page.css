@@ -140,11 +140,19 @@
 
 .settings-brand-colophon {
   display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  margin-top: auto;
+  padding: 12px 6px 2px;
+  border-top: 1px solid var(--theme-line-soft);
+}
+
+.settings-brand-identity {
+  display: flex;
   align-items: center;
   gap: 10px;
-  margin-top: auto;
-  padding: 14px 8px 2px;
-  border-top: 1px solid var(--theme-line-soft);
+  padding: 0 4px;
 }
 
 .settings-brand-seal {

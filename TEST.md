@@ -84,3 +84,4 @@ Get-Item apps/desktop/out/main/index.js | Select-Object LastWriteTime
 | 2026-11-28 | Windows x64 0.1.7 发布 | 官网默认模型回归通过，最终包已验证首次启动、重开和九平台账号，GitHub 下载与更新清单已核对。 | [发布验收](test/2026-11-28-release-0.1.7.md) |
 | 2026-11-28 | Google OAuth 发行配置 | 清除运行时配置后，两个 Google 入口使用构建提供的占位客户端完成模拟登录，九平台账号复验通过。 | [验收记录](test/2026-11-28-google-release-login.md) |
 | 2026-11-28 | Antigravity 内置 OAuth 客户端 | 清空运行时配置后探针九平台通过；干净安装的包完成真实 Google 授权并保存账号、拉回 10 个模型，已发布 0.1.8。 | [验收记录](test/2026-11-28-antigravity-bundled-client.md) |
+| 2026-11-30 | 项目主页与社区直达入口（0.1.8 更新包） | 新增多入口 GitHub 与论坛链接并通过 Vitest、i18n/边界/类型/预算检查、Electron 11 截图外链点击探测、`i18n/conversation` 冒烟及 `0.1.8` 安装包重打发布验证。 | [验收记录](test/2026-11-30-project-promo-links.md) |

@@ -685,10 +685,37 @@ html[data-platform="darwin"] .sidebar-brand-row {
 
 .account-controls {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
+  gap: 4px;
   width: 100%;
   min-width: 0;
+}
+
+.account-promo-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: 0 0 auto;
+}
+
+.account-promo-link {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  color: var(--text-tertiary);
+  text-decoration: none;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+}
+
+.account-promo-link:hover,
+.account-promo-link:focus-visible {
+  background: var(--hover);
+  color: var(--text-primary);
 }
 
 .account-profile {
@@ -759,7 +786,9 @@ html[data-platform="darwin"] .sidebar-brand-row {
   bottom: calc(100% + 7px);
   left: 0;
   display: grid;
-  width: 190px;
+  width: max-content;
+  min-width: 212px;
+  max-width: 268px;
   padding: 5px;
   border: 1px solid var(--theme-line, #dededb);
   border-radius: 10px;
@@ -769,7 +798,7 @@ html[data-platform="darwin"] .sidebar-brand-row {
     0 2px 7px color-mix(in srgb, var(--theme-foreground) 8%, transparent);
 }
 
-.account-menu button {
+.account-menu :is(button, a) {
   display: grid;
   grid-template-columns: 22px minmax(0, 1fr);
   align-items: center;
@@ -782,15 +811,30 @@ html[data-platform="darwin"] .sidebar-brand-row {
   font-size: 0.857143rem;
   font-weight: 540;
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
 }
 
-.account-menu button:hover,
-.account-menu button:focus-visible {
+.account-menu a {
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+}
+
+.account-menu :is(button, a):hover,
+.account-menu :is(button, a):focus-visible {
   outline: none;
   background: var(--surface-hover, #ececea);
 }
 
-.account-menu button > svg {
+.account-menu :is(button, a) > svg {
   color: var(--text-secondary, #60646a);
+}
+
+.account-menu-external {
+  color: var(--text-tertiary);
+}
+
+.account-menu-divider {
+  height: 1px;
+  margin: 4px 5px;
+  background: var(--theme-line-soft);
 }

@@ -700,6 +700,10 @@ html[data-platform="darwin"] .conversation-header {
   color: var(--text-tertiary);
 }
 
+.conversation-empty-links {
+  margin-top: 18px;
+}
+
 .message-list {
   width: min(760px, calc(100% - 48px));
   margin: 0 auto;
@@ -3056,6 +3060,7 @@ html[data-theme="dark"]
   padding: 0 12px;
   border-radius: 7px;
   font-size: 0.785714rem;
+  text-decoration: none;
   cursor: pointer;
 }
 

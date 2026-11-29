@@ -45,6 +45,7 @@ import ModelUsagePanel from "./ModelUsagePanel.vue";
 import ShortAgentSettingsPanel from "./ShortAgentSettingsPanel.vue";
 import WebSearchSettingsPanel from "./WebSearchSettingsPanel.vue";
 import MoreFeaturesSettingsPanel from "./MoreFeaturesSettingsPanel.vue";
+import ProjectLinksStrip from "./ProjectLinksStrip.vue";
 import WriterWordmark from "./WriterWordmark.vue";
 import { settingsSections as sections } from "./settingsCategories";
 
@@ -255,12 +256,18 @@ function handleBack(): void {
       </nav>
 
       <footer class="settings-brand-colophon" aria-label="Writer">
-        <span class="settings-brand-seal" aria-hidden="true">
-          <AppIcon name="logo" :size="18" />
-        </span>
-        <span class="settings-brand-copy">
-          <WriterWordmark class="settings-brand-wordmark" aria-hidden="true" />
-        </span>
+        <div class="settings-brand-identity">
+          <span class="settings-brand-seal" aria-hidden="true">
+            <AppIcon name="logo" :size="18" />
+          </span>
+          <span class="settings-brand-copy">
+            <WriterWordmark
+              class="settings-brand-wordmark"
+              aria-hidden="true"
+            />
+          </span>
+        </div>
+        <ProjectLinksStrip variant="compact" />
       </footer>
     </aside>
 

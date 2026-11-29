@@ -111,5 +111,17 @@ export default {
     "General settings have not been saved. Closing or migration was canceled. Try again.",
   languageResourcesFailed:
     "Application language resources could not be loaded. Retry, or reinstall the app if the problem continues.",
-  retryStartup: "Reload"
+  retryStartup: "Reload",
+  projectAndCommunity: "Project & community",
+  projectGithub: "GitHub repository",
+  projectGithubHint:
+    "Open-source repo · Star Writer, follow releases, or contribute",
+  projectForum: "AI Tech Forum",
+  projectForumHint: "Discuss AI writing workflows, prompts, and model setups",
+  projectReleases: "Releases",
+  projectReleasesIssuesHint:
+    "Download installers or submit bug reports and feature ideas",
+  projectIssues: "Issues",
+  openLink: "Open",
+  starOnGithub: "GitHub"
 };

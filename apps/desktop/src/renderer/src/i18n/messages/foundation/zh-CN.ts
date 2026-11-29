@@ -88,5 +88,15 @@ export default {
   settingsNotSaved: "常规设置尚未保存，已取消关闭或迁移，请重试。",
   languageResourcesFailed:
     "应用语言资源加载失败，请重试。若问题持续，请重新安装应用。",
-  retryStartup: "重新加载"
+  retryStartup: "重新加载",
+  projectAndCommunity: "项目主页与社区",
+  projectGithub: "GitHub 项目主页",
+  projectGithubHint: "开源仓库 · 欢迎 Star、查看更新或参与贡献",
+  projectForum: "AI 技术交流论坛",
+  projectForumHint: "交流 AI 写作工作流、提示词与模型接入",
+  projectReleases: "Releases 发布页",
+  projectReleasesIssuesHint: "下载最新或历史安装包，提交 Bug 反馈与功能建议",
+  projectIssues: "问题反馈 (Issues)",
+  openLink: "访问",
+  starOnGithub: "GitHub 仓库"
 };

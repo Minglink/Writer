@@ -13,7 +13,7 @@
 [![Storage](https://img.shields.io/badge/Local--First-Markdown_%2B_SQLite-6E5A44?style=flat-square)](./AGENTS.md)
 [![License](https://img.shields.io/badge/License-PolyForm_Noncommercial_1.0.0-A94F47?style=flat-square)](./LICENSE)
 
-[简体中文](./README.md) · **English** · [Illustrated Guide (ZH)](./docs/USER_GUIDE.md) · [Download v0.1.8](https://github.com/Minglink/Writer/releases/tag/v0.1.8)
+[简体中文](./README.md) · **English** · [Illustrated Guide (ZH)](./docs/USER_GUIDE.md) · [Download v0.1.8](https://github.com/Minglink/Writer/releases/tag/v0.1.8) · [GitHub Repository](https://github.com/Minglink/Writer) · [AI Tech Forum](https://openorigin.link/)
 
 </div>
 
@@ -118,3 +118,11 @@ pnpm pack:win
 ## License
 
 Licensed under the **[PolyForm Noncommercial License 1.0.0](./LICENSE)** — free for personal creation, study, academic research, and non-commercial use and redistribution; commercial use requires separate authorization.
+
+---
+
+<div align="center">
+
+[GitHub Repository](https://github.com/Minglink/Writer) · [Releases](https://github.com/Minglink/Writer/releases) · [Issues](https://github.com/Minglink/Writer/issues) · [AI Tech Forum](https://openorigin.link/)
+
+</div>

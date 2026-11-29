@@ -4,9 +4,10 @@
   "minimumSupportedVersion": "0.1.0",
   "version": "0.1.8",
   "feedUrl": "https://github.com/Minglink/Writer/releases/latest/download",
-  "publishedAt": "2026-11-28T20:55:02+08:00",
+  "publishedAt": "2026-11-30T00:30:00+08:00",
   "channel": "stable",
   "releaseNotes": [
+    "新增应用内项目主页与社区直达入口：在关于弹窗、版本更新弹窗、常规设置、设置侧栏底标、帮助菜单、左下角账户菜单与对话欢迎页均可直接点击访问 GitHub 项目主页与 AI 技术交流论坛（openorigin.link）。",
     "Google Antigravity 浏览器登录随安装包提供获准使用的客户端，装好即可用 Google 账号登录，无需再配置环境变量。",
     "登录链接、回调校验、换取令牌与账号保存全流程已在干净安装上实测通过。",
     "补齐订阅模型管理、配额折叠与浏览器返回 Writer 的文档、截图和错误排查条目。",

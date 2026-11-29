@@ -1,6 +1,14 @@
 {
   "name": "writer",
   "version": "0.1.8",
+  "homepage": "https://github.com/Minglink/Writer",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Minglink/Writer.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Minglink/Writer/issues"
+  },
   "license": "PolyForm-Noncommercial-1.0.0",
   "private": true,
   "type": "module",

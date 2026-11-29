@@ -2,6 +2,7 @@
 import { createScopedTranslator } from "../i18n";
 import { computed } from "vue";
 import type { UpdateState } from "@writer/contracts";
+import ProjectLinksStrip from "./ProjectLinksStrip.vue";
 
 const t = createScopedTranslator("components.versionUpdateDialog");
 
@@ -149,6 +150,8 @@ function formatBytes(value: number | undefined): string {
             {{ updateState.message }}
           </p>
         </template>
+
+        <ProjectLinksStrip variant="cards" include-secondary />
 
         <div class="dialog-actions">
           <a

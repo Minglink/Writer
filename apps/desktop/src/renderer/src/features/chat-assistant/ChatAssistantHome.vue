@@ -2,6 +2,7 @@
 import { createScopedTranslator } from "../../i18n";
 import { computed, ref, watch } from "vue";
 import AppIcon from "../../components/AppIcon.vue";
+import ProjectLinksStrip from "../../components/ProjectLinksStrip.vue";
 import type { ConversationHistoryItem } from "../../types/conversation";
 
 const t = createScopedTranslator("extras.chatAssistant");
@@ -69,12 +70,14 @@ function selectConversation(sessionId: string): void {
         >
           {{ t("viewAll") }}
         </button>
+        <ProjectLinksStrip class="chat-assistant-links" variant="pills" />
       </div>
     </template>
     <div v-else class="chat-assistant-empty">
       <AppIcon name="message" :size="28" />
       <strong>{{ t("startNewChat") }}</strong>
       <span>{{ emptyHint }}</span>
+      <ProjectLinksStrip class="chat-assistant-links" variant="pills" />
     </div>
   </section>
 </template>
@@ -143,5 +146,12 @@ function selectConversation(sessionId: string): void {
 }
 .chat-assistant-empty strong {
   color: var(--text-secondary);
+}
+.chat-assistant-links {
+  margin-top: 8px;
+}
+.chat-assistant-recent .chat-assistant-links {
+  justify-content: flex-start;
+  margin-top: 12px;
 }
 </style>

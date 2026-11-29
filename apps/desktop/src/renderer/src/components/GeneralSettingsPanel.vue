@@ -6,9 +6,17 @@ import type {
 } from "@writer/contracts";
 import { computed, nextTick } from "vue";
 import { createScopedTranslator } from "../i18n";
+import { getProjectLinkItems } from "../utils/projectLinks";
+import AppIcon from "./AppIcon.vue";
 import PopupSelect from "./PopupSelect.vue";
 
 const t = createScopedTranslator("foundation");
+const primaryPromoLinks = computed(() =>
+  getProjectLinkItems(false).filter((item) => item.primary)
+);
+const secondaryPromoLinks = computed(() =>
+  getProjectLinkItems(true).filter((item) => !item.primary)
+);
 
 const props = defineProps<{
   permissionMode: GeneralPermissionMode;
@@ -225,6 +233,54 @@ const workspacePaneLayoutOptions = computed<
         /></span>
       </label>
     </div>
+
+    <h2 class="settings-group-title">{{ t("projectAndCommunity") }}</h2>
+    <div class="settings-card">
+      <div
+        v-for="item in primaryPromoLinks"
+        :key="item.id"
+        class="settings-item general-link-item"
+      >
+        <span class="settings-item-text">
+          <strong>{{ item.label }}</strong>
+          <small
+            >{{ item.hint }} · <code>{{ item.displayUrl }}</code></small
+          >
+        </span>
+        <a
+          class="dialog-secondary-button general-link-button"
+          :href="item.url"
+          target="_blank"
+          rel="noopener noreferrer"
+          :title="item.url"
+        >
+          <AppIcon :name="item.icon" :size="15" />
+          <span>{{ t("openLink") }}</span>
+          <AppIcon name="external" :size="12" />
+        </a>
+      </div>
+      <div class="settings-item general-link-item">
+        <span class="settings-item-text">
+          <strong>{{ t("projectReleases") }} / {{ t("projectIssues") }}</strong>
+          <small>{{ t("projectReleasesIssuesHint") }}</small>
+        </span>
+        <div class="general-link-actions">
+          <a
+            v-for="item in secondaryPromoLinks"
+            :key="item.id"
+            class="dialog-secondary-button general-link-button"
+            :href="item.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            :title="item.url"
+          >
+            <AppIcon :name="item.icon" :size="14" />
+            <span>{{ item.shortLabel }}</span>
+            <AppIcon name="external" :size="12" />
+          </a>
+        </div>
+      </div>
+    </div>
   </section>
 </template>
 
@@ -243,5 +299,28 @@ const workspacePaneLayoutOptions = computed<
   min-width: 160px;
   max-width: 210px;
   flex: 0 1 210px;
+}
+
+.general-link-item {
+  flex-wrap: wrap;
+  cursor: default;
+}
+
+.general-link-item code {
+  color: var(--text-tertiary);
+  font-family: var(--code-font);
+  font-size: 0.85em;
+  overflow-wrap: anywhere;
+}
+
+.general-link-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.general-link-button {
+  flex-shrink: 0;
+  text-decoration: none;
 }
 </style>

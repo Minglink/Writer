@@ -18,6 +18,7 @@ import type {
 import AppIcon from "./AppIcon.vue";
 import ConversationMessageItem from "./ConversationMessageItem.vue";
 import ConversationSteeringNote from "./ConversationSteeringNote.vue";
+import ProjectLinksStrip from "./ProjectLinksStrip.vue";
 
 const props = withDefaults(
   defineProps<{
@@ -141,6 +142,7 @@ const { handleConversationContextMenu } = useConversationSelectionInsertion({
             {{ item }}
           </button>
         </div>
+        <ProjectLinksStrip class="conversation-empty-links" variant="pills" />
       </div>
     </slot>
 
