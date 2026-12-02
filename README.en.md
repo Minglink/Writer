@@ -12,8 +12,9 @@
 [![Architecture](https://img.shields.io/badge/Electron-5--Process_Isolated-40845A?style=flat-square&logo=electron)](./apps/desktop)
 [![Storage](https://img.shields.io/badge/Local--First-Markdown_%2B_SQLite-6E5A44?style=flat-square)](./AGENTS.md)
 [![License](https://img.shields.io/badge/License-PolyForm_Noncommercial_1.0.0-A94F47?style=flat-square)](./LICENSE)
+[![QQ Group](https://img.shields.io/badge/QQ_Group-1138597895-2F6668?style=flat-square)](#community--support)
 
-[简体中文](./README.md) · **English** · [Illustrated Guide (ZH)](./docs/USER_GUIDE.md) · [Download v0.1.8](https://github.com/Minglink/Writer/releases/tag/v0.1.8) · [GitHub Repository](https://github.com/Minglink/Writer) · [AI Tech Forum](https://openorigin.link/)
+[简体中文](./README.md) · **English** · [Illustrated Guide (ZH)](./docs/USER_GUIDE.md) · [Download v0.1.8](https://github.com/Minglink/Writer/releases/tag/v0.1.8) · [GitHub Repository](https://github.com/Minglink/Writer) · [AI Tech Forum](https://openorigin.link/) · [QQ Group: 1138597895](#community--support)
 
 </div>
 
@@ -115,6 +116,14 @@ pnpm pack:win
 
 ---
 
+## Community & Support
+
+- **QQ Group**: `1138597895`
+- **AI Tech Forum**: [https://openorigin.link/](https://openorigin.link/)
+- **Bug Reports & Feature Requests**: [GitHub Issues](https://github.com/Minglink/Writer/issues)
+
+---
+
 ## License
 
 Licensed under the **[PolyForm Noncommercial License 1.0.0](./LICENSE)** — free for personal creation, study, academic research, and non-commercial use and redistribution; commercial use requires separate authorization.
@@ -123,6 +132,6 @@ Licensed under the **[PolyForm Noncommercial License 1.0.0](./LICENSE)** — fre
 
 <div align="center">
 
-[GitHub Repository](https://github.com/Minglink/Writer) · [Releases](https://github.com/Minglink/Writer/releases) · [Issues](https://github.com/Minglink/Writer/issues) · [AI Tech Forum](https://openorigin.link/)
+[GitHub Repository](https://github.com/Minglink/Writer) · [Releases](https://github.com/Minglink/Writer/releases) · [Issues](https://github.com/Minglink/Writer/issues) · [AI Tech Forum](https://openorigin.link/) · QQ Group: `1138597895`
 
 </div>

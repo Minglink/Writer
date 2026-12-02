@@ -12,10 +12,11 @@
 [![Architecture](https://img.shields.io/badge/Electron-五进程安全隔离-40845A?style=flat-square&logo=electron)](./apps/desktop)
 [![Storage](https://img.shields.io/badge/Local--First-Markdown_%2B_SQLite-6E5A44?style=flat-square)](./AGENTS.md)
 [![License](https://img.shields.io/badge/License-PolyForm_Noncommercial_1.0.0-A94F47?style=flat-square)](./LICENSE)
+[![QQ 交流群](https://img.shields.io/badge/QQ_交流群-1138597895-2F6668?style=flat-square)](#交流与反馈)
 
 `#订阅账号直连` · `#五大创作空间` · `#百万字长篇记忆` · `#限知视角防剧透` · `#拆书炼技` · `#Diff可审阅改稿` · `#6角色编剧室` · `#本地优先`
 
-**简体中文** · [English](./README.en.md) · [图文使用教程](./docs/USER_GUIDE.md) · [立即下载 v0.1.8](https://github.com/Minglink/Writer/releases/tag/v0.1.8) · [GitHub 主页](https://github.com/Minglink/Writer) · [AI 技术交流论坛](https://openorigin.link/)
+**简体中文** · [English](./README.en.md) · [图文使用教程](./docs/USER_GUIDE.md) · [立即下载 v0.1.8](https://github.com/Minglink/Writer/releases/tag/v0.1.8) · [GitHub 主页](https://github.com/Minglink/Writer) · [AI 技术交流论坛](https://openorigin.link/) · [QQ 交流群：1138597895](#交流与反馈)
 
 </div>
 
@@ -206,6 +207,14 @@ Writer/
 
 ---
 
+## 交流与反馈
+
+- **QQ 交流群**：`1138597895`
+- **AI 技术交流论坛**：[https://openorigin.link/](https://openorigin.link/)
+- **问题反馈 / 功能建议**：[GitHub Issues](https://github.com/Minglink/Writer/issues)
+
+---
+
 ## 开源协议
 
 本项目采用 **[PolyForm Noncommercial License 1.0.0](./LICENSE)** 非商业开源协议发布：
@@ -219,6 +228,6 @@ Writer/
 
 **愿每一本用心构思的长篇，都不被琐碎的记忆负担与粗糙的工具辜负。**  
 如果 **Writer** 对你的码字与创作有帮助，欢迎点亮右上角的 **Star** 支持项目持续迭代！  
-[GitHub 项目主页](https://github.com/Minglink/Writer) · [Releases 下载](https://github.com/Minglink/Writer/releases) · [问题反馈 (Issues)](https://github.com/Minglink/Writer/issues) · [AI 技术交流论坛](https://openorigin.link/)
+[GitHub 项目主页](https://github.com/Minglink/Writer) · [Releases 下载](https://github.com/Minglink/Writer/releases) · [问题反馈 (Issues)](https://github.com/Minglink/Writer/issues) · [AI 技术交流论坛](https://openorigin.link/) · QQ 交流群：`1138597895`
 
 </div>
