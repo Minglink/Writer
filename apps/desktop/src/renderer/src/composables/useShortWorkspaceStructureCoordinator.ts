@@ -129,6 +129,13 @@ export interface ShortWorkspaceStructureConversationPort {
   remove(key: string, options?: { clearPersistence?: boolean }): void;
 }
 
+export interface ShortWorkspaceStructureDialogState {
+  plotStructureBookId: Ref<string | null>;
+  characterItemDialog: Ref<CharacterItemDialogState | null>;
+  pendingExpertSectionCreation: Ref<PendingExpertSectionCreation | null>;
+  pendingExpertSectionDeletion: Ref<PendingExpertSectionDeletion | null>;
+}
+
 export interface ShortWorkspaceStructureCoordinatorOptions {
   api(): WriterApi["catalog"] | undefined;
   state: ShortWorkspaceStructureState;
@@ -138,6 +145,7 @@ export interface ShortWorkspaceStructureCoordinatorOptions {
   conversations: ShortWorkspaceStructureConversationPort;
   refreshWorkspaceDirectory(): Promise<void>;
   notifications: ShortWorkspaceStructureNotifications;
+  dialogState?: ShortWorkspaceStructureDialogState;
 }
 
 interface WorkspaceMutationContext {
@@ -155,14 +163,17 @@ export function useShortWorkspaceStructureCoordinator(
 ) {
   const { catalog, conversations, notifications, resources, saves, state } =
     options;
-  const plotStructureBookId = ref<string | null>(null);
-  const characterItemDialog = ref<CharacterItemDialogState | null>(null);
-  const pendingExpertSectionDeletion = ref<PendingExpertSectionDeletion | null>(
-    null
-  );
-  const pendingExpertSectionCreation = ref<PendingExpertSectionCreation | null>(
-    null
-  );
+  const plotStructureBookId =
+    options.dialogState?.plotStructureBookId ?? ref<string | null>(null);
+  const characterItemDialog =
+    options.dialogState?.characterItemDialog ??
+    ref<CharacterItemDialogState | null>(null);
+  const pendingExpertSectionDeletion =
+    options.dialogState?.pendingExpertSectionDeletion ??
+    ref<PendingExpertSectionDeletion | null>(null);
+  const pendingExpertSectionCreation =
+    options.dialogState?.pendingExpertSectionCreation ??
+    ref<PendingExpertSectionCreation | null>(null);
   const plotStructureBook = computed(() =>
     plotStructureBookId.value
       ? (catalog.findBook(plotStructureBookId.value) ?? null)

@@ -5,6 +5,7 @@ import type {
   SubscriptionInteractiveAuthMethod,
   SubscriptionLocalCandidate,
   SubscriptionModelItem,
+  SubscriptionNetworkDiagnosisResult,
   SubscriptionProviderId,
   SubscriptionProviderOverview,
   SubscriptionSettingsSnapshot,
@@ -71,6 +72,9 @@ export function useSubscriptionModelSettings(
   const removeConfirmAccount = ref<SubscriptionAccountSummary | null>(null);
   const manualImportProvider = ref<SubscriptionProviderOverview | null>(null);
   const manualImportSubmitting = ref(false);
+  const submittingCallback = ref(false);
+  const networkDiagnosis = ref<SubscriptionNetworkDiagnosisResult | null>(null);
+  const diagnosingNetwork = ref(false);
 
   const modelToggleSequences = new Map<string, number>();
   let defaultModelSequence = 0;
@@ -328,6 +332,41 @@ export function useSubscriptionModelSettings(
       return;
     }
     authSession.value = null;
+  }
+
+  async function submitAuthCallback(callbackInput: string): Promise<void> {
+    const session = authSession.value;
+    const trimmed = callbackInput.trim();
+    if (!session || session.status !== "pending" || !trimmed) return;
+    if (submittingCallback.value) return;
+    submittingCallback.value = true;
+    try {
+      await requireSubscriptionsApi().submitAuthCallback({
+        authSessionId: session.authSessionId,
+        callbackInput: trimmed
+      });
+    } catch (error: unknown) {
+      uiMessage.error(formatSubscriptionError(error));
+    } finally {
+      submittingCallback.value = false;
+    }
+  }
+
+  async function runNetworkDiagnosis(): Promise<void> {
+    if (diagnosingNetwork.value) return;
+    diagnosingNetwork.value = true;
+    try {
+      networkDiagnosis.value =
+        await requireSubscriptionsApi().diagnoseNetwork();
+    } catch (error: unknown) {
+      uiMessage.error(formatSubscriptionError(error));
+    } finally {
+      diagnosingNetwork.value = false;
+    }
+  }
+
+  function clearNetworkDiagnosis(): void {
+    networkDiagnosis.value = null;
   }
 
   async function openScanDialog(
@@ -811,6 +850,9 @@ export function useSubscriptionModelSettings(
     manualImportProvider,
     manualLoginUri,
     manualImportSubmitting,
+    submittingCallback,
+    networkDiagnosis,
+    diagnosingNetwork,
     isPending,
     isQuotaPending,
     quotaErrors,
@@ -820,6 +862,9 @@ export function useSubscriptionModelSettings(
     startAuth,
     cancelAuth,
     closeAuthDialog,
+    submitAuthCallback,
+    runNetworkDiagnosis,
+    clearNetworkDiagnosis,
     openScanDialog,
     closeScanDialog,
     openManualImportDialog,

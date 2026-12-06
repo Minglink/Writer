@@ -146,7 +146,9 @@ export function proposalAcceptLabel(proposal: AgentEditProposal): string {
       ? t("confirmAgain")
       : t("confirmAndSave");
   }
-  return proposal.status === "error"
+  return proposal.status === "error" ||
+    (Boolean(proposal.draftSectionCreationTarget) &&
+      proposal.status === "conflict")
     ? t("retryAcceptingAndSaving")
     : t("acceptAndSave");
 }
@@ -184,7 +186,8 @@ function isProposalReviewable(
   return (
     proposal.status === "pending" ||
     proposal.status === "error" ||
-    (decision === "reject" && proposal.status === "conflict")
+    (proposal.status === "conflict" &&
+      (decision === "reject" || Boolean(proposal.draftSectionCreationTarget)))
   );
 }
 

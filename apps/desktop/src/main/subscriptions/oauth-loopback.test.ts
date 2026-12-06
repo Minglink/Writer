@@ -112,4 +112,34 @@ describe("oauth-loopback", () => {
       code: "subscriptions.auth_cancelled"
     });
   });
+
+  it("completes via submitManualCallback with a full callback URL or raw code", async () => {
+    const handle1 = await startOAuthLoopbackServer({
+      state: "state-manual-url",
+      callbackPath: "/oauth-callback",
+      timeoutMs: 10_000
+    });
+    handle1.submitManualCallback?.(
+      `http://127.0.0.1:${handle1.port}/oauth-callback?code=manual_code_123&state=state-manual-url`
+    );
+    await expect(handle1.waitForCallback).resolves.toMatchObject({
+      code: "manual_code_123",
+      state: "state-manual-url"
+    });
+
+    const handle2 = await startOAuthLoopbackServer({
+      state: "state-manual-code",
+      timeoutMs: 10_000
+    });
+    expect(() =>
+      handle2.submitManualCallback?.(
+        "http://127.0.0.1:9999/callback?code=abc&state=wrong-state"
+      )
+    ).toThrow(/state/);
+    handle2.submitManualCallback?.("raw_auth_code_456");
+    await expect(handle2.waitForCallback).resolves.toMatchObject({
+      code: "raw_auth_code_456",
+      state: "state-manual-code"
+    });
+  });
 });

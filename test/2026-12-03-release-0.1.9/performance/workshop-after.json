@@ -1,0 +1,207 @@
+{
+  "tag": "after",
+  "app": "file:///C:/Users/Administrator/AppData/Local/Temp/writer-019-performance-candidate-app-fixed/out/renderer/index.html",
+  "method": "Production Electron. Real input events to the workshop textarea. Observe gate DOM updates and first requestAnimationFrame after input. Reference remains unchanged during 24 key insertions.",
+  "typing": {
+    "chars": {
+      "ref": 40000,
+      "draftLast": 60000
+    },
+    "samples": [
+      {
+        "start": 1076.5999999940395,
+        "len": 59977,
+        "domMs": 29.69999998807907,
+        "rafMs": 41.79999998211861
+      },
+      {
+        "start": 1159.199999988079,
+        "len": 59978,
+        "domMs": 18,
+        "rafMs": 27.80000001192093
+      },
+      {
+        "start": 1237.2999999821186,
+        "len": 59979,
+        "domMs": 21.700000017881393,
+        "rafMs": 32.900000005960464
+      },
+      {
+        "start": 1315.5999999940395,
+        "len": 59980,
+        "domMs": 17.299999982118607,
+        "rafMs": 27.69999998807907
+      },
+      {
+        "start": 1392.3999999761581,
+        "len": 59981,
+        "domMs": 18.700000017881393,
+        "rafMs": 30.700000017881393
+      },
+      {
+        "start": 1473.5999999940395,
+        "len": 59982,
+        "domMs": 16.900000005960464,
+        "rafMs": 27.19999998807907
+      },
+      {
+        "start": 1547.5999999940395,
+        "len": 59983,
+        "domMs": 15.699999988079071,
+        "rafMs": 24.400000005960464
+      },
+      {
+        "start": 1623.5999999940395,
+        "len": 59984,
+        "domMs": 19.69999998807907,
+        "rafMs": 28.799999982118607
+      },
+      {
+        "start": 1703.0999999940395,
+        "len": 59985,
+        "domMs": 16.69999998807907,
+        "rafMs": 26.599999994039536
+      },
+      {
+        "start": 1777.0999999940395,
+        "len": 59986,
+        "domMs": 16.400000005960464,
+        "rafMs": 28.400000005960464
+      },
+      {
+        "start": 1853.699999988079,
+        "len": 59987,
+        "domMs": 15.300000011920929,
+        "rafMs": 26.099999994039536
+      },
+      {
+        "start": 1935.199999988079,
+        "len": 59988,
+        "domMs": 17.30000001192093,
+        "rafMs": 30.5
+      },
+      {
+        "start": 2011.5,
+        "len": 59989,
+        "domMs": 15,
+        "rafMs": 28
+      },
+      {
+        "start": 2086.5,
+        "len": 59990,
+        "domMs": 15.5,
+        "rafMs": 28.799999982118607
+      },
+      {
+        "start": 2164.5999999940395,
+        "len": 59991,
+        "domMs": 15.199999988079071,
+        "rafMs": 26.5
+      },
+      {
+        "start": 2242,
+        "len": 59992,
+        "domMs": 19.599999994039536,
+        "rafMs": 31
+      },
+      {
+        "start": 2321.2999999821186,
+        "len": 59993,
+        "domMs": 19.400000005960464,
+        "rafMs": 29.30000001192093
+      },
+      {
+        "start": 2401.399999976158,
+        "len": 59994,
+        "domMs": 21.200000017881393,
+        "rafMs": 34.900000005960464
+      },
+      {
+        "start": 2479.7999999821186,
+        "len": 59995,
+        "domMs": 25.30000001192093,
+        "rafMs": 38.30000001192093
+      },
+      {
+        "start": 2577.2999999821186,
+        "len": 59996,
+        "domMs": 22.900000005960464,
+        "rafMs": 35.599999994039536
+      },
+      {
+        "start": 2669,
+        "len": 59997,
+        "domMs": 18.599999994039536,
+        "rafMs": 30.899999976158142
+      },
+      {
+        "start": 2749.2999999821186,
+        "len": 59998,
+        "domMs": 23.5,
+        "rafMs": 36.20000001788139
+      },
+      {
+        "start": 2839.899999976158,
+        "len": 59999,
+        "domMs": 20.900000005960464,
+        "rafMs": 34.60000002384186
+      },
+      {
+        "start": 2920.5999999940395,
+        "len": 60000,
+        "domMs": 19.299999982118607,
+        "rafMs": 33.599999994039536
+      }
+    ],
+    "dom": {
+      "samples": 24,
+      "medianMs": 18.700000017881393,
+      "p95Ms": 25.30000001192093,
+      "maxMs": 29.69999998807907
+    },
+    "firstFrame": {
+      "samples": 24,
+      "medianMs": 30.5,
+      "p95Ms": 38.30000001192093,
+      "maxMs": 41.79999998211861
+    }
+  },
+  "clean": {
+    "type": "iw-gate-banner is-pass",
+    "text": "7 字查重门禁通过（0 处连续重合）当前正文字数：60,000 字\n切换标红预览\n一键保存为短篇作品",
+    "saveDisabled": false,
+    "marks": []
+  },
+  "overlap": {
+    "type": "iw-gate-banner is-warn",
+    "text": "检出 1 处连续 ≥7 字重合（最长 10 字）当前正文字数：59,986 字\n一键去重润色\n手动微调正文\n一键保存为短篇作品",
+    "saveDisabled": true,
+    "marks": [
+      "仿写标记追灯人的承诺"
+    ]
+  },
+  "newReference": {
+    "type": "iw-gate-banner is-pass",
+    "text": "7 字查重门禁通过（0 处连续重合）当前正文字数：59,986 字\n切换标红预览\n一键保存为短篇作品",
+    "saveDisabled": false,
+    "marks": []
+  },
+  "gatePass": true,
+  "settings": {
+    "app": "Writer",
+    "vp": [
+      1200,
+      800
+    ],
+    "outer": [
+      1216,
+      808
+    ],
+    "theme": "light",
+    "fonts": "14px",
+    "title": "仿写工坊（仿写 3.0）",
+    "shell": "desktop-shell is-right-collapsed is-editor-agent-layout",
+    "rails": []
+  },
+  "consoleErrors": []
+}

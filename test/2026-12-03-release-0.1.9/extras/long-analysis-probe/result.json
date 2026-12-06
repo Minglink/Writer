@@ -1,0 +1,82 @@
+{
+  "interactions": {
+    "parallelPresets": 3,
+    "savedAll": 3,
+    "importedChapters": 3,
+    "range": [
+      1,
+      3
+    ],
+    "sourceCollapsed": true,
+    "modelSettingsInHeader": true,
+    "noPreanalysisDestination": true,
+    "processOpened": true,
+    "closePreservedRun": true,
+    "checkpointResumed": true,
+    "explicitResultDestination": true,
+    "resultTargetReset": true,
+    "manualTargetPreserved": true,
+    "submittedRuns": 8,
+    "abortCount": 2
+  },
+  "samples": [
+    {
+      "scheme": "light",
+      "size": 14,
+      "process": false,
+      "scrollWidth": 1192,
+      "clientWidth": 1192
+    },
+    {
+      "scheme": "dark",
+      "size": 14,
+      "process": false,
+      "scrollWidth": 1192,
+      "clientWidth": 1192
+    },
+    {
+      "scheme": "light",
+      "size": 24,
+      "process": false,
+      "scrollWidth": 632,
+      "clientWidth": 632
+    },
+    {
+      "scheme": "dark",
+      "size": 24,
+      "process": false,
+      "scrollWidth": 632,
+      "clientWidth": 632
+    },
+    {
+      "scheme": "light",
+      "size": 14,
+      "process": true,
+      "scrollWidth": 1192,
+      "clientWidth": 1192
+    },
+    {
+      "scheme": "dark",
+      "size": 24,
+      "process": true,
+      "scrollWidth": 632,
+      "clientWidth": 632
+    },
+    {
+      "scheme": "light",
+      "size": 14,
+      "modelSettings": true,
+      "menuAbovePanel": true
+    },
+    {
+      "scheme": "dark",
+      "size": 24,
+      "modelSettings": true,
+      "menuAbovePanel": true
+    }
+  ],
+  "clock": {
+    "frameIntervalMs": 8,
+    "visibility": "visible"
+  }
+}

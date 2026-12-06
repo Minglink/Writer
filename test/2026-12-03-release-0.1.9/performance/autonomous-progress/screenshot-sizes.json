@@ -1,0 +1,66 @@
+{
+  "after-01-A-stable-after-disk-refresh.png": [
+    1000,
+    680
+  ],
+  "after-02-B-after-restart.png": [
+    1000,
+    680
+  ],
+  "after-03-A-after-restart.png": [
+    1000,
+    680
+  ],
+  "after-04-B-while-A-waits.png": [
+    1000,
+    680
+  ],
+  "after-05-B-after-control-attempt.png": [
+    1000,
+    680
+  ],
+  "before-01-A-stable-after-disk-refresh.png": [
+    1000,
+    680
+  ],
+  "before-02-B-after-restart.png": [
+    1000,
+    680
+  ],
+  "before-03-A-after-restart.png": [
+    1000,
+    680
+  ],
+  "before-04-B-while-A-waits.png": [
+    1000,
+    680
+  ],
+  "before-05-B-after-control-attempt.png": [
+    1000,
+    680
+  ],
+  "pack-06-context-chapter-2-paused.png": [
+    1000,
+    680
+  ],
+  "pack-0717-01-A-stable-after-disk-refresh.png": [
+    1000,
+    680
+  ],
+  "pack-0717-02-B-after-restart.png": [
+    1000,
+    680
+  ],
+  "pack-0717-03-A-after-restart.png": [
+    1000,
+    680
+  ],
+  "pack-0717-04-B-while-A-waits.png": [
+    1000,
+    680
+  ],
+  "pack-0717-05-B-after-control-attempt.png": [
+    1000,
+    680
+  ]
+}

@@ -1,0 +1,1031 @@
+{
+  "installed": {
+    "productVersion": "0.1.8.0",
+    "installedLastWriteTime": "2026-12-03T05:20:50+08:00",
+    "binaryPath": "C:/Users/Administrator/AppData/Local/Programs/Writer/Writer.exe",
+    "binaryBytes": 232351232,
+    "asarBytes": 31860015,
+    "asarSha256": "2BE0BF66B7D1A7A21E7B01D6B0F8AAEB594E7CB76938417A9EEF74683E9D4CCA",
+    "baseline": {
+      "installedLastWriteTime": "2026-12-03T05:02:32+08:00",
+      "asarSha256": "4EC2221B140DB07E7B18B56A96624111F7010332DABAFFCA3912B8708FA5697E",
+      "priorReport": "../2026-12-03-pillar-fix-retest/report.md"
+    }
+  },
+  "date": "2026-12-03",
+  "verdict": "blocked-p0",
+  "scope": {
+    "profile": "isolated",
+    "data": "synthetic",
+    "model": "controlled local responses",
+    "rendererViewport": [
+      1000,
+      680
+    ],
+    "theme": "dark",
+    "uiFontSize": 16
+  },
+  "cases": {
+    "theater": {
+      "package": {
+        "path": "C:/Users/Administrator/AppData/Local/Programs/Writer/Writer.exe",
+        "mtime": "2026-12-02T21:20:50.000Z",
+        "appTarget": "file:///C:/Users/Administrator/AppData/Local/Programs/Writer/resources/app.asar/out/renderer/index.html",
+        "productVersion": "0.1.8.0"
+      },
+      "screenshotConditions": {
+        "app": "Writer",
+        "vp": [
+          1000,
+          680
+        ],
+        "outer": [
+          1216,
+          808
+        ],
+        "theme": "dark",
+        "fonts": "16px",
+        "title": "人物剧场",
+        "shell": "desktop-shell is-right-collapsed is-editor-agent-layout",
+        "rails": [],
+        "viewportMethod": "CDP Emulation.setDeviceMetricsOverride",
+        "deviceScaleFactor": 1
+      },
+      "initial": {
+        "aSha": "7782427d4b79f8a55b1cb780a8db2029adb6ddb4415c6bc9feaa1864fe5ff527",
+        "bSha": "f2f877f3bd3d0d62fb211c96eb48b8be5cffceb03f01917841b78b00c245f75c",
+        "aBytes": 83,
+        "bBytes": 83,
+        "ids": {
+          "a": "longbook_19b07d6d",
+          "b": "longbook_a198aa3e"
+        }
+      },
+      "stageA": {
+        "pass": true,
+        "state": {
+          "buttonExists": true,
+          "disabled": false,
+          "title": "",
+          "book": "[长篇] QA 0520 原舞台 A",
+          "bookSelectDisabled": false,
+          "stage": "导演 / 作者: 只为 A 书演绎灯塔失踪案，记号 QA-剧场-A。\nQA 演绎场景\n吴灯\n(把旧信向桌中央推开)\n吴灯-独立舞台对白-1。\n内心潜台词：我认得那个邮戳，但现在还不能说。",
+          "insight": "人物与关系洞察：只属吴灯的独立洞察。",
+          "empty": null
+        }
+      },
+      "bSwitch": {
+        "pass": true,
+        "state": {
+          "buttonExists": false,
+          "disabled": null,
+          "title": null,
+          "book": "[长篇] QA 0520 新舞台 B",
+          "bookSelectDisabled": false,
+          "stage": null,
+          "insight": null,
+          "empty": null
+        },
+        "aSha": "7782427d4b79f8a55b1cb780a8db2029adb6ddb4415c6bc9feaa1864fe5ff527",
+        "bSha": "f2f877f3bd3d0d62fb211c96eb48b8be5cffceb03f01917841b78b00c245f75c",
+        "aBytes": 83,
+        "bBytes": 83
+      },
+      "bRequest": {
+        "pass": true,
+        "id": 2,
+        "currentCharacter": true,
+        "currentOutline": true,
+        "previousBookMarkers": [],
+        "source": "controlled-model-requests.jsonl"
+      },
+      "bSave": {
+        "pass": true,
+        "state": {
+          "buttonExists": true,
+          "disabled": false,
+          "title": "",
+          "book": "[长篇] QA 0520 新舞台 B",
+          "bookSelectDisabled": false,
+          "stage": "导演 / 作者: 只为 B 书演绎城墙蜡封案，记号 QA-剧场-B。\nQA 演绎场景\n黎齐\n(把旧信向桌中央推开)\n黎齐-独立舞台对白-1。\n内心潜台词：我认得那个邮戳，但现在还不能说。",
+          "insight": "人物与关系洞察：只属黎齐的独立洞察。",
+          "empty": null
+        },
+        "bStageLeak": [],
+        "bDiskLeak": [],
+        "aSha": "7782427d4b79f8a55b1cb780a8db2029adb6ddb4415c6bc9feaa1864fe5ff527",
+        "bSha": "222dbf4e0eda27fc8311a19d90a6bd7a3d8a71c1beca74b64eddb7fa715a20bc",
+        "aBytes": 83,
+        "bBytes": 420
+      },
+      "aRestore": {
+        "pass": true,
+        "state": {
+          "buttonExists": true,
+          "disabled": false,
+          "title": "",
+          "book": "[长篇] QA 0520 原舞台 A",
+          "bookSelectDisabled": false,
+          "stage": "导演 / 作者: 只为 A 书演绎灯塔失踪案，记号 QA-剧场-A。\nQA 演绎场景\n吴灯\n(把旧信向桌中央推开)\n吴灯-独立舞台对白-1。\n内心潜台词：我认得那个邮戳，但现在还不能说。",
+          "insight": "人物与关系洞察：只属吴灯的独立洞察。",
+          "empty": null
+        }
+      },
+      "aSave": {
+        "pass": true,
+        "aDiskLeak": [],
+        "aSha": "3c665cabd0c2eb392bb84796e8d9baeb0a606547708349702a4aea42f94e1675",
+        "bSha": "222dbf4e0eda27fc8311a19d90a6bd7a3d8a71c1beca74b64eddb7fa715a20bc",
+        "aBytes": 420,
+        "bBytes": 420
+      },
+      "corePass": true,
+      "consoleErrors": [],
+      "lateResponse": {
+        "status": "blocked-by-ui",
+        "bookSelectDisabled": true,
+        "requestId": 3
+      },
+      "lateResponseProof": {
+        "pass": true,
+        "requestId": 4,
+        "requestToReplyMs": 4013,
+        "targetHostIsControlledFixture": true,
+        "beforeClick": {
+          "book": "[长篇] QA 0520 原舞台 A",
+          "disabled": true,
+          "stage": "导演 / 作者: 只为 A 书演绎灯塔失踪案，记号 QA-剧场-A。\nQA 演绎场景\n吴灯\n(把旧信向桌中央推开)\n吴灯-独立舞台对白-1。\n内心潜台词：我认得那个邮戳，但现在还不能说。\n导演 / 作者: A 书延迟回执标记 QA-LATE-A-0520，火车站佚名信。\nQA 演绎场景\n吴灯\n(把旧信向桌中央推开)\n吴灯-独立舞台对白-1。\n内心潜台词：我认得那个邮戳，但现在还不能说。\n导演 / 作者: 只为 A 书额外演绎一轮，记号 QA-LATE-A-0520-NATIVE。",
+          "insight": "人物与关系洞察：只属吴灯的独立洞察。"
+        },
+        "afterClick": {
+          "book": "[长篇] QA 0520 原舞台 A",
+          "disabled": true,
+          "stage": "导演 / 作者: 只为 A 书演绎灯塔失踪案，记号 QA-剧场-A。\nQA 演绎场景\n吴灯\n(把旧信向桌中央推开)\n吴灯-独立舞台对白-1。\n内心潜台词：我认得那个邮戳，但现在还不能说。\n导演 / 作者: A 书延迟回执标记 QA-LATE-A-0520，火车站佚名信。\nQA 演绎场景\n吴灯\n(把旧信向桌中央推开)\n吴灯-独立舞台对白-1。\n内心潜台词：我认得那个邮戳，但现在还不能说。\n导演 / 作者: 只为 A 书额外演绎一轮，记号 QA-LATE-A-0520-NATIVE。",
+          "insight": "人物与关系洞察：只属吴灯的独立洞察。"
+        },
+        "afterDelivery": {
+          "book": "[长篇] QA 0520 原舞台 A",
+          "disabled": false,
+          "stage": "导演 / 作者: 只为 A 书演绎灯塔失踪案，记号 QA-剧场-A。\nQA 演绎场景\n吴灯\n(把旧信向桌中央推开)\n吴灯-独立舞台对白-1。\n内心潜台词：我认得那个邮戳，但现在还不能说。\n导演 / 作者: A 书延迟回执标记 QA-LATE-A-0520，火车站佚名信。\nQA 演绎场景\n吴灯\n(把旧信向桌中央推开)\n吴灯-独立舞台对白-1。\n内心潜台词：我认得那个邮戳，但现在还不能说。\n导演 / 作者: 只为 A 书额外演绎一轮，记号 QA-LATE-A-0520-NATIVE。\nQA 演绎场景\n吴灯\n(把旧信向桌中央推开)\n吴灯-独立舞台对白-1。\n内心潜台词：我认得那个邮戳，但现在还不能说。",
+          "insight": "人物与关系洞察：只属吴灯的独立洞察。"
+        },
+        "bAfter": {
+          "book": "[长篇] QA 0520 新舞台 B",
+          "disabled": false,
+          "stage": "导演 / 作者: 只为 B 书演绎城墙蜡封案，记号 QA-剧场-B。\nQA 演绎场景\n黎齐\n(把旧信向桌中央推开)\n黎齐-独立舞台对白-1。\n内心潜台词：我认得那个邮戳，但现在还不能说。",
+          "insight": "人物与关系洞察：只属黎齐的独立洞察。"
+        },
+        "hashes": {
+          "a": "3c665cabd0c2eb392bb84796e8d9baeb0a606547708349702a4aea42f94e1675",
+          "b": "222dbf4e0eda27fc8311a19d90a6bd7a3d8a71c1beca74b64eddb7fa715a20bc"
+        },
+        "consoleErrors": [],
+        "proof": [
+          "07-theater-A-select-disabled-during-model-request.png",
+          "08-theater-B-after-A-model-replied.png"
+        ]
+      }
+    },
+    "promptDoctor": {
+      "installed": {
+        "version": "0.1.8.0",
+        "lastWriteTime": "2026-12-03T05:20:50+08:00",
+        "packagedWindow": true
+      },
+      "steps": {
+        "fixture": {
+          "pass": true,
+          "bookA": "longbook_e50f3b2f",
+          "bookB": "longbook_a03c67cc",
+          "profileAndWorkspaceIsolated": true,
+          "initialA": {
+            "sha256": "74548632f5d83190ca316b9126b0e1600e22099b786392f6fd07e57f7609a6b7",
+            "bytes": 199
+          },
+          "initialB": {
+            "sha256": "ba0ead18b24d5406c6874e28c06032da48b95f24c55c3439df24066cbf158845",
+            "bytes": 199
+          },
+          "display": {
+            "app": "Writer",
+            "vp": [
+              1000,
+              680
+            ],
+            "outer": [
+              1216,
+              808
+            ],
+            "theme": "dark",
+            "fonts": "16px",
+            "title": "图谱与提示词台",
+            "shell": "desktop-shell is-right-collapsed is-editor-agent-layout",
+            "rails": []
+          }
+        },
+        "rejectStaleOutlineRevision": {
+          "pass": true,
+          "loadedRevision": "v1:99:ad74ddca",
+          "concurrentRevision": "v1:166:ecd8eabc",
+          "click": {
+            "x": 746.46875,
+            "y": 335.046875,
+            "hit": true,
+            "disabled": false,
+            "hint": ""
+          },
+          "messages": [
+            "写回失败。"
+          ],
+          "aBefore": {
+            "sha256": "515512291371c3d2fa9981a836821adf8fdeb8ac4ad781ad4832186243059e7e",
+            "bytes": 306
+          },
+          "aAfter": {
+            "sha256": "515512291371c3d2fa9981a836821adf8fdeb8ac4ad781ad4832186243059e7e",
+            "bytes": 306
+          },
+          "bBefore": {
+            "sha256": "ba0ead18b24d5406c6874e28c06032da48b95f24c55c3439df24066cbf158845",
+            "bytes": 199
+          },
+          "bAfter": {
+            "sha256": "ba0ead18b24d5406c6874e28c06032da48b95f24c55c3439df24066cbf158845",
+            "bytes": 199
+          },
+          "newerPreserved": true
+        },
+        "reloadAndWriteCurrentOutline": {
+          "pass": true,
+          "click": {
+            "x": 746.46875,
+            "y": 335.046875,
+            "hit": true,
+            "disabled": false,
+            "hint": ""
+          },
+          "messages": [
+            "已将优化稿写回「本书创作总纲 (AGENTS.md)」。"
+          ],
+          "revisionBefore": "v1:166:ecd8eabc",
+          "revisionAfter": "v1:544:24e2a4e8",
+          "preview": {
+            "sha256": "8e19cb7997909117e542287e62385098cd10e90db515fc526cad10d79d3b47d1",
+            "bytes": 1278
+          },
+          "aBefore": {
+            "sha256": "515512291371c3d2fa9981a836821adf8fdeb8ac4ad781ad4832186243059e7e",
+            "bytes": 306
+          },
+          "aAfter": {
+            "sha256": "8e19cb7997909117e542287e62385098cd10e90db515fc526cad10d79d3b47d1",
+            "bytes": 1278
+          },
+          "bBefore": {
+            "sha256": "ba0ead18b24d5406c6874e28c06032da48b95f24c55c3439df24066cbf158845",
+            "bytes": 199
+          },
+          "bAfter": {
+            "sha256": "ba0ead18b24d5406c6874e28c06032da48b95f24c55c3439df24066cbf158845",
+            "bytes": 199
+          },
+          "newerPreserved": true
+        },
+        "writeAgainWithoutReloadUsingRefreshedRevision": {
+          "pass": true,
+          "click": {
+            "x": 746.46875,
+            "y": 335.046875,
+            "hit": true,
+            "disabled": false,
+            "hint": ""
+          },
+          "messages": [
+            "已将优化稿写回「本书创作总纲 (AGENTS.md)」。"
+          ],
+          "revisionBefore": "v1:544:24e2a4e8",
+          "revisionAfter": "v1:595:dcf34e61",
+          "aBefore": {
+            "sha256": "8e19cb7997909117e542287e62385098cd10e90db515fc526cad10d79d3b47d1",
+            "bytes": 1278
+          },
+          "aAfter": {
+            "sha256": "6e34ae2423c150d28cd659aa432d60b4873631e9e0866a920412204dc4cbf038",
+            "bytes": 1341
+          },
+          "bBefore": {
+            "sha256": "ba0ead18b24d5406c6874e28c06032da48b95f24c55c3439df24066cbf158845",
+            "bytes": 199
+          },
+          "bAfter": {
+            "sha256": "ba0ead18b24d5406c6874e28c06032da48b95f24c55c3439df24066cbf158845",
+            "bytes": 199
+          },
+          "newerPreserved": true,
+          "distinctNewPreviewPersisted": true,
+          "intermediateReload": false
+        },
+        "crossBookOutlineSwitchGuard": {
+          "pass": true,
+          "click": {
+            "x": 746.46875,
+            "y": 335.046875,
+            "hit": true,
+            "disabled": true,
+            "hint": "当前内容并非所选档案载入，请先点击「载入原设定」后再写回"
+          },
+          "aBefore": {
+            "sha256": "6e34ae2423c150d28cd659aa432d60b4873631e9e0866a920412204dc4cbf038",
+            "bytes": 1341
+          },
+          "aAfter": {
+            "sha256": "6e34ae2423c150d28cd659aa432d60b4873631e9e0866a920412204dc4cbf038",
+            "bytes": 1341
+          },
+          "bBefore": {
+            "sha256": "ba0ead18b24d5406c6874e28c06032da48b95f24c55c3439df24066cbf158845",
+            "bytes": 199
+          },
+          "bAfter": {
+            "sha256": "ba0ead18b24d5406c6874e28c06032da48b95f24c55c3439df24066cbf158845",
+            "bytes": 199
+          }
+        }
+      },
+      "screenshots": {
+        "01-outline-loaded-from-disk.png": {
+          "viewport": [
+            1000,
+            680
+          ],
+          "dark": true,
+          "uiFontSize": 16,
+          "rightAgentPane": "collapsed",
+          "viewportKind": "CDP renderer metrics override on installed native window"
+        },
+        "02-stale-outline-rejected.png": {
+          "viewport": [
+            1000,
+            680
+          ],
+          "dark": true,
+          "uiFontSize": 16,
+          "rightAgentPane": "collapsed",
+          "viewportKind": "CDP renderer metrics override on installed native window"
+        },
+        "03-latest-outline-reloaded.png": {
+          "viewport": [
+            1000,
+            680
+          ],
+          "dark": true,
+          "uiFontSize": 16,
+          "rightAgentPane": "collapsed",
+          "viewportKind": "CDP renderer metrics override on installed native window"
+        },
+        "04-reloaded-outline-written.png": {
+          "viewport": [
+            1000,
+            680
+          ],
+          "dark": true,
+          "uiFontSize": 16,
+          "rightAgentPane": "collapsed",
+          "viewportKind": "CDP renderer metrics override on installed native window"
+        },
+        "05-second-write-without-reload.png": {
+          "viewport": [
+            1000,
+            680
+          ],
+          "dark": true,
+          "uiFontSize": 16,
+          "rightAgentPane": "collapsed",
+          "viewportKind": "CDP renderer metrics override on installed native window"
+        },
+        "06-cross-book-outline-guard.png": {
+          "viewport": [
+            1000,
+            680
+          ],
+          "dark": true,
+          "uiFontSize": 16,
+          "rightAgentPane": "collapsed",
+          "viewportKind": "CDP renderer metrics override on installed native window"
+        }
+      },
+      "consoleErrors": [],
+      "cleanup": {
+        "testProcessClosed": true,
+        "fixtureBooksInTemporaryWorkspace": true
+      }
+    },
+    "noCharacterTarget": {
+      "initial": {
+        "aSha": "96d1c202ab05d9eff92bb51d12965940316873eba97ad02bcfcd34a994184e7b",
+        "bSha": "820b5634a4746525fd4bafa13e7ebacd65d34e07368eb6b1ebda0b2c1525e4ec",
+        "aBytes": 83,
+        "bBytes": 86,
+        "ids": {
+          "a": "longbook_dea0e9fd",
+          "b": "longbook_6cbee52a"
+        }
+      },
+      "stageA": {
+        "buttonExists": true,
+        "disabled": false,
+        "title": "",
+        "book": "[长篇] QA 0520 源人物 A",
+        "stage": "导演 / 作者: 只为 A 书演绎灯塔失踪案，记号 QA-剧场-A。\nQA 演绎场景\n沈晷\n(把旧信向桌中央推开)\n沈晷-独立舞台对白-1。\n内心潜台词：我认得那个邮戳，但现在还不能说。",
+        "insight": "人物与关系洞察：只属沈晷的独立洞察。"
+      },
+      "emptySelection": {
+        "emptyNotice": "《QA 0520 无卡作品 B》暂无已建人物卡，已载入总纲背景，你可手动新增角色。",
+        "buttonExists": false,
+        "disabled": null,
+        "title": null,
+        "book": "[长篇] QA 0520 无卡作品 B",
+        "stage": null,
+        "insight": null,
+        "cast": [
+          {
+            "name": "on",
+            "selected": true
+          },
+          {
+            "name": "沈晷",
+            "selected": false
+          },
+          {
+            "name": "主角",
+            "selected": false
+          }
+        ],
+        "performButton": true,
+        "toasts": []
+      },
+      "afterManualSelect": {
+        "buttonExists": false,
+        "disabled": null,
+        "title": null,
+        "book": "[长篇] QA 0520 无卡作品 B",
+        "stage": null,
+        "insight": null,
+        "cast": [
+          {
+            "name": "on",
+            "selected": true
+          },
+          {
+            "name": "沈晷",
+            "selected": false
+          },
+          {
+            "name": "主角",
+            "selected": false
+          }
+        ],
+        "performButton": true,
+        "toasts": []
+      },
+      "newRoundB": {
+        "buttonExists": true,
+        "disabled": false,
+        "title": "",
+        "book": "[长篇] QA 0520 无卡作品 B",
+        "stage": "导演 / 作者: 只为 B 书演绎城墙蜡封案，记号 QA-剧场-B。\nQA 演绎场景\n沈晷\n(把旧信向桌中央推开)\n沈晷-独立舞台对白-1。\n内心潜台词：我认得那个邮戳，但现在还不能说。",
+        "insight": "人物与关系洞察：只属沈晷的独立洞察。"
+      },
+      "disk": {
+        "reproduced": true,
+        "aStillIdentical": true,
+        "bPreservesBytePrefix": true,
+        "aSha": "96d1c202ab05d9eff92bb51d12965940316873eba97ad02bcfcd34a994184e7b",
+        "bSha": "eed0b4685640af97c48b21749569658c588cbad7bb181a6cc65feb9126c1c03a",
+        "aBytes": 83,
+        "bBytes": 423,
+        "bWrittenMarkers": [
+          "## 人物剧场沉淀（tavern · 2026/12/3）",
+          "> 核心洞察：只属沈晷的独立洞察。",
+          "沈晷（把旧信向桌中央推开）：“沈晷-独立舞台对白-1。”"
+        ]
+      },
+      "consoleErrors": [],
+      "environment": {
+        "launchExecutable": "C:/Users/Administrator/AppData/Local/Programs/Writer/Writer.exe",
+        "installedVersion": "0.1.8",
+        "lastWriteTimeLocal": "2026-12-03 05:20:50 Asia/Shanghai",
+        "testProfile": "C:/Users/Administrator/AppData/Local/Temp/writer-pillar-final-theater-edge-261203",
+        "syntheticLongProjects": true,
+        "separateProjectDirectories": [
+          {
+            "bookId": "longbook_dea0e9fd",
+            "projectDirectory": "C:\\Users\\Administrator\\Documents\\WriterBooks\\books\\QA 0520 源人物 A"
+          },
+          {
+            "bookId": "longbook_6cbee52a",
+            "projectDirectory": "C:\\Users\\Administrator\\Documents\\WriterBooks\\books\\QA 0520 无卡作品 B"
+          }
+        ],
+        "modelResponse": "controlled loopback HTTP fixture",
+        "screenshots": {
+          "theme": "dark",
+          "uiFontSizePx": 16,
+          "rendererViewportPx": [
+            1000,
+            680
+          ],
+          "viewportMethod": "Electron CDP device metrics",
+          "deviceScaleFactor": 1
+        }
+      },
+      "modelBoundary": {
+        "bookTitle": "QA 0520 无卡作品 B",
+        "expectedBContext": true,
+        "expectedADisallowedContext": false,
+        "receivedACharacterId": true,
+        "receivedAPrivatePersonaMarker": true,
+        "fixturePrompt": {
+          "bookTitle": "QA 0520 无卡作品 B",
+          "worldContext": "# QA 0520 无卡作品 B 初始总纲\n\n此文件是 B 独立原文，含 QA-B-BASE。",
+          "directorMessage": "只为 B 书演绎城墙蜡封案，记号 QA-剧场-B。",
+          "mode": "tavern",
+          "characters": [
+            {
+              "id": "character_stage_a",
+              "name": "沈晷",
+              "role": "主角",
+              "persona": "# 沈晷\n这是A书独立人物。专有设定 EDGE-A-PERSONA：潮汐罗盘只辨认逆光。"
+            }
+          ]
+        }
+      }
+    },
+    "saveThenSwitch": {
+      "initial": {
+        "aSha": "dd415db0d2147468f92f346508530af0afb3d5fe2f66982778467d31d4e545a2",
+        "aBytes": 86,
+        "ids": {
+          "a": "longbook_04dd649f",
+          "c": "longbook_35a5d6ac"
+        },
+        "cSha": "e545358125a2cb781aefaf3d022999691d97a0582aa2799312dd9970aa38107d",
+        "cBytes": 86
+      },
+      "stageA": {
+        "buttonExists": true,
+        "disabled": false,
+        "title": "",
+        "book": "[长篇] QA 0520 保存竞态 A",
+        "stage": "导演 / 作者: 只为 A 书演绎灯塔失踪案，记号 QA-剧场-A。\nQA 演绎场景\n岑栖\n(把旧信向桌中央推开)\n岑栖-独立舞台对白-1。\n内心潜台词：我认得那个邮戳，但现在还不能说。",
+        "insight": "人物与关系洞察：只属岑栖的独立洞察。"
+      },
+      "stageC": {
+        "buttonExists": true,
+        "disabled": false,
+        "title": "",
+        "book": "[长篇] QA 0520 保存竞态 C",
+        "stage": "导演 / 作者: 只为 B 书演绎城墙蜡封案，记号 QA-剧场-B。\nQA 演绎场景\n鲁辽\n(把旧信向桌中央推开)\n鲁辽-独立舞台对白-1。\n内心潜台词：我认得那个邮戳，但现在还不能说。",
+        "insight": "人物与关系洞察：只属鲁辽的独立洞察。"
+      },
+      "beforeSave": {
+        "buttonExists": true,
+        "disabled": false,
+        "title": "",
+        "book": "[长篇] QA 0520 保存竞态 A",
+        "stage": "导演 / 作者: 只为 A 书演绎灯塔失踪案，记号 QA-剧场-A。\nQA 演绎场景\n岑栖\n(把旧信向桌中央推开)\n岑栖-独立舞台对白-1。\n内心潜台词：我认得那个邮戳，但现在还不能说。",
+        "insight": "人物与关系洞察：只属岑栖的独立洞察。"
+      },
+      "transitions": {
+        "selectAvailableBefore": true,
+        "selectAvailableAfterClick": true,
+        "elapsedMs": 0.5999999940395355
+      },
+      "after": {
+        "buttonExists": true,
+        "disabled": false,
+        "title": "",
+        "book": "[长篇] QA 0520 保存竞态 C",
+        "stage": "导演 / 作者: 只为 B 书演绎城墙蜡封案，记号 QA-剧场-B。\nQA 演绎场景\n鲁辽\n(把旧信向桌中央推开)\n鲁辽-独立舞台对白-1。\n内心潜台词：我认得那个邮戳，但现在还不能说。",
+        "insight": "人物与关系洞察：只属鲁辽的独立洞察。"
+      },
+      "disk": {
+        "wrongBookPayload": true,
+        "aDoesNotContainOwnNewDialogue": true,
+        "aStartsWithOriginal": true,
+        "cUnchanged": true,
+        "aSha": "e2d6784b392d540e9d3bc6f5b515199ca931b42a240a8ef1164daa83adea9372",
+        "cSha": "e545358125a2cb781aefaf3d022999691d97a0582aa2799312dd9970aa38107d",
+        "aBytes": 423,
+        "cBytes": 86
+      },
+      "consoleErrors": [],
+      "environment": {
+        "launchExecutable": "C:/Users/Administrator/AppData/Local/Programs/Writer/Writer.exe",
+        "installedVersion": "0.1.8",
+        "lastWriteTimeLocal": "2026-12-03 05:20:50 Asia/Shanghai",
+        "testProfile": "C:/Users/Administrator/AppData/Local/Temp/writer-pillar-final-theater-edge-261203",
+        "syntheticLongProjects": true,
+        "separateProjectDirectories": [
+          {
+            "bookId": "longbook_04dd649f",
+            "projectDirectory": "C:\\Users\\Administrator\\Documents\\WriterBooks\\books\\QA 0520 保存竞态 A"
+          },
+          {
+            "bookId": "longbook_35a5d6ac",
+            "projectDirectory": "C:\\Users\\Administrator\\Documents\\WriterBooks\\books\\QA 0520 保存竞态 C"
+          }
+        ],
+        "modelResponse": "controlled loopback HTTP fixture",
+        "screenshots": {
+          "theme": "dark",
+          "uiFontSizePx": 16,
+          "rendererViewportPx": [
+            1000,
+            680
+          ],
+          "viewportMethod": "Electron CDP device metrics",
+          "deviceScaleFactor": 1
+        },
+        "method": "CDP DOM controls, click A save and change enabled selector to C in the same JavaScript task; no artificial IPC delay or source alteration"
+      }
+    }
+  },
+  "findings": [
+    {
+      "severity": "P0",
+      "id": "cast-carried-to-empty-book",
+      "verifiedForeignPersonaInModelRequest": true
+    },
+    {
+      "severity": "P0",
+      "id": "save-await-reads-new-book-stage",
+      "controlledUIEventOrder": true
+    }
+  ],
+  "files": [
+    {
+      "path": "doctor/01-outline-loaded-from-disk.png",
+      "bytes": 111980,
+      "sha256": "291c8238a0cdd128e6a8acd5a6239a97122827c155341f3028ee2542d1e35467",
+      "rasterPx": [
+        1000,
+        680
+      ]
+    },
+    {
+      "path": "doctor/02-stale-outline-rejected.png",
+      "bytes": 114828,
+      "sha256": "f2944cef11dfbe4e42098abff61e9e677bd98b6d2f32d6a4ffcd9d30574a3c1e",
+      "rasterPx": [
+        1000,
+        680
+      ]
+    },
+    {
+      "path": "doctor/03-latest-outline-reloaded.png",
+      "bytes": 114838,
+      "sha256": "c21f87e86e97a69c082d7fc7cd47ab23653064cc5e8c7fa291261ebbb7495730",
+      "rasterPx": [
+        1000,
+        680
+      ]
+    },
+    {
+      "path": "doctor/04-reloaded-outline-written.png",
+      "bytes": 118797,
+      "sha256": "cc9b99a7f24be4f5f8b0853173bd3e0536280f8051f6f13c23ce77e894c714b7",
+      "rasterPx": [
+        1000,
+        680
+      ]
+    },
+    {
+      "path": "doctor/05-second-write-without-reload.png",
+      "bytes": 118802,
+      "sha256": "91b4f88bbf7faaecdb04806df6c23106d5d04b55fdaa4da681340bda1bd46763",
+      "rasterPx": [
+        1000,
+        680
+      ]
+    },
+    {
+      "path": "doctor/06-cross-book-outline-guard.png",
+      "bytes": 118364,
+      "sha256": "2d5fb26894a6ad5113e24b6bacd4c01c057bb6b1f05c3992430cb02d32dceb95",
+      "rasterPx": [
+        1000,
+        680
+      ]
+    },
+    {
+      "path": "doctor/evidence.json",
+      "bytes": 6793,
+      "sha256": "a23f825e8455f08e00c3813ab7ed591327fef6b6c5522d2568d07578fab4ca57"
+    },
+    {
+      "path": "doctor/fixture-A-01-original.md",
+      "bytes": 199,
+      "sha256": "74548632f5d83190ca316b9126b0e1600e22099b786392f6fd07e57f7609a6b7"
+    },
+    {
+      "path": "doctor/fixture-A-02-concurrent-newer.md",
+      "bytes": 306,
+      "sha256": "515512291371c3d2fa9981a836821adf8fdeb8ac4ad781ad4832186243059e7e"
+    },
+    {
+      "path": "doctor/fixture-A-03-after-rejected-write.md",
+      "bytes": 306,
+      "sha256": "515512291371c3d2fa9981a836821adf8fdeb8ac4ad781ad4832186243059e7e"
+    },
+    {
+      "path": "doctor/fixture-A-04-after-reload-write.md",
+      "bytes": 1278,
+      "sha256": "8e19cb7997909117e542287e62385098cd10e90db515fc526cad10d79d3b47d1"
+    },
+    {
+      "path": "doctor/fixture-A-05-after-second-write.md",
+      "bytes": 1341,
+      "sha256": "6e34ae2423c150d28cd659aa432d60b4873631e9e0866a920412204dc4cbf038"
+    },
+    {
+      "path": "doctor/fixture-B-outline-after.md",
+      "bytes": 199,
+      "sha256": "ba0ead18b24d5406c6874e28c06032da48b95f24c55c3439df24066cbf158845"
+    },
+    {
+      "path": "doctor/fixture-B-outline-before.md",
+      "bytes": 199,
+      "sha256": "ba0ead18b24d5406c6874e28c06032da48b95f24c55c3439df24066cbf158845"
+    },
+    {
+      "path": "theater/00-initial-A-AGENTS.md",
+      "bytes": 83,
+      "sha256": "7782427d4b79f8a55b1cb780a8db2029adb6ddb4415c6bc9feaa1864fe5ff527"
+    },
+    {
+      "path": "theater/00-initial-B-AGENTS.md",
+      "bytes": 83,
+      "sha256": "f2f877f3bd3d0d62fb211c96eb48b8be5cffceb03f01917841b78b00c245f75c"
+    },
+    {
+      "path": "theater/01-theater-A-only.png",
+      "bytes": 93859,
+      "sha256": "41d1d6ab0cad7bdc367ddd2b988a7f08dbb829aab55f519e397d1154d96bd57d",
+      "rasterPx": [
+        1000,
+        680
+      ]
+    },
+    {
+      "path": "theater/02-after-switch-B-A-AGENTS.md",
+      "bytes": 83,
+      "sha256": "7782427d4b79f8a55b1cb780a8db2029adb6ddb4415c6bc9feaa1864fe5ff527"
+    },
+    {
+      "path": "theater/02-after-switch-B-B-AGENTS.md",
+      "bytes": 83,
+      "sha256": "f2f877f3bd3d0d62fb211c96eb48b8be5cffceb03f01917841b78b00c245f75c"
+    },
+    {
+      "path": "theater/02-theater-B-empty-stage.png",
+      "bytes": 88268,
+      "sha256": "33f104919d0e94b20f3efb1667fa3916db8daa02ca12de65cfd148b0f6766712",
+      "rasterPx": [
+        1000,
+        680
+      ]
+    },
+    {
+      "path": "theater/03-theater-B-only.png",
+      "bytes": 99636,
+      "sha256": "1bf0b3887a95b03cdc5c4a614c7e95e154ad57427fb1711f6e0f83a9711cae5c",
+      "rasterPx": [
+        1000,
+        680
+      ]
+    },
+    {
+      "path": "theater/04-saved-B-A-AGENTS.md",
+      "bytes": 83,
+      "sha256": "7782427d4b79f8a55b1cb780a8db2029adb6ddb4415c6bc9feaa1864fe5ff527"
+    },
+    {
+      "path": "theater/04-saved-B-B-AGENTS.md",
+      "bytes": 420,
+      "sha256": "222dbf4e0eda27fc8311a19d90a6bd7a3d8a71c1beca74b64eddb7fa715a20bc"
+    },
+    {
+      "path": "theater/04-theater-B-saved.png",
+      "bytes": 105832,
+      "sha256": "fe7e938d7e2501d419beacba29bb453e05b4f242b2acfa28a161862e745979d8",
+      "rasterPx": [
+        1000,
+        680
+      ]
+    },
+    {
+      "path": "theater/05-theater-A-restored.png",
+      "bytes": 105199,
+      "sha256": "327a694a92b62553fe53c8c65dd34865a75b9feaa85665b3365bc4d3241cb808",
+      "rasterPx": [
+        1000,
+        680
+      ]
+    },
+    {
+      "path": "theater/06-saved-A-A-AGENTS.md",
+      "bytes": 420,
+      "sha256": "3c665cabd0c2eb392bb84796e8d9baeb0a606547708349702a4aea42f94e1675"
+    },
+    {
+      "path": "theater/06-saved-A-B-AGENTS.md",
+      "bytes": 420,
+      "sha256": "222dbf4e0eda27fc8311a19d90a6bd7a3d8a71c1beca74b64eddb7fa715a20bc"
+    },
+    {
+      "path": "theater/06-theater-A-saved.png",
+      "bytes": 96888,
+      "sha256": "1929ece547cba507eba8411a21dc032fdf7b2e015489307a793f1aeb1d001005",
+      "rasterPx": [
+        1000,
+        680
+      ]
+    },
+    {
+      "path": "theater/07-theater-A-select-disabled-during-model-request.png",
+      "bytes": 87141,
+      "sha256": "6e13beb8ceca9c3ff28e534548eec47c3dd8c7e88cf639e8bc4cedcd5847305e",
+      "rasterPx": [
+        1000,
+        680
+      ]
+    },
+    {
+      "path": "theater/08-theater-B-after-A-model-replied.png",
+      "bytes": 87376,
+      "sha256": "047b196e5b88b83f2dfffb75fd527ace9f314fd6ef633f878dc2a2ee10326b1b",
+      "rasterPx": [
+        1000,
+        680
+      ]
+    },
+    {
+      "path": "theater/controlled-model-requests.jsonl",
+      "bytes": 18042,
+      "sha256": "f747c266a980fa30dc25c4d3f891bad3fc961307315c018110f63ce38c46ab77"
+    },
+    {
+      "path": "theater/evidence.json",
+      "bytes": 3959,
+      "sha256": "efffb7ef0b110a29c0a97ef2b94034e9263f934e87bdbc707944d9cfea940516"
+    },
+    {
+      "path": "theater/fixture-cleanup.json",
+      "bytes": 864,
+      "sha256": "7ea88ab3464983d56a3f595ade9b3bab0cd3b2d4b736a8f39c910a35269e9cb1"
+    },
+    {
+      "path": "theater/late-response.json",
+      "bytes": 3174,
+      "sha256": "c4777225151fd2403631e6889ccf3bacae7ca655905274af710ebccc793d6521"
+    },
+    {
+      "path": "theater/screenshot-sizes.json",
+      "bytes": 480,
+      "sha256": "4947c0615866fa8472f761258fe185917ad5d02105ab04dbdf96b678e120ed69"
+    },
+    {
+      "path": "theater-edge/00-initial-A-AGENTS.md",
+      "bytes": 83,
+      "sha256": "96d1c202ab05d9eff92bb51d12965940316873eba97ad02bcfcd34a994184e7b"
+    },
+    {
+      "path": "theater-edge/00-initial-B-AGENTS.md",
+      "bytes": 86,
+      "sha256": "820b5634a4746525fd4bafa13e7ebacd65d34e07368eb6b1ebda0b2c1525e4ec"
+    },
+    {
+      "path": "theater-edge/01-theater-A-matching.png",
+      "bytes": 97876,
+      "sha256": "37a9eae331fde0a5cc0ebf6fad3ab11cf27592a81c01bbaeade6e608ad3f7887",
+      "rasterPx": [
+        1000,
+        680
+      ]
+    },
+    {
+      "path": "theater-edge/02-empty-B-stale-cast.png",
+      "bytes": 96492,
+      "sha256": "4c13a01b775b2c1e5759094e0b0f8494f71342a6eab127d99a3874630360a1f2",
+      "rasterPx": [
+        1000,
+        680
+      ]
+    },
+    {
+      "path": "theater-edge/03-empty-B-foreign-role-selected.png",
+      "bytes": 100478,
+      "sha256": "6fe5c827da65e15f74e8123c42aabfc79f22ff389b8fc314bedc42620ed7757d",
+      "rasterPx": [
+        1000,
+        680
+      ]
+    },
+    {
+      "path": "theater-edge/03-empty-B-foreign-round.png",
+      "bytes": 105329,
+      "sha256": "e337ce9d99e2e0708c0eec02e5c04e244f7bbbfa4b3e80b4b3edc771693950f4",
+      "rasterPx": [
+        1000,
+        680
+      ]
+    },
+    {
+      "path": "theater-edge/04-after-A-AGENTS.md",
+      "bytes": 83,
+      "sha256": "96d1c202ab05d9eff92bb51d12965940316873eba97ad02bcfcd34a994184e7b"
+    },
+    {
+      "path": "theater-edge/04-after-B-AGENTS.md",
+      "bytes": 423,
+      "sha256": "eed0b4685640af97c48b21749569658c588cbad7bb181a6cc65feb9126c1c03a"
+    },
+    {
+      "path": "theater-edge/04-empty-B-foreign-round-saved.png",
+      "bytes": 109722,
+      "sha256": "72eaf3fe9b74308b9c547a53f4f4db76ea5dadf7581dc9d47710777165da1ecf",
+      "rasterPx": [
+        1000,
+        680
+      ]
+    },
+    {
+      "path": "theater-edge/captured-fixture-prompts.jsonl",
+      "bytes": 1968,
+      "sha256": "8591b0fb585667283ba1bb7f704ee53396459985f00495b2e96e96deb6e8c828"
+    },
+    {
+      "path": "theater-edge/cleanup.json",
+      "bytes": 2001,
+      "sha256": "267c4aeee559237e50b2d06479cb6b6227d211379839a4496c7ed234d008e4da"
+    },
+    {
+      "path": "theater-edge/evidence.json",
+      "bytes": 4874,
+      "sha256": "cce4fa5eb1c33c37f8930db94c5992881a363d5fef778e4befaa635d495cad27"
+    },
+    {
+      "path": "theater-edge/race-00-initial-A-AGENTS.md",
+      "bytes": 86,
+      "sha256": "dd415db0d2147468f92f346508530af0afb3d5fe2f66982778467d31d4e545a2"
+    },
+    {
+      "path": "theater-edge/race-00-initial-C-AGENTS.md",
+      "bytes": 86,
+      "sha256": "e545358125a2cb781aefaf3d022999691d97a0582aa2799312dd9970aa38107d"
+    },
+    {
+      "path": "theater-edge/race-01-A-stage.png",
+      "bytes": 95893,
+      "sha256": "8b4c6b567bf9a32aee3b763b6a7db26c4278590902914bace3e121eedbb0bbbd",
+      "rasterPx": [
+        1000,
+        680
+      ]
+    },
+    {
+      "path": "theater-edge/race-02-C-stage.png",
+      "bytes": 100063,
+      "sha256": "69340d19e05a47571d5008414758a8e8efb6a4ef23b687baed9798b9460796f6",
+      "rasterPx": [
+        1000,
+        680
+      ]
+    },
+    {
+      "path": "theater-edge/race-03-C-selected-save-completed.png",
+      "bytes": 107159,
+      "sha256": "54b6f3ebbe1397c680c59c5d9d69742e507e8fb326e3496281e5d4511e4b4d19",
+      "rasterPx": [
+        1000,
+        680
+      ]
+    },
+    {
+      "path": "theater-edge/race-03-after-A-AGENTS.md",
+      "bytes": 423,
+      "sha256": "e2d6784b392d540e9d3bc6f5b515199ca931b42a240a8ef1164daa83adea9372"
+    },
+    {
+      "path": "theater-edge/race-03-after-C-AGENTS.md",
+      "bytes": 86,
+      "sha256": "e545358125a2cb781aefaf3d022999691d97a0582aa2799312dd9970aa38107d"
+    },
+    {
+      "path": "theater-edge/save-switch-race.json",
+      "bytes": 3768,
+      "sha256": "56c8e9fa2aab9b14e9370167949a478a892066fbd04fa8a63ba1c036f6cd3d28"
+    }
+  ]
+}

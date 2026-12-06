@@ -38,6 +38,7 @@ import { buildSubagentAuthoringTools } from "./subagent-authoring-tools";
 import { buildSubagentMaterialContext } from "./prompts-material";
 import { buildSpawnSubagentTool } from "./subagent-runtime";
 import { workspaceContextPolicy } from "./workspace-context-policy";
+import { assembleLongChapterEvidence } from "./long-chapter-evidence-assembler";
 import { longSubagentContext } from "./long-subagent-requirements";
 import { academicSubagentContext } from "./prompts-academic";
 import { writingSubagentContext } from "./writing-subagent-context";
@@ -403,7 +404,36 @@ export function buildRunTools(
       ...(scriptWorkspace || shortWorkspace
         ? writingSubagentContext(input, writingToolSharedState)
         : longWorkspace
-          ? longSubagentContext(input, longToolSharedState)
+          ? {
+              ...longSubagentContext(input, longToolSharedState),
+              ...(input.longCommandExecutor
+                ? {
+                    augmentChildTask: async (
+                      _definition,
+                      task,
+                      childSignal
+                    ) => {
+                      const scopedWorkspace = { ...longWorkspace };
+                      delete scopedWorkspace.activeChapterCardId;
+                      const assembled = await assembleLongChapterEvidence(
+                        {
+                          ...input,
+                          prompt: task,
+                          workspaceContext: {
+                            ...input.workspaceContext,
+                            longWorkspace: scopedWorkspace
+                          }
+                        },
+                        { ...(childSignal ? { signal: childSignal } : {}) }
+                      );
+                      if (!assembled || assembled.kind !== "evidence") {
+                        return undefined;
+                      }
+                      return `${assembled.text}\n\n【本轮委派任务】\n${task}`;
+                    }
+                  }
+                : {})
+            }
           : academicWorkspace
             ? academicSubagentContext(input, academicToolSharedState)
             : mysteryWorkspace

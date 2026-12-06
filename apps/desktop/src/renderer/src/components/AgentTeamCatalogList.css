@@ -232,6 +232,12 @@ button.active-slot:hover {
   margin-right: 6px;
   content: "·";
 }
+.team-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+}
 .type-badge {
   display: inline-flex;
   flex: none;
@@ -241,6 +247,24 @@ button.active-slot:hover {
   background: var(--surface-muted);
   color: var(--text-secondary);
   font-size: 0.75rem;
+}
+.starter-badge {
+  display: inline-flex;
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.714286rem;
+  font-weight: 600;
+}
+.team-member-preview {
+  overflow: hidden;
+  color: var(--text-secondary);
+  font-size: 0.785714rem;
+  line-height: 1.45;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .team-card-footer {
   display: flex;

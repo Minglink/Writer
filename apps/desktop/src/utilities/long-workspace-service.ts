@@ -573,6 +573,9 @@ export class LongWorkspaceService {
     const written = await this.store.writeDocument(opened.projectDirectory, {
       fileId: parsed.fileId,
       content: parsed.content,
+      ...(parsed.expectedRevision !== undefined
+        ? { expectedRevision: parsed.expectedRevision }
+        : {}),
       ...(parsed.expectedUpdatedAt
         ? { expectedUpdatedAt: parsed.expectedUpdatedAt }
         : {})

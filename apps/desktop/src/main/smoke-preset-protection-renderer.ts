@@ -58,9 +58,19 @@ export async function presetProtectionUiSmoke() {
     if (more?.getAttribute("aria-expanded") !== "true") await click(more);
     await click(document.querySelector(`[data-feature-id="${agentId}"]`));
     const manageLabel = decomposition ? "方案管理" : "预设管理";
-    await until(() => button(manageLabel), "manager entry");
+    if (decomposition) {
+      await until(() => {
+        const newTask = button("新任务");
+        return button(manageLabel) || (newTask && !newTask.disabled);
+      }, "decomposition task view ready");
+      if (!button(manageLabel)) await click(button("新任务"));
+    }
     const original = await api.extrasAgents.profiles.list(agentId);
     const open = async () => {
+      await until(() => {
+        const entry = button(manageLabel);
+        return entry && !entry.disabled;
+      }, `${agentId} manager entry ready`);
       await click(button(manageLabel));
       await until(modal, "manager opened");
     };

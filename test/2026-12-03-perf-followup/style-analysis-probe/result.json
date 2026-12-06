@@ -1,0 +1,72 @@
+{
+  "interactions": {
+    "submittedRuns": 4,
+    "processOpened": true,
+    "hiddenThinking": true,
+    "focusRestored": true,
+    "retainedOnFailure": true,
+    "retainedOnStop": true,
+    "headerModelSelection": true,
+    "finalScore": 76
+  },
+  "samples": [
+    {
+      "scheme": "light",
+      "size": 14,
+      "process": false,
+      "scrollWidth": 1192,
+      "clientWidth": 1192
+    },
+    {
+      "scheme": "dark",
+      "size": 14,
+      "process": false,
+      "scrollWidth": 1192,
+      "clientWidth": 1192
+    },
+    {
+      "scheme": "light",
+      "size": 24,
+      "process": false,
+      "scrollWidth": 632,
+      "clientWidth": 632
+    },
+    {
+      "scheme": "dark",
+      "size": 24,
+      "process": false,
+      "scrollWidth": 632,
+      "clientWidth": 632
+    },
+    {
+      "scheme": "light",
+      "size": 14,
+      "process": true,
+      "scrollWidth": 1192,
+      "clientWidth": 1192
+    },
+    {
+      "scheme": "dark",
+      "size": 24,
+      "process": true,
+      "scrollWidth": 632,
+      "clientWidth": 632
+    },
+    {
+      "scheme": "light",
+      "size": 14,
+      "modelSettings": true,
+      "menuAbovePanel": true
+    },
+    {
+      "scheme": "dark",
+      "size": 24,
+      "modelSettings": true,
+      "menuAbovePanel": true
+    }
+  ],
+  "clock": {
+    "frameIntervalMs": 3.099999999999909,
+    "visibility": "visible"
+  }
+}

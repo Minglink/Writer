@@ -1,0 +1,29 @@
+{
+  "saved": {
+    "bookId": "longbook_5b705697",
+    "status": "waiting_quota",
+    "deadlineExpired": true,
+    "hasActiveJob": false
+  },
+  "before": [
+    {
+      "bookId": "longbook_f6dd3850",
+      "chapters": 2
+    },
+    {
+      "bookId": "longbook_5b705697",
+      "chapters": 1
+    }
+  ],
+  "state": "待机",
+  "after": [
+    {
+      "bookId": "longbook_f6dd3850",
+      "chapters": 2
+    },
+    {
+      "bookId": "longbook_5b705697",
+      "chapters": 1
+    }
+  ]
+}

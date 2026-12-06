@@ -22,12 +22,12 @@ describe("startup window size", () => {
     ).toMatchObject(desktop);
     expect(
       resolveStartupWindowSize({ width: 100, height: 100 }, desktop)
-    ).toMatchObject({ width: 1120, height: 700 });
+    ).toMatchObject({ width: 1000, height: 680 });
     expect(
       resolveStartupWindowSize(
         { width: 1600, height: 1000 },
         { width: 1024, height: 600 }
       )
-    ).toEqual({ width: 1024, height: 600, minWidth: 1024, minHeight: 600 });
+    ).toEqual({ width: 1024, height: 600, minWidth: 1000, minHeight: 600 });
   });
 });

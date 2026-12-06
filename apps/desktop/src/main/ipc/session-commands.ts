@@ -7,8 +7,10 @@ import { prepareMaterialRunContext } from "../material-run-context";
 import {
   CommandEnvelopeSchema,
   SessionPromptAcceptedPayloadSchema,
+  canRouteRuntimeThroughCloudExpert,
   createEnvelope,
   conversationPromptBudgetError,
+  isCloudExpertCompatibleWithWorkspace,
   subagentsNeedWebSearch,
   type CommandEnvelope,
   type CommandResult
@@ -41,7 +43,12 @@ export async function handleSessionCommands(
     | "requireGeneralSettingsStore"
     | "resolveWebSearch"
   > &
-    Partial<Pick<IpcCommandContext, "requireMysteryAgentConfigStore">>,
+    Partial<
+      Pick<
+        IpcCommandContext,
+        "requireMysteryAgentConfigStore" | "getExpertMarketService"
+      >
+    >,
   command: CommandEnvelope
 ): Promise<CommandResult | undefined> {
   const runControl = await handleSessionRunControlCommands(ctx, command);
@@ -148,9 +155,53 @@ export async function handleSessionCommands(
             resolveParallelSubagents: (workspaceType, bookId) =>
               ctx
                 .requireAgentTeamConfigStore()
-                .parallelSubagentsEnabled(workspaceType, bookId)
+                .parallelSubagentsEnabled(workspaceType, bookId),
+            parentRuntimeConfig: runtimeConfig,
+            allowLocalCloudExpertUpstream:
+              ctx.getExpertMarketService?.()?.allowsLocalUpstream() === true,
+            resolveCloudExpertGateway: async (expertId) =>
+              ctx.getExpertMarketService?.()?.resolveGatewayForExpert(expertId)
           }
         );
+      const clientWorkspaceKind = command.payload.workspaceContext
+        ?.subagentAuthoring
+        ? ("subagent-authoring" as const)
+        : libraryWorkspace
+          ? ("library" as const)
+          : longWorkspace
+            ? ("long" as const)
+            : scriptWorkspace
+              ? ("script" as const)
+              : shortWorkspace
+                ? ("short" as const)
+                : academicWorkspace
+                  ? ("academic" as const)
+                  : mysteryWorkspace
+                    ? ("mystery" as const)
+                    : undefined;
+      const expertService = ctx.getExpertMarketService?.();
+      const pinnedCloudExpert = await expertService?.getActiveExpertRef();
+      const compatibleCloudExpert =
+        pinnedCloudExpert &&
+        isCloudExpertCompatibleWithWorkspace(
+          pinnedCloudExpert.workspaceType,
+          clientWorkspaceKind
+        )
+          ? pinnedCloudExpert
+          : undefined;
+      const allowLocalUpstream = expertService?.allowsLocalUpstream() === true;
+      const activeCloudGateway =
+        compatibleCloudExpert &&
+        canRouteRuntimeThroughCloudExpert(runtimeConfig, { allowLocalUpstream })
+          ? await expertService?.resolveActiveSessionGateway()
+          : undefined;
+      const activeCloudExpert = activeCloudGateway
+        ? compatibleCloudExpert
+        : undefined;
+      const effectiveMainRuntimeConfig =
+        runtimeConfig && activeCloudGateway
+          ? { ...runtimeConfig, cloudExpert: activeCloudGateway }
+          : runtimeConfig;
       // Search exists for the run when the user switched it on or a member asks
       // for it; the search settings still decide whether it can be given.
       const webSearch =
@@ -241,6 +292,7 @@ export async function handleSessionCommands(
               ? { modelId: effectiveModelId }
               : {}),
             promptLocale: nativeLocale(),
+            ...(activeCloudExpert ? { activeCloudExpert } : {}),
             ...(libraryManagement ? { libraryManagement } : {}),
             ...(teamManagement ? { teamManagement } : {}),
             ...(materialWorkspaceContext
@@ -248,7 +300,9 @@ export async function handleSessionCommands(
               : {}),
             ...(thinkingLevel ? { thinkingLevel } : {}),
             ...(temperature !== undefined ? { temperature } : {}),
-            ...(runtimeConfig ? { runtimeConfig } : {}),
+            ...(effectiveMainRuntimeConfig
+              ? { runtimeConfig: effectiveMainRuntimeConfig }
+              : {}),
             ...(webSearch ? { webSearch } : {}),
             ...compaction,
             ...(agentProfile

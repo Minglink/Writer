@@ -7,6 +7,7 @@ import {
   ref,
   watch
 } from "vue";
+import { locale } from "../../i18n";
 import { uiMessage } from "../../ui-feedback";
 import { formatCountdown, subT } from "./subscriptionLabels";
 import type { AuthDialogState } from "./useSubscriptionModelSettings";
@@ -15,13 +16,42 @@ const props = defineProps<{
   session: AuthDialogState | null;
   nowMs: number;
   cancelling: boolean;
+  submittingCallback?: boolean;
 }>();
 
 const emit = defineEmits<{
   close: [];
+  submitCallback: [callbackInput: string];
 }>();
 
 const primaryButton = ref<HTMLButtonElement | null>(null);
+const manualCallbackInput = ref("");
+const isEn = computed(() => locale.value.startsWith("en"));
+const manualFallbackCopy = computed(() =>
+  isEn.value
+    ? {
+        summary: "Browser did not redirect? Paste callback URL or auth code",
+        hint: "If localhost callback is blocked by proxy or firewall, copy the redirected URL from your browser address bar and paste it here.",
+        placeholder:
+          "http://127.0.0.1:.../oauth-callback?code=... or auth code",
+        submit: "Complete sign-in",
+        submitting: "Verifying..."
+      }
+    : {
+        summary: "浏览器未自动跳回？手动粘贴回调链接或授权码",
+        hint: "若本地回环回调被代理或防火墙拦截，可将浏览器地址栏中的完整回调链接或授权码粘贴到下方直接完成登录。",
+        placeholder:
+          "粘贴 http://127.0.0.1:.../oauth-callback?code=... 或授权码",
+        submit: "提交完成登录",
+        submitting: "正在提交..."
+      }
+);
+
+function submitManualCallback(): void {
+  const value = manualCallbackInput.value.trim();
+  if (!value || props.cancelling || props.submittingCallback) return;
+  emit("submitCallback", value);
+}
 const expiresCountdown = computed(() =>
   formatCountdown(props.session?.expiresAt, props.nowMs)
 );
@@ -89,6 +119,7 @@ function handleKeydown(event: KeyboardEvent): void {
 watch(
   () => props.session?.authSessionId,
   (id) => {
+    manualCallbackInput.value = "";
     if (!id) return;
     void nextTick(() => primaryButton.value?.focus());
   },
@@ -192,6 +223,47 @@ onBeforeUnmount(() => document.removeEventListener("keydown", handleKeydown));
               </small>
             </div>
           </div>
+
+          <details
+            v-if="
+              session.method === 'oauth' &&
+              session.status === 'pending' &&
+              !session.callbackReceived &&
+              session.supportsManualCallback !== false
+            "
+            class="sub-model-manual-fallback"
+          >
+            <summary>{{ manualFallbackCopy.summary }}</summary>
+            <p class="sub-model-manual-fallback-hint">
+              {{ manualFallbackCopy.hint }}
+            </p>
+            <div class="sub-model-manual-fallback-row">
+              <input
+                v-model="manualCallbackInput"
+                class="sub-model-oauth-link-input"
+                type="text"
+                :placeholder="manualFallbackCopy.placeholder"
+                :disabled="cancelling || Boolean(submittingCallback)"
+                @keydown.enter.prevent="submitManualCallback"
+              />
+              <button
+                type="button"
+                class="dialog-secondary-button"
+                :disabled="
+                  cancelling ||
+                  Boolean(submittingCallback) ||
+                  !manualCallbackInput.trim()
+                "
+                @click="submitManualCallback"
+              >
+                {{
+                  submittingCallback
+                    ? manualFallbackCopy.submitting
+                    : manualFallbackCopy.submit
+                }}
+              </button>
+            </div>
+          </details>
 
           <div class="dialog-actions sub-model-dialog-actions">
             <button

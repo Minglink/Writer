@@ -14,7 +14,10 @@ const nodeFiles = [
   "apps/desktop/src/preload/**/*.{js,mjs,cjs,ts}",
   "apps/desktop/src/utilities/**/*.{js,mjs,cjs,ts}",
   "apps/desktop/src/extras/**/*.{js,mjs,cjs,ts}",
-  "apps/desktop/scripts/**/*.{js,mjs,cjs,ts}"
+  "apps/desktop/scripts/**/*.{js,mjs,cjs,ts}",
+  "apps/expert-market/*.{js,mjs,cjs,ts}",
+  "apps/expert-market/server/**/*.{js,mjs,cjs,ts}",
+  "apps/expert-market/scripts/**/*.{js,mjs,cjs,ts}"
 ];
 
 export default defineConfig(
@@ -26,7 +29,7 @@ export default defineConfig(
     "**/coverage/**",
     ".agents/**",
     "test/**",
-    ".scratch/**"
+    "**/.scratch/**"
   ]),
   {
     files: sourceFiles,
@@ -72,7 +75,10 @@ export default defineConfig(
     }
   },
   {
-    files: ["apps/desktop/src/renderer/**/*.{js,ts,vue}"],
+    files: [
+      "apps/desktop/src/renderer/**/*.{js,ts,vue}",
+      "apps/expert-market/web/**/*.{js,ts,vue}"
+    ],
     languageOptions: {
       globals: globals.browser
     }

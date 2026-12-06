@@ -166,6 +166,7 @@ export interface AuthFlowHandle {
   expiresAt?: string;
   completion: Promise<ImportedAccountResult>;
   cancel: () => void | Promise<void>;
+  submitManualCallback?: (rawInput: string) => void | Promise<void>;
 }
 
 export interface SubscriptionProviderMeta {

@@ -22,6 +22,7 @@ import type {
   SubagentPlannedTask,
   AgentWriteApprovalMode,
   PromptLocale,
+  CloudExpertRef,
   ProposalSettlements,
   ContextCompactionRequest,
   ContextCompactionRunSettings,
@@ -72,6 +73,8 @@ export interface AgentRunInput {
   coCreationMode?: import("@writer/contracts").LongCoCreationMode;
   /** Main-resolved system prompt language; absent means Chinese. */
   promptLocale?: PromptLocale;
+  /** Active cloud co-writer metadata resolved by Main for stage-aware coordination. */
+  activeCloudExpert?: CloudExpertRef;
   /** Outcomes of earlier proposals, rendered into this turn's user message. */
   proposalSettlements?: ProposalSettlements;
   thinkingLevel?: ConfiguredThinkingLevel;

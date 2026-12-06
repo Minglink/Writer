@@ -82,16 +82,6 @@ class WriterLlmAdapter extends LlmAdapter {
     }
     let userIndex = 0;
     const toolNames = toolNamesByCallId(options.messages);
-    if (process.env.DSH_TRACE)
-      console.log(
-        "[dsh] names",
-        toolNames.size,
-        JSON.stringify(
-          options.messages
-            .filter((m) => m.role === "assistant")
-            .map((m) => m.content.map((b) => b.type))
-        )
-      );
     const messages = options.messages.flatMap((message) =>
       toPiMessages(
         message,
@@ -248,12 +238,6 @@ function createAssembler(
         partial
       });
     }
-    if (process.env.DSH_TRACE)
-      console.log(
-        "[dsh] end",
-        stopReason,
-        JSON.stringify(partial.content).slice(0, 200)
-      );
     if (usage) partial.usage = usage;
     partial.stopReason = stopReason;
     if (stopReason === "error" || stopReason === "aborted") {
@@ -371,12 +355,6 @@ function* toHarnessChunks(
       };
       return;
     case "toolcall_end":
-      if (process.env.DSH_TRACE)
-        console.log(
-          "[dsh] toolCall keys",
-          JSON.stringify(Object.keys(event.toolCall)),
-          JSON.stringify(event.toolCall).slice(0, 400)
-        );
       emitted.add(event.contentIndex);
       if (event.toolCall.thoughtSignature !== undefined) {
         callSignatures.set(event.toolCall.id, event.toolCall.thoughtSignature);
@@ -678,16 +656,6 @@ function toRequestMessages(
 ): RequestMessage[] {
   const rest: RequestMessage[] = [];
   for (const message of messages) {
-    if (process.env.DSH_TRACE)
-      console.log(
-        "[dsh] pi roles",
-        JSON.stringify(
-          messages.map((m) => [
-            m.role,
-            Array.isArray(m.content) ? m.content.map((b) => b.type) : "str"
-          ])
-        )
-      );
     switch (message.role) {
       case "user":
         rest.push(
@@ -751,7 +719,9 @@ function toPiContent(
         type: "toolCall",
         id: block.id,
         name: block.name,
-        arguments: block.arguments as unknown as ToolCall["arguments"],
+        arguments: (typeof block.arguments === "string"
+          ? parseArguments(block.arguments)
+          : (block.arguments ?? {})) as ToolCall["arguments"],
         ...(signature === undefined ? {} : { thoughtSignature: signature })
       });
     }

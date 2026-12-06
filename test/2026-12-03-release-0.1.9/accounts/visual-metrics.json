@@ -1,0 +1,832 @@
+{
+  "platform": "Windows x64 Electron 42.5.0",
+  "baseline": "安装版 0.1.8，2026-12-03 05:52:52",
+  "candidate": "仓库当前 0.1.9 候选源码 Electron 构建",
+  "account": "synthetic .test accounts; only local fixture",
+  "comparison": [
+    {
+      "cond": "light-1200x800-14px",
+      "page": [
+        "#F6F1E4",
+        "#F6F1E4"
+      ],
+      "status": [
+        1.97,
+        5.17
+      ],
+      "source": [
+        1.97,
+        5.17
+      ],
+      "button": [
+        5.55,
+        12.97
+      ],
+      "nameWidth": [
+        392.328125,
+        517.5
+      ],
+      "top": [
+        496.171875,
+        485.671875
+      ],
+      "actionsY": [
+        496.171875,
+        490.921875
+      ],
+      "overflow": [
+        0,
+        0
+      ]
+    },
+    {
+      "cond": "dark-1200x800-14px",
+      "page": [
+        "#1B1A18",
+        "#1B1A18"
+      ],
+      "status": [
+        2.2,
+        5.24
+      ],
+      "source": [
+        2.2,
+        5.24
+      ],
+      "button": [
+        5.71,
+        9.81
+      ],
+      "nameWidth": [
+        392.328125,
+        517.5
+      ],
+      "top": [
+        496.171875,
+        485.671875
+      ],
+      "actionsY": [
+        496.171875,
+        490.921875
+      ],
+      "overflow": [
+        0,
+        0
+      ]
+    },
+    {
+      "cond": "light-1000x680-16px",
+      "page": [
+        "#F6F1E4",
+        "#F6F1E4"
+      ],
+      "status": [
+        1.97,
+        5.17
+      ],
+      "source": [
+        1.97,
+        5.17
+      ],
+      "button": [
+        5.55,
+        12.97
+      ],
+      "nameWidth": [
+        447.734375,
+        637
+      ],
+      "top": [
+        337.875,
+        314.875
+      ],
+      "actionsY": [
+        353.078125,
+        368.28125
+      ],
+      "overflow": [
+        0,
+        0
+      ]
+    },
+    {
+      "cond": "dark-1000x680-16px",
+      "page": [
+        "#1B1A18",
+        "#1B1A18"
+      ],
+      "status": [
+        2.2,
+        5.24
+      ],
+      "source": [
+        2.2,
+        5.24
+      ],
+      "button": [
+        5.71,
+        9.81
+      ],
+      "nameWidth": [
+        447.734375,
+        637
+      ],
+      "top": [
+        337.875,
+        314.875
+      ],
+      "actionsY": [
+        353.078125,
+        368.28125
+      ],
+      "overflow": [
+        0,
+        0
+      ]
+    }
+  ],
+  "actualAppearanceInput": [
+    {
+      "theme": "light",
+      "states": [
+        {
+          "requested": 15,
+          "uiValue": "15",
+          "computed": "15px"
+        },
+        {
+          "requested": 16,
+          "uiValue": "16",
+          "computed": "16px"
+        }
+      ],
+      "persisted": 16
+    },
+    {
+      "theme": "dark",
+      "states": [
+        {
+          "requested": 15,
+          "uiValue": "15",
+          "computed": "15px"
+        },
+        {
+          "requested": 16,
+          "uiValue": "16",
+          "computed": "16px"
+        }
+      ],
+      "persisted": 16
+    }
+  ],
+  "before": {
+    "stage": "before",
+    "fixtureProvider": "anthropic-claude",
+    "onlySynthetic": true,
+    "fontMethod": "real theme and UI font input, renderer computed value asserted",
+    "samples": [
+      {
+        "viewport": [
+          1200,
+          800
+        ],
+        "theme": "light",
+        "surface": "#F6F1E4",
+        "cardSurface": "rgb(242, 237, 225)",
+        "font": "14px",
+        "accountOpacity": 0.72,
+        "name": {
+          "x": 374,
+          "y": 501.671875,
+          "w": 392.328125,
+          "h": 17,
+          "overflow": 0,
+          "titleMatches": true
+        },
+        "row": {
+          "x": 341,
+          "y": 482.171875,
+          "w": 758,
+          "h": 66
+        },
+        "top": {
+          "x": 359,
+          "y": 496.171875,
+          "w": 722,
+          "h": 28
+        },
+        "identity": {
+          "x": 359,
+          "y": 501.421875,
+          "w": 532.5,
+          "h": 17.5
+        },
+        "actions": {
+          "x": 905.5,
+          "y": 496.171875,
+          "w": 175.5,
+          "h": 28
+        },
+        "button": {
+          "contrast": 5.55,
+          "computedColor": "rgb(44, 40, 36)",
+          "computedBackground": "rgb(246, 241, 228)",
+          "enabled": true,
+          "x": 989,
+          "y": 496.171875,
+          "w": 43,
+          "h": 28
+        },
+        "remove": {
+          "contrast": 5.55,
+          "computedColor": "rgb(44, 40, 36)",
+          "computedBackground": "rgb(246, 241, 228)"
+        },
+        "status": {
+          "contrast": 1.97,
+          "computedColor": "rgb(145, 141, 132)",
+          "computedBackground": "rgb(237, 232, 219)"
+        },
+        "source": {
+          "contrast": 1.97,
+          "computedColor": "rgb(145, 141, 132)",
+          "computedBackground": "rgb(237, 232, 219)"
+        },
+        "quotaRefreshEnabled": null,
+        "scrolls": {
+          "settings-group": 0,
+          "sub-model-card": 0,
+          "sub-model-account-row": 0,
+          "sub-model-account-top": 0,
+          "sub-model-account-identity": 0,
+          "sub-model-account-actions": 0
+        },
+        "label": "light-1200x800-14px"
+      },
+      {
+        "viewport": [
+          1200,
+          800
+        ],
+        "theme": "dark",
+        "surface": "#1B1A18",
+        "cardSurface": "rgb(37, 35, 33)",
+        "font": "14px",
+        "accountOpacity": 0.72,
+        "name": {
+          "x": 374,
+          "y": 501.671875,
+          "w": 392.328125,
+          "h": 17,
+          "overflow": 0,
+          "titleMatches": true
+        },
+        "row": {
+          "x": 341,
+          "y": 482.171875,
+          "w": 758,
+          "h": 66
+        },
+        "top": {
+          "x": 359,
+          "y": 496.171875,
+          "w": 722,
+          "h": 28
+        },
+        "identity": {
+          "x": 359,
+          "y": 501.421875,
+          "w": 532.5,
+          "h": 17.5
+        },
+        "actions": {
+          "x": 905.5,
+          "y": 496.171875,
+          "w": 175.5,
+          "h": 28
+        },
+        "button": {
+          "contrast": 5.71,
+          "computedColor": "rgb(200, 194, 182)",
+          "computedBackground": "rgb(27, 26, 24)",
+          "enabled": true,
+          "x": 989,
+          "y": 496.171875,
+          "w": 43,
+          "h": 28
+        },
+        "remove": {
+          "contrast": 5.71,
+          "computedColor": "rgb(200, 194, 182)",
+          "computedBackground": "rgb(27, 26, 24)"
+        },
+        "status": {
+          "contrast": 2.2,
+          "computedColor": "rgb(117, 113, 106)",
+          "computedBackground": "rgb(43, 41, 38)"
+        },
+        "source": {
+          "contrast": 2.2,
+          "computedColor": "rgb(117, 113, 106)",
+          "computedBackground": "rgb(43, 41, 38)"
+        },
+        "quotaRefreshEnabled": null,
+        "scrolls": {
+          "settings-group": 0,
+          "sub-model-card": 0,
+          "sub-model-account-row": 0,
+          "sub-model-account-top": 0,
+          "sub-model-account-identity": 0,
+          "sub-model-account-actions": 0
+        },
+        "label": "dark-1200x800-14px"
+      },
+      {
+        "viewport": [
+          1000,
+          680
+        ],
+        "theme": "light",
+        "surface": "#F6F1E4",
+        "cardSurface": "rgb(242, 237, 225)",
+        "font": "16px",
+        "accountOpacity": 0.72,
+        "name": {
+          "x": 285,
+          "y": 350.875,
+          "w": 447.734375,
+          "h": 20,
+          "overflow": 0,
+          "titleMatches": true
+        },
+        "row": {
+          "x": 267,
+          "y": 323.875,
+          "w": 688,
+          "h": 96.40625
+        },
+        "top": {
+          "x": 285,
+          "y": 337.875,
+          "w": 652,
+          "h": 58.40625
+        },
+        "identity": {
+          "x": 285,
+          "y": 337.875,
+          "w": 447.734375,
+          "h": 58.40625
+        },
+        "actions": {
+          "x": 746.734375,
+          "y": 353.078125,
+          "w": 190.265625,
+          "h": 28
+        },
+        "button": {
+          "contrast": 5.55,
+          "computedColor": "rgb(44, 40, 36)",
+          "computedBackground": "rgb(246, 241, 228)",
+          "enabled": true,
+          "x": 838.4375,
+          "y": 353.078125,
+          "w": 46.28125,
+          "h": 28
+        },
+        "remove": {
+          "contrast": 5.55,
+          "computedColor": "rgb(44, 40, 36)",
+          "computedBackground": "rgb(246, 241, 228)"
+        },
+        "status": {
+          "contrast": 1.97,
+          "computedColor": "rgb(145, 141, 132)",
+          "computedBackground": "rgb(237, 232, 219)"
+        },
+        "source": {
+          "contrast": 1.97,
+          "computedColor": "rgb(145, 141, 132)",
+          "computedBackground": "rgb(237, 232, 219)"
+        },
+        "quotaRefreshEnabled": null,
+        "scrolls": {
+          "settings-group": 0,
+          "sub-model-card": 0,
+          "sub-model-account-row": 0,
+          "sub-model-account-top": 0,
+          "sub-model-account-identity": 0,
+          "sub-model-account-actions": 0
+        },
+        "label": "light-1000x680-16px"
+      },
+      {
+        "viewport": [
+          1000,
+          680
+        ],
+        "theme": "dark",
+        "surface": "#1B1A18",
+        "cardSurface": "rgb(37, 35, 33)",
+        "font": "16px",
+        "accountOpacity": 0.72,
+        "name": {
+          "x": 285,
+          "y": 350.875,
+          "w": 447.734375,
+          "h": 20,
+          "overflow": 0,
+          "titleMatches": true
+        },
+        "row": {
+          "x": 267,
+          "y": 323.875,
+          "w": 688,
+          "h": 96.40625
+        },
+        "top": {
+          "x": 285,
+          "y": 337.875,
+          "w": 652,
+          "h": 58.40625
+        },
+        "identity": {
+          "x": 285,
+          "y": 337.875,
+          "w": 447.734375,
+          "h": 58.40625
+        },
+        "actions": {
+          "x": 746.734375,
+          "y": 353.078125,
+          "w": 190.265625,
+          "h": 28
+        },
+        "button": {
+          "contrast": 5.71,
+          "computedColor": "rgb(200, 194, 182)",
+          "computedBackground": "rgb(27, 26, 24)",
+          "enabled": true,
+          "x": 838.4375,
+          "y": 353.078125,
+          "w": 46.28125,
+          "h": 28
+        },
+        "remove": {
+          "contrast": 5.71,
+          "computedColor": "rgb(200, 194, 182)",
+          "computedBackground": "rgb(27, 26, 24)"
+        },
+        "status": {
+          "contrast": 2.2,
+          "computedColor": "rgb(117, 113, 106)",
+          "computedBackground": "rgb(43, 41, 38)"
+        },
+        "source": {
+          "contrast": 2.2,
+          "computedColor": "rgb(117, 113, 106)",
+          "computedBackground": "rgb(43, 41, 38)"
+        },
+        "quotaRefreshEnabled": null,
+        "scrolls": {
+          "settings-group": 0,
+          "sub-model-card": 0,
+          "sub-model-account-row": 0,
+          "sub-model-account-top": 0,
+          "sub-model-account-identity": 0,
+          "sub-model-account-actions": 0
+        },
+        "label": "dark-1000x680-16px"
+      }
+    ]
+  },
+  "after": {
+    "stage": "after",
+    "fixtureProvider": "anthropic-claude",
+    "onlySynthetic": true,
+    "fontMethod": "real theme and UI font input, renderer computed value asserted",
+    "samples": [
+      {
+        "viewport": [
+          1200,
+          800
+        ],
+        "theme": "light",
+        "surface": "#F6F1E4",
+        "cardSurface": "rgb(242, 237, 225)",
+        "font": "14px",
+        "accountOpacity": 1,
+        "name": {
+          "x": 374,
+          "y": 485.671875,
+          "w": 517.5,
+          "h": 17,
+          "overflow": 0,
+          "titleMatches": true
+        },
+        "row": {
+          "x": 341,
+          "y": 471.671875,
+          "w": 758,
+          "h": 76.5
+        },
+        "top": {
+          "x": 359,
+          "y": 485.671875,
+          "w": 722,
+          "h": 38.5
+        },
+        "identity": {
+          "x": 359,
+          "y": 485.671875,
+          "w": 532.5,
+          "h": 38.5
+        },
+        "actions": {
+          "x": 905.5,
+          "y": 490.921875,
+          "w": 175.5,
+          "h": 28
+        },
+        "button": {
+          "contrast": 12.97,
+          "computedColor": "rgb(44, 40, 36)",
+          "computedBackground": "rgb(246, 241, 228)",
+          "enabled": true,
+          "x": 989,
+          "y": 490.921875,
+          "w": 43,
+          "h": 28
+        },
+        "remove": {
+          "contrast": 12.97,
+          "computedColor": "rgb(44, 40, 36)",
+          "computedBackground": "rgb(246, 241, 228)"
+        },
+        "status": {
+          "contrast": 5.17,
+          "computedColor": "color(srgb 0.393255 0.374274 0.348706)",
+          "computedBackground": "rgb(237, 232, 219)"
+        },
+        "source": {
+          "contrast": 5.17,
+          "computedColor": "color(srgb 0.393255 0.374274 0.348706)",
+          "computedBackground": "rgb(237, 232, 219)"
+        },
+        "quotaRefreshEnabled": null,
+        "scrolls": {
+          "settings-group": 0,
+          "sub-model-card": 0,
+          "sub-model-account-row": 0,
+          "sub-model-account-top": 0,
+          "sub-model-account-identity": 0,
+          "sub-model-account-actions": 0
+        },
+        "label": "light-1200x800-14px"
+      },
+      {
+        "viewport": [
+          1200,
+          800
+        ],
+        "theme": "dark",
+        "surface": "#1B1A18",
+        "cardSurface": "rgb(37, 35, 33)",
+        "font": "14px",
+        "accountOpacity": 1,
+        "name": {
+          "x": 374,
+          "y": 485.671875,
+          "w": 517.5,
+          "h": 17,
+          "overflow": 0,
+          "titleMatches": true
+        },
+        "row": {
+          "x": 341,
+          "y": 471.671875,
+          "w": 758,
+          "h": 76.5
+        },
+        "top": {
+          "x": 359,
+          "y": 485.671875,
+          "w": 722,
+          "h": 38.5
+        },
+        "identity": {
+          "x": 359,
+          "y": 485.671875,
+          "w": 532.5,
+          "h": 38.5
+        },
+        "actions": {
+          "x": 905.5,
+          "y": 490.921875,
+          "w": 175.5,
+          "h": 28
+        },
+        "button": {
+          "contrast": 9.81,
+          "computedColor": "rgb(200, 194, 182)",
+          "computedBackground": "rgb(27, 26, 24)",
+          "enabled": true,
+          "x": 989,
+          "y": 490.921875,
+          "w": 43,
+          "h": 28
+        },
+        "remove": {
+          "contrast": 9.81,
+          "computedColor": "rgb(200, 194, 182)",
+          "computedBackground": "rgb(27, 26, 24)"
+        },
+        "status": {
+          "contrast": 5.24,
+          "computedColor": "color(srgb 0.626196 0.605961 0.568784)",
+          "computedBackground": "rgb(43, 41, 38)"
+        },
+        "source": {
+          "contrast": 5.24,
+          "computedColor": "color(srgb 0.626196 0.605961 0.568784)",
+          "computedBackground": "rgb(43, 41, 38)"
+        },
+        "quotaRefreshEnabled": null,
+        "scrolls": {
+          "settings-group": 0,
+          "sub-model-card": 0,
+          "sub-model-account-row": 0,
+          "sub-model-account-top": 0,
+          "sub-model-account-identity": 0,
+          "sub-model-account-actions": 0
+        },
+        "label": "dark-1200x800-14px"
+      },
+      {
+        "viewport": [
+          1000,
+          680
+        ],
+        "theme": "light",
+        "surface": "#F6F1E4",
+        "cardSurface": "rgb(242, 237, 225)",
+        "font": "16px",
+        "accountOpacity": 1,
+        "name": {
+          "x": 300,
+          "y": 314.875,
+          "w": 637,
+          "h": 20,
+          "overflow": 0,
+          "titleMatches": true
+        },
+        "row": {
+          "x": 267,
+          "y": 300.875,
+          "w": 688,
+          "h": 119.40625
+        },
+        "top": {
+          "x": 285,
+          "y": 314.875,
+          "w": 652,
+          "h": 81.40625
+        },
+        "identity": {
+          "x": 285,
+          "y": 314.875,
+          "w": 652,
+          "h": 43.40625
+        },
+        "actions": {
+          "x": 285,
+          "y": 368.28125,
+          "w": 190.265625,
+          "h": 28
+        },
+        "button": {
+          "contrast": 12.97,
+          "computedColor": "rgb(44, 40, 36)",
+          "computedBackground": "rgb(246, 241, 228)",
+          "enabled": true,
+          "x": 376.703125,
+          "y": 368.28125,
+          "w": 46.28125,
+          "h": 28
+        },
+        "remove": {
+          "contrast": 12.97,
+          "computedColor": "rgb(44, 40, 36)",
+          "computedBackground": "rgb(246, 241, 228)"
+        },
+        "status": {
+          "contrast": 5.17,
+          "computedColor": "color(srgb 0.393255 0.374274 0.348706)",
+          "computedBackground": "rgb(237, 232, 219)"
+        },
+        "source": {
+          "contrast": 5.17,
+          "computedColor": "color(srgb 0.393255 0.374274 0.348706)",
+          "computedBackground": "rgb(237, 232, 219)"
+        },
+        "quotaRefreshEnabled": null,
+        "scrolls": {
+          "settings-group": 0,
+          "sub-model-card": 0,
+          "sub-model-account-row": 0,
+          "sub-model-account-top": 0,
+          "sub-model-account-identity": 0,
+          "sub-model-account-actions": 0
+        },
+        "label": "light-1000x680-16px"
+      },
+      {
+        "viewport": [
+          1000,
+          680
+        ],
+        "theme": "dark",
+        "surface": "#1B1A18",
+        "cardSurface": "rgb(37, 35, 33)",
+        "font": "16px",
+        "accountOpacity": 1,
+        "name": {
+          "x": 300,
+          "y": 314.875,
+          "w": 637,
+          "h": 20,
+          "overflow": 0,
+          "titleMatches": true
+        },
+        "row": {
+          "x": 267,
+          "y": 300.875,
+          "w": 688,
+          "h": 119.40625
+        },
+        "top": {
+          "x": 285,
+          "y": 314.875,
+          "w": 652,
+          "h": 81.40625
+        },
+        "identity": {
+          "x": 285,
+          "y": 314.875,
+          "w": 652,
+          "h": 43.40625
+        },
+        "actions": {
+          "x": 285,
+          "y": 368.28125,
+          "w": 190.265625,
+          "h": 28
+        },
+        "button": {
+          "contrast": 9.81,
+          "computedColor": "rgb(200, 194, 182)",
+          "computedBackground": "rgb(27, 26, 24)",
+          "enabled": true,
+          "x": 376.703125,
+          "y": 368.28125,
+          "w": 46.28125,
+          "h": 28
+        },
+        "remove": {
+          "contrast": 9.81,
+          "computedColor": "rgb(200, 194, 182)",
+          "computedBackground": "rgb(27, 26, 24)"
+        },
+        "status": {
+          "contrast": 5.24,
+          "computedColor": "color(srgb 0.626196 0.605961 0.568784)",
+          "computedBackground": "rgb(43, 41, 38)"
+        },
+        "source": {
+          "contrast": 5.24,
+          "computedColor": "color(srgb 0.626196 0.605961 0.568784)",
+          "computedBackground": "rgb(43, 41, 38)"
+        },
+        "quotaRefreshEnabled": null,
+        "scrolls": {
+          "settings-group": 0,
+          "sub-model-card": 0,
+          "sub-model-account-row": 0,
+          "sub-model-account-top": 0,
+          "sub-model-account-identity": 0,
+          "sub-model-account-actions": 0
+        },
+        "label": "dark-1000x680-16px"
+      }
+    ]
+  },
+  "theory": {
+    "files": 6,
+    "testsPassed": 27,
+    "exercise": "passed",
+    "reopen": "passed",
+    "confirm": "passed",
+    "platforms": 9,
+    "paths": 10,
+    "accounts": 18
+  }
+}

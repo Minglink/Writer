@@ -1,0 +1,22 @@
+{
+  "fixtures": [
+    {
+      "name": "QA 0520 原舞台 A",
+      "source": "C:\\Users\\Administrator\\Documents\\WriterBooks\\books\\QA 0520 原舞台 A",
+      "id": "longbook_19b07d6d",
+      "target": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\writer-pillar-final-theater-projects-261203\\QA 0520 原舞台 A",
+      "hash": "3c665cabd0c2eb392bb84796e8d9baeb0a606547708349702a4aea42f94e1675"
+    },
+    {
+      "name": "QA 0520 新舞台 B",
+      "source": "C:\\Users\\Administrator\\Documents\\WriterBooks\\books\\QA 0520 新舞台 B",
+      "id": "longbook_a198aa3e",
+      "target": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\writer-pillar-final-theater-projects-261203\\QA 0520 新舞台 B",
+      "hash": "222dbf4e0eda27fc8311a19d90a6bd7a3d8a71c1beca74b64eddb7fa715a20bc"
+    }
+  ],
+  "portsReleased": [
+    9287,
+    9387
+  ]
+}

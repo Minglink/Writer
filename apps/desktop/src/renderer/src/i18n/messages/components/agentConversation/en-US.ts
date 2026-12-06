@@ -8,5 +8,6 @@ export default {
   collapseAgentActivityList: "Collapse agent activity list",
   newConversation: "New conversation",
   expandTextPane: "Expand text pane",
-  collapseAgentPane: "Collapse agent pane"
+  collapseAgentPane: "Collapse agent pane",
+  unpinCloudExpert: "Unpin cloud expert"
 };

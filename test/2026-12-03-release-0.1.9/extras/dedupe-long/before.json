@@ -1,0 +1,136 @@
+{
+  "stage": "before",
+  "reference": {
+    "codeUnits": 597,
+    "hanCharacters": 555,
+    "paragraphs": 1,
+    "sha256": "27228834bd8d1fbd938916b34e224637dce0e77bf8376bd4be3c2a65342b6e7b"
+  },
+  "environment": {
+    "exe": "C:\\Users\\Administrator\\Desktop\\Writer\\apps\\desktop\\release\\win-unpacked\\Writer.exe",
+    "profile": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\writer-019-dedupe-long-before",
+    "packagedRenderer": "file:///C:/Users/Administrator/Desktop/Writer/apps/desktop/release/win-unpacked/resources/app.asar/out/renderer/index.html",
+    "fixture": "controlled local HTTP, 19326",
+    "asarMtime": "2026-12-02T22:48:01.523Z",
+    "asarBytes": 31872513,
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) @writer/desktop/0.1.9 Chrome/148.0.7778.271 Electron/42.5.0 Safari/537.36",
+    "ui": {
+      "app": "Writer",
+      "vp": [
+        1000,
+        680
+      ],
+      "outer": [
+        1216,
+        808
+      ],
+      "theme": "dark",
+      "fonts": "16px",
+      "title": "仿写工坊（仿写 3.0）",
+      "shell": "desktop-shell is-right-collapsed is-editor-agent-layout",
+      "rails": []
+    }
+  },
+  "blocked": {
+    "saveDisabled": true,
+    "banner": "检出 1 处连续 ≥7 字重合（最长 555 字）当前正文字数：675 字\n一键去重润色\n手动微调正文\n一键保存为短篇作品",
+    "marks": [
+      596
+    ],
+    "root": [
+      "先深层拆解底层价值观、情绪曲线、爽感机制与文风，再彻底重构世界观、人物与事件；内置 0-Token 连续 7 字查重门禁，支持短篇成稿与长篇仿开篇转原创一键建书。",
+      "检出 1 处连续 ≥7 字重合（最长 555 字）当前正文字数：675 字"
+    ]
+  },
+  "requestsBefore": [
+    {
+      "mode": "short-rewrite",
+      "referenceLength": 597,
+      "draftLength": null,
+      "referenceInDraft": false,
+      "snippets": []
+    }
+  ],
+  "consoleErrors": [],
+  "afterClick": {
+    "banner": "检出 1 处连续 ≥7 字重合（最长 555 字）当前正文字数：675 字\n一键去重润色\n手动微调正文\n一键保存为短篇作品",
+    "notice": "Invalid input",
+    "markLengths": [
+      596
+    ],
+    "saveDisabled": true
+  },
+  "visibleValidation": "Invalid input",
+  "requestsAfter": [
+    {
+      "mode": "short-rewrite",
+      "referenceLength": 597,
+      "draftLength": null,
+      "referenceInDraft": false,
+      "snippets": []
+    }
+  ],
+  "pass": true,
+  "boundaryControl": {
+    "cases": [
+      {
+        "n": 401,
+        "before": {
+          "banner": "检出 1 处连续 ≥7 字重合（最长 372 字）当前正文字数：479 字\n一键去重润色\n手动微调正文\n一键保存为短篇作品",
+          "notice": "Invalid input",
+          "markLengths": [
+            401
+          ],
+          "saveDisabled": true
+        },
+        "after": {
+          "banner": "检出 1 处连续 ≥7 字重合（最长 372 字）当前正文字数：479 字\n一键去重润色\n手动微调正文\n一键保存为短篇作品",
+          "notice": "Invalid input",
+          "markLengths": [
+            401
+          ],
+          "saveDisabled": true
+        },
+        "requestCount": [
+          1,
+          1
+        ],
+        "latestNewRequest": null
+      },
+      {
+        "n": 400,
+        "before": {
+          "banner": "检出 1 处连续 ≥7 字重合（最长 371 字）当前正文字数：478 字\n一键去重润色\n手动微调正文\n一键保存为短篇作品",
+          "notice": "Invalid input",
+          "markLengths": [
+            400
+          ],
+          "saveDisabled": true
+        },
+        "after": {
+          "banner": "7 字查重门禁通过（0 处连续重合）当前正文字数：77 字\n手动微调正文\n一键保存为短篇作品",
+          "notice": "",
+          "markLengths": [],
+          "saveDisabled": false
+        },
+        "requestCount": [
+          1,
+          2
+        ],
+        "latestNewRequest": {
+          "mode": "dedupe-polish",
+          "referenceLength": 597,
+          "draftLength": 478,
+          "referenceInDraft": false,
+          "snippets": [
+            {
+              "generated": 400,
+              "reference": 400
+            }
+          ]
+        }
+      }
+    ],
+    "pass": true
+  }
+}

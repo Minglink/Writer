@@ -1,6 +1,10 @@
 import { assertRevisionAnalysisBudget } from "../revision-analysis-budget";
 import { assertShortAnalysisBudget } from "../short-book-analysis-budget";
 import { assertStyleComparisonBudget } from "../style-comparison";
+import { assertImitationWritingBudget } from "../imitation-writing";
+import { assertCharacterTheaterBudget } from "../character-theater";
+import { assertBrainholeStudioBudget } from "../brainhole-studio";
+import { assertTeamPromptAdapterBudget } from "../story-studio";
 import { LONG_MATERIAL_GUIDE_MIN_CONTEXT_WINDOW } from "../long-material-pack/constants";
 import {
   longMaterialEvidenceTokens,
@@ -77,6 +81,22 @@ export function assertExtrasAgentBudget(
       return;
     case "style-comparison":
       if (model) assertStyleComparisonBudget(task.input, task.profile, model);
+      return;
+    case "imitation-writing":
+      if (model) assertImitationWritingBudget(task.input, task.profile, model);
+      return;
+    case "character-theater":
+      if (model) assertCharacterTheaterBudget(task.input, task.profile, model);
+      return;
+    case "brainhole-studio":
+      if (model) assertBrainholeStudioBudget(task.input, task.profile, model);
+      return;
+    case "story-graph-builder":
+      if (!model) throw new Error("请选择可用模型。");
+      return;
+    case "team-prompt-adapter":
+      if (!model) throw new Error("请选择可用模型。");
+      assertTeamPromptAdapterBudget(task.input, task.profile, model);
       return;
     case "chat-normal":
     case "chat-project":

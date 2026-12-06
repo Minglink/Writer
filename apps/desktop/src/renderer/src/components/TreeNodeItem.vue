@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import LibraryEntryOrganizationMenu from "./LibraryEntryOrganizationMenu.vue";
-import { createScopedTranslator } from "../i18n";
+import { createScopedTranslator, locale } from "../i18n";
 import {
   computed,
   defineAsyncComponent,
@@ -8,7 +8,8 @@ import {
   nextTick,
   onBeforeUnmount,
   onMounted,
-  ref
+  ref,
+  watch
 } from "vue";
 import type {
   BookResourceDialogMode,
@@ -554,6 +555,74 @@ function characterItemAction(
   emit("characterItemAction", action, props.node);
 }
 
+const TREE_WINDOW_THRESHOLD = 100;
+const TREE_WINDOW_STEP = 100;
+const windowStart = ref(0);
+const windowEnd = ref(TREE_WINDOW_STEP);
+
+function subtreeContainsId(root: ResourceTreeNode, id: string): boolean {
+  if (!id) return false;
+  if (root.id === id) return true;
+  return Boolean(root.children?.some((item) => subtreeContainsId(item, id)));
+}
+
+watch(
+  () =>
+    [props.node.children?.length ?? 0, props.selectedId, open.value] as const,
+  ([total, selected, isOpen]) => {
+    if (!isOpen || total <= TREE_WINDOW_THRESHOLD) {
+      windowStart.value = 0;
+      windowEnd.value = total || TREE_WINDOW_STEP;
+      return;
+    }
+    if (windowEnd.value > total) windowEnd.value = total;
+    if (windowStart.value >= windowEnd.value) {
+      windowStart.value = 0;
+      windowEnd.value = Math.min(total, TREE_WINDOW_STEP);
+    }
+    if (!selected || !props.node.children) return;
+    const selectedIdx = props.node.children.findIndex((c) =>
+      subtreeContainsId(c, selected)
+    );
+    if (
+      selectedIdx >= 0 &&
+      (selectedIdx < windowStart.value || selectedIdx >= windowEnd.value)
+    ) {
+      const half = Math.floor(TREE_WINDOW_STEP / 2);
+      const nextStart = Math.max(
+        0,
+        Math.min(selectedIdx - half, total - TREE_WINDOW_STEP)
+      );
+      windowStart.value = nextStart;
+      windowEnd.value = Math.min(total, nextStart + TREE_WINDOW_STEP);
+    }
+  },
+  { immediate: true }
+);
+
+const visibleChildEntries = computed(() => {
+  const children = props.node.children ?? [];
+  if (children.length <= TREE_WINDOW_THRESHOLD) {
+    return children.map((child, childIndex) => ({ child, childIndex }));
+  }
+  const start = Math.max(0, Math.min(windowStart.value, children.length));
+  const end = Math.max(start, Math.min(windowEnd.value, children.length));
+  const slice: Array<{ child: ResourceTreeNode; childIndex: number }> = [];
+  for (let i = start; i < end; i += 1) {
+    slice.push({ child: children[i]!, childIndex: i });
+  }
+  return slice;
+});
+
+function expandWindowBefore(): void {
+  windowStart.value = Math.max(0, windowStart.value - TREE_WINDOW_STEP);
+}
+
+function expandWindowAfter(): void {
+  const total = props.node.children?.length ?? 0;
+  windowEnd.value = Math.min(total, windowEnd.value + TREE_WINDOW_STEP);
+}
+
 onMounted(() => {
   if (!hasActionMenu.value) {
     return;
@@ -1060,8 +1129,26 @@ onBeforeUnmount(() => {
     />
 
     <ul v-if="node.children?.length && open" class="tree-children">
+      <li
+        v-if="node.children.length > TREE_WINDOW_THRESHOLD && windowStart > 0"
+        class="tree-window-more-item"
+      >
+        <button
+          type="button"
+          class="tree-window-more-btn"
+          :style="{ paddingLeft: `${12 + (depth + 1) * 14}px` }"
+          @click.stop="expandWindowBefore"
+        >
+          ↑
+          {{
+            locale === "en-US"
+              ? `Show earlier (${windowStart} above)`
+              : `展开前序章节（上方还有 ${windowStart} 项）`
+          }}
+        </button>
+      </li>
       <TreeNodeItem
-        v-for="(child, childIndex) in node.children"
+        v-for="{ child, childIndex } in visibleChildEntries"
         :key="child.id"
         :node="child"
         :depth="depth + 1"
@@ -1123,11 +1210,55 @@ onBeforeUnmount(() => {
           (action, itemNode) => emit('characterItemAction', action, itemNode)
         "
       />
+      <li
+        v-if="
+          node.children.length > TREE_WINDOW_THRESHOLD &&
+          windowEnd < node.children.length
+        "
+        class="tree-window-more-item"
+      >
+        <button
+          type="button"
+          class="tree-window-more-btn"
+          :style="{ paddingLeft: `${12 + (depth + 1) * 14}px` }"
+          @click.stop="expandWindowAfter"
+        >
+          ↓
+          {{
+            locale === "en-US"
+              ? `Show more (${node.children.length - windowEnd} remaining)`
+              : `继续展开后续章节（剩余 ${node.children.length - windowEnd} 项）`
+          }}
+        </button>
+      </li>
     </ul>
   </li>
 </template>
 
 <style scoped>
+.tree-window-more-item {
+  list-style: none;
+}
+
+.tree-window-more-btn {
+  width: 100%;
+  min-height: 28px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  padding-right: 10px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-tertiary);
+  font-size: 0.785714rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tree-window-more-btn:hover {
+  background: var(--surface-hover);
+  color: var(--text-secondary);
+}
 .tree-node-action-area.is-menu-open {
   z-index: 30;
 }

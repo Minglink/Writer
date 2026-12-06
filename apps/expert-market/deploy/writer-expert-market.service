@@ -1,0 +1,20 @@
+[Unit]
+Description=Writer Expert Marketplace Server & Confidential Skill Gateway
+After=network.target
+
+[Service]
+Type=simple
+User=writer-market
+Group=writer-market
+WorkingDirectory=/opt/writer-expert-market
+EnvironmentFile=/etc/writer-expert-market/server.env
+ExecStart=/usr/bin/node /opt/writer-expert-market/dist/server/index.mjs
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+ReadWritePaths=/var/lib/writer-expert-market
+
+[Install]
+WantedBy=multi-user.target

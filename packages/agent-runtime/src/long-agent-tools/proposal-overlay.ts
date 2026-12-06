@@ -98,7 +98,8 @@ function initialFiles(operation: Creation): LongWorkspaceFileReference[] {
 
 function patchFile(
   index: LongWorkspaceIndexSnapshot,
-  file: LongWorkspaceFileReference
+  file: LongWorkspaceFileReference,
+  content?: string
 ): void {
   const replace = (current: LongWorkspaceFileReference) =>
     current.id === file.id ? file : current;
@@ -117,7 +118,12 @@ function patchFile(
     character.relationships = replace(character.relationships);
   }
   for (const chapter of index.chapters) {
-    chapter.body = replace(chapter.body);
+    if (chapter.body.id === file.id) {
+      chapter.body = file;
+      if (content !== undefined) {
+        chapter.bodyStatus = content.trim().length > 0 ? "written" : "empty";
+      }
+    }
     chapter.card = replace(chapter.card);
     chapter.characterState = replace(chapter.characterState);
     chapter.handoff = replace(chapter.handoff);
@@ -179,7 +185,8 @@ export function createProposalOverlay() {
             documentWrites: []
           }).snapshot
         : structuredClone(index);
-      for (const write of documents.values()) patchFile(next, write.file);
+      for (const write of documents.values())
+        patchFile(next, write.file, write.content);
       return next;
     },
     document(fileId: string): OverlayDocument | undefined {

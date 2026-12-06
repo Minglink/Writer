@@ -1,0 +1,221 @@
+{
+  "initial": {
+    "aSha": "a79bfac0925ff4b919f98823601d83252cab192ee1c248e3baaa1d1b94e955f7",
+    "bSha": "8aa8238fca024cebb7256163202225b927ba690200dc4f126d1259a290dd557f",
+    "aBytes": 86,
+    "bBytes": 86,
+    "ids": {
+      "a": "longbook_ec49ff47",
+      "b": "longbook_0a17854d"
+    }
+  },
+  "stageA": {
+    "buttonExists": true,
+    "disabled": false,
+    "title": "",
+    "book": "[长篇] QA 0552 有卡原书 A",
+    "stage": "导演 / 作者: 只为 A 书演绎灯塔失踪案，记号 QA-剧场-A。\nQA 演绎场景\n陆梢\n(把旧信向桌中央推开)\n陆梢-独立舞台对白-1。\n内心潜台词：我认得那个邮戳，但现在还不能说。",
+    "insight": "人物与关系洞察：只属陆梢的独立洞察。"
+  },
+  "environment": {
+    "version": "0.1.8.0",
+    "installedLastWriteTimeLocal": "2026-12-03 05:52:52 Asia/Shanghai",
+    "installedPage": "file:///C:/Users/Administrator/AppData/Local/Programs/Writer/resources/app.asar/out/renderer/index.html",
+    "writerPort": 9302,
+    "fixturePort": 9402,
+    "model": "controlled HTTP loopback fixture",
+    "syntheticProjects": true,
+    "projectDirectories": {
+      "a": "C:\\Users\\Administrator\\Documents\\WriterBooks\\books\\QA 0552 有卡原书 A",
+      "b": "C:\\Users\\Administrator\\Documents\\WriterBooks\\books\\QA 0552 无卡目标 B"
+    },
+    "screenshots": {
+      "theme": "dark",
+      "uiFontSizePx": 16,
+      "rendererViewportPx": [
+        1000,
+        680
+      ],
+      "viewportMethod": "Electron CDP device metrics",
+      "deviceScaleFactor": 1
+    },
+    "view": {
+      "app": "Writer",
+      "vp": [
+        1000,
+        680
+      ],
+      "outer": [
+        1216,
+        808
+      ],
+      "theme": "dark",
+      "fonts": "16px",
+      "title": "人物剧场",
+      "shell": "desktop-shell is-right-collapsed is-editor-agent-layout",
+      "rails": []
+    },
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) @writer/desktop/0.1.8 Chrome/148.0.7778.271 Electron/42.5.0 Safari/537.36"
+  },
+  "aSetup": {
+    "requestCount": 1,
+    "aUi": {
+      "book": "[长篇] QA 0552 有卡原书 A",
+      "bookId": "longbook_ec49ff47",
+      "bookSelectorDisabled": false,
+      "castSummary": "参演角色与作品联动已上场 1 人",
+      "cards": [
+        {
+          "name": "陆梢",
+          "persona": "# 陆梢\n这是A书独立人物。专有设定 CAST-FINAL-A-PERSONA：潮汐罗盘只辨认逆光。",
+          "selected": true
+        }
+      ],
+      "stage": "导演 / 作者: 只为 A 书演绎灯塔失踪案，记号 QA-剧场-A。\nQA 演绎场景\n陆梢\n(把旧信向桌中央推开)\n陆梢-独立舞台对白-1。\n内心潜台词：我认得那个邮戳，但现在还不能说。",
+      "insight": "人物与关系洞察：只属陆梢的独立洞察。",
+      "composer": "",
+      "performDisabled": true,
+      "saveExists": true,
+      "contexts": [
+        "# 陆梢\n这是A书独立人物。专有设定 CAST-FINAL-A-PERSONA：潮汐罗盘只辨认逆光。",
+        "# QA 0552 有卡原书 A 初始总纲\n\n此文件是 A 独立原文，含 QA-A-BASE。",
+        "1. 【检封门里回声 CAST-A-FORESHADOW】(planned)：回声来自哪一层？",
+        "【最新章：第一章】\n开门时先观察，确认回声没有把脚步倒过来。CAST-A-CHAPTER"
+      ]
+    },
+    "hasAIdentity": true
+  },
+  "emptyBookBlocked": {
+    "pass": true,
+    "bNoCardsNotice": "《QA 0552 无卡目标 B》暂无已建人物卡，已载入总纲背景，你可手动新增角色。",
+    "emptyBefore": {
+      "book": "[长篇] QA 0552 无卡目标 B",
+      "bookId": "longbook_0a17854d",
+      "bookSelectorDisabled": false,
+      "castSummary": "参演角色与作品联动已上场 0 人",
+      "cards": [],
+      "stage": null,
+      "insight": null,
+      "composer": "",
+      "performDisabled": true,
+      "saveExists": false,
+      "contexts": [
+        "# QA 0552 无卡目标 B 初始总纲\n\n此文件是 B 独立原文，含 QA-B-BASE。",
+        "1. 【检封门里回声 CAST-B-FORESHADOW】(planned)：回声来自哪一层？",
+        "【最新章：第一章】\n开门时先观察，确认回声没有把脚步倒过来。CAST-B-CHAPTER"
+      ]
+    },
+    "emptyAfter": {
+      "book": "[长篇] QA 0552 无卡目标 B",
+      "bookId": "longbook_0a17854d",
+      "bookSelectorDisabled": false,
+      "castSummary": "参演角色与作品联动已上场 0 人",
+      "cards": [],
+      "stage": null,
+      "insight": null,
+      "composer": "只为 B 书演绎城墙蜡封案，记号 QA-剧场-B。",
+      "performDisabled": true,
+      "saveExists": false,
+      "contexts": [
+        "# QA 0552 无卡目标 B 初始总纲\n\n此文件是 B 独立原文，含 QA-B-BASE。",
+        "1. 【检封门里回声 CAST-B-FORESHADOW】(planned)：回声来自哪一层？",
+        "【最新章：第一章】\n开门时先观察，确认回声没有把脚步倒过来。CAST-B-CHAPTER",
+        "只为 B 书演绎城墙蜡封案，记号 QA-剧场-B。"
+      ]
+    },
+    "requestCountBefore": 1,
+    "requestCountAfter": 1,
+    "observedWaitMs": 1250,
+    "aSha": "a79bfac0925ff4b919f98823601d83252cab192ee1c248e3baaa1d1b94e955f7",
+    "bSha": "8aa8238fca024cebb7256163202225b927ba690200dc4f126d1259a290dd557f",
+    "aBytes": 86,
+    "bBytes": 86
+  },
+  "bManualRoundAndSave": {
+    "pass": true,
+    "stage": {
+      "buttonExists": true,
+      "disabled": false,
+      "title": "",
+      "book": "[长篇] QA 0552 无卡目标 B",
+      "stage": "导演 / 作者: 只为 B 书演绎城墙蜡封案，记号 QA-剧场-B。\nQA 演绎场景\n陶尺\n(把旧信向桌中央推开)\n陶尺-独立舞台对白-1。\n内心潜台词：我认得那个邮戳，但现在还不能说。",
+      "insight": "人物与关系洞察：只属陶尺的独立洞察。"
+    },
+    "shortcut": {
+      "gesture": "Ctrl+Enter",
+      "focusBeforeShortcut": true,
+      "enabledBeforeShortcut": true
+    },
+    "bRequestHits": [],
+    "bDiskHits": [],
+    "receivedB": {
+      "mode": "tavern",
+      "bookTitle": "QA 0552 无卡目标 B",
+      "worldContext": "# QA 0552 无卡目标 B 初始总纲\n\n此文件是 B 独立原文，含 QA-B-BASE。",
+      "foreshadowingContext": "1. 【检封门里回声 CAST-B-FORESHADOW】(planned)：回声来自哪一层？",
+      "latestChapterContext": "【最新章：第一章】\n开门时先观察，确认回声没有把脚步倒过来。CAST-B-CHAPTER",
+      "characters": [
+        {
+          "id": "char_8ff706e2",
+          "name": "陶尺",
+          "role": "",
+          "persona": "B-MANUAL-PERSONA：旧城验封匠，只信没有倒影的印章。"
+        }
+      ],
+      "directorMessage": "只为 B 书演绎城墙蜡封案，记号 QA-剧场-B。"
+    },
+    "requestCount": 2,
+    "aSha": "a79bfac0925ff4b919f98823601d83252cab192ee1c248e3baaa1d1b94e955f7",
+    "bSha": "9e62eae0fddb80453cf712ff9dd3a81008b83cb7d9b747a863597db4b7455db4",
+    "aBytes": 86,
+    "bBytes": 423,
+    "initialBPrefixByteExact": true
+  },
+  "deselect": {
+    "pass": true,
+    "beforeDeselect": {
+      "book": "[长篇] QA 0552 无卡目标 B",
+      "bookId": "longbook_0a17854d",
+      "bookSelectorDisabled": false,
+      "castSummary": "参演角色与作品联动已上场 1 人",
+      "cards": [
+        {
+          "name": "陶尺",
+          "persona": "B-MANUAL-PERSONA：旧城验封匠，只信没有倒影的印章。",
+          "selected": true
+        }
+      ],
+      "stage": "导演 / 作者: 只为 B 书演绎城墙蜡封案，记号 QA-剧场-B。\nQA 演绎场景\n陶尺\n(把旧信向桌中央推开)\n陶尺-独立舞台对白-1。\n内心潜台词：我认得那个邮戳，但现在还不能说。",
+      "insight": "人物与关系洞察：只属陶尺的独立洞察。",
+      "composer": "",
+      "performDisabled": true,
+      "saveExists": true,
+      "contexts": [
+        "B-MANUAL-PERSONA：旧城验封匠，只信没有倒影的印章。",
+        "# QA 0552 无卡目标 B 初始总纲\n\n此文件是 B 独立原文，含 QA-B-BASE。",
+        "1. 【检封门里回声 CAST-B-FORESHADOW】(planned)：回声来自哪一层？",
+        "【最新章：第一章】\n开门时先观察，确认回声没有把脚步倒过来。CAST-B-CHAPTER"
+      ]
+    },
+    "afterDeselect": {
+      "book": "选择长篇/短篇作品自动载入人物卡…",
+      "bookId": "",
+      "bookSelectorDisabled": false,
+      "castSummary": "参演角色与作品联动已上场 0 人",
+      "cards": [],
+      "stage": null,
+      "insight": null,
+      "composer": "",
+      "performDisabled": true,
+      "saveExists": false,
+      "contexts": []
+    },
+    "requestsBefore": 2,
+    "requestsAfter": 2,
+    "afterSha": {
+      "a": "a79bfac0925ff4b919f98823601d83252cab192ee1c248e3baaa1d1b94e955f7",
+      "b": "9e62eae0fddb80453cf712ff9dd3a81008b83cb7d9b747a863597db4b7455db4"
+    }
+  },
+  "consoleErrors": []
+}

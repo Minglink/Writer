@@ -7,6 +7,7 @@ import {
   commitProjectTransaction,
   type ProjectTransactionFileOperation
 } from "../project-transaction";
+import { removeDocumentReadCacheEntry } from "./cache";
 import { loadProject } from "./load-project";
 import { secureDirectory, serializeJson } from "./io";
 import type { LongProjectStoreContext } from "./store-context";
@@ -55,8 +56,11 @@ export async function transactManagedLongProject<T>(
         }
       ]
     });
-    ctx.documentReadCache.clear();
-    ctx.documentReadCacheCost = 0;
+    for (const op of operations) {
+      const cacheKey = `${root}\u0000${op.path}`;
+      const existing = ctx.documentReadCache.get(cacheKey);
+      if (existing) removeDocumentReadCacheEntry(ctx, cacheKey, existing);
+    }
     return result;
   });
 }

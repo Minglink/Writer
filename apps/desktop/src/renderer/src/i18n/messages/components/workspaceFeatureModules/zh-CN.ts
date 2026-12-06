@@ -1,5 +1,5 @@
 export default {
-  marketplace: "资源广场",
+  marketplace: "专家市场",
   skills: "技能",
   materials: "素材",
   teams: "团队",

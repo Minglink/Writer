@@ -167,17 +167,29 @@ describe("long optional edit summary", () => {
       summary: expect.stringMatching(/的属性$/u)
     });
   });
-  it("rejects invalid types and oversized summaries", () => {
+  it("rejects invalid types and oversized summaries", async () => {
     const index = fixtureIndex();
     const edit = toolByName(
       longTools({ executor: documentExecutor(index) }),
       "edit"
     );
-    for (const summary of [null, 123, "x".repeat(1001)]) {
+    for (const summary of [null, 123, "x".repeat(20_001)]) {
       expect(
         Check(edit.parameters, { id: "book_line", content: "正文", summary })
       ).toBe(false);
     }
+    const truncated = await edit.execute(
+      "long-summary",
+      validate(edit, {
+        id: "book_line",
+        content: "正文",
+        overwrite_mode: "replace_all",
+        summary: "x".repeat(1500)
+      })
+    );
+    expect(
+      (truncated.details as { summary: string }).summary.length
+    ).toBeLessThanOrEqual(800);
   });
 });
 

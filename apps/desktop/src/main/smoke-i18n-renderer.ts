@@ -288,7 +288,7 @@ export async function i18nSmokeInRenderer(
     ["long-book-analysis", "Novel analysis"],
     ["style-comparison", "Style comparison"],
     ["device-sync", "Device sync"],
-    ["skill-marketplace", "Skill marketplace"]
+    ["skill-marketplace", "Expert Market"]
   ]) {
     if (!select(`[data-feature-id="${id}"]`)) more.click();
     await click(`[data-feature-id="${id}"]`);

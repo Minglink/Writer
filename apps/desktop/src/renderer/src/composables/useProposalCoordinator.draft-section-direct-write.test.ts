@@ -376,6 +376,7 @@ function createFixture(
     createDraftSections,
     createResult,
     documents,
+    loadSnapshot,
     markToolConflict,
     notifications,
     saveDocument
@@ -680,9 +681,142 @@ describe("short/script section creation followed by direct writes", () => {
 
     expect(fixture.conversation.listEditProposals(RUN_ID)[0]).toMatchObject({
       status: "error",
-      statusMessage: expect.stringContaining("无法定位新章节")
+      statusMessage: expect.stringContaining("无法定位新章节"),
+      draftSectionCreationTarget: {
+        sections: [
+          expect.objectContaining({
+            provisionalSectionId: PROVISIONAL_SECTION_ID,
+            realSectionId: REAL_SECTION_ID
+          })
+        ]
+      }
     });
     expect(fixture.notifications.error).toHaveBeenCalled();
+    await fixture.coordinator.dispose();
+  });
+
+  it("surfaces cross-process ErrorPayload details instead of collapsing to generic fallback", async () => {
+    const fixture = createFixture("short", false);
+    fixture.createDraftSections.mockRejectedValueOnce({
+      code: "core.command_failed",
+      message: "正文目录已存在同名小节“新建小节”。"
+    });
+    fixture.coordinator.stageAgentEditProposal(
+      mutationEvent(
+        "tool-create-ipc-error",
+        "创建同名小节",
+        {
+          kind: "expert-draft-section-creation",
+          sections: [
+            {
+              title: "新建小节",
+              wordCountRequirement: "",
+              provisionalSectionId: PROVISIONAL_SECTION_ID
+            }
+          ]
+        },
+        1
+      )
+    );
+    await fixture.coordinator.drain();
+
+    const proposal = fixture.conversation.listEditProposals(RUN_ID)[0]!;
+    expect(proposal.status).toBe("error");
+    expect(proposal.statusMessage).toContain(
+      "正文目录已存在同名小节“新建小节”"
+    );
+    expect(proposal.errorCode).toBe("core.command_failed");
+    expect(proposal.errorDetail).toContain("正文目录已存在同名小节");
+    await fixture.coordinator.dispose();
+  });
+
+  it("self-heals poisoned operationId (requestHash mismatch) on retry and allows retrying conflict state", async () => {
+    const fixture = createFixture("short", true);
+    fixture.createDraftSections
+      .mockRejectedValueOnce({
+        code: "core.command_failed",
+        message:
+          "批量创建操作 agent-draft-sections:1 已使用，且请求内容与首次提交不一致。"
+      })
+      .mockImplementationOnce(async (input: CreateDraftSectionsInput) => {
+        const res = createdSectionResult(input.operationId);
+        fixture.createResult.resolve(res);
+        return res;
+      });
+
+    fixture.coordinator.stageAgentEditProposal(
+      mutationEvent(
+        "tool-create-poison-pill",
+        "创建小节并自动从幂等毒丸自愈",
+        {
+          kind: "expert-draft-section-creation",
+          sections: [
+            {
+              title: "新建小节",
+              wordCountRequirement: "",
+              provisionalSectionId: PROVISIONAL_SECTION_ID
+            }
+          ]
+        },
+        1
+      )
+    );
+    await fixture.coordinator.drain();
+
+    expect(fixture.createDraftSections).toHaveBeenCalledTimes(2);
+    expect(fixture.createDraftSections.mock.calls[1]![0].operationId).toMatch(
+      /:retry-1$/u
+    );
+    const settled = fixture.conversation.listEditProposals(RUN_ID)[0]!;
+    expect(settled.status).toBe("accepted");
+    expect(settled.draftSectionCreationTarget?.retryAttempt).toBe(1);
+    expect(settled.draftSectionCreationTarget?.sections[0]?.realSectionId).toBe(
+      REAL_SECTION_ID
+    );
+    await fixture.coordinator.dispose();
+  });
+
+  it("recovers when first catalog snapshot read coalesces stale pre-commit state", async () => {
+    const fixture = createFixture("short", true);
+    let snapshotCalls = 0;
+    const originalLoadSnapshot = fixture.loadSnapshot.getMockImplementation()!;
+    fixture.loadSnapshot.mockImplementation(async () => {
+      snapshotCalls += 1;
+      if (snapshotCalls === 1) {
+        // First read after commit returns stale pre-creation projection.
+        return true;
+      }
+      return await originalLoadSnapshot();
+    });
+
+    fixture.coordinator.stageAgentEditProposal(
+      mutationEvent(
+        "tool-create-lagging-snapshot",
+        "创建小节遇到快照延迟",
+        {
+          kind: "expert-draft-section-creation",
+          sections: [
+            {
+              title: "新建小节",
+              wordCountRequirement: "",
+              provisionalSectionId: PROVISIONAL_SECTION_ID
+            }
+          ]
+        },
+        1
+      )
+    );
+    await vi.waitFor(() =>
+      expect(fixture.createDraftSections).toHaveBeenCalledOnce()
+    );
+    const input = fixture.createDraftSections.mock.calls[0]![0];
+    fixture.createResult.resolve(createdSectionResult(input.operationId));
+    await fixture.coordinator.drain();
+
+    expect(snapshotCalls).toBe(2);
+    expect(fixture.conversation.listEditProposals(RUN_ID)[0]?.status).toBe(
+      "accepted"
+    );
     await fixture.coordinator.dispose();
   });
 });

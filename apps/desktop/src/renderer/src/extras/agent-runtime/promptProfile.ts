@@ -9,6 +9,7 @@ import type {
   WriterApi,
   ExtrasAgentSettingsInputOf,
   ExtrasAgentSettingsOf,
+  ImitationWritingProfile,
   LongMaterialGuideProfile,
   RevisionAnalysisProfile,
   StyleComparisonProfile
@@ -17,9 +18,15 @@ import type {
 const t = createScopedTranslator("extras.agentRuntime");
 
 type PromptAgentId =
-  "revision-analysis" | "style-comparison" | "long-material-guide";
+  | "revision-analysis"
+  | "style-comparison"
+  | "long-material-guide"
+  | "imitation-writing";
 type PromptProfile =
-  RevisionAnalysisProfile | StyleComparisonProfile | LongMaterialGuideProfile;
+  | RevisionAnalysisProfile
+  | StyleComparisonProfile
+  | LongMaterialGuideProfile
+  | ImitationWritingProfile;
 
 /**
  * Edits the single method prompt of an extras agent whose page exposes one

@@ -12,18 +12,29 @@ const root = fileURLToPath(new URL("../../..", import.meta.url));
 const output =
   process.argv[2] ?? join(tmpdir(), "writer-revision-analysis-probe");
 async function scrollToBottom(win) {
-  for (let i = 0; i < 10; i++) {
-    win.webContents.sendInputEvent({
+  const point = await win.webContents.executeJavaScript(`(() => {
+    const page = document.querySelector(".revision-analysis-page");
+    const { left, top, height } = page.getBoundingClientRect();
+    return { x: Math.round(left + 8), y: Math.round(top + height / 2) };
+  })()`);
+  const contents = win.webContents;
+  if (!contents.debugger.isAttached()) contents.debugger.attach("1.3");
+  let metrics;
+  for (let i = 0; i < 30; i++) {
+    metrics = await contents.executeJavaScript("inspectRevisionScrollProbe()");
+    if (metrics.scrollHeight - metrics.clientHeight - metrics.scrollTop <= 1)
+      break;
+    await contents.debugger.sendCommand("Input.dispatchMouseEvent", {
       type: "mouseWheel",
-      x: 20,
-      y: 400,
+      ...point,
       deltaX: 0,
-      deltaY: -1000,
-      canScroll: true
+      deltaY: Math.min(1200, metrics.scrollHeight - metrics.clientHeight)
     });
-    await new Promise((resolve) => setTimeout(resolve, 100));
+    await contents.executeJavaScript(
+      "new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))"
+    );
   }
-  const metrics = await win.webContents.executeJavaScript(
+  metrics = await win.webContents.executeJavaScript(
     "inspectRevisionScrollProbe()"
   );
   for (const name of ["hostScroll", "shellScroll", "appScroll"]) {
@@ -37,7 +48,7 @@ async function scrollToBottom(win) {
     1
   )
     throw new Error(
-      "Mouse wheel must reach the bottom after analysis completes"
+      `Mouse wheel must reach the bottom after analysis completes: ${JSON.stringify({ point, metrics })}`
     );
   if (metrics.saveTop < 0 || metrics.saveBottom > metrics.viewportHeight + 1)
     throw new Error("Save controls must be visible at the bottom");
@@ -125,7 +136,7 @@ if (process.argv.includes("--electron")) {
     configFile: false,
     publicDir: resolve(root, "apps/desktop/src/renderer/public"),
     plugins: [vue()],
-    server: { port: 0, hmr: false },
+    server: { port: 0, hmr: false, watch: null },
     resolve: {
       alias: [
         {

@@ -10,6 +10,7 @@ import coverPrompt from "./prompts/book-identity/cover.txt?raw";
 import {
   DEFAULT_REVISION_METHOD,
   DEFAULT_DECOMPOSITION_PROFILE,
+  DEFAULT_IMITATION_WRITING_METHOD,
   DEFAULT_STYLE_COMPARISON_METHOD,
   type ExtrasAgentId,
   type ExtrasAgentProfile
@@ -168,6 +169,76 @@ const styleComparison: ExtrasAgentProfileCatalog<"style-comparison"> = {
   missingProfileMessage: "文风比对方法已不存在，请刷新后重试。"
 };
 
+const imitationWriting: ExtrasAgentProfileCatalog<"imitation-writing"> = {
+  agentId: "imitation-writing",
+  defaults: [
+    {
+      id: "default",
+      name: "仿写 3.0",
+      description:
+        "先隐式拆解底层价值观、情绪曲线、爽感机制与文风，再彻底重构世界观、人物与事件生成全新作品。",
+      systemPrompt: DEFAULT_IMITATION_WRITING_METHOD
+    }
+  ],
+  missingProfileMessage: "仿写方法档案已不存在，请刷新后重试。"
+};
+
+const characterTheater: ExtrasAgentProfileCatalog<"character-theater"> = {
+  agentId: "character-theater",
+  defaults: [
+    {
+      id: "default",
+      name: "人物剧场",
+      description:
+        "支持单角色第一人称独白访谈、多角色同桌对戏与情景小剧场演绎。",
+      systemPrompt: ""
+    }
+  ],
+  missingProfileMessage: "人物剧场档案已不存在，请刷新后重试。"
+};
+
+const brainholeStudio: ExtrasAgentProfileCatalog<"brainhole-studio"> = {
+  agentId: "brainhole-studio",
+  defaults: [
+    {
+      id: "default",
+      name: "脑洞工坊",
+      description:
+        "基于反套路冲突矩阵，按导语仿生、反套路破局或加码反转批量生成灵动脑洞。",
+      systemPrompt: ""
+    }
+  ],
+  missingProfileMessage: "脑洞工坊档案已不存在，请刷新后重试。"
+};
+
+const storyGraphBuilder: ExtrasAgentProfileCatalog<"story-graph-builder"> = {
+  agentId: "story-graph-builder",
+  defaults: [
+    {
+      id: "default",
+      name: "剧情与人物图谱构建",
+      description:
+        "完整阅读当前作品的人设、世界观与剧情设计，抽取多维人物关系、势力与伏笔拓扑图谱。",
+      systemPrompt: ""
+    }
+  ],
+  missingProfileMessage: "故事图谱构建档案已不存在，请刷新后重试。"
+};
+
+const teamPromptAdapter: ExtrasAgentProfileCatalog<"team-prompt-adapter"> = {
+  agentId: "team-prompt-adapter",
+  defaults: [
+    {
+      id: "default",
+      name: "团队提示词无损适配",
+      description:
+        "在锁死团队角色原有职责与硬性运行边界的前提下，将外部提示词无损融合或拆编为标准团队成员。",
+      systemPrompt: ""
+    }
+  ],
+  missingProfileMessage: "团队提示词适配档案已不存在，请刷新后重试。"
+};
+
 export const EXTRAS_AGENT_PROFILE_CATALOGS: {
   [A in ExtrasAgentId]: ExtrasAgentProfileCatalog<A>;
 } = {
@@ -237,6 +308,11 @@ export const EXTRAS_AGENT_PROFILE_CATALOGS: {
     missingProfileMessage: "仿写增强档案已不存在，请刷新后重试。"
   },
   "style-comparison": styleComparison,
+  "imitation-writing": imitationWriting,
+  "character-theater": characterTheater,
+  "brainhole-studio": brainholeStudio,
+  "story-graph-builder": storyGraphBuilder,
+  "team-prompt-adapter": teamPromptAdapter,
   "chat-normal": chatNormal,
   "chat-project": chatProject,
   "chat-roleplay": chatRoleplay

@@ -1,4 +1,4 @@
-import { createScopedTranslator } from "../i18n";
+import { createScopedTranslator, locale } from "../i18n";
 import type { IconName } from "../types/workspace";
 import type { MoreFeatureId, MoreFeaturesSettings } from "@writer/contracts";
 
@@ -50,7 +50,7 @@ export const moreFeatures: Array<{
     get description() {
       return t("extractNovelPlotCharactersAndStyleInBatches");
     },
-    icon: "book"
+    icon: "ledger"
   },
   {
     id: "device-sync",
@@ -60,7 +60,7 @@ export const moreFeatures: Array<{
     get description() {
       return t("continueWritingUsingYourOwnCloudDrive");
     },
-    icon: "archive"
+    icon: "refresh"
   },
   {
     id: "long-book-decomposition",
@@ -70,7 +70,7 @@ export const moreFeatures: Array<{
     get description() {
       return decompositionT("description");
     },
-    icon: "book"
+    icon: "directory"
   },
   {
     id: "long-material-pack",
@@ -90,7 +90,7 @@ export const moreFeatures: Array<{
     get description() {
       return t("learnReusableSkillsFromManuscriptRevisions");
     },
-    icon: "file"
+    icon: "edit"
   },
   {
     id: "style-comparison",
@@ -100,7 +100,57 @@ export const moreFeatures: Array<{
     get description() {
       return t("compareTheStyleAndSimilarityOfTwoTexts");
     },
-    icon: "file"
+    icon: "replace"
+  },
+  {
+    id: "imitation-writing",
+    get label() {
+      return locale.value.startsWith("en") ? "Imitation Studio" : "仿写工坊";
+    },
+    get description() {
+      return locale.value.startsWith("en")
+        ? "Decompose structure & style, rebuild world & cast with overlap check"
+        : "拆解范文节奏与爽点，重塑世界观人物并自带查重校验";
+    },
+    icon: "wand"
+  },
+  {
+    id: "character-theater",
+    get label() {
+      return locale.value.startsWith("en") ? "Character Theater" : "人物剧场";
+    },
+    get description() {
+      return locale.value.startsWith("en")
+        ? "Monologue interview, multi-character roleplay & scene rehearsal"
+        : "独白访谈、多角色同桌对戏、小剧场试演与圆桌推演";
+    },
+    icon: "user"
+  },
+  {
+    id: "brainhole-studio",
+    get label() {
+      return locale.value.startsWith("en") ? "Brainhole Studio" : "脑洞工坊";
+    },
+    get description() {
+      return locale.value.startsWith("en")
+        ? "Fresh hook generation, anti-trope premises & twist escalation"
+        : "参考导语裂变、反套路设定破局与反转加码";
+    },
+    icon: "sparkles"
+  },
+  {
+    id: "story-studio",
+    get label() {
+      return locale.value.startsWith("en")
+        ? "Story Graph & Outline"
+        : "图谱与大纲";
+    },
+    get description() {
+      return locale.value.startsWith("en")
+        ? "Interactive character/foreshadowing graph, Snowflake outline & prompt check"
+        : "人物伏笔关系图谱、五层雪花大纲与设定提示词诊断";
+    },
+    icon: "outline"
   },
   {
     id: "book-identity",
@@ -127,6 +177,70 @@ export const moreFeatures: Array<{
 const featureById = new Map(
   moreFeatures.map((feature) => [feature.id, feature])
 );
+
+export const MORE_FEATURE_GROUPS = [
+  {
+    id: "writing",
+    featureIds: [
+      "chat-assistant",
+      "imitation-writing",
+      "character-theater",
+      "brainhole-studio",
+      "story-studio"
+    ]
+  },
+  {
+    id: "analysis",
+    featureIds: [
+      "short-book-analysis",
+      "long-book-analysis",
+      "long-book-decomposition",
+      "long-material-pack",
+      "revision-analysis",
+      "style-comparison",
+      "book-identity"
+    ]
+  },
+  {
+    id: "sync",
+    featureIds: ["device-sync", "skill-marketplace"]
+  }
+] as const satisfies readonly {
+  id: string;
+  featureIds: readonly MoreFeatureId[];
+}[];
+
+const moreFeatureGroupLabels = {
+  writing: () => t("groupWriting"),
+  analysis: () => t("groupAnalysis"),
+  sync: () => t("groupSync")
+} as const;
+
+const moreFeatureGroupById = new Map<
+  MoreFeatureId,
+  keyof typeof moreFeatureGroupLabels
+>(
+  MORE_FEATURE_GROUPS.flatMap((group) =>
+    group.featureIds.map((id) => [id, group.id] as const)
+  )
+);
+
+export function groupMoreFeatures<T extends { feature: { id: MoreFeatureId } }>(
+  items: readonly T[]
+) {
+  const buckets = new Map<string, T[]>(
+    MORE_FEATURE_GROUPS.map((group) => [group.id, []])
+  );
+  for (const item of items) {
+    const groupId = moreFeatureGroupById.get(item.feature.id);
+    if (groupId) buckets.get(groupId)?.push(item);
+  }
+  return MORE_FEATURE_GROUPS.map((group) => ({
+    id: group.id,
+    label: moreFeatureGroupLabels[group.id](),
+    items: buckets.get(group.id) ?? []
+  }));
+}
 
 export function configuredMoreFeatures(settings: MoreFeaturesSettings) {
   const marketplaceVisible = settings.some(

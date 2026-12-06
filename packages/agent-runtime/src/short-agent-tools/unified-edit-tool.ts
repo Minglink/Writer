@@ -35,6 +35,7 @@ import {
 import {
   checkBodyWriteHardBlocks,
   checkReplacementConservation,
+  extractBodyConstraintContext,
   formatConservationFailure,
   formatHardBlockError
 } from "../prose-guards";
@@ -221,6 +222,12 @@ export function buildShortUnifiedEditTool(
       }
       const isManuscriptBody =
         target.kind === "draft_section" && target.fileKind === "body";
+      const bodyConstraints = isManuscriptBody
+        ? extractBodyConstraintContext({
+            agentsMd: state.agentsMd.content,
+            isScreenplay: input.workspaceType === "script"
+          })
+        : undefined;
       if (params.content !== undefined) {
         if (
           target.content.trim() &&
@@ -237,7 +244,8 @@ export function buildShortUnifiedEditTool(
           const hardBlocks = checkBodyWriteHardBlocks(
             target.content,
             nextContent,
-            false
+            false,
+            bodyConstraints
           );
           if (hardBlocks.length > 0) {
             return textResult(
@@ -261,7 +269,8 @@ export function buildShortUnifiedEditTool(
           const hardBlocks = checkBodyWriteHardBlocks(
             target.content,
             nextContent,
-            true
+            true,
+            bodyConstraints
           );
           if (hardBlocks.length > 0) {
             return textResult(
@@ -313,7 +322,8 @@ export function buildShortUnifiedEditTool(
         const hardBlocks = checkBodyWriteHardBlocks(
           target.content,
           replaced.next,
-          true
+          true,
+          bodyConstraints
         );
         if (hardBlocks.length > 0) {
           return textResult(

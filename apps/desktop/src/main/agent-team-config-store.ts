@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { withConfigurationLock } from "./configuration-lock";
 import {
   BuiltinSubagentSettingsSchema,
@@ -22,6 +23,7 @@ import {
   LongAgentIdSchema,
   MysteryAgentIdSchema,
   SHORT_AGENT_SUBAGENT_MAX_COUNT,
+  STARTER_WRITING_AGENT_TEAM_PROFILES,
   ScriptWorkspaceAgentIdSchema,
   ShortWorkspaceAgentIdSchema,
   type LongAgentId,
@@ -63,6 +65,60 @@ import {
   withAgentTeamBookBinding,
   writeAgentTeamBookBindings
 } from "./agent-team-book-binding-file";
+
+const LEGACY_STARTER_SUBAGENT_PROMPT_FINGERPRINTS: Readonly<
+  Record<string, readonly string[]>
+> = {
+  outline_architect: [
+    "3720e708cd71169191844b8e0f149e67038c842b570c70f6e844d06c5b1c5b94"
+  ],
+  character_sculptor: [
+    "394bac7c288420e65a2dd4d23753cb8be6a5c23e847559bcae491976d6c14ccc"
+  ],
+  chapter_craftsman: [
+    "c0a85aa94fe8fb41f6c0f08ab20715352e1d6819a3d70daabea94e23ecc17387"
+  ],
+  deai_voice_polisher: [
+    "b71f76c6e1a211e13ff0560d5c7a716122d13fdef92c0a7ca87bbd716879fbd4"
+  ],
+  continuity_guardian: [
+    "721f823b78c0713451dadf104994f8110a8a1f08195ee9ff87815dd9b3d02298"
+  ],
+  short_structure_planner: [
+    "36846daf350a2a39ac731d78d2054f99f87460f2c74d0ec68d568ccab05b149e"
+  ],
+  short_character_designer: [
+    "4956cae83bb8f7f01ac975c0e96c54c1a0eab7ae03f5470ffefd7360578ceed3"
+  ],
+  short_scene_writer: [
+    "8483af87010f33a7eaed5af97fe6450d01a589dfa07de1aba3d0ceb119366eec",
+    "0a04f52b7ede58aa3d3b18c0681ac19b79b6de74faaeafdd9884bbe597a5ce47"
+  ],
+  short_deai_editor: [
+    "62d673d116ae536adf22235a9aa01601d21c0809bd0e9b34b967e5230d65caba",
+    "7046611e0cf688b9abef2fca2a4e54eeb278886a23a28db5e67f90071b61dc4b"
+  ],
+  drama_hook_planner: [
+    "f9831462c5a1650e476b5877f2359a3b387524584fce6c8f2b469cce7b3cd28d"
+  ],
+  drama_character_builder: [
+    "8336b700d570bc4982165f8ed8f325734c198e97ea45fc288cdf953602a5c0df"
+  ],
+  drama_episode_writer: [
+    "5c240584dcb62d7a789f144479b968259509d76e386b93d6bdedb5fe6a78ff9a",
+    "38449854e971dc356cc135e246e117e38c93fe86c66b7412a495ca2c0775b7b1"
+  ],
+  drama_script_polisher: [
+    "fdc2ee1422e09aaf9501079bf97111b4df06d07674b412e40aa1de7b981765f8",
+    "ec75475844ce13fd039bffa7575b13aa37ac216f78e269892b739290e36dc28b"
+  ]
+};
+
+function starterPromptFingerprint(text: string): string {
+  return createHash("sha256")
+    .update(text.replace(/\r\n/g, "\n").trim())
+    .digest("hex");
+}
 
 function cloneSnapshot(
   snapshot: AgentTeamCatalogSnapshot
@@ -112,6 +168,56 @@ export class AgentTeamConfigStore {
       );
       changed = true;
     }
+    for (const starter of STARTER_WRITING_AGENT_TEAM_PROFILES) {
+      let target = snapshot.teams.find((team) => team.id === starter.id);
+      if (!target) {
+        const seeded: AgentTeamProfile = {
+          ...structuredClone(starter),
+          name: this.availableImportedName(snapshot, starter.name)
+        };
+        snapshot.teams.push(seeded);
+        target = seeded;
+        changed = true;
+      }
+      if (!snapshot.enabledTeamIds[starter.workspaceType]) {
+        snapshot.enabledTeamIds[starter.workspaceType] = target.id;
+        changed = true;
+      }
+    }
+    return changed;
+  }
+
+  private upgradeUntouchedStarterPrompts(
+    snapshot: AgentTeamCatalogSnapshot
+  ): boolean {
+    let changed = false;
+    for (const starter of STARTER_WRITING_AGENT_TEAM_PROFILES) {
+      const target = snapshot.teams.find((team) => team.id === starter.id);
+      if (!target) continue;
+      const latestById = new Map(
+        starter.settings.teams[0]!.subagents.map((member) => [
+          member.id,
+          member.systemPrompt
+        ])
+      );
+      for (const group of target.settings.teams) {
+        for (const member of group.subagents) {
+          const latestPrompt = latestById.get(member.id);
+          const legacyHashes =
+            LEGACY_STARTER_SUBAGENT_PROMPT_FINGERPRINTS[member.id];
+          if (
+            latestPrompt &&
+            member.systemPrompt !== latestPrompt &&
+            legacyHashes?.includes(
+              starterPromptFingerprint(member.systemPrompt)
+            )
+          ) {
+            member.systemPrompt = latestPrompt;
+            changed = true;
+          }
+        }
+      }
+    }
     return changed;
   }
 
@@ -132,7 +238,8 @@ export class AgentTeamConfigStore {
         (typeof version !== "number" ||
           version < AGENT_TEAM_CATALOG_DISK_VERSION) &&
         this.seedMissingDefaultTeams(upgraded);
-      if (version !== AGENT_TEAM_CATALOG_DISK_VERSION || seeded) {
+      const refreshed = this.upgradeUntouchedStarterPrompts(upgraded);
+      if (version !== AGENT_TEAM_CATALOG_DISK_VERSION || seeded || refreshed) {
         await this.writeSnapshot(upgraded);
       }
       return upgraded;

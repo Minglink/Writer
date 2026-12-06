@@ -1,9 +1,18 @@
 import type { PromptLocale } from "@writer/contracts";
+import type { BodyConstraintContext } from "./handoff-guard";
 
 const RE_CHINESE_CHAR = /[\u4e00-\u9fff]/u;
 const RE_CHINESE_CHAR_GLOBAL = /[\u4e00-\u9fff]/gu;
 const RE_LEADING_QUOTE_OR_PUNCT = /^[\s“”‘’「」『』（）()…—\-·]+/u;
 const RE_EM_DASH_GLOBAL = /——/gu;
+const RE_QUOTED_SPANS =
+  /“[^”\n]*”|‘[^’\n]*’|「[^」\n]*」|『[^』\n]*』|"[^"\n]*"/gu;
+const RE_UNQUOTED_FIRST_PERSON =
+  /(?:^|[，。！？；…\n]\s*)我(?:们)?(?!行我素|[的之]?自|忘|本)/gu;
+const RE_UNQUOTED_SECOND_PERSON =
+  /(?:^|[，。！？；…\n]\s*)你(?!来我往|死我活|争我夺|追我赶|推我搡|一言我一语|看我我看你|方唱罢|虞我诈|一刀[，,]?我一|一拳[，,]?我一|一句[，,]?我一)(?:们|的|身形|侧身|咬牙|只觉|猛地|抬手|转身|脚步)?/gu;
+const RE_CLASSICAL_ANACHRONISM =
+  /\b(?:OK|PPT|KPI|CPU|DNA|WiFi|APP|VIP|CEO|PUA)\b|(?:多巴胺|肾上腺素|朋友圈|二维码|刷手机|玩手机|发微信|互联网|直播间|水泥(?:地|墙|路|板|砖|柱|台)|混凝土|钢筋|柏油路|塑料(?:袋|瓶|布|桶)|霓虹灯|电灯泡|手电筒|打火机|基因|纳米)/giu;
 
 const QUOTE_PAIRS: readonly (readonly [string, string])[] = [
   ["“", "”"],
@@ -14,7 +23,17 @@ const QUOTE_PAIRS: readonly (readonly [string, string])[] = [
 
 const META_LEAK_PATTERNS: readonly RegExp[] = [
   /【正文续写接口/u,
-  /(?:字数统计|总字数|修改说明|写作说明)[：:]/u,
+  /【(?:精修正文|修改后正文|润色后正文|润色版|诊断摘要|问题清单|改稿说明)】/u,
+  /【(?:本轮|本次)?操作说明】|【(?:待用户|需要用户)(?:确认|审阅|决定)|【已写入对象】|【未提交/u,
+  /^\s*【[^】\n]{1,40}\s*·\s*(?:正文|状态)】/mu,
+  /^(?:以下是|下面为您呈现)(?:修改后|润色后|重写后|精修后)的/mu,
+  /^\s*#{1,3}\s*第\s*[0-9零一二三四五六七八九十百千万]+\s*[章节集幕回](?:\s|$|[：:])/mu,
+  /(?:字数统计|总字数|修改说明|写作说明|字数自检)[：:]/u,
+  /（正文撰写完毕/u,
+  /[（(【[]\s*(?:(?:本章|本集|本节|全文)(?:正文)?|正文)(?:开始|结束|完[毕成]?)\s*[）)】\]]/u,
+  /\[\s*状态记录[：:]?\s*\]|【\s*状态记录[：:]?\s*】|(?:^|\n)\s*故事悬念\/钩子[：:]/u,
+  /<\|?tool_call\b|<\/?tool_call>|<channel\|>|<\|thought\|>/u,
+  /\bpropose_continuity_commit\b/u,
   /^```/mu,
   /(?<!\S)本章完(?!\S)/u,
   /(?:旁白(?:从|在|改称|只称|此处)|从这句起改称)/u,
@@ -49,7 +68,12 @@ export interface UnbalancedQuoteHit {
 }
 
 export interface ProseHardBlock {
-  readonly kind: "unbalanced_quotes" | "meta_leak";
+  readonly kind:
+    | "unbalanced_quotes"
+    | "meta_leak"
+    | "pov_secret_leak"
+    | "pov_person_mismatch"
+    | "anachronism_leak";
   readonly detail: string;
 }
 
@@ -257,10 +281,40 @@ export function lintProseBody(
   return { hardBlocks, softNotices };
 }
 
+function countUnquotedFirstPersonNarrator(text: string): number {
+  if (!text.trim()) return 0;
+  const unquoted = text.replace(RE_QUOTED_SPANS, "“”");
+  RE_UNQUOTED_FIRST_PERSON.lastIndex = 0;
+  return Array.from(unquoted.matchAll(RE_UNQUOTED_FIRST_PERSON)).length;
+}
+
+function countUnquotedSecondPersonNarrator(text: string): number {
+  if (!text.trim()) return 0;
+  const unquoted = text.replace(RE_QUOTED_SPANS, "“”");
+  RE_UNQUOTED_SECOND_PERSON.lastIndex = 0;
+  return Array.from(unquoted.matchAll(RE_UNQUOTED_SECOND_PERSON)).length;
+}
+
+function findAnachronisms(text: string): string[] {
+  const hits: string[] = [];
+  const seen = new Set<string>();
+  RE_CLASSICAL_ANACHRONISM.lastIndex = 0;
+  for (const m of text.matchAll(RE_CLASSICAL_ANACHRONISM)) {
+    const token = m[0].trim();
+    const key = token.toLowerCase();
+    if (token && !seen.has(key)) {
+      seen.add(key);
+      hits.push(token);
+    }
+  }
+  return hits;
+}
+
 export function checkBodyWriteHardBlocks(
   beforeText: string,
   afterText: string,
-  isPartialEdit: boolean
+  isPartialEdit: boolean,
+  constraints?: BodyConstraintContext
 ): ProseHardBlock[] {
   const blocks: ProseHardBlock[] = [];
   const afterQuotes = findUnbalancedQuoteLines(afterText);
@@ -290,15 +344,89 @@ export function checkBodyWriteHardBlocks(
     if (addedLeaks.length > 0) {
       blocks.push({
         kind: "meta_leak",
-        detail: `局部修改引入非小说元话语：${addedLeaks.slice(0, 3).join("、")}`
+        detail: `局部修改引入非小说元话语或标题：${addedLeaks.slice(0, 3).join("、")}`
       });
     }
   } else if (afterLeaks.length > 0) {
     blocks.push({
       kind: "meta_leak",
-      detail: `正文混入非小说元话语：${afterLeaks.slice(0, 3).join("、")}`
+      detail: `正文混入非小说元话语或章节标题：${afterLeaks.slice(0, 3).join("、")}`
     });
   }
+
+  if (constraints?.forbiddenPhrases?.length) {
+    const leaked = constraints.forbiddenPhrases.filter(
+      (phrase) =>
+        phrase.length >= 2 &&
+        afterText.includes(phrase) &&
+        !beforeText.includes(phrase)
+    );
+    if (leaked.length > 0) {
+      blocks.push({
+        kind: "pov_secret_leak",
+        detail: `正文触犯章卡保密边界或作品禁用红线（检测到受限词句：${leaked
+          .slice(0, 3)
+          .map((p) => `「${p}」`)
+          .join("、")}）`
+      });
+    }
+  }
+
+  if (
+    (constraints?.povMode === "third" || constraints?.povMode === "first") &&
+    !constraints.isScreenplay
+  ) {
+    const beforeSecond = countUnquotedSecondPersonNarrator(beforeText);
+    const afterSecond = countUnquotedSecondPersonNarrator(afterText);
+    if (afterSecond >= 2 && afterSecond > beforeSecond + 1) {
+      blocks.push({
+        kind: "pov_person_mismatch",
+        detail: `当前设定为${constraints.povMode === "first" ? "第一" : "第三"}人称视角，但叙述旁白（非引号对白内）出现 ${afterSecond} 处第二人称「你」穿帮，请改回视角人物姓名或对应人称`
+      });
+    }
+  }
+
+  if (constraints?.povMode === "third" && !constraints.isScreenplay) {
+    const beforeFirst = countUnquotedFirstPersonNarrator(beforeText);
+    const afterFirst = countUnquotedFirstPersonNarrator(afterText);
+    if (afterFirst >= 2 && afterFirst > beforeFirst + 1) {
+      blocks.push({
+        kind: "pov_person_mismatch",
+        detail: `当前设定为第三人称视角，但叙述旁白（非引号对白内）出现 ${afterFirst} 处第一人称「我」起句穿帮`
+      });
+    }
+  } else if (
+    constraints?.povMode === "first" &&
+    !constraints.isScreenplay &&
+    !isPartialEdit
+  ) {
+    const cnCount = (afterText.match(RE_CHINESE_CHAR_GLOBAL) ?? []).length;
+    if (cnCount >= 500 && !/我/u.test(afterText)) {
+      blocks.push({
+        kind: "pov_person_mismatch",
+        detail: "当前设定为第一人称视角，但整章正文未出现第一人称叙述「我」"
+      });
+    }
+  }
+
+  if (constraints?.strictClassicalRegister) {
+    const beforeAna = new Set(
+      findAnachronisms(beforeText).map((s) => s.toLowerCase())
+    );
+    const addedAna = findAnachronisms(afterText).filter(
+      (s) => !beforeAna.has(s.toLowerCase())
+    );
+    if (addedAna.length > 0) {
+      blocks.push({
+        kind: "anachronism_leak",
+        detail: `古典/仙侠语域混入现代出戏词：${addedAna
+          .slice(0, 3)
+          .map((s) => `「${s}」`)
+          .join("、")}`
+      });
+    }
+  }
+
   return blocks;
 }
 
@@ -308,9 +436,9 @@ export function formatHardBlockError(
 ): string {
   const details = blocks.map((b) => b.detail).join("；");
   if (locale === "en-US") {
-    return `Not changed: manuscript hard-gate check failed (${details}). Fix the unclosed quotes or meta-narration leak and retry.`;
+    return `Not changed: manuscript hard-gate check failed (${details}). No proposal was created — fix the issue and call the write tool (edit / create) again with the corrected pure content (never paste the manuscript only in chat).`;
   }
-  return `未修改：正文确定性门禁拦截（${details}）。请修正单段闭合引号或清除正文中的元话语后重试。`;
+  return `未修改：正文确定性门禁拦截（${details}）。本次未生成任何写入提案！请修正上述闭合引号、清除正文外的标题/元话语或消除视角与语域穿帮后，立即重新调用写入工具（edit / create）提交纯正文（切勿只把正文贴在聊天回复里）。`;
 }
 
 export function formatProseSoftNotices(

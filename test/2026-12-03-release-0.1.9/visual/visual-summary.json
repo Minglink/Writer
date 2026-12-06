@@ -1,0 +1,1331 @@
+{
+  "conditions": 16,
+  "screenshotRows": 288,
+  "expectedConditions": 16,
+  "expectedRows": 288,
+  "failedCapture": [],
+  "consoleErrors": [],
+  "minimumVisibleEditorHeight": 139,
+  "tabs": [],
+  "overflow": [
+    {
+      "page": "story-graph",
+      "key": "dark-1000x680-16px-expanded",
+      "cls": "ss-inspector",
+      "width": 238,
+      "over": 1,
+      "overflowX": "visible"
+    },
+    {
+      "page": "audit-long-highlight",
+      "key": "light-1000x680-14px-expanded",
+      "cls": "editor-toolbar-actions",
+      "width": 304,
+      "over": 1,
+      "overflowX": "auto"
+    },
+    {
+      "page": "audit-long-list",
+      "key": "light-1000x680-14px-expanded",
+      "cls": "editor-toolbar-actions",
+      "width": 304,
+      "over": 1,
+      "overflowX": "auto"
+    }
+  ],
+  "primaryOverflow": [
+    {
+      "page": "audit-long-highlight",
+      "key": "light-1000x680-14px-expanded",
+      "cls": "editor-toolbar-actions",
+      "width": 304,
+      "over": 1,
+      "overflowX": "auto"
+    },
+    {
+      "page": "audit-long-list",
+      "key": "light-1000x680-14px-expanded",
+      "cls": "editor-toolbar-actions",
+      "width": 304,
+      "over": 1,
+      "overflowX": "auto"
+    }
+  ],
+  "grids": [
+    {
+      "page": "imitation-auto",
+      "key": "light-1440x900-14px-collapsed",
+      "cls": "iw-grid-two",
+      "width": 477,
+      "tracks": "231.625px 231.625px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-auto",
+      "key": "light-1440x900-14px-collapsed",
+      "cls": "iw-grid-two",
+      "width": 477,
+      "tracks": "231.625px 231.625px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-auto",
+      "key": "light-1440x900-14px-expanded",
+      "cls": "iw-grid-two",
+      "width": 477,
+      "tracks": "231.625px 231.625px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-auto",
+      "key": "light-1440x900-14px-expanded",
+      "cls": "iw-grid-two",
+      "width": 477,
+      "tracks": "231.625px 231.625px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-auto",
+      "key": "dark-1440x900-14px-collapsed",
+      "cls": "iw-grid-two",
+      "width": 514,
+      "tracks": "250px 250px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-auto",
+      "key": "dark-1440x900-14px-collapsed",
+      "cls": "iw-grid-two",
+      "width": 514,
+      "tracks": "250px 250px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-auto",
+      "key": "dark-1440x900-14px-expanded",
+      "cls": "iw-grid-two",
+      "width": 514,
+      "tracks": "250px 250px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-auto",
+      "key": "dark-1440x900-14px-expanded",
+      "cls": "iw-grid-two",
+      "width": 514,
+      "tracks": "250px 250px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-short",
+      "key": "dark-1000x680-14px-collapsed",
+      "cls": "iw-grid-two",
+      "width": 653,
+      "tracks": "319.609px 319.609px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-short",
+      "key": "dark-1000x680-14px-collapsed",
+      "cls": "iw-grid-two",
+      "width": 653,
+      "tracks": "319.609px 319.609px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-long",
+      "key": "dark-1000x680-14px-collapsed",
+      "cls": "iw-grid-two",
+      "width": 653,
+      "tracks": "319.609px 319.609px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-long",
+      "key": "dark-1000x680-14px-collapsed",
+      "cls": "iw-grid-two",
+      "width": 653,
+      "tracks": "319.609px 319.609px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-auto",
+      "key": "dark-1000x680-14px-collapsed",
+      "cls": "iw-grid-two",
+      "width": 653,
+      "tracks": "319.609px 319.609px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-auto",
+      "key": "dark-1000x680-14px-collapsed",
+      "cls": "iw-grid-two",
+      "width": 320,
+      "tracks": "152.797px 152.812px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-auto",
+      "key": "dark-1000x680-14px-collapsed",
+      "cls": "iw-grid-two",
+      "width": 653,
+      "tracks": "319.609px 319.609px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-auto",
+      "key": "dark-1000x680-14px-collapsed",
+      "cls": "iw-grid-two",
+      "width": 320,
+      "tracks": "152.797px 152.812px",
+      "container": "normal"
+    },
+    {
+      "page": "theater-mono",
+      "key": "dark-1000x680-14px-collapsed",
+      "cls": "ct-cast-grid",
+      "width": 653,
+      "tracks": "321.609px 321.609px",
+      "container": "normal"
+    },
+    {
+      "page": "theater-roleplay",
+      "key": "dark-1000x680-14px-collapsed",
+      "cls": "ct-cast-grid",
+      "width": 653,
+      "tracks": "321.609px 321.609px",
+      "container": "normal"
+    },
+    {
+      "page": "theater-scene",
+      "key": "dark-1000x680-14px-collapsed",
+      "cls": "ct-cast-grid",
+      "width": 653,
+      "tracks": "321.609px 321.609px",
+      "container": "normal"
+    },
+    {
+      "page": "theater-tavern",
+      "key": "dark-1000x680-14px-collapsed",
+      "cls": "ct-cast-grid",
+      "width": 653,
+      "tracks": "321.609px 321.609px",
+      "container": "normal"
+    },
+    {
+      "page": "theater-tavern",
+      "key": "dark-1000x680-14px-collapsed",
+      "cls": "ct-cast-grid",
+      "width": 653,
+      "tracks": "321.609px 321.609px",
+      "container": "normal"
+    },
+    {
+      "page": "brain-lead",
+      "key": "dark-1000x680-14px-collapsed",
+      "cls": "bh-grid-two",
+      "width": 653,
+      "tracks": "320.609px 320.609px",
+      "container": "normal"
+    },
+    {
+      "page": "brain-anti",
+      "key": "dark-1000x680-14px-collapsed",
+      "cls": "bh-grid-two",
+      "width": 653,
+      "tracks": "320.609px 320.609px",
+      "container": "normal"
+    },
+    {
+      "page": "brain-twist",
+      "key": "dark-1000x680-14px-collapsed",
+      "cls": "bh-grid-two",
+      "width": 653,
+      "tracks": "320.609px 320.609px",
+      "container": "normal"
+    },
+    {
+      "page": "story-graph",
+      "key": "dark-1000x680-14px-collapsed",
+      "cls": "ss-graph-layout",
+      "width": 653,
+      "tracks": "401.219px 240px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-short",
+      "key": "dark-1000x680-14px-expanded",
+      "cls": "iw-grid-two",
+      "width": 653,
+      "tracks": "319.609px 319.609px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-short",
+      "key": "dark-1000x680-14px-expanded",
+      "cls": "iw-grid-two",
+      "width": 653,
+      "tracks": "319.609px 319.609px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-long",
+      "key": "dark-1000x680-14px-expanded",
+      "cls": "iw-grid-two",
+      "width": 653,
+      "tracks": "319.609px 319.609px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-long",
+      "key": "dark-1000x680-14px-expanded",
+      "cls": "iw-grid-two",
+      "width": 653,
+      "tracks": "319.609px 319.609px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-auto",
+      "key": "dark-1000x680-14px-expanded",
+      "cls": "iw-grid-two",
+      "width": 653,
+      "tracks": "319.609px 319.609px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-auto",
+      "key": "dark-1000x680-14px-expanded",
+      "cls": "iw-grid-two",
+      "width": 320,
+      "tracks": "152.797px 152.812px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-auto",
+      "key": "dark-1000x680-14px-expanded",
+      "cls": "iw-grid-two",
+      "width": 653,
+      "tracks": "319.609px 319.609px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-auto",
+      "key": "dark-1000x680-14px-expanded",
+      "cls": "iw-grid-two",
+      "width": 320,
+      "tracks": "152.797px 152.812px",
+      "container": "normal"
+    },
+    {
+      "page": "theater-mono",
+      "key": "dark-1000x680-14px-expanded",
+      "cls": "ct-cast-grid",
+      "width": 653,
+      "tracks": "321.609px 321.609px",
+      "container": "normal"
+    },
+    {
+      "page": "theater-roleplay",
+      "key": "dark-1000x680-14px-expanded",
+      "cls": "ct-cast-grid",
+      "width": 653,
+      "tracks": "321.609px 321.609px",
+      "container": "normal"
+    },
+    {
+      "page": "theater-scene",
+      "key": "dark-1000x680-14px-expanded",
+      "cls": "ct-cast-grid",
+      "width": 653,
+      "tracks": "321.609px 321.609px",
+      "container": "normal"
+    },
+    {
+      "page": "theater-tavern",
+      "key": "dark-1000x680-14px-expanded",
+      "cls": "ct-cast-grid",
+      "width": 653,
+      "tracks": "321.609px 321.609px",
+      "container": "normal"
+    },
+    {
+      "page": "theater-tavern",
+      "key": "dark-1000x680-14px-expanded",
+      "cls": "ct-cast-grid",
+      "width": 653,
+      "tracks": "321.609px 321.609px",
+      "container": "normal"
+    },
+    {
+      "page": "brain-lead",
+      "key": "dark-1000x680-14px-expanded",
+      "cls": "bh-grid-two",
+      "width": 653,
+      "tracks": "320.609px 320.609px",
+      "container": "normal"
+    },
+    {
+      "page": "brain-anti",
+      "key": "dark-1000x680-14px-expanded",
+      "cls": "bh-grid-two",
+      "width": 653,
+      "tracks": "320.609px 320.609px",
+      "container": "normal"
+    },
+    {
+      "page": "brain-twist",
+      "key": "dark-1000x680-14px-expanded",
+      "cls": "bh-grid-two",
+      "width": 653,
+      "tracks": "320.609px 320.609px",
+      "container": "normal"
+    },
+    {
+      "page": "story-graph",
+      "key": "dark-1000x680-14px-expanded",
+      "cls": "ss-graph-layout",
+      "width": 653,
+      "tracks": "401.219px 240px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-auto",
+      "key": "light-1440x900-16px-collapsed",
+      "cls": "iw-grid-two",
+      "width": 514,
+      "tracks": "250px 250px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-auto",
+      "key": "light-1440x900-16px-collapsed",
+      "cls": "iw-grid-two",
+      "width": 514,
+      "tracks": "250px 250px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-auto",
+      "key": "light-1440x900-16px-expanded",
+      "cls": "iw-grid-two",
+      "width": 514,
+      "tracks": "250px 250px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-auto",
+      "key": "light-1440x900-16px-expanded",
+      "cls": "iw-grid-two",
+      "width": 514,
+      "tracks": "250px 250px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-short",
+      "key": "light-1000x680-16px-collapsed",
+      "cls": "iw-grid-two",
+      "width": 653,
+      "tracks": "319.609px 319.609px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-short",
+      "key": "light-1000x680-16px-collapsed",
+      "cls": "iw-grid-two",
+      "width": 653,
+      "tracks": "319.609px 319.609px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-long",
+      "key": "light-1000x680-16px-collapsed",
+      "cls": "iw-grid-two",
+      "width": 653,
+      "tracks": "319.609px 319.609px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-long",
+      "key": "light-1000x680-16px-collapsed",
+      "cls": "iw-grid-two",
+      "width": 653,
+      "tracks": "319.609px 319.609px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-auto",
+      "key": "light-1000x680-16px-collapsed",
+      "cls": "iw-grid-two",
+      "width": 653,
+      "tracks": "319.609px 319.609px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-auto",
+      "key": "light-1000x680-16px-collapsed",
+      "cls": "iw-grid-two",
+      "width": 320,
+      "tracks": "152.797px 152.812px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-auto",
+      "key": "light-1000x680-16px-collapsed",
+      "cls": "iw-grid-two",
+      "width": 653,
+      "tracks": "319.609px 319.609px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-auto",
+      "key": "light-1000x680-16px-collapsed",
+      "cls": "iw-grid-two",
+      "width": 320,
+      "tracks": "152.797px 152.812px",
+      "container": "normal"
+    },
+    {
+      "page": "theater-mono",
+      "key": "light-1000x680-16px-collapsed",
+      "cls": "ct-cast-grid",
+      "width": 653,
+      "tracks": "321.609px 321.609px",
+      "container": "normal"
+    },
+    {
+      "page": "theater-roleplay",
+      "key": "light-1000x680-16px-collapsed",
+      "cls": "ct-cast-grid",
+      "width": 653,
+      "tracks": "321.609px 321.609px",
+      "container": "normal"
+    },
+    {
+      "page": "theater-scene",
+      "key": "light-1000x680-16px-collapsed",
+      "cls": "ct-cast-grid",
+      "width": 653,
+      "tracks": "321.609px 321.609px",
+      "container": "normal"
+    },
+    {
+      "page": "theater-tavern",
+      "key": "light-1000x680-16px-collapsed",
+      "cls": "ct-cast-grid",
+      "width": 653,
+      "tracks": "321.609px 321.609px",
+      "container": "normal"
+    },
+    {
+      "page": "theater-tavern",
+      "key": "light-1000x680-16px-collapsed",
+      "cls": "ct-cast-grid",
+      "width": 653,
+      "tracks": "321.609px 321.609px",
+      "container": "normal"
+    },
+    {
+      "page": "brain-lead",
+      "key": "light-1000x680-16px-collapsed",
+      "cls": "bh-grid-two",
+      "width": 653,
+      "tracks": "320.609px 320.609px",
+      "container": "normal"
+    },
+    {
+      "page": "brain-anti",
+      "key": "light-1000x680-16px-collapsed",
+      "cls": "bh-grid-two",
+      "width": 653,
+      "tracks": "320.609px 320.609px",
+      "container": "normal"
+    },
+    {
+      "page": "brain-twist",
+      "key": "light-1000x680-16px-collapsed",
+      "cls": "bh-grid-two",
+      "width": 653,
+      "tracks": "320.609px 320.609px",
+      "container": "normal"
+    },
+    {
+      "page": "story-graph",
+      "key": "light-1000x680-16px-collapsed",
+      "cls": "ss-graph-layout",
+      "width": 653,
+      "tracks": "401.219px 240px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-short",
+      "key": "light-1000x680-16px-expanded",
+      "cls": "iw-grid-two",
+      "width": 653,
+      "tracks": "319.609px 319.609px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-short",
+      "key": "light-1000x680-16px-expanded",
+      "cls": "iw-grid-two",
+      "width": 653,
+      "tracks": "319.609px 319.609px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-long",
+      "key": "light-1000x680-16px-expanded",
+      "cls": "iw-grid-two",
+      "width": 653,
+      "tracks": "319.609px 319.609px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-long",
+      "key": "light-1000x680-16px-expanded",
+      "cls": "iw-grid-two",
+      "width": 653,
+      "tracks": "319.609px 319.609px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-auto",
+      "key": "light-1000x680-16px-expanded",
+      "cls": "iw-grid-two",
+      "width": 653,
+      "tracks": "319.609px 319.609px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-auto",
+      "key": "light-1000x680-16px-expanded",
+      "cls": "iw-grid-two",
+      "width": 320,
+      "tracks": "152.797px 152.812px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-auto",
+      "key": "light-1000x680-16px-expanded",
+      "cls": "iw-grid-two",
+      "width": 653,
+      "tracks": "319.609px 319.609px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-auto",
+      "key": "light-1000x680-16px-expanded",
+      "cls": "iw-grid-two",
+      "width": 320,
+      "tracks": "152.797px 152.812px",
+      "container": "normal"
+    },
+    {
+      "page": "theater-mono",
+      "key": "light-1000x680-16px-expanded",
+      "cls": "ct-cast-grid",
+      "width": 653,
+      "tracks": "321.609px 321.609px",
+      "container": "normal"
+    },
+    {
+      "page": "theater-roleplay",
+      "key": "light-1000x680-16px-expanded",
+      "cls": "ct-cast-grid",
+      "width": 653,
+      "tracks": "321.609px 321.609px",
+      "container": "normal"
+    },
+    {
+      "page": "theater-scene",
+      "key": "light-1000x680-16px-expanded",
+      "cls": "ct-cast-grid",
+      "width": 653,
+      "tracks": "321.609px 321.609px",
+      "container": "normal"
+    },
+    {
+      "page": "theater-tavern",
+      "key": "light-1000x680-16px-expanded",
+      "cls": "ct-cast-grid",
+      "width": 653,
+      "tracks": "321.609px 321.609px",
+      "container": "normal"
+    },
+    {
+      "page": "theater-tavern",
+      "key": "light-1000x680-16px-expanded",
+      "cls": "ct-cast-grid",
+      "width": 653,
+      "tracks": "321.609px 321.609px",
+      "container": "normal"
+    },
+    {
+      "page": "brain-lead",
+      "key": "light-1000x680-16px-expanded",
+      "cls": "bh-grid-two",
+      "width": 653,
+      "tracks": "320.609px 320.609px",
+      "container": "normal"
+    },
+    {
+      "page": "brain-anti",
+      "key": "light-1000x680-16px-expanded",
+      "cls": "bh-grid-two",
+      "width": 653,
+      "tracks": "320.609px 320.609px",
+      "container": "normal"
+    },
+    {
+      "page": "brain-twist",
+      "key": "light-1000x680-16px-expanded",
+      "cls": "bh-grid-two",
+      "width": 653,
+      "tracks": "320.609px 320.609px",
+      "container": "normal"
+    },
+    {
+      "page": "story-graph",
+      "key": "light-1000x680-16px-expanded",
+      "cls": "ss-graph-layout",
+      "width": 653,
+      "tracks": "401.219px 240px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-auto",
+      "key": "dark-1440x900-16px-collapsed",
+      "cls": "iw-grid-two",
+      "width": 514,
+      "tracks": "250px 250px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-auto",
+      "key": "dark-1440x900-16px-collapsed",
+      "cls": "iw-grid-two",
+      "width": 514,
+      "tracks": "250px 250px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-auto",
+      "key": "dark-1440x900-16px-expanded",
+      "cls": "iw-grid-two",
+      "width": 514,
+      "tracks": "250px 250px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-auto",
+      "key": "dark-1440x900-16px-expanded",
+      "cls": "iw-grid-two",
+      "width": 514,
+      "tracks": "250px 250px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-short",
+      "key": "dark-1000x680-16px-collapsed",
+      "cls": "iw-grid-two",
+      "width": 653,
+      "tracks": "319.609px 319.609px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-short",
+      "key": "dark-1000x680-16px-collapsed",
+      "cls": "iw-grid-two",
+      "width": 653,
+      "tracks": "319.609px 319.609px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-long",
+      "key": "dark-1000x680-16px-collapsed",
+      "cls": "iw-grid-two",
+      "width": 653,
+      "tracks": "319.609px 319.609px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-long",
+      "key": "dark-1000x680-16px-collapsed",
+      "cls": "iw-grid-two",
+      "width": 653,
+      "tracks": "319.609px 319.609px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-auto",
+      "key": "dark-1000x680-16px-collapsed",
+      "cls": "iw-grid-two",
+      "width": 653,
+      "tracks": "319.609px 319.609px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-auto",
+      "key": "dark-1000x680-16px-collapsed",
+      "cls": "iw-grid-two",
+      "width": 320,
+      "tracks": "152.797px 152.812px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-auto",
+      "key": "dark-1000x680-16px-collapsed",
+      "cls": "iw-grid-two",
+      "width": 653,
+      "tracks": "319.609px 319.609px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-auto",
+      "key": "dark-1000x680-16px-collapsed",
+      "cls": "iw-grid-two",
+      "width": 320,
+      "tracks": "152.797px 152.812px",
+      "container": "normal"
+    },
+    {
+      "page": "theater-mono",
+      "key": "dark-1000x680-16px-collapsed",
+      "cls": "ct-cast-grid",
+      "width": 653,
+      "tracks": "321.609px 321.609px",
+      "container": "normal"
+    },
+    {
+      "page": "theater-roleplay",
+      "key": "dark-1000x680-16px-collapsed",
+      "cls": "ct-cast-grid",
+      "width": 653,
+      "tracks": "321.609px 321.609px",
+      "container": "normal"
+    },
+    {
+      "page": "theater-scene",
+      "key": "dark-1000x680-16px-collapsed",
+      "cls": "ct-cast-grid",
+      "width": 653,
+      "tracks": "321.609px 321.609px",
+      "container": "normal"
+    },
+    {
+      "page": "theater-tavern",
+      "key": "dark-1000x680-16px-collapsed",
+      "cls": "ct-cast-grid",
+      "width": 653,
+      "tracks": "321.609px 321.609px",
+      "container": "normal"
+    },
+    {
+      "page": "theater-tavern",
+      "key": "dark-1000x680-16px-collapsed",
+      "cls": "ct-cast-grid",
+      "width": 653,
+      "tracks": "321.609px 321.609px",
+      "container": "normal"
+    },
+    {
+      "page": "brain-lead",
+      "key": "dark-1000x680-16px-collapsed",
+      "cls": "bh-grid-two",
+      "width": 653,
+      "tracks": "320.609px 320.609px",
+      "container": "normal"
+    },
+    {
+      "page": "brain-anti",
+      "key": "dark-1000x680-16px-collapsed",
+      "cls": "bh-grid-two",
+      "width": 653,
+      "tracks": "320.609px 320.609px",
+      "container": "normal"
+    },
+    {
+      "page": "brain-twist",
+      "key": "dark-1000x680-16px-collapsed",
+      "cls": "bh-grid-two",
+      "width": 653,
+      "tracks": "320.609px 320.609px",
+      "container": "normal"
+    },
+    {
+      "page": "story-graph",
+      "key": "dark-1000x680-16px-collapsed",
+      "cls": "ss-graph-layout",
+      "width": 653,
+      "tracks": "401.219px 240px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-short",
+      "key": "dark-1000x680-16px-expanded",
+      "cls": "iw-grid-two",
+      "width": 653,
+      "tracks": "319.609px 319.609px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-short",
+      "key": "dark-1000x680-16px-expanded",
+      "cls": "iw-grid-two",
+      "width": 653,
+      "tracks": "319.609px 319.609px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-long",
+      "key": "dark-1000x680-16px-expanded",
+      "cls": "iw-grid-two",
+      "width": 653,
+      "tracks": "319.609px 319.609px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-long",
+      "key": "dark-1000x680-16px-expanded",
+      "cls": "iw-grid-two",
+      "width": 653,
+      "tracks": "319.609px 319.609px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-auto",
+      "key": "dark-1000x680-16px-expanded",
+      "cls": "iw-grid-two",
+      "width": 653,
+      "tracks": "319.609px 319.609px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-auto",
+      "key": "dark-1000x680-16px-expanded",
+      "cls": "iw-grid-two",
+      "width": 320,
+      "tracks": "152.797px 152.812px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-auto",
+      "key": "dark-1000x680-16px-expanded",
+      "cls": "iw-grid-two",
+      "width": 653,
+      "tracks": "319.609px 319.609px",
+      "container": "normal"
+    },
+    {
+      "page": "imitation-auto",
+      "key": "dark-1000x680-16px-expanded",
+      "cls": "iw-grid-two",
+      "width": 320,
+      "tracks": "152.797px 152.812px",
+      "container": "normal"
+    },
+    {
+      "page": "theater-mono",
+      "key": "dark-1000x680-16px-expanded",
+      "cls": "ct-cast-grid",
+      "width": 653,
+      "tracks": "321.609px 321.609px",
+      "container": "normal"
+    },
+    {
+      "page": "theater-roleplay",
+      "key": "dark-1000x680-16px-expanded",
+      "cls": "ct-cast-grid",
+      "width": 653,
+      "tracks": "321.609px 321.609px",
+      "container": "normal"
+    },
+    {
+      "page": "theater-scene",
+      "key": "dark-1000x680-16px-expanded",
+      "cls": "ct-cast-grid",
+      "width": 653,
+      "tracks": "321.609px 321.609px",
+      "container": "normal"
+    },
+    {
+      "page": "theater-tavern",
+      "key": "dark-1000x680-16px-expanded",
+      "cls": "ct-cast-grid",
+      "width": 653,
+      "tracks": "321.609px 321.609px",
+      "container": "normal"
+    },
+    {
+      "page": "theater-tavern",
+      "key": "dark-1000x680-16px-expanded",
+      "cls": "ct-cast-grid",
+      "width": 653,
+      "tracks": "321.609px 321.609px",
+      "container": "normal"
+    },
+    {
+      "page": "brain-lead",
+      "key": "dark-1000x680-16px-expanded",
+      "cls": "bh-grid-two",
+      "width": 653,
+      "tracks": "320.609px 320.609px",
+      "container": "normal"
+    },
+    {
+      "page": "brain-anti",
+      "key": "dark-1000x680-16px-expanded",
+      "cls": "bh-grid-two",
+      "width": 653,
+      "tracks": "320.609px 320.609px",
+      "container": "normal"
+    },
+    {
+      "page": "brain-twist",
+      "key": "dark-1000x680-16px-expanded",
+      "cls": "bh-grid-two",
+      "width": 653,
+      "tracks": "320.609px 320.609px",
+      "container": "normal"
+    },
+    {
+      "page": "story-graph",
+      "key": "dark-1000x680-16px-expanded",
+      "cls": "ss-graph-layout",
+      "width": 653,
+      "tracks": "401.219px 240px",
+      "container": "normal"
+    }
+  ],
+  "tools": [
+    {
+      "key": "light-1000x680-14px-expanded",
+      "page": "audit-long-highlight",
+      "label": "全书搜索",
+      "clipped": 1,
+      "rect": [
+        634,
+        86,
+        25,
+        26
+      ],
+      "hit": true
+    },
+    {
+      "key": "light-1000x680-14px-expanded",
+      "page": "audit-long-list",
+      "label": "全书搜索",
+      "clipped": 1,
+      "rect": [
+        634,
+        86,
+        25,
+        26
+      ],
+      "hit": true
+    }
+  ],
+  "contrastBins": {
+    "ui-icon": 72,
+    "text": 208,
+    "action": 8,
+    "placeholder": 608,
+    "tab": 240
+  },
+  "contrastExamples": [
+    [
+      "ui-icon",
+      "预览",
+      2.512,
+      3,
+      "audit-short-highlight",
+      "light-1000x680-16px-expanded",
+      [
+        "#918D84",
+        "#E5E0D4"
+      ]
+    ],
+    [
+      "ui-icon",
+      "预览",
+      2.512,
+      3,
+      "audit-short-list",
+      "light-1000x680-16px-expanded",
+      [
+        "#918D84",
+        "#E5E0D4"
+      ]
+    ],
+    [
+      "ui-icon",
+      "预览",
+      2.512,
+      3,
+      "audit-long-highlight",
+      "light-1000x680-16px-expanded",
+      [
+        "#918D84",
+        "#E5E0D4"
+      ]
+    ],
+    [
+      "ui-icon",
+      "预览",
+      2.512,
+      3,
+      "audit-long-list",
+      "light-1000x680-16px-expanded",
+      [
+        "#918D84",
+        "#E5E0D4"
+      ]
+    ],
+    [
+      "ui-icon",
+      "预览",
+      2.644,
+      3,
+      "audit-short-highlight",
+      "dark-1000x680-16px-expanded",
+      [
+        "#75716A",
+        "#33322E"
+      ]
+    ],
+    [
+      "ui-icon",
+      "预览",
+      2.644,
+      3,
+      "audit-short-list",
+      "dark-1000x680-16px-expanded",
+      [
+        "#75716A",
+        "#33322E"
+      ]
+    ],
+    [
+      "ui-icon",
+      "预览",
+      2.644,
+      3,
+      "audit-long-highlight",
+      "dark-1000x680-16px-expanded",
+      [
+        "#75716A",
+        "#33322E"
+      ]
+    ],
+    [
+      "ui-icon",
+      "预览",
+      2.644,
+      3,
+      "audit-long-list",
+      "dark-1000x680-16px-expanded",
+      [
+        "#75716A",
+        "#33322E"
+      ]
+    ],
+    [
+      "ui-icon",
+      "×",
+      2.832,
+      3,
+      "create-dialog",
+      "light-1000x680-16px-expanded",
+      [
+        "#918D84",
+        "#F2EDE1"
+      ]
+    ],
+    [
+      "text",
+      "更多功能",
+      2.934,
+      4.5,
+      "imitation-short",
+      "light-1000x680-16px-expanded",
+      [
+        "#918D84",
+        "#F6F1E4"
+      ]
+    ],
+    [
+      "text",
+      "更多功能",
+      2.934,
+      4.5,
+      "imitation-long",
+      "light-1000x680-16px-expanded",
+      [
+        "#918D84",
+        "#F6F1E4"
+      ]
+    ],
+    [
+      "text",
+      "更多功能",
+      2.934,
+      4.5,
+      "imitation-auto",
+      "light-1000x680-16px-expanded",
+      [
+        "#918D84",
+        "#F6F1E4"
+      ]
+    ],
+    [
+      "text",
+      "更多功能",
+      2.934,
+      4.5,
+      "theater-mono",
+      "light-1000x680-16px-expanded",
+      [
+        "#918D84",
+        "#F6F1E4"
+      ]
+    ],
+    [
+      "text",
+      "更多功能",
+      2.934,
+      4.5,
+      "theater-roleplay",
+      "light-1000x680-16px-expanded",
+      [
+        "#918D84",
+        "#F6F1E4"
+      ]
+    ],
+    [
+      "text",
+      "更多功能",
+      2.934,
+      4.5,
+      "theater-scene",
+      "light-1000x680-16px-expanded",
+      [
+        "#918D84",
+        "#F6F1E4"
+      ]
+    ],
+    [
+      "text",
+      "更多功能",
+      2.934,
+      4.5,
+      "theater-tavern",
+      "light-1000x680-16px-expanded",
+      [
+        "#918D84",
+        "#F6F1E4"
+      ]
+    ],
+    [
+      "text",
+      "更多功能",
+      2.934,
+      4.5,
+      "brain-lead",
+      "light-1000x680-16px-expanded",
+      [
+        "#918D84",
+        "#F6F1E4"
+      ]
+    ],
+    [
+      "text",
+      "更多功能",
+      2.934,
+      4.5,
+      "brain-anti",
+      "light-1000x680-16px-expanded",
+      [
+        "#918D84",
+        "#F6F1E4"
+      ]
+    ],
+    [
+      "text",
+      "更多功能",
+      2.934,
+      4.5,
+      "brain-twist",
+      "light-1000x680-16px-expanded",
+      [
+        "#918D84",
+        "#F6F1E4"
+      ]
+    ],
+    [
+      "text",
+      "更多功能",
+      2.934,
+      4.5,
+      "story-graph",
+      "light-1000x680-16px-expanded",
+      [
+        "#918D84",
+        "#F6F1E4"
+      ]
+    ],
+    [
+      "text",
+      "更多功能",
+      2.934,
+      4.5,
+      "story-snow",
+      "light-1000x680-16px-expanded",
+      [
+        "#918D84",
+        "#F6F1E4"
+      ]
+    ],
+    [
+      "text",
+      "更多功能",
+      2.934,
+      4.5,
+      "story-doctor",
+      "light-1000x680-16px-expanded",
+      [
+        "#918D84",
+        "#F6F1E4"
+      ]
+    ],
+    [
+      "action",
+      "从参考范文仿写开书（进入仿写工坊 3.0）",
+      3.007,
+      4.5,
+      "create-dialog",
+      "dark-1000x680-16px-expanded",
+      [
+        "#C8C2B6",
+        "#6B6B6B"
+      ]
+    ],
+    [
+      "placeholder",
+      "添加个人禁用词或平台屏蔽词…",
+      3.148,
+      4.5,
+      "audit-short-highlight",
+      "dark-1000x680-16px-expanded",
+      [
+        "#757575",
+        "#2B2926"
+      ]
+    ]
+  ],
+  "checkedContrastElements": 7551,
+  "activeDarkWhiteBackgrounds": [],
+  "editorRailCoverage": {
+    "expanded": 32,
+    "collapsed": 32
+  }
+}

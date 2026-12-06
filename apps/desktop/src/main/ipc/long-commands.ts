@@ -97,11 +97,22 @@ export async function handleLongCommands(
 
   if (command.type === "long.chooseContinuationImportSource") {
     try {
+      const isFileMode = command.payload.sourceKind === "file";
       const selection = await ctx.dialog.showOpenDialog(ctx.getMainWindow(), {
         title: nativeText("chooseContinuation"),
         defaultPath: ctx.getDocumentsPath(),
         buttonLabel: nativeText("scanChapters"),
-        properties: ["openDirectory"]
+        ...(isFileMode
+          ? {
+              filters: [
+                {
+                  name: "TXT / Markdown",
+                  extensions: ["txt", "md", "markdown"]
+                }
+              ],
+              properties: ["openFile" as const]
+            }
+          : { properties: ["openDirectory" as const] })
       });
       const sourcePath = selection.filePaths[0];
       if (selection.canceled || !sourcePath) {

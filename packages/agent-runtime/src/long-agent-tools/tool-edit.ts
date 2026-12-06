@@ -52,6 +52,7 @@ import type { LongToolContext } from "./context";
 import {
   checkBodyWriteHardBlocks,
   checkReplacementConservation,
+  extractBodyConstraintContext,
   formatConservationFailure,
   formatHardBlockError,
   formatProseSoftNotices,
@@ -92,7 +93,41 @@ export function applyReplacements(
   return { content };
 }
 
+function stripRedundantDocumentMeta<M extends Record<string, unknown>>(
+  index: import("@writer/contracts").LongWorkspaceIndexSnapshot,
+  target: LongResolvedTarget,
+  meta: M | undefined
+): M | undefined {
+  if (!meta || target.addressing !== "document") return meta;
+  const keys = Object.keys(meta);
+  if (keys.length === 0) return undefined;
+  if (target.kind === "chapter_card") {
+    const ch = index.plot.chapterCards.find((item) => item.id === target.id);
+    if (!ch) return meta;
+    const allUnchanged = keys.every((key) => {
+      if (key === "title") return meta.title === ch.title;
+      if (key === "volume_id") return meta.volume_id === ch.volumeId;
+      if (key === "primary_arc_id")
+        return meta.primary_arc_id === ch.primaryArcId;
+      return false;
+    });
+    return allUnchanged ? undefined : meta;
+  }
+  if (target.kind === "character") {
+    const char = index.characters.find((item) => item.id === target.id);
+    if (!char) return meta;
+    const allUnchanged = keys.every((key) => {
+      if (key === "name") return meta.name === char.name;
+      if (key === "type_id") return meta.type_id === char.group;
+      return false;
+    });
+    return allUnchanged ? undefined : meta;
+  }
+  return meta;
+}
+
 function requireSingleIntent(params: {
+  document?: string;
   content?: string;
   replacements?: readonly Replacement[];
   meta?: Record<string, unknown>;
@@ -104,6 +139,11 @@ function requireSingleIntent(params: {
   ].filter(Boolean).length;
   if (bodyIntents > 1) {
     throw new Error("content 与 replacements 只能二选一。");
+  }
+  if (bodyIntents === 0 && !params.meta && params.document === "body") {
+    throw new Error(
+      `ERROR: 本次调用未写入任何正文（缺少 content 参数）！切勿只把正文贴在聊天回复里，请立即重新调用 edit 工具并在参数中直接传入 content="<完整纯正文>"、document="body"、id="${params.target.id}"（或用 replacements 局部修改）。`
+    );
   }
   if (bodyIntents === 0 && !params.meta) {
     throw new Error("edit 至少需要 content、replacements 或 meta 其中之一。");
@@ -132,7 +172,7 @@ export function buildEditTool(ctx: LongToolContext): AgentTool {
     description:
       "修改一个已有对象。" +
       WRITING_EDIT_CONTENT_GUIDANCE +
-      "人物 current_state/history 必须传 chapter_id 才能修改指定章文件，不传时是只读的最新账本映射。meta 用于改标题或关系字段；人物 meta 支持 name、aliases、type_id，type_id 将人物移到已有类型末尾。章卡 meta 支持 title、primary_arc_id，primary_arc_id 切换同卷主剧情点，null 解除关联并保持章卡顺序。分卷 meta 支持 title、chapter_order，chapter_order 按新顺序列出本卷全部章卡 id 来调整章节先后，已写入连续性账本的章节位置固定。仅修改人物或章卡 meta 时可省略 document。文档对象的 meta 修改要单独调用。" +
+      '写章卡小说正文必须显式传 document="body"（写章卡细纲传 document="card"），且写正文/文档内容时严禁同时传 meta。人物 current_state/history 必须传 chapter_id 才能修改指定章文件，不传时是只读的最新账本映射。meta 用于改标题或关系字段；人物 meta 支持 name、aliases、type_id，type_id 将人物移到已有类型末尾。章卡 meta 支持 title、primary_arc_id，primary_arc_id 切换同卷主剧情点，null 解除关联并保持章卡顺序。分卷 meta 支持 title、chapter_order，chapter_order 按新顺序列出本卷全部章卡 id 来调整章节先后，已写入连续性账本的章节位置固定。仅在不传 content/replacements 而纯改人物或章卡 meta 时才可省略 document。文档对象的 meta 修改要单独调用。' +
       WRITING_CONTENT_COUNT_DESCRIPTION,
     parameters: strictObject({
       id: entityIdParameter,
@@ -171,7 +211,7 @@ export function buildEditTool(ctx: LongToolContext): AgentTool {
       ),
       summary: Type.Optional(
         Type.String({
-          maxLength: 1_000,
+          maxLength: 20_000,
           description: WRITING_EDIT_SUMMARY_DESCRIPTION
         })
       )
@@ -219,11 +259,24 @@ export function buildEditTool(ctx: LongToolContext): AgentTool {
           throw new Error(`当前智能体无权写入 ${target.stage} 阶段。`);
         }
       }
-      requireSingleIntent({ ...params, target });
+      const hasBodyIntent =
+        params.content !== undefined || (params.replacements?.length ?? 0) > 0;
+      const nonEmptyMeta =
+        params.meta && Object.keys(params.meta).length > 0
+          ? params.meta
+          : undefined;
+      const effectiveMeta = hasBodyIntent
+        ? stripRedundantDocumentMeta(index, target, nonEmptyMeta)
+        : nonEmptyMeta;
+      const { meta: _rawMeta, ...restParams } = params;
+      const normalizedParams = effectiveMeta
+        ? { ...restParams, meta: effectiveMeta }
+        : restParams;
+      requireSingleIntent({ ...normalizedParams, target });
       const summary = resolveWritingEditSummary(
-        params.summary,
+        normalizedParams.summary,
         target.title,
-        params
+        normalizedParams
       );
       const timestamp = new Date().toISOString();
 
@@ -231,7 +284,7 @@ export function buildEditTool(ctx: LongToolContext): AgentTool {
         const contentTargets: WritingContentTarget[] = [];
         let nextContent: string | undefined;
         const { chapter_order: chapterOrder, ...recordMeta } =
-          params.meta ?? {};
+          effectiveMeta ?? {};
         const reorder = chapterOrder
           ? volumeChapterOrderOperation(index, target, chapterOrder)
           : undefined;
@@ -327,16 +380,16 @@ export function buildEditTool(ctx: LongToolContext): AgentTool {
         });
       }
 
-      if (target.publicId && params.meta) {
+      if (target.publicId && effectiveMeta) {
         throw new Error("按 chapter_id 定位的人物连续性文档不支持修改 meta。");
       }
 
-      if (params.meta) {
+      if (effectiveMeta) {
         const metadataEdit =
           target.kind === "character"
-            ? characterMetadataOperations(index, target.id, params.meta)
+            ? characterMetadataOperations(index, target.id, effectiveMeta)
             : target.kind === "chapter_card"
-              ? chapterMetadataOperations(index, target.id, params.meta)
+              ? chapterMetadataOperations(index, target.id, effectiveMeta)
               : undefined;
         if (metadataEdit?.operations.length === 0)
           return textResult(
@@ -357,7 +410,7 @@ export function buildEditTool(ctx: LongToolContext): AgentTool {
             longStructureUpdateOperation(
               index,
               target,
-              longMetaPatch(target.kind, params.meta)
+              longMetaPatch(target.kind, effectiveMeta)
             )
           ],
           timestamp,
@@ -425,16 +478,41 @@ export function buildEditTool(ctx: LongToolContext): AgentTool {
       }
       let proseSoftFeedback = "";
       if (isManuscriptBody) {
+        let cardContent: string | undefined;
+        const chapterEntry = index.chapters.find(
+          (ch) => ch.chapterCardId === target.id
+        );
+        if (chapterEntry && ctx.readableRoots.has(LONG_STAGE_ROOTS.plot)) {
+          cardContent = fullyReadDocuments.get(chapterEntry.card.id)?.content;
+          if (cardContent === undefined) {
+            try {
+              const cardLive = await readWholeDocument(
+                chapterEntry.card,
+                signal
+              );
+              cardContent = cardLive.content;
+            } catch {
+              cardContent = undefined;
+            }
+          }
+        }
+        const bodyConstraints = extractBodyConstraintContext({
+          cardContent,
+          agentsMd: ctx.workspace.agentsMd
+        });
         const hardBlocks = checkBodyWriteHardBlocks(
           live.content,
           next.content,
-          Boolean(params.replacements)
+          Boolean(params.replacements),
+          bodyConstraints
         );
         if (hardBlocks.length > 0) {
           return textResult(formatHardBlockError(hardBlocks));
         }
         proseSoftFeedback = formatProseSoftNotices(
-          lintProseBody(next.content).softNotices
+          lintProseBody(next.content, {
+            firstPersonPov: bodyConstraints.povMode === "first"
+          }).softNotices
         );
       }
       fullyReadDocuments.set(live.file.id, {

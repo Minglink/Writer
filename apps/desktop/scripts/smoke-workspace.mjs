@@ -2,7 +2,10 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 /** Keep smoke-created projects inside the disposable profile, away from Documents. */
-export async function prepareSmokeWorkspace(profile) {
+export async function prepareSmokeWorkspace(
+  profile,
+  { enableDecomposition = false } = {}
+) {
   const workspace = join(profile, "workspace");
   await mkdir(workspace, { recursive: true });
   await mkdir(join(profile, "config"), { recursive: true });
@@ -19,6 +22,9 @@ export async function prepareSmokeWorkspace(profile) {
       permissionMode: "auto-approve",
       autoSave: true,
       language: "zh-CN",
+      ...(enableDecomposition && {
+        moreFeatures: [{ id: "long-book-decomposition", visible: true }]
+      }),
       showInMenuBar: true
     }),
     { flag: "wx" }

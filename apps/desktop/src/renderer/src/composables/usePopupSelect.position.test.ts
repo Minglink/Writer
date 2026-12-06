@@ -92,4 +92,23 @@ describe("PopupSelect dialog positioning", () => {
       previousTop - 20
     );
   });
+
+  it("uses full viewport height instead of clamping inside a compact floating popover", async () => {
+    const { select, rect } = fixture(280, true);
+    rect.top = 120;
+    rect.bottom = 154;
+    select.trigger.value = {
+      parentElement: null,
+      closest: () => ({
+        getBoundingClientRect: () => ({ top: 64, bottom: 280 }),
+        querySelector: () => null
+      }),
+      getBoundingClientRect: () => rect
+    } as unknown as HTMLButtonElement;
+    await select.openMenu();
+    expect(
+      parseFloat(String(select.menuStyle.value.maxHeight))
+    ).toBeGreaterThanOrEqual(280);
+    expect(select.menuStyle.value.transformOrigin).toBe("top");
+  });
 });

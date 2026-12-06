@@ -18,8 +18,22 @@ import {
   type LoadedLongProject
 } from "./types";
 
+const MAX_STORAGE_KEY_CACHE_ENTRIES = 32_768;
+const storageKeyCache = new Map<string, string>();
+
 export function storageKey(id: string): string {
-  return createHash("sha256").update(id, "utf8").digest("hex").slice(0, 32);
+  const cached = storageKeyCache.get(id);
+  if (cached !== undefined) return cached;
+  const computed = createHash("sha256")
+    .update(id, "utf8")
+    .digest("hex")
+    .slice(0, 32);
+  if (storageKeyCache.size >= MAX_STORAGE_KEY_CACHE_ENTRIES) {
+    const oldest = storageKeyCache.keys().next().value;
+    if (oldest !== undefined) storageKeyCache.delete(oldest);
+  }
+  storageKeyCache.set(id, computed);
+  return computed;
 }
 
 export function legacyWorldbuildingPath(categoryId: string): string {

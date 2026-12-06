@@ -10,8 +10,8 @@ describe("independent chat assistant feature", () => {
     expect(sidebarSource).not.toContain('label: "聊天"');
     expect(moreFeatures).toContainEqual({
       id: "chat-assistant",
-      label: "聊天",
-      description: "打开独立聊天助手",
+      label: "独立对话",
+      description: "随时打开独立创作问答助手",
       icon: "message"
     });
     expect(sidebarSource).toContain('emit("openChatAssistant")');

@@ -14,8 +14,12 @@ export function resolveWritingEditSummary(
   },
   locale?: PromptLocale
 ): string {
-  const provided = summary?.trim();
-  if (provided) return provided;
+  const cleaned = summary
+    ?.split(/<\/?tool_call\b|<\|tool_call|<channel\|>/u)[0]
+    ?.trim();
+  if (cleaned) {
+    return cleaned.length > 800 ? `${cleaned.slice(0, 797)}…` : cleaned;
+  }
   const hasContent =
     params.content !== undefined ||
     params.replacements !== undefined ||

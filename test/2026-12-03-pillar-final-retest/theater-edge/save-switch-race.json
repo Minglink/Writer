@@ -1,0 +1,89 @@
+{
+  "initial": {
+    "aSha": "dd415db0d2147468f92f346508530af0afb3d5fe2f66982778467d31d4e545a2",
+    "aBytes": 86,
+    "ids": {
+      "a": "longbook_04dd649f",
+      "c": "longbook_35a5d6ac"
+    },
+    "cSha": "e545358125a2cb781aefaf3d022999691d97a0582aa2799312dd9970aa38107d",
+    "cBytes": 86
+  },
+  "stageA": {
+    "buttonExists": true,
+    "disabled": false,
+    "title": "",
+    "book": "[长篇] QA 0520 保存竞态 A",
+    "stage": "导演 / 作者: 只为 A 书演绎灯塔失踪案，记号 QA-剧场-A。\nQA 演绎场景\n岑栖\n(把旧信向桌中央推开)\n岑栖-独立舞台对白-1。\n内心潜台词：我认得那个邮戳，但现在还不能说。",
+    "insight": "人物与关系洞察：只属岑栖的独立洞察。"
+  },
+  "stageC": {
+    "buttonExists": true,
+    "disabled": false,
+    "title": "",
+    "book": "[长篇] QA 0520 保存竞态 C",
+    "stage": "导演 / 作者: 只为 B 书演绎城墙蜡封案，记号 QA-剧场-B。\nQA 演绎场景\n鲁辽\n(把旧信向桌中央推开)\n鲁辽-独立舞台对白-1。\n内心潜台词：我认得那个邮戳，但现在还不能说。",
+    "insight": "人物与关系洞察：只属鲁辽的独立洞察。"
+  },
+  "beforeSave": {
+    "buttonExists": true,
+    "disabled": false,
+    "title": "",
+    "book": "[长篇] QA 0520 保存竞态 A",
+    "stage": "导演 / 作者: 只为 A 书演绎灯塔失踪案，记号 QA-剧场-A。\nQA 演绎场景\n岑栖\n(把旧信向桌中央推开)\n岑栖-独立舞台对白-1。\n内心潜台词：我认得那个邮戳，但现在还不能说。",
+    "insight": "人物与关系洞察：只属岑栖的独立洞察。"
+  },
+  "transitions": {
+    "selectAvailableBefore": true,
+    "selectAvailableAfterClick": true,
+    "elapsedMs": 0.5999999940395355
+  },
+  "after": {
+    "buttonExists": true,
+    "disabled": false,
+    "title": "",
+    "book": "[长篇] QA 0520 保存竞态 C",
+    "stage": "导演 / 作者: 只为 B 书演绎城墙蜡封案，记号 QA-剧场-B。\nQA 演绎场景\n鲁辽\n(把旧信向桌中央推开)\n鲁辽-独立舞台对白-1。\n内心潜台词：我认得那个邮戳，但现在还不能说。",
+    "insight": "人物与关系洞察：只属鲁辽的独立洞察。"
+  },
+  "disk": {
+    "wrongBookPayload": true,
+    "aDoesNotContainOwnNewDialogue": true,
+    "aStartsWithOriginal": true,
+    "cUnchanged": true,
+    "aSha": "e2d6784b392d540e9d3bc6f5b515199ca931b42a240a8ef1164daa83adea9372",
+    "cSha": "e545358125a2cb781aefaf3d022999691d97a0582aa2799312dd9970aa38107d",
+    "aBytes": 423,
+    "cBytes": 86
+  },
+  "consoleErrors": [],
+  "environment": {
+    "launchExecutable": "C:/Users/Administrator/AppData/Local/Programs/Writer/Writer.exe",
+    "installedVersion": "0.1.8",
+    "lastWriteTimeLocal": "2026-12-03 05:20:50 Asia/Shanghai",
+    "testProfile": "C:/Users/Administrator/AppData/Local/Temp/writer-pillar-final-theater-edge-261203",
+    "syntheticLongProjects": true,
+    "separateProjectDirectories": [
+      {
+        "bookId": "longbook_04dd649f",
+        "projectDirectory": "C:\\Users\\Administrator\\Documents\\WriterBooks\\books\\QA 0520 保存竞态 A"
+      },
+      {
+        "bookId": "longbook_35a5d6ac",
+        "projectDirectory": "C:\\Users\\Administrator\\Documents\\WriterBooks\\books\\QA 0520 保存竞态 C"
+      }
+    ],
+    "modelResponse": "controlled loopback HTTP fixture",
+    "screenshots": {
+      "theme": "dark",
+      "uiFontSizePx": 16,
+      "rendererViewportPx": [
+        1000,
+        680
+      ],
+      "viewportMethod": "Electron CDP device metrics",
+      "deviceScaleFactor": 1
+    },
+    "method": "CDP DOM controls, click A save and change enabled selector to C in the same JavaScript task; no artificial IPC delay or source alteration"
+  }
+}

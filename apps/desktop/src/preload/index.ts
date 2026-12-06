@@ -1,4 +1,7 @@
 import { bookImages } from "./book-images-api";
+import { installZodErrorMap } from "@writer/contracts";
+
+installZodErrorMap();
 import {
   reorderLibrary,
   createUnboundEntry,
@@ -23,6 +26,7 @@ import { analysisApis } from "./analysis-apis";
 import { conversationExport } from "./conversation-export-api";
 import { cloudBackup } from "./cloud-backup-api";
 import { deviceSync } from "./device-sync-api";
+import { expertMarket } from "./expert-market-api";
 import { conversationPersistence } from "./conversation-persistence-api";
 import {
   listAgentTeams,
@@ -1347,6 +1351,7 @@ const api: WriterApi = {
     exportShort: exportShortManuscript
   },
   mystery,
+  expertMarket,
   ...desktopEvents
 };
 

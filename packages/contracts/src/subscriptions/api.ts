@@ -10,13 +10,16 @@ import type {
   SubscriptionSetDefaultModelInput,
   SubscriptionSetModelEnabledInput,
   SubscriptionSetPrimaryAccountInput,
-  SubscriptionStartAuthInput
+  SubscriptionStartAuthInput,
+  SubscriptionSubmitAuthCallbackInput
 } from "./commands";
 import type {
   SubscriptionCancelAuthResult,
+  SubscriptionNetworkDiagnosisResult,
   SubscriptionScanLocalResult,
   SubscriptionSettingsSnapshot,
-  SubscriptionStartAuthResult
+  SubscriptionStartAuthResult,
+  SubscriptionSubmitAuthCallbackResult
 } from "./schemas";
 
 export interface SubscriptionsPreloadApi {
@@ -27,6 +30,10 @@ export interface SubscriptionsPreloadApi {
   cancelAuth(
     input: SubscriptionCancelAuthInput
   ): Promise<SubscriptionCancelAuthResult>;
+  submitAuthCallback(
+    input: SubscriptionSubmitAuthCallbackInput
+  ): Promise<SubscriptionSubmitAuthCallbackResult>;
+  diagnoseNetwork(): Promise<SubscriptionNetworkDiagnosisResult>;
   scanLocal(
     input?: SubscriptionScanLocalInput
   ): Promise<SubscriptionScanLocalResult>;

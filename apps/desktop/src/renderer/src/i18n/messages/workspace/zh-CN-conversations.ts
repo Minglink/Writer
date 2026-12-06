@@ -225,9 +225,9 @@ export default {
     describeALibraryTaskTypeToLoadAMethod2:
       "描述资料库任务，输入 / 加载方法技能，输入 {'@'} 引用当前库或同分组其它库的素材……",
     writeAnythingTypeToUseSkillsOrToReference:
-      "随心输入，输入 / 调用技能，输入 {'@'} 引用素材……",
+      "输入构思或改稿要求，用 / 调用技能，用 {'@'} 引用素材…",
     writeAnythingTypeToUseSkillsOrToReferenceOrTeam:
-      "随心输入，输入 / 调用技能，输入 {'@'} 引用素材，输入 # 指派团队成员……",
+      "输入构思或改稿要求，用 / 调用技能，{'@'} 引用素材，# 指派团队成员…",
     eachMessageCanIncludeUpToAttachmentsOrManuscript:
       "每条消息最多携带 {PROMPT_ATTACHMENT_MAX_ITEMS} 项附件或正文引用。",
     textAttachmentsAndManuscriptReferencesCanContainUpTo:

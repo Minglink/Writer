@@ -11,10 +11,16 @@ import {
   longAgentsMdCharacterCount,
   normalizeWebNovelTropes
 } from "@writer/contracts";
+import { resolve } from "node:path";
 import { sliceAgentsMdContent, tryReadAgentsMdFile } from "./agents-md";
 import { documentVersionCurrent } from "../document-versions/version-store";
+import { ProjectTransactionConflictError } from "../project-transaction";
 import { DocumentVersionError } from "../document-versions/version-errors";
-import { loadIndexedFile, sliceIndexedUnicodeCodePointPage } from "./cache";
+import {
+  loadIndexedFile,
+  removeDocumentReadCacheEntry,
+  sliceIndexedUnicodeCodePointPage
+} from "./cache";
 import { assertDirectlyMutableDocument } from "./integrity";
 import {
   boundedPositiveInteger,
@@ -230,14 +236,28 @@ export async function readDocument(
   });
 }
 
+function withAgentsMdLock<T>(
+  ctx: LongProjectStoreContext,
+  projectDirectory: string,
+  task: (canonical: string) => Promise<T>
+): Promise<T> {
+  // Register before asynchronous canonicalization so reads and writes to one outline stay in submission order.
+  return ctx.runExclusive(
+    `agents-md:${resolve(projectDirectory)}`,
+    async () => {
+      const canonical = await secureDirectory(projectDirectory, "长篇项目目录");
+      return ctx.runExclusive(canonical, () => task(canonical));
+    }
+  );
+}
+
 export async function readAgentsMd(
   ctx: LongProjectStoreContext,
   projectDirectory: string,
   options?: { repairMissing?: boolean }
 ): Promise<{ content: string; truncated: boolean }> {
-  const canonical = await secureDirectory(projectDirectory, "长篇项目目录");
-  return await ctx.runExclusive(canonical, async () => {
-    const loaded = await loadProject(ctx, canonical);
+  return withAgentsMdLock(ctx, projectDirectory, async (canonical) => {
+    const loaded = await loadProjectForRead(ctx, canonical);
     const existing = await tryReadAgentsMdFile(canonical);
     if (!existing) {
       const content = buildLongAgentsMdForGenre(
@@ -267,15 +287,20 @@ export async function readAgentsMd(
   });
 }
 
+function rethrowDocumentConflict(error: unknown): never {
+  if (error instanceof ProjectTransactionConflictError)
+    throw new LongDocumentConflictError();
+  throw error;
+}
+
 export async function writeAgentsMd(
   ctx: LongProjectStoreContext,
   projectDirectory: string,
   content: string,
   expectedRevision?: string
 ): Promise<void> {
-  const canonical = await secureDirectory(projectDirectory, "长篇项目目录");
-  return await ctx.runExclusive(canonical, async () => {
-    const loaded = await loadProject(ctx, canonical);
+  return withAgentsMdLock(ctx, projectDirectory, async (canonical) => {
+    const loaded = await loadProjectForRead(ctx, canonical);
     if (longAgentsMdCharacterCount(content) > LONG_AGENTS_MD_MAX_CHARACTERS) {
       throw new Error(
         `长篇上下文超过 ${LONG_AGENTS_MD_MAX_CHARACTERS} 个字符上限。`
@@ -301,17 +326,21 @@ export async function writeAgentsMd(
         );
       }
     }
-    await commitLongProjectTransaction({
-      projectRoot: canonical,
-      operations: [
-        {
-          path: LONG_AGENTS_MD_PATH,
-          content,
-          ...(existing ? {} : { expectedSha256: null })
-        }
-      ],
-      maxFileBytes: MAX_LEDGER_RECORD_BYTES
-    });
+    await commitLongProjectTransaction(
+      {
+        projectRoot: canonical,
+        operations: [
+          {
+            path: LONG_AGENTS_MD_PATH,
+            content,
+            expectedSha256: existing?.sha256 ?? null
+          }
+        ],
+        maxFileBytes: MAX_LEDGER_RECORD_BYTES
+      },
+      undefined,
+      expectedRevision !== undefined
+    ).catch(rethrowDocumentConflict);
   });
 }
 
@@ -358,6 +387,17 @@ export async function writeDocumentLocked(
   if (file.kind !== "markdown") {
     throw new Error("第一阶段只允许通过 writeDocument 写入 Markdown 文件。");
   }
+  if (
+    input.expectedRevision !== undefined &&
+    createShortWorkspaceContentRevision(file.disk.content) !==
+      input.expectedRevision
+  ) {
+    throw new LongDocumentConflictError();
+  }
+  const conditional =
+    versionRestore !== undefined ||
+    input.expectedUpdatedAt !== undefined ||
+    input.expectedRevision !== undefined;
   const nextBytes = encodeUtf8Strict(input.content);
   if (nextBytes.byteLength > MAX_DOCUMENT_BYTES) {
     throw new Error("长篇 Markdown 文件超过 32 MiB 限制。");
@@ -388,20 +428,33 @@ export async function writeDocumentLocked(
         {
           path: file.reference.path,
           content: input.content,
-          ...(versionRestore ? { expectedSha256: file.disk.sha256 } : {})
+          expectedSha256: file.disk.sha256
         },
-        { path: LONG_WORKSPACE_INDEX_PATH, content: indexContent },
-        { path: MANIFEST_PATH, content: manifestContent }
+        {
+          path: LONG_WORKSPACE_INDEX_PATH,
+          content: indexContent,
+          expectedSha256: loaded.indexDisk.sha256
+        },
+        {
+          path: MANIFEST_PATH,
+          content: manifestContent,
+          expectedSha256: loaded.manifestDisk.sha256
+        }
       ],
       maxFileBytes: MAX_LEDGER_RECORD_BYTES
     },
     versionRestore
       ? () => versionRestore.afterCommit(file.disk.content)
       : undefined,
-    Boolean(versionRestore)
-  );
+    conditional
+  ).catch(rethrowDocumentConflict);
 
-  const next = await loadProject(ctx, loaded.projectDirectory);
+  const cacheKey = `${loaded.projectDirectory}\u0000${file.reference.path}`;
+  const cachedFile = ctx.documentReadCache.get(cacheKey);
+  if (cachedFile) {
+    removeDocumentReadCacheEntry(ctx, cacheKey, cachedFile);
+  }
+  const next = await loadProjectForRead(ctx, loaded.projectDirectory);
   return {
     book: next.book,
     summary: next.summary,

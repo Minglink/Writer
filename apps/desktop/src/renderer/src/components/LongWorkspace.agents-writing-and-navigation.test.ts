@@ -78,10 +78,10 @@ describe("long-form renderer vertical slice: agents-writing-and-navigation", () 
     expect(longWorkspaceModuleSource).toContain('class="long-agent-column"');
     expect(appSource).toContain(':left-collapsed="leftCollapsed"');
     expect(appSource).toContain(
-      '@toggle-left="leftCollapsed = !leftCollapsed"'
+      "@toggle-left=\"emit('update:leftCollapsed', !leftCollapsed)\""
     );
     expect(appSource).toContain(
-      '@toggle-right="rightCollapsed = !rightCollapsed"'
+      "@toggle-right=\"emit('update:rightCollapsed', !rightCollapsed)\""
     );
   });
 
@@ -170,7 +170,9 @@ describe("long-form renderer vertical slice: agents-writing-and-navigation", () 
     expect(longWorkspaceModuleSource).toContain(
       ':long-proposal-items="proposalItems"'
     );
-    expect(appSource).toContain('@review-edit="reviewLongAgentEdit"');
+    expect(appSource).toContain(
+      '@review-edit="proposalCoordinator.reviewLongAgentEdit"'
+    );
     expect(proposalSource).toContain("long.mutation_proposal");
     expect(proposalSource).not.toContain("long.chapter_write_proposal");
     expect(appSource).toContain("stageLongDraftEditProposal,");
@@ -271,7 +273,9 @@ describe("long-form renderer vertical slice: agents-writing-and-navigation", () 
     ]) {
       expect(sendTargetSource).toContain(field);
     }
-    expect(appSource).toContain(':editor-locked="longEditorLocked"');
+    expect(appSource).toContain(
+      ':editor-locked="longWorkspacePresentation.longEditorLocked.value"'
+    );
     expect(appSource).not.toContain("const longEditorLocked = computed(");
     expect(longWorkspaceModuleSource).toContain(':locked="editorLocked"');
     expect(presentationCoordinatorSource).toContain(

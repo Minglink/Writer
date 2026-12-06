@@ -1,5 +1,5 @@
 export default {
-  marketplace: "Marketplace",
+  marketplace: "Expert Market",
   skills: "Skills",
   materials: "Materials",
   teams: "Teams",

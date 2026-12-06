@@ -1,9 +1,11 @@
 import {
   activeSubagentDraw,
+  canRouteRuntimeThroughCloudExpert,
   type AcademicAgentId,
   type AgentProviderRuntimeConfig,
   type AgentTeamRunMode,
   type AgentTeamWorkspaceType,
+  type CloudExpertGatewayRuntimeConfig,
   type LongAgentId,
   type MysteryAgentId,
   type ShortAgentSubagentDefinition,
@@ -14,6 +16,17 @@ import { ModelNotFoundError } from "./model-config-errors";
 
 const missingTeamModelMessage =
   "智能体团队成员配置模型不存在，请检查团队配置。";
+const DEFAULT_OFF_TEMPERATURE = 0.7;
+
+function fallbackTemperatureFor(
+  config: AgentProviderRuntimeConfig | undefined
+): number {
+  return (
+    config?.temperatureOptions[1] ??
+    config?.temperatureOptions[0] ??
+    DEFAULT_OFF_TEMPERATURE
+  );
+}
 
 export interface AgentTeamRunTarget {
   workspaceType: AgentTeamWorkspaceType;
@@ -41,6 +54,11 @@ export interface AgentTeamRunModeDependencies {
     workspaceType: AgentTeamWorkspaceType,
     bookId?: string
   ): Promise<boolean>;
+  parentRuntimeConfig?: AgentProviderRuntimeConfig | undefined;
+  allowLocalCloudExpertUpstream?: boolean | undefined;
+  resolveCloudExpertGateway?(
+    expertId: string
+  ): Promise<CloudExpertGatewayRuntimeConfig | undefined>;
 }
 
 export interface ResolvedAgentTeamRuntime {
@@ -75,6 +93,27 @@ export async function resolveAgentTeamRuntime(
   }
 
   const subagentRuntimeConfigs: Record<string, AgentProviderRuntimeConfig> = {};
+  const resolvedModels = new Map<
+    string,
+    AgentProviderRuntimeConfig | undefined
+  >();
+  const lookupModel = async (
+    modelId: string
+  ): Promise<AgentProviderRuntimeConfig | undefined> => {
+    if (resolvedModels.has(modelId)) {
+      return resolvedModels.get(modelId);
+    }
+    const resolved = await dependencies
+      .resolveModel(modelId)
+      .catch((error: unknown) => {
+        if (error instanceof ModelNotFoundError) {
+          throw new Error(missingTeamModelMessage);
+        }
+        throw error;
+      });
+    resolvedModels.set(modelId, resolved);
+    return resolved;
+  };
   const resolveCustomModel = async (settings: {
     modelId: string;
     thinkingLevel: ShortAgentSubagentDefinition["thinkingLevel"];
@@ -82,14 +121,7 @@ export async function resolveAgentTeamRuntime(
   }): Promise<void> => {
     const resolved =
       subagentRuntimeConfigs[settings.modelId] ??
-      (await dependencies
-        .resolveModel(settings.modelId)
-        .catch((error: unknown) => {
-          if (error instanceof ModelNotFoundError) {
-            throw new Error(missingTeamModelMessage);
-          }
-          throw error;
-        }));
+      (await lookupModel(settings.modelId));
     if (!resolved) {
       throw new Error(missingTeamModelMessage);
     }
@@ -99,7 +131,37 @@ export async function resolveAgentTeamRuntime(
     });
     subagentRuntimeConfigs[settings.modelId] = resolved;
   };
-  for (const definition of subagentDefinitions) {
+  const rewrittenDefinitions: ShortAgentSubagentDefinition[] = [];
+  for (const rawDefinition of subagentDefinitions) {
+    let definition = rawDefinition;
+    if (definition.cloudExpert && definition.temperature !== undefined) {
+      const targetCheckModel =
+        definition.modelMode === "custom" && definition.modelId
+          ? await lookupModel(definition.modelId)
+          : dependencies.parentRuntimeConfig;
+      if (
+        targetCheckModel &&
+        !targetCheckModel.temperatureOptions.includes(definition.temperature)
+      ) {
+        if (
+          definition.modelMode === "custom" &&
+          definition.thinkingLevel === "off"
+        ) {
+          const validOption =
+            targetCheckModel.temperatureOptions[1] ??
+            targetCheckModel.temperatureOptions[0];
+          if (validOption !== undefined) {
+            definition = { ...definition, temperature: validOption };
+          } else {
+            const { temperature: _omitTemp, ...rest } = definition;
+            definition = rest;
+          }
+        } else {
+          const { temperature: _omitTemp, ...rest } = definition;
+          definition = rest;
+        }
+      }
+    }
     if (definition.modelMode === "custom" && definition.modelId) {
       await resolveCustomModel({
         modelId: definition.modelId,
@@ -120,6 +182,59 @@ export async function resolveAgentTeamRuntime(
         temperature: evaluator.temperature
       });
     }
+
+    if (definition.cloudExpert && dependencies.resolveCloudExpertGateway) {
+      const baseConfig =
+        definition.modelMode === "custom" && definition.modelId
+          ? subagentRuntimeConfigs[definition.modelId]
+          : dependencies.parentRuntimeConfig;
+      if (
+        baseConfig &&
+        canRouteRuntimeThroughCloudExpert(baseConfig, {
+          allowLocalUpstream: dependencies.allowLocalCloudExpertUpstream
+        })
+      ) {
+        const gateway = await dependencies.resolveCloudExpertGateway(
+          definition.cloudExpert.expertId
+        );
+        if (gateway) {
+          const syntheticModelId = `cloud-expert:${definition.id}`;
+          subagentRuntimeConfigs[syntheticModelId] = {
+            ...baseConfig,
+            cloudExpert: gateway
+          };
+          const thinkingLevel =
+            definition.thinkingLevel ?? baseConfig.defaultThinkingLevel;
+          const temperature =
+            thinkingLevel === "off"
+              ? (definition.temperature ?? fallbackTemperatureFor(baseConfig))
+              : definition.temperature;
+          rewrittenDefinitions.push({
+            ...definition,
+            modelMode: "custom",
+            modelId: syntheticModelId,
+            thinkingLevel,
+            ...(temperature !== undefined ? { temperature } : {})
+          });
+          continue;
+        }
+      }
+    }
+    if (
+      definition.cloudExpert &&
+      definition.modelMode === "custom" &&
+      definition.thinkingLevel === "off" &&
+      definition.temperature === undefined
+    ) {
+      const fallbackConfig = definition.modelId
+        ? subagentRuntimeConfigs[definition.modelId]
+        : undefined;
+      definition = {
+        ...definition,
+        temperature: fallbackTemperatureFor(fallbackConfig)
+      };
+    }
+    rewrittenDefinitions.push(definition);
   }
 
   const parallelSubagents =
@@ -128,7 +243,7 @@ export async function resolveAgentTeamRuntime(
       target.bookId
     )) === true;
   return {
-    subagentDefinitions,
+    subagentDefinitions: rewrittenDefinitions,
     subagentRuntimeConfigs,
     ...(parallelSubagents ? { parallelSubagents: true as const } : {})
   };

@@ -4,6 +4,7 @@ import {
   GEMINI_OPENAI_COMPLETIONS_COMPAT,
   isGeminiOpenAIConfig
 } from "./gemini-openai";
+import { isLocalInferenceEndpoint } from "./portable-tool-schema";
 import {
   isVolcengineProvider,
   VOLCENGINE_COMPLETIONS_COMPAT
@@ -41,6 +42,10 @@ export function resolveOpenAICompletionsCompat(
     compat.thinkingFormat = "zai";
   } else if (provider === "modelscope" || baseUrl.includes("modelscope.cn")) {
     compat.supportsDeveloperRole = false;
+  } else if (isLocalInferenceEndpoint(config.provider, config.baseUrl)) {
+    compat.supportsStore = false;
+    compat.supportsDeveloperRole = false;
+    compat.maxTokensField = "max_tokens";
   }
   if (config.supportsDeveloperRole !== undefined) {
     compat.supportsDeveloperRole = config.supportsDeveloperRole;

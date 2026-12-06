@@ -1,0 +1,125 @@
+{
+  "test": "electron-smoke.mjs --decomposition-only",
+  "buildMode": "evaluation",
+  "isolatedCompiledOutput": true,
+  "runnerExitCode": 0,
+  "startedFrom": "Writer 0.1.9 candidate sources",
+  "modelMode": "local-faux",
+  "runtime": {
+    "status": "ok",
+    "runtime": "local-faux",
+    "modes": [
+      {
+        "mode": "continuation",
+        "bookId": "longbook_54df46370c9e425be00a7e47",
+        "packages": 6,
+        "units": 20
+      },
+      {
+        "mode": "materials",
+        "groupId": "material-group_cd834ea465c94485b2574771",
+        "packages": 5,
+        "units": 18
+      }
+    ],
+    "targetEvents": 29,
+    "outputEvents": 29,
+    "childEvents": 261
+  },
+  "ui": {
+    "status": "ok",
+    "views": [
+      {
+        "step": "setup",
+        "theme": "light",
+        "background": "#FFF8EF",
+        "foreground": "#271E16",
+        "fontSize": 14,
+        "viewport": {
+          "width": 1200,
+          "height": 780
+        },
+        "status": "ok"
+      },
+      {
+        "step": "progress",
+        "theme": "dark",
+        "background": "#151C25",
+        "foreground": "#EDF4FF",
+        "fontSize": 14,
+        "viewport": {
+          "width": 1200,
+          "height": 780
+        },
+        "status": "ok"
+      },
+      {
+        "step": "registry",
+        "theme": "light",
+        "background": "#FFF8EF",
+        "foreground": "#271E16",
+        "fontSize": 24,
+        "viewport": {
+          "width": 1120,
+          "height": 700
+        },
+        "status": "ok"
+      },
+      {
+        "step": "modal",
+        "theme": "dark",
+        "background": "#151C25",
+        "foreground": "#EDF4FF",
+        "fontSize": 10,
+        "viewport": {
+          "width": 1120,
+          "height": 700
+        },
+        "status": "ok"
+      }
+    ],
+    "presetProtection": {
+      "status": "ok",
+      "agents": [
+        "short-book-analysis",
+        "long-book-analysis",
+        "long-book-decomposition"
+      ]
+    }
+  },
+  "screenshots": [
+    {
+      "file": "writer-decomposition-setup.png",
+      "width": 1200,
+      "height": 780,
+      "bytes": 107556,
+      "sha256": "d38faf824d6afdc32b8c6afef1afb1696a3a92293e67c0acd395e72840dc717a",
+      "capturedAt": "2026-12-03T06:46:20.9235030+08:00"
+    },
+    {
+      "file": "writer-decomposition-progress.png",
+      "width": 1200,
+      "height": 780,
+      "bytes": 116127,
+      "sha256": "907ca877364f1286038bb70b39d65298fe798eea3ec536b7c3cac20f8583321e",
+      "capturedAt": "2026-12-03T06:46:21.8330563+08:00"
+    },
+    {
+      "file": "writer-decomposition-registry.png",
+      "width": 1120,
+      "height": 700,
+      "bytes": 96926,
+      "sha256": "a970339a3ccdaea78ea264c51222df5d1736ce633f9c52e8e8eda3f8b2ca08b5",
+      "capturedAt": "2026-12-03T06:46:27.9446653+08:00"
+    },
+    {
+      "file": "writer-decomposition-modal.png",
+      "width": 1120,
+      "height": 700,
+      "bytes": 74520,
+      "sha256": "bdb95c52af355530f704098bde77c7932b31cf450a607f5ce2c4d5a9d96cc540",
+      "capturedAt": "2026-12-03T06:46:28.3625050+08:00"
+    }
+  ],
+  "probeFix": "If a saved decomposition task is already open, leave it by clicking the enabled New task action before opening the plan manager."
+}

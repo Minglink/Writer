@@ -12,6 +12,7 @@ import {
   provide,
   ref,
   shallowRef,
+  triggerRef,
   watch
 } from "vue";
 import { storeToRefs } from "pinia";
@@ -24,14 +25,12 @@ import type {
 import { bookBindingsTarget } from "./stores/bookBindingsDialog";
 import LeftSidebar from "./components/LeftSidebar.vue";
 import ToastHost from "./components/ToastHost.vue";
-import WritingWorkspaceModule from "./components/WritingWorkspaceModule.vue";
+import WorkspaceContent from "./components/WorkspaceContent.vue";
 import { startNativeWorkspaceSystemEvents } from "./events/registerWorkspaceSystemEventRoutes";
 import { systemEventCenter } from "./events/systemEventCenter";
 import {
   ChatAssistantOverlay,
-  LongWorkspaceModule,
   BookBindingsDialog,
-  WorkspaceDialogLayer,
   WorkspaceFeatureModules
 } from "./components/lazyAppComponents";
 import { useAgentConversation } from "./composables/useAgentConversation";
@@ -58,7 +57,7 @@ import { useLazyApprovalNavigationCoordinator } from "./composables/useLazyAppro
 import { useLazyLongBookLifecycleCoordinator } from "./composables/useLazyLongBookLifecycleCoordinator";
 import { useLazyShortBookLifecycleCoordinator } from "./composables/useLazyShortBookLifecycleCoordinator";
 import { useLazyProposalCoordinator } from "./composables/useLazyProposalCoordinator";
-import { useLongConversationCoordinator } from "./composables/useLongConversationCoordinator";
+import { useLazyLongConversationCoordinator } from "./composables/useLazyLongConversationCoordinator";
 import { useLongLedgerCommitDeletionCoordinator } from "./composables/useLongLedgerCommitDeletionCoordinator";
 import { useLongWorkspacePresentationCoordinator } from "./composables/useLongWorkspacePresentationCoordinator";
 import { useLongProposalRuntimeCoordinator } from "./composables/useLongProposalRuntimeCoordinator";
@@ -68,8 +67,8 @@ import {
   type LongWorkspaceEditorPort
 } from "./composables/useLongWorkspaceSessionCoordinator";
 import { useSettingsFeatureCoordinator } from "./composables/useSettingsFeatureCoordinator";
-import { useShortConversationCoordinator } from "./composables/useShortConversationCoordinator";
-import { useShortWorkspaceStructureCoordinatorWithContext } from "./composables/useShortWorkspaceStructureCoordinatorWithContext";
+import { useLazyShortConversationCoordinator } from "./composables/useLazyShortConversationCoordinator";
+import { useLazyShortWorkspaceStructureCoordinator } from "./composables/useLazyShortWorkspaceStructureCoordinator";
 import { useWorkspaceResourceNavigation } from "./composables/useWorkspaceResourceNavigation";
 import { useWorkspaceResourceTreeCoordinator } from "./composables/useWorkspaceResourceTreeCoordinator";
 import { useWorkspaceStageNavigator } from "./composables/useWorkspaceStageNavigator";
@@ -280,6 +279,11 @@ const {
   scheduleAutoSave: (documentId) => scheduleEditorAutoSave(documentId),
   notifications: uiMessage
 });
+const catalogPersistence = {
+  keepSaveConflictDraft,
+  overwriteSaveConflictOnDisk,
+  reloadSaveConflictFromDisk
+};
 const {
   apply: applyDocument,
   cancel: cancelEditorAutoSave,
@@ -315,6 +319,10 @@ const {
   onUnexpectedError: (error) =>
     uiMessage.error(formatError(error, t("couldNotSaveEditorDraft")))
 });
+const editorAutoSave = {
+  apply: applyDocument,
+  setComposing: setEditorComposing
+};
 const {
   dispose: disposeGeneralSettings,
   drain: drainGeneralSettings,
@@ -356,6 +364,7 @@ const catalogMutationPending = ref(false);
 const createBookDialogOpen = ref(false);
 const bookTransferDialogMode = ref<BookTransferDialogMode | null>(null);
 const longWorkspaceStore = useLongWorkspaceStore();
+const longStoreRefs = storeToRefs(longWorkspaceStore);
 const {
   longBooks,
   longCatalogDiagnostics,
@@ -368,7 +377,6 @@ const {
   activeRefreshStatus: activeLongWorkspaceRefreshStatus,
   activeContextReady: activeLongWorkspaceContextReady,
   bookListError: longCatalogLoadError,
-  workspaceLoading: longWorkspaceLoading,
   sendPreflightPending: longSendPreflightPending,
   mutationPending: longMutationPending,
   proposalApprovalPending: longProposalApprovalPending,
@@ -391,7 +399,7 @@ const {
   exportTarget: longExportTarget,
   bookRenameTarget: longBookRenameDialog,
   bookRemovalTarget: longBookRemovalDialog
-} = storeToRefs(longWorkspaceStore);
+} = longStoreRefs;
 const {
   libraryProjectDialog,
   openLibraryCreation,
@@ -443,6 +451,18 @@ const {
   disposeLibraryConversation,
   notifications: uiMessage
 });
+const catalogLibraryTransactions = {
+  confirmCatalogLibraryEntryMove,
+  confirmLibraryRemoval,
+  createCatalogLibrary,
+  createCatalogLibraryEntry,
+  externalLibraryImport,
+  libraryPackage,
+  removeCatalogLibraryEntry,
+  renameCatalogLibrary,
+  renameCatalogLibraryEntry,
+  saveCatalogLibraryGroup
+};
 
 const conversationStore = useConversationStore();
 const {
@@ -625,8 +645,6 @@ const {
   activeLongAgentRoot,
   activeLongAgentProfile,
   activeLongRuntimeContext,
-  longEditorLocked,
-  longEditorLockedReason,
   editorLocked,
   editorLockedLabel,
   editorSaving,
@@ -676,6 +694,13 @@ const {
   },
   notifications: uiMessage
 });
+const longProposalRuntime = {
+  activeConversationProposalItems: activeLongConversationProposalItems,
+  approveProposal: approveLongProposal,
+  locateAcceptedProposal: locateAcceptedLongProposal,
+  rejectProposal: rejectLongProposal,
+  retryProposalPreview: retryLongProposalPreview
+};
 const {
   editor: longWorkspaceEditor,
   loadBookList: loadLongBookList,
@@ -731,6 +756,13 @@ const {
     clearTimeout: (handle) => window.clearTimeout(handle)
   }
 });
+const longWorkspaceSession = {
+  handleDocumentSaved: handleLongDocumentSaved,
+  handleFileContextChange: handleLongFileContextChange,
+  retryActiveRefresh: retryActiveLongWorkspaceRefresh,
+  selectCharacterTab: selectLongCharacterTab,
+  selectPlotPointTab: selectLongPlotPointTab
+};
 
 const {
   request: requestDeleteLongLedgerCommit,
@@ -746,6 +778,10 @@ const {
   refreshActiveWorkspace: refreshActiveLongWorkspace,
   notifications: uiMessage
 });
+const ledgerDeletion = {
+  close: closeDeleteLongLedgerCommit,
+  confirm: confirmDeleteLongLedgerCommit
+};
 
 function updateLongWorkspaceEditorPort(
   port: LongWorkspaceEditorPort | null
@@ -841,6 +877,16 @@ const {
   },
   notifications: uiMessage
 });
+const resourceNavigation = {
+  clearEditorSelectionReferences,
+  insertEditorSelectionReference,
+  locateEditorSelectionReference,
+  removeEditorSelectionReference,
+  resourceNode,
+  selectDraftFile,
+  selectEditorEntrySearchResult,
+  selectLongEntrySearchResult
+};
 longWorkspacePresentation.bindEditor({
   selectedResourceId,
   activeDocument,
@@ -942,6 +988,20 @@ const {
   },
   notifications: uiMessage
 });
+const longBookLifecycle = {
+  closeContinuationImportDialog,
+  closeLegacySyncDialog,
+  closeLongBookRemovalDialog,
+  closeLongBookRenameDialog,
+  closeLongExportDialog,
+  confirmContinuationImport,
+  confirmLegacySync,
+  confirmLongBookRemoval,
+  exportLongBookManuscript,
+  handleLongBookAction,
+  renameLongBook,
+  saveLongAgentsMd
+};
 
 const {
   longWorldbuildingSyncBookOptions,
@@ -1018,6 +1078,36 @@ const {
   },
   notifications: uiMessage
 });
+const longStructure = {
+  closeLongCharacterCreate,
+  closeLongChapterCardCreate,
+  closeLongDraftSectionDelete,
+  closeLongTreeItemDelete,
+  closeLongVolumeCreate,
+  closeLongWorldbuildingItemCreate,
+  closeLongPlotPointCreate,
+  closeLongStructureDialog,
+  confirmDeleteLongDraftSection,
+  confirmDeleteLongTreeItem,
+  createLongCharacter,
+  createLongChapterCard,
+  createLongPlotPoint,
+  createLongVolume,
+  createLongWorldbuildingItem,
+  deleteActiveLongNavigationStructure,
+  handleActiveLongStructureMutation,
+  handleLongWorldbuildingSync,
+  openLongCharacterCreate,
+  openLongPlotPointCreate,
+  openLongVolumeCreate,
+  openLongWorldbuildingItemCreate,
+  previewActiveLongNavigationStructure,
+  previewActiveLongStructureMutation,
+  renameLongCharacter,
+  renameLongStructureTitle,
+  saveLongPlotPointContent,
+  saveLongVolumeOutline
+};
 
 const {
   plotStructureBookId,
@@ -1054,7 +1144,7 @@ const {
   closeRemoveExpertSectionDialog,
   confirmRemoveExpertSection,
   dispose: disposeShortWorkspaceStructure
-} = useShortWorkspaceStructureCoordinatorWithContext({
+} = useLazyShortWorkspaceStructureCoordinator({
   api: () => window.writer?.catalog,
   state: {
     documents,
@@ -1113,6 +1203,17 @@ const {
   refreshWorkspaceDirectory: featureHost.loadWorkspaceDirectory,
   notifications: uiMessage
 });
+const shortWorkspaceStructure = {
+  closeCharacterItemDialog,
+  closeCreateExpertSectionDialog,
+  closeRemoveExpertSectionDialog,
+  confirmCreateExpertSection,
+  confirmRemoveExpertSection,
+  mutateCharacterStructure,
+  mutatePlotStructure,
+  saveWritingContext,
+  submitCharacterItemDialog
+};
 
 function handleReorderCreationTreeNode(
   payload: CreationTreeReorderPayload
@@ -1284,11 +1385,6 @@ const {
   openBookDialog,
   closeBookDialog,
   openBookExportDialog,
-  closeBookExportDialog,
-  renameBook,
-  removeBook,
-  deleteBook,
-  exportBookManuscript,
   dispose: disposeShortBookLifecycle
 } = shortBookLifecycle;
 const {
@@ -1310,6 +1406,11 @@ const {
   createMystery: mysteryBridge.createMysteryBook,
   openSettings: featureHost.openSettings
 });
+const creativeBook = {
+  closeCreateBookDialog,
+  createCreativeBook,
+  openTemplateSettings
+};
 const workspaceDialogModule = useWorkspaceDialogModuleCoordinator({
   startup: {
     messages: startupAlertMessages
@@ -1440,6 +1541,7 @@ const chatAssistant = useChatAssistant({
   ensureModelSettingsLoaded: loadModelSettings,
   persistenceAdapter: conversationPersistenceAdapter
 });
+const settingsFeature = { closeStartupAlert };
 
 const {
   activeConversation: activeLongConversation,
@@ -1457,7 +1559,7 @@ const {
   stopGeneration: stopLongGeneration,
   updateDraft: updateLongComposerDraft,
   useSuggestion: useLongSuggestion
-} = useLongConversationCoordinator({
+} = useLazyLongConversationCoordinator({
   state: {
     activeBookId: activeLongBookId,
     activeBookSummary: activeLongBookSummary,
@@ -1505,6 +1607,22 @@ const {
   showConversation: featureHost.showConversation,
   notifications: uiMessage
 });
+const longConversation = {
+  activeConversation: activeLongConversation,
+  availableMaterialReferences: activeLongMaterialReferences,
+  availableSkillReferences: activeLongSkillReferences,
+  newConversation: newLongConversation,
+  selectAgentTeamMode: selectLongAgentTeamMode,
+  selectApprovalMode: selectLongApprovalMode,
+  selectConversation: selectLongConversation,
+  selectModel: selectLongModel,
+  selectTemperature: selectLongTemperature,
+  selectThinking: selectLongThinking,
+  sendLongMessage,
+  stopGeneration: stopLongGeneration,
+  updateDraft: updateLongComposerDraft,
+  useSuggestion: useLongSuggestion
+};
 const hasDesktopRuntime = computed(() => Boolean(window.writer));
 const proposalEditQueueBridge = {
   hasQueued: (): boolean => false
@@ -1524,7 +1642,7 @@ const {
   stopGeneration,
   updateDraft: updateComposerDraft,
   useSuggestion
-} = useShortConversationCoordinator({
+} = useLazyShortConversationCoordinator({
   runtime: {
     conversationForKey,
     synchronizeSessionModelSelection: synchronizeSessionAgentModelSelection,
@@ -1568,6 +1686,21 @@ const {
   showConversation: featureHost.showConversation,
   notifications: uiMessage
 });
+const shortConversation = {
+  activeConversation,
+  conversationContext: writingConversationContext,
+  newConversation: newShortConversation,
+  selectAgentTeamMode,
+  selectApprovalMode,
+  selectConversation,
+  selectModel,
+  selectTemperature,
+  selectThinking,
+  sendMessage,
+  stopGeneration,
+  updateDraft: updateComposerDraft,
+  useSuggestion
+};
 const shortAgentActivityResourceId = computed(
   () =>
     resourceTreeLookup.value.resourceIdByDocumentId.get(
@@ -1785,9 +1918,12 @@ async function handleResourceAction(
 
   if (
     payload.domain === "creation" &&
-    payload.action === "import-continuation-long-book"
+    (payload.action === "import-continuation-long-book" ||
+      payload.action === "import-continuation-long-file")
   ) {
-    await chooseContinuationImportSource();
+    await chooseContinuationImportSource(
+      payload.action === "import-continuation-long-file" ? "file" : "directory"
+    );
     return;
   }
 
@@ -1946,11 +2082,11 @@ function stageEditorDrafts(
   const persistedById = new Map(
     documents.value.map((document) => [document.id, document])
   );
-  const nextDrafts = { ...editorDrafts.value };
+  const drafts = editorDrafts.value;
   for (const payload of payloads) {
     const persisted = persistedById.get(payload.id);
-    const existingDraft = nextDrafts[payload.id];
-    nextDrafts[payload.id] = {
+    const existingDraft = drafts[payload.id];
+    drafts[payload.id] = {
       title: payload.title,
       content: payload.content,
       dirty: true,
@@ -1971,7 +2107,7 @@ function stageEditorDrafts(
           : { baseProjectRevision: persisted.catalogProjectRevision })
     };
   }
-  editorDrafts.value = nextDrafts;
+  triggerRef(editorDrafts);
 }
 
 function stageEditorDraft(payload: {
@@ -2243,6 +2379,11 @@ const {
     rightCollapsed
   }
 });
+const proposalCoordinator = {
+  discardAgentEdit,
+  reviewAgentEdit,
+  reviewLongAgentEdit
+};
 proposalEditQueueBridge.hasQueued = hasQueuedAgentEdits;
 
 const navigateToWorkspaceStage = useWorkspaceStageNavigator({
@@ -2539,115 +2680,54 @@ onBeforeUnmount(() => {
       "
     />
 
-    <LongWorkspaceModule
-      v-if="activeFeature === 'long-workspace'"
-      :conversation-controller="activeLongConversation"
-      :book="activeLongBookSummary"
-      :selection="activeLongSelection"
-      :workspace-index="activeLongWorkspaceIndex"
-      :agent-profile="activeLongAgentProfile"
-      :available-skill-references="activeLongSkillReferences"
-      :available-material-references="activeLongMaterialReferences"
-      :proposal-items="activeLongConversationProposalItems"
-      :refresh-status="activeLongWorkspaceRefreshStatus"
-      :runtime-available="hasDesktopRuntime"
-      :send-context-ready="activeLongWorkspaceContextReady"
-      :send-preflight-pending="longSendPreflightPending"
-      :editor-locked="longEditorLocked"
-      :editor-locked-reason="longEditorLockedReason"
-      :loading="longWorkspaceLoading"
+    <WorkspaceContent
+      :active-feature="activeFeature"
       :left-collapsed="leftCollapsed"
       :right-collapsed="rightCollapsed"
       :pane-layout="generalSettings.workspacePaneLayout"
       :default-text-view-mode="generalSettings.defaultTextViewMode"
-      :auto-save-enabled="editorAutoSaveEnabled"
-      @update:draft="updateLongComposerDraft"
-      @editor-port-change="updateLongWorkspaceEditorPort"
-      @expand-left="leftCollapsed = false"
-      @toggle-left="leftCollapsed = !leftCollapsed"
-      @toggle-right="rightCollapsed = !rightCollapsed"
-      @collapse-right="rightCollapsed = true"
-      @new-conversation="newLongConversation"
-      @select-conversation="selectLongConversation"
-      @send="sendLongMessage"
-      @stop="stopLongGeneration"
-      @suggestion="useLongSuggestion"
-      @select-model="selectLongModel"
-      @select-thinking="selectLongThinking"
-      @select-temperature="selectLongTemperature"
-      @select-approval="selectLongApprovalMode"
-      @select-agent-team-mode="selectLongAgentTeamMode"
-      @review-edit="reviewLongAgentEdit"
-      @locate-edit-proposal="locateAcceptedEditProposal"
-      @approve-long-proposal="approveLongProposal"
-      @discard-edit-proposal="discardAgentEdit"
-      @reject-long-proposal="rejectLongProposal"
-      @retry-long-proposal-preview="retryLongProposalPreview"
-      @locate-long-proposal="locateAcceptedLongProposal"
-      @retry-workspace-refresh="retryActiveLongWorkspaceRefresh"
-      @saved="handleLongDocumentSaved"
-      @context-change="handleLongFileContextChange"
-      @select-character="selectLongCharacterTab"
-      @select-plot-point="selectLongPlotPointTab"
-      @select-entry-search-result="
-        selectLongEntrySearchResult($event, navigateToApprovalTarget)
-      "
-      @rename-character="renameLongCharacter"
-      @rename-structure-title="renameLongStructureTitle"
-      @create-character="openLongCharacterCreate"
-      @create-worldbuilding-item="openLongWorldbuildingItemCreate"
-      @create-plot-point="openLongPlotPointCreate"
-      @create-volume="openLongVolumeCreate"
-      @preview-delete-structure="previewActiveLongNavigationStructure"
-      @delete-structure="deleteActiveLongNavigationStructure"
-      @save-volume-outline="saveLongVolumeOutline"
-      @save-plot-point-content="saveLongPlotPointContent"
-      @preview-mutation="previewActiveLongStructureMutation"
-      @mutation="handleActiveLongStructureMutation"
+      :editor-auto-save-enabled="editorAutoSaveEnabled"
+      :has-desktop-runtime="hasDesktopRuntime"
+      :writing-editor-view-model="writingEditorViewModel"
+      :long-store-refs="longStoreRefs"
+      :long-workspace-presentation="longWorkspacePresentation"
+      :long-proposal-runtime="longProposalRuntime"
+      :long-workspace-session="longWorkspaceSession"
+      :long-conversation="longConversation"
+      :long-structure="longStructure"
+      :proposal-coordinator="proposalCoordinator"
+      :short-conversation="shortConversation"
+      :resource-navigation="resourceNavigation"
+      :editor-auto-save="editorAutoSave"
+      :feature-host="featureHost"
+      :navigate-to-approval-target="navigateToApprovalTarget"
+      :locate-accepted-edit-proposal="locateAcceptedEditProposal"
+      :update-long-workspace-editor-port="updateLongWorkspaceEditorPort"
+      :select-editor-section="selectEditorSection"
+      :create-editor-section="createEditorSection"
+      :delete-editor-section="deleteEditorSection"
+      :handle-live-document-change="handleLiveDocumentChange"
+      :handle-format-all-bodies="handleFormatAllBodies"
+      :prepare-editor-entry-search="prepareEditorEntrySearch"
+      :workspace-dialog-module="workspaceDialogModule"
+      :short-book-lifecycle="shortBookLifecycle"
+      :catalog-persistence="catalogPersistence"
+      :catalog-library-transactions="catalogLibraryTransactions"
+      :short-workspace-structure="shortWorkspaceStructure"
+      :long-book-lifecycle="longBookLifecycle"
+      :settings-feature="settingsFeature"
+      :creative-book="creativeBook"
+      :ledger-deletion="ledgerDeletion"
+      :close-short-structure-dialog="closeShortStructureDialog"
+      :handle-book-transfer-select="handleBookTransferSelect"
+      @update:leftCollapsed="leftCollapsed = $event"
+      @update:rightCollapsed="rightCollapsed = $event"
+      @update:libraryRemovalDialog="libraryRemovalDialog = $event"
+      @update:bookTransferDialogMode="bookTransferDialogMode = $event"
+      @update:libraryProjectDialog="libraryProjectDialog = $event"
+      @update:pendingLibraryEntryMove="pendingLibraryEntryMove = $event"
+      @update:libraryGroupDialog="libraryGroupDialog = $event"
     />
-
-    <WritingWorkspaceModule
-      v-if="activeFeature === 'conversation'"
-      :conversation-controller="activeConversation"
-      :conversation-context="writingConversationContext"
-      :editor="writingEditorViewModel"
-      :right-collapsed="rightCollapsed"
-      :pane-layout="generalSettings.workspacePaneLayout"
-      @update:draft="updateComposerDraft"
-      @new-conversation="featureHost.newConversation"
-      @select-conversation="selectConversation"
-      @send="sendMessage"
-      @stop="stopGeneration"
-      @suggestion="useSuggestion"
-      @toggle-left="leftCollapsed = !leftCollapsed"
-      @toggle-right="rightCollapsed = !rightCollapsed"
-      @select-model="selectModel"
-      @select-thinking="selectThinking"
-      @select-temperature="selectTemperature"
-      @select-approval="selectApprovalMode"
-      @select-agent-team-mode="selectAgentTeamMode"
-      @review-edit="reviewAgentEdit"
-      @locate-edit-proposal="locateAcceptedEditProposal"
-      @discard-edit-proposal="discardAgentEdit"
-      @clear-editor-references="clearEditorSelectionReferences"
-      @remove-editor-reference="removeEditorSelectionReference"
-      @locate-editor-reference="locateEditorSelectionReference"
-      @collapse="rightCollapsed = true"
-      @save="applyDocument"
-      @live-change="handleLiveDocumentChange"
-      @composition-change="setEditorComposing"
-      @format-all-bodies="handleFormatAllBodies"
-      @insert-selection="insertEditorSelectionReference"
-      @select-section="selectEditorSection"
-      @create-section="createEditorSection"
-      @delete-section="deleteEditorSection"
-      @select-draft-file="selectDraftFile"
-      @select-entry-search-result="
-        selectEditorEntrySearchResult($event, navigateToApprovalTarget)
-      "
-      @prepare-entry-search="prepareEditorEntrySearch"
-    />
-
     <div
       v-if="!leftCollapsed"
       class="pane-resizer pane-resizer-left"
@@ -2679,92 +2759,5 @@ onBeforeUnmount(() => {
     v-if="bookBindingsTarget"
     :key="bookBindingsTarget.bookId"
     :target="bookBindingsTarget"
-  />
-  <WorkspaceDialogLayer
-    v-if="workspaceDialogModule"
-    :module="workspaceDialogModule"
-    @close-book-resource="closeBookDialog"
-    @rename-book="renameBook"
-    @remove-book="removeBook"
-    @delete-book="deleteBook"
-    @close-plot-structure="closeShortStructureDialog"
-    @open-book-rename="
-      (id) => {
-        const node = resourceNode(id);
-        if (node) void openBookDialog('rename', node);
-      }
-    "
-    @plot-structure-mutation="mutatePlotStructure"
-    @character-structure-mutation="mutateCharacterStructure"
-    @save-writing-context="saveWritingContext"
-    @close-character-item="closeCharacterItemDialog"
-    @submit-character-item="submitCharacterItemDialog"
-    @close-export-short="closeBookExportDialog"
-    @export-short="exportBookManuscript"
-    @close-export-long="closeLongExportDialog"
-    @export-long="exportLongBookManuscript"
-    @close-library-removal="libraryRemovalDialog = null"
-    @confirm-library-removal="confirmLibraryRemoval"
-    @open-template-settings="openTemplateSettings"
-    @close-create-book="closeCreateBookDialog"
-    @submit-create-book="createCreativeBook"
-    @close-book-transfer="bookTransferDialogMode = null"
-    @select-book-transfer="handleBookTransferSelect"
-    @close-continuation-import="closeContinuationImportDialog"
-    @confirm-continuation-import="confirmContinuationImport"
-    @close-legacy-sync="closeLegacySyncDialog"
-    @confirm-legacy-sync="confirmLegacySync"
-    @close-long-structure="closeLongStructureDialog"
-    @long-book-action="handleLongBookAction"
-    @long-structure-mutation="handleActiveLongStructureMutation"
-    @save-long-agents-md="saveLongAgentsMd"
-    @sync-long-worldbuilding="handleLongWorldbuildingSync"
-    @close-create-long-character="closeLongCharacterCreate"
-    @submit-create-long-character="createLongCharacter"
-    @close-create-long-worldbuilding-item="closeLongWorldbuildingItemCreate"
-    @submit-create-long-worldbuilding-item="createLongWorldbuildingItem"
-    @close-create-long-plot-point="closeLongPlotPointCreate"
-    @submit-create-long-plot-point="createLongPlotPoint"
-    @close-create-long-chapter-card="closeLongChapterCardCreate"
-    @submit-create-long-chapter-card="createLongChapterCard"
-    @close-delete-long-draft="closeLongDraftSectionDelete"
-    @confirm-delete-long-draft="confirmDeleteLongDraftSection"
-    @close-delete-long-tree="closeLongTreeItemDelete"
-    @confirm-delete-long-tree="confirmDeleteLongTreeItem"
-    @close-delete-long-ledger-commit="closeDeleteLongLedgerCommit"
-    @confirm-delete-long-ledger-commit="confirmDeleteLongLedgerCommit"
-    @close-create-long-volume="closeLongVolumeCreate"
-    @submit-create-long-volume="createLongVolume"
-    @close-long-rename="closeLongBookRenameDialog"
-    @submit-long-rename="renameLongBook"
-    @close-long-removal="closeLongBookRemovalDialog"
-    @confirm-long-removal="confirmLongBookRemoval"
-    @close-library-project="libraryProjectDialog = null"
-    @create-library="createCatalogLibrary"
-    @create-library-entry="createCatalogLibraryEntry"
-    @rename-library="renameCatalogLibrary"
-    @rename-library-entry="renameCatalogLibraryEntry"
-    @remove-library-entry="removeCatalogLibraryEntry"
-    @close-library-package-export="libraryPackage.closeExport"
-    @submit-library-package-export="libraryPackage.submitExport"
-    @close-library-package-import="libraryPackage.closeImport"
-    @choose-library-package-source="libraryPackage.chooseSource"
-    @restart-library-package-import="libraryPackage.restartImport"
-    @submit-library-package-import="libraryPackage.submitImport"
-    @close-external-library-import="externalLibraryImport.close"
-    @choose-external-library-import="externalLibraryImport.chooseSource"
-    @submit-external-library-import="externalLibraryImport.submit"
-    @close-library-entry-move="pendingLibraryEntryMove = null"
-    @submit-library-entry-move="confirmCatalogLibraryEntryMove"
-    @close-library-group="libraryGroupDialog = null"
-    @submit-library-group="saveCatalogLibraryGroup"
-    @keep-save-conflict="keepSaveConflictDraft"
-    @reload-save-conflict="reloadSaveConflictFromDisk"
-    @overwrite-save-conflict="overwriteSaveConflictOnDisk"
-    @close-create-expert-section="closeCreateExpertSectionDialog"
-    @submit-create-expert-section="confirmCreateExpertSection"
-    @close-delete-expert-section="closeRemoveExpertSectionDialog"
-    @confirm-delete-expert-section="confirmRemoveExpertSection"
-    @close-startup-alert="closeStartupAlert"
   />
 </template>

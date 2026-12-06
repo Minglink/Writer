@@ -118,7 +118,17 @@ export async function acquireProjectTransactionLock(
       }
     }
 
-    await removeStaleProjectTransactionLock(projectRoot, lockPath);
+    try {
+      await removeStaleProjectTransactionLock(projectRoot, lockPath);
+    } catch (error: unknown) {
+      // Windows can invalidate a path or handle while the previous owner unlinks its lock.
+      if (
+        process.platform !== "win32" ||
+        !(isNodeError(error, "EPERM") || isNodeError(error, "EBADF"))
+      ) {
+        throw error;
+      }
+    }
     if (Date.now() >= deadline) {
       throw new Error("等待项目事务锁超时，请确认没有其他实例仍在写入该项目。");
     }

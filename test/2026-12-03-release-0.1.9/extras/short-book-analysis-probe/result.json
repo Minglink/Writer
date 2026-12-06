@@ -1,0 +1,116 @@
+{
+  "interactions": {
+    "passed": true,
+    "checks": 35
+  },
+  "samples": [
+    {
+      "scheme": "light",
+      "size": 14,
+      "modal": false,
+      "width": 1100,
+      "height": 900,
+      "scrollWidth": 1092,
+      "clientWidth": 1092
+    },
+    {
+      "scheme": "dark",
+      "size": 14,
+      "modal": false,
+      "width": 1100,
+      "height": 900,
+      "scrollWidth": 1092,
+      "clientWidth": 1092
+    },
+    {
+      "scheme": "light",
+      "size": 24,
+      "modal": false,
+      "width": 640,
+      "height": 800,
+      "scrollWidth": 632,
+      "clientWidth": 632
+    },
+    {
+      "scheme": "dark",
+      "size": 24,
+      "modal": false,
+      "width": 640,
+      "height": 800,
+      "scrollWidth": 632,
+      "clientWidth": 632
+    },
+    {
+      "scheme": "light",
+      "size": 24,
+      "modal": true,
+      "width": 640,
+      "height": 800,
+      "scrollWidth": 600,
+      "clientWidth": 600
+    },
+    {
+      "scheme": "dark",
+      "size": 24,
+      "modal": true,
+      "width": 640,
+      "height": 800,
+      "scrollWidth": 600,
+      "clientWidth": 600
+    },
+    {
+      "scheme": "light",
+      "size": 14,
+      "modal": false,
+      "width": 1500,
+      "height": 900,
+      "scrollWidth": 1492,
+      "clientWidth": 1492
+    },
+    {
+      "scheme": "dark",
+      "size": 24,
+      "modal": false,
+      "width": 640,
+      "height": 800,
+      "scrollWidth": 632,
+      "clientWidth": 632
+    },
+    {
+      "scheme": "light",
+      "size": 14,
+      "modal": false,
+      "width": 1500,
+      "height": 900,
+      "scrollWidth": 1500,
+      "clientWidth": 1500
+    },
+    {
+      "scheme": "dark",
+      "size": 14,
+      "modal": false,
+      "width": 1500,
+      "height": 900,
+      "scrollWidth": 1500,
+      "clientWidth": 1500
+    },
+    {
+      "scheme": "light",
+      "size": 24,
+      "modal": false,
+      "width": 640,
+      "height": 800,
+      "scrollWidth": 632,
+      "clientWidth": 632
+    },
+    {
+      "scheme": "dark",
+      "size": 24,
+      "modal": false,
+      "width": 640,
+      "height": 800,
+      "scrollWidth": 632,
+      "clientWidth": 632
+    }
+  ]
+}

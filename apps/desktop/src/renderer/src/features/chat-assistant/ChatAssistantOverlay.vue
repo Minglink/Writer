@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { createScopedTranslator } from "../../i18n";
+import { createScopedTranslator, locale } from "../../i18n";
+import AppIcon from "../../components/AppIcon.vue";
 import { computed, nextTick, ref, toRef, watch } from "vue";
 import type {
   CatalogIndexSnapshot,
@@ -55,12 +56,27 @@ const roleplayConfig = ref<InstanceType<
 const { windowStyle, startResize, handleResizeKeydown } =
   useChatAssistantWindow();
 const messages = computed(() => controller.value!.messages.value);
-const { scroller, handleConversationWheel, handleConversationScroll } =
-  useConversationScrollFollow({
-    messages: () => messages.value,
-    responding: () => controller.value!.isBusy.value,
-    currentSessionId: () => controller.value!.sessionId.value
-  });
+const messageList = ref<HTMLElement>();
+const {
+  scroller,
+  followsConversationTail,
+  scrollToConversationTail,
+  handleConversationWheel,
+  handleConversationScroll
+} = useConversationScrollFollow({
+  messages: () => messages.value,
+  responding: () => controller.value!.isBusy.value,
+  currentSessionId: () => controller.value!.sessionId.value,
+  contentElement: messageList
+});
+
+const scrollToLatestLabel = computed(() =>
+  locale.value === "en-US" ? "Scroll to latest message" : "回到最新消息"
+);
+
+function setConversationMessageList(element: unknown): void {
+  messageList.value = element instanceof HTMLElement ? element : undefined;
+}
 const history = computed(() => controller.value!.history.value);
 const currentHistory = computed(() =>
   history.value.find((item) => item.current)
@@ -334,25 +350,43 @@ watch(
       @minimize="emit('minimize')"
     />
 
-    <ConversationMessageList
-      class="chat-assistant-content"
-      :messages="messages"
-      :responding="controller.isBusy.value"
-      :runtime-available="runtimeAvailable"
-      :set-scroller="setConversationScroller"
-      :handle-conversation-wheel="handleConversationWheel"
-      :handle-conversation-scroll="handleConversationScroll"
-    >
-      <template #empty>
-        <div class="chat-assistant-home-wrap">
-          <ChatAssistantHome
-            :history="history"
-            :empty-hint="emptyHint"
-            @select-conversation="selectConversation"
-          />
-        </div>
-      </template>
-    </ConversationMessageList>
+    <div class="chat-assistant-scroll-shell">
+      <ConversationMessageList
+        class="chat-assistant-content"
+        :messages="messages"
+        :responding="controller.isBusy.value"
+        :conversation-session-id="controller.sessionId.value"
+        :runtime-available="runtimeAvailable"
+        :set-scroller="setConversationScroller"
+        :set-message-list="setConversationMessageList"
+        :handle-conversation-wheel="handleConversationWheel"
+        :handle-conversation-scroll="handleConversationScroll"
+      >
+        <template #empty>
+          <div class="chat-assistant-home-wrap">
+            <ChatAssistantHome
+              :history="history"
+              :empty-hint="emptyHint"
+              @select-conversation="selectConversation"
+            />
+          </div>
+        </template>
+      </ConversationMessageList>
+      <button
+        v-if="messages.length > 0 && !followsConversationTail"
+        type="button"
+        class="conversation-scroll-to-bottom"
+        :aria-label="scrollToLatestLabel"
+        :title="scrollToLatestLabel"
+        @click="scrollToConversationTail"
+      >
+        <AppIcon
+          class="conversation-scroll-to-bottom-icon"
+          name="chevron"
+          :size="15"
+        />
+      </button>
+    </div>
 
     <ChatAssistantComposer
       ref="composer"
@@ -446,6 +480,7 @@ watch(
   background: var(--accent-soft);
 }
 .chat-assistant-content {
+  flex: 1 1 auto;
   min-height: 0;
   padding: 0;
 }

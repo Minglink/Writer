@@ -58,4 +58,27 @@ it("reuses the domain conversation after changing library focus", async () => {
   });
   expect(first).toBe("session:library:material");
   expect(second).toBe(first);
+
+  const withExpertA = conversationAgentKey({
+    runId: "run-1",
+    sessionId: "sess-switch",
+    prompt: "outline",
+    activeCloudExpert: {
+      expertId: "exp_outline",
+      expertTitle: "细纲专家",
+      stageTag: "chapter-outline"
+    }
+  });
+  const withExpertB = conversationAgentKey({
+    runId: "run-2",
+    sessionId: "sess-switch",
+    prompt: "polish",
+    activeCloudExpert: {
+      expertId: "exp_polish",
+      expertTitle: "精修专家",
+      stageTag: "polish-deai"
+    }
+  });
+  expect(withExpertA).toBe("sess-switch:default");
+  expect(withExpertB).toBe(withExpertA);
 }, 15_000);

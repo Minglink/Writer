@@ -1,0 +1,142 @@
+{
+  "initial": {
+    "aSha": "96d1c202ab05d9eff92bb51d12965940316873eba97ad02bcfcd34a994184e7b",
+    "bSha": "820b5634a4746525fd4bafa13e7ebacd65d34e07368eb6b1ebda0b2c1525e4ec",
+    "aBytes": 83,
+    "bBytes": 86,
+    "ids": {
+      "a": "longbook_dea0e9fd",
+      "b": "longbook_6cbee52a"
+    }
+  },
+  "stageA": {
+    "buttonExists": true,
+    "disabled": false,
+    "title": "",
+    "book": "[长篇] QA 0520 源人物 A",
+    "stage": "导演 / 作者: 只为 A 书演绎灯塔失踪案，记号 QA-剧场-A。\nQA 演绎场景\n沈晷\n(把旧信向桌中央推开)\n沈晷-独立舞台对白-1。\n内心潜台词：我认得那个邮戳，但现在还不能说。",
+    "insight": "人物与关系洞察：只属沈晷的独立洞察。"
+  },
+  "emptySelection": {
+    "emptyNotice": "《QA 0520 无卡作品 B》暂无已建人物卡，已载入总纲背景，你可手动新增角色。",
+    "buttonExists": false,
+    "disabled": null,
+    "title": null,
+    "book": "[长篇] QA 0520 无卡作品 B",
+    "stage": null,
+    "insight": null,
+    "cast": [
+      {
+        "name": "on",
+        "selected": true
+      },
+      {
+        "name": "沈晷",
+        "selected": false
+      },
+      {
+        "name": "主角",
+        "selected": false
+      }
+    ],
+    "performButton": true,
+    "toasts": []
+  },
+  "afterManualSelect": {
+    "buttonExists": false,
+    "disabled": null,
+    "title": null,
+    "book": "[长篇] QA 0520 无卡作品 B",
+    "stage": null,
+    "insight": null,
+    "cast": [
+      {
+        "name": "on",
+        "selected": true
+      },
+      {
+        "name": "沈晷",
+        "selected": false
+      },
+      {
+        "name": "主角",
+        "selected": false
+      }
+    ],
+    "performButton": true,
+    "toasts": []
+  },
+  "newRoundB": {
+    "buttonExists": true,
+    "disabled": false,
+    "title": "",
+    "book": "[长篇] QA 0520 无卡作品 B",
+    "stage": "导演 / 作者: 只为 B 书演绎城墙蜡封案，记号 QA-剧场-B。\nQA 演绎场景\n沈晷\n(把旧信向桌中央推开)\n沈晷-独立舞台对白-1。\n内心潜台词：我认得那个邮戳，但现在还不能说。",
+    "insight": "人物与关系洞察：只属沈晷的独立洞察。"
+  },
+  "disk": {
+    "reproduced": true,
+    "aStillIdentical": true,
+    "bPreservesBytePrefix": true,
+    "aSha": "96d1c202ab05d9eff92bb51d12965940316873eba97ad02bcfcd34a994184e7b",
+    "bSha": "eed0b4685640af97c48b21749569658c588cbad7bb181a6cc65feb9126c1c03a",
+    "aBytes": 83,
+    "bBytes": 423,
+    "bWrittenMarkers": [
+      "## 人物剧场沉淀（tavern · 2026/12/3）",
+      "> 核心洞察：只属沈晷的独立洞察。",
+      "沈晷（把旧信向桌中央推开）：“沈晷-独立舞台对白-1。”"
+    ]
+  },
+  "consoleErrors": [],
+  "environment": {
+    "launchExecutable": "C:/Users/Administrator/AppData/Local/Programs/Writer/Writer.exe",
+    "installedVersion": "0.1.8",
+    "lastWriteTimeLocal": "2026-12-03 05:20:50 Asia/Shanghai",
+    "testProfile": "C:/Users/Administrator/AppData/Local/Temp/writer-pillar-final-theater-edge-261203",
+    "syntheticLongProjects": true,
+    "separateProjectDirectories": [
+      {
+        "bookId": "longbook_dea0e9fd",
+        "projectDirectory": "C:\\Users\\Administrator\\Documents\\WriterBooks\\books\\QA 0520 源人物 A"
+      },
+      {
+        "bookId": "longbook_6cbee52a",
+        "projectDirectory": "C:\\Users\\Administrator\\Documents\\WriterBooks\\books\\QA 0520 无卡作品 B"
+      }
+    ],
+    "modelResponse": "controlled loopback HTTP fixture",
+    "screenshots": {
+      "theme": "dark",
+      "uiFontSizePx": 16,
+      "rendererViewportPx": [
+        1000,
+        680
+      ],
+      "viewportMethod": "Electron CDP device metrics",
+      "deviceScaleFactor": 1
+    }
+  },
+  "modelBoundary": {
+    "bookTitle": "QA 0520 无卡作品 B",
+    "expectedBContext": true,
+    "expectedADisallowedContext": false,
+    "receivedACharacterId": true,
+    "receivedAPrivatePersonaMarker": true,
+    "fixturePrompt": {
+      "bookTitle": "QA 0520 无卡作品 B",
+      "worldContext": "# QA 0520 无卡作品 B 初始总纲\n\n此文件是 B 独立原文，含 QA-B-BASE。",
+      "directorMessage": "只为 B 书演绎城墙蜡封案，记号 QA-剧场-B。",
+      "mode": "tavern",
+      "characters": [
+        {
+          "id": "character_stage_a",
+          "name": "沈晷",
+          "role": "主角",
+          "persona": "# 沈晷\n这是A书独立人物。专有设定 EDGE-A-PERSONA：潮汐罗盘只辨认逆光。"
+        }
+      ]
+    }
+  },
+  "actionNote": "The DOM originally sampled all .ct-cast-grid input elements. \"on\" is the checked cast selector. The \"沈晷\" field is a name input and its checked=false is meaningless. One attempted click only focused the name input and did not change form state; the stale cast selector remained checked."
+}

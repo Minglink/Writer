@@ -27,7 +27,9 @@ export interface LazyLongBookLifecycleCoordinator {
   activateLongBookWorkspace(opened: LongOpenBookResult): Promise<void>;
   createLongBook(input: CreateLongBookInput): Promise<void>;
   openExistingLongBook(): Promise<void>;
-  chooseContinuationImportSource(): Promise<void>;
+  chooseContinuationImportSource(
+    sourceKind?: "directory" | "file"
+  ): Promise<void>;
   importPortableLongBook(): Promise<void>;
   confirmContinuationImport(input: LongImportContinuationInput): Promise<void>;
   closeContinuationImportDialog(): void;
@@ -148,9 +150,14 @@ export function useLazyLongBookLifecycleCoordinator(
     return invoke((loaded) => loaded.openExistingLongBook());
   }
 
-  function chooseContinuationImportSource(): Promise<void> {
+  function chooseContinuationImportSource(
+    sourceKind?: "directory" | "file"
+  ): Promise<void> {
     const intent = dialogIntent();
-    return invoke((loaded) => loaded.chooseContinuationImportSource(), intent);
+    return invoke(
+      (loaded) => loaded.chooseContinuationImportSource(sourceKind),
+      intent
+    );
   }
 
   function importPortableLongBook(): Promise<void> {

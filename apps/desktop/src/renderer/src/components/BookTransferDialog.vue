@@ -1,13 +1,17 @@
 <script setup lang="ts">
-import { createScopedTranslator } from "../i18n";
+import { createScopedTranslator, locale } from "../i18n";
 import { computed, onBeforeUnmount, onMounted } from "vue";
 import AppIcon from "./AppIcon.vue";
 
 const t = createScopedTranslator("components.bookTransferDialog");
+const isEn = computed(() => locale.value.startsWith("en"));
 
 export type BookTransferDialogMode = "open" | "import";
 export type BookTransferAction =
-  "open-book" | "open-long-book" | "import-continuation-long-book";
+  | "open-book"
+  | "open-long-book"
+  | "import-continuation-long-book"
+  | "import-continuation-long-file";
 
 const props = defineProps<{
   mode: BookTransferDialogMode | null;
@@ -36,6 +40,16 @@ const options = computed(() =>
         }
       ]
     : [
+        {
+          action: "import-continuation-long-file" as const,
+          icon: "book" as const,
+          title: isEn.value
+            ? "Import Full Novel File (.txt / .md)"
+            : "导入单本全书文件（TXT / Markdown 自动分章）",
+          description: isEn.value
+            ? "Automatically split chapters and 100-chapter volumes from a single novel file for continuation or adaptation"
+            : "选择单个整本小说 TXT 或 Markdown 文件，自动识别章节与百章分卷并封存前情续写"
+        },
         {
           action: "import-continuation-long-book" as const,
           icon: "edit" as const,

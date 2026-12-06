@@ -82,6 +82,57 @@ export async function resolveExtrasTask(
     }
     case "long-material-guide":
       throw new Error("仿写增强的证据须由 Main 从 Core 读取。");
+    case "character-theater": {
+      const profile = await configStore.resolve(task.agentId, task.profileId);
+      const project = task.input.project;
+      if (!project) {
+        return {
+          task: ExtrasAgentResolvedTaskSchema.parse({
+            agentId: task.agentId,
+            profile,
+            input: task.input
+          })
+        };
+      }
+      const projectRuntime = await buildChatProjectRuntimeSnapshot(
+        chatSources,
+        project
+      );
+      return {
+        task: ExtrasAgentResolvedTaskSchema.parse({
+          agentId: task.agentId,
+          profile,
+          input: {
+            ...task.input,
+            projectRuntime
+          }
+        }),
+        ...(project.projectType === "long"
+          ? { resourceId: project.projectId }
+          : {})
+      };
+    }
+    case "story-graph-builder": {
+      const profile = await configStore.resolve(task.agentId, task.profileId);
+      const { project } = task.input;
+      const projectRuntime = await buildChatProjectRuntimeSnapshot(
+        chatSources,
+        project
+      );
+      return {
+        task: ExtrasAgentResolvedTaskSchema.parse({
+          agentId: task.agentId,
+          profile,
+          input: {
+            ...task.input,
+            projectRuntime
+          }
+        }),
+        ...(project.projectType === "long"
+          ? { resourceId: project.projectId }
+          : {})
+      };
+    }
     default:
       return {
         task: ExtrasAgentResolvedTaskSchema.parse({

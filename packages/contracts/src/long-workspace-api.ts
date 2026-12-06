@@ -653,13 +653,16 @@ export type LongSearchResult = z.infer<typeof LongSearchResultSchema>;
 
 export const LONG_DOCUMENT_MAX_BYTES = 16 * 1024 * 1024;
 
+const LongContentRevisionSchema = z.string().trim().min(1).max(160);
+
 export const LongWriteDocumentInputSchema = z
   .object({
     bookId: LongBookIdSchema,
     fileId: LongFileIdSchema,
     content: z.string().max(LONG_DOCUMENT_MAX_BYTES),
     /** Refuses the write if the file changed after this index timestamp. */
-    expectedUpdatedAt: z.string().datetime().optional()
+    expectedUpdatedAt: z.string().datetime().optional(),
+    expectedRevision: LongContentRevisionSchema.optional()
   })
   .strict();
 export type LongWriteDocumentInput = z.infer<
@@ -691,8 +694,6 @@ function refineLongAgentsMdContent(
   }
 }
 
-const LongAgentsMdRevisionSchema = z.string().trim().min(1).max(160);
-
 export const LongReadAgentsMdInputSchema = z
   .object({
     bookId: LongBookIdSchema
@@ -705,7 +706,7 @@ export const LongReadAgentsMdResultSchema = z
     bookId: LongBookIdSchema,
     content: z.string().max(LONG_AGENTS_MD_MAX_CHARACTERS * 2),
     truncated: z.boolean(),
-    revision: LongAgentsMdRevisionSchema.optional()
+    revision: LongContentRevisionSchema.optional()
   })
   .strict()
   .superRefine((value, context) => {
@@ -719,7 +720,7 @@ export const LongWriteAgentsMdInputSchema = z
   .object({
     bookId: LongBookIdSchema,
     content: z.string().max(LONG_AGENTS_MD_MAX_CHARACTERS * 2),
-    expectedRevision: LongAgentsMdRevisionSchema.optional()
+    expectedRevision: LongContentRevisionSchema.optional()
   })
   .strict()
   .superRefine((value, context) => {
@@ -732,7 +733,7 @@ export type LongWriteAgentsMdInput = z.infer<
 export const LongWriteAgentsMdResultSchema = z
   .object({
     bookId: LongBookIdSchema,
-    revision: LongAgentsMdRevisionSchema.optional()
+    revision: LongContentRevisionSchema.optional()
   })
   .strict();
 export type LongWriteAgentsMdResult = z.infer<

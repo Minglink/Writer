@@ -15,6 +15,9 @@ import {
   DEFAULT_LONG_AGENT_TEAM_SETTINGS,
   DEFAULT_MYSTERY_AGENT_TEAM_SETTINGS,
   DEFAULT_SCRIPT_AGENT_TEAM_SETTINGS,
+  STARTER_LONG_AI_WRITING_TEAM_ID,
+  STARTER_SCRIPT_AI_WRITING_TEAM_ID,
+  STARTER_SHORT_AI_WRITING_TEAM_ID,
   type AgentTeamCatalogSnapshot,
   type AgentTeamProfile
 } from "@writer/contracts";
@@ -51,12 +54,17 @@ afterEach(async () => {
 });
 
 describe("AgentTeamConfigStore", () => {
-  it("creates five disabled default profiles (including academic and mystery teams) and persists version six", async () => {
+  it("seeds active beginner AI writing teams alongside base profiles and persists version seven", async () => {
     const root = await temporaryRoot();
-    const snapshot = await new AgentTeamConfigStore(root).list();
+    const store = new AgentTeamConfigStore(root);
+    const snapshot = await store.list();
 
-    expect(snapshot.enabledTeamIds).toEqual({});
-    expect(snapshot.teams).toHaveLength(5);
+    expect(snapshot.enabledTeamIds).toEqual({
+      short: STARTER_SHORT_AI_WRITING_TEAM_ID,
+      script: STARTER_SCRIPT_AI_WRITING_TEAM_ID,
+      long: STARTER_LONG_AI_WRITING_TEAM_ID
+    });
+    expect(snapshot.teams).toHaveLength(8);
     expect(profileOfType(snapshot, "short")).toMatchObject({
       name: "默认短篇团队",
       settings: DEFAULT_AGENT_TEAM_SETTINGS
@@ -69,6 +77,17 @@ describe("AgentTeamConfigStore", () => {
       name: "默认长篇团队",
       settings: DEFAULT_LONG_AGENT_TEAM_SETTINGS
     });
+    const starterLong = profileOfType(snapshot, "long", "通用写文团·长篇");
+    expect(starterLong.id).toBe(STARTER_LONG_AI_WRITING_TEAM_ID);
+    expect(
+      (await store.resolve("long", "long")).map((member) => member.id)
+    ).toEqual([
+      "outline_architect",
+      "character_sculptor",
+      "chapter_craftsman",
+      "deai_voice_polisher",
+      "continuity_guardian"
+    ]);
     const academicTeam = profileOfType(snapshot, "academic");
     expect(academicTeam).toMatchObject({
       name: "默认学术团队",
@@ -96,10 +115,17 @@ describe("AgentTeamConfigStore", () => {
       JSON.parse(
         await readFile(join(root, "config", "agent-team-profiles.json"), "utf8")
       )
-    ).toMatchObject({ version: 6, enabledTeamIds: {} });
+    ).toMatchObject({
+      version: 7,
+      enabledTeamIds: {
+        short: STARTER_SHORT_AI_WRITING_TEAM_ID,
+        script: STARTER_SCRIPT_AI_WRITING_TEAM_ID,
+        long: STARTER_LONG_AI_WRITING_TEAM_ID
+      }
+    });
   });
 
-  it("smoothly upgrades a version 5 catalog by appending 默认学术团队 and 默认剧本杀团队 without altering existing teams or enabledTeamIds", async () => {
+  it("smoothly upgrades older catalogs by appending missing teams while preserving user-chosen enabledTeamIds", async () => {
     const root = await temporaryRoot();
     const config = join(root, "config");
     await mkdir(config, { recursive: true });
@@ -133,9 +159,13 @@ describe("AgentTeamConfigStore", () => {
     );
 
     const snapshot = await new AgentTeamConfigStore(root).list();
-    expect(snapshot.enabledTeamIds).toEqual({ short: "team_short_existing" });
+    expect(snapshot.enabledTeamIds).toEqual({
+      short: "team_short_existing",
+      script: STARTER_SCRIPT_AI_WRITING_TEAM_ID,
+      long: STARTER_LONG_AI_WRITING_TEAM_ID
+    });
     expect(snapshot.teams.slice(0, 3)).toMatchObject(v5Payload.teams);
-    expect(snapshot.teams).toHaveLength(5);
+    expect(snapshot.teams).toHaveLength(8);
     const academic = profileOfType(snapshot, "academic");
     expect(academic.name).toBe("默认学术团队");
     expect(
@@ -145,7 +175,7 @@ describe("AgentTeamConfigStore", () => {
     const disk = JSON.parse(
       await readFile(join(config, "agent-team-profiles.json"), "utf8")
     );
-    expect(disk.version).toBe(6);
+    expect(disk.version).toBe(7);
   });
 
   it("migrates each legacy type into its own enabled team without deleting sources", async () => {
@@ -256,7 +286,10 @@ describe("AgentTeamConfigStore", () => {
       "默认剧本团队",
       "默认长篇团队",
       "默认学术团队",
-      "默认剧本杀团队"
+      "默认剧本杀团队",
+      "通用写文团·短篇",
+      "通用写文团·短剧",
+      "通用写文团·长篇"
     ]);
     expect(snapshot.enabledTeamIds).toEqual({
       short: profileOfType(snapshot, "short").id,
@@ -317,7 +350,7 @@ describe("AgentTeamConfigStore", () => {
       JSON.parse(
         await readFile(join(config, "agent-team-profiles.json"), "utf8")
       ).version
-    ).toBe(6);
+    ).toBe(7);
   });
 
   it("auto-seeds a disabled mystery team when upgrading a v5 three-team catalog without recreating after deletion", async () => {
@@ -356,7 +389,11 @@ describe("AgentTeamConfigStore", () => {
     const upgraded = await store.list();
     const mysteryTeam = profileOfType(upgraded, "mystery");
     expect(mysteryTeam.name).toBe("默认剧本杀团队");
-    expect(upgraded.enabledTeamIds).toEqual({ short: "team_short_1" });
+    expect(upgraded.enabledTeamIds).toEqual({
+      short: "team_short_1",
+      script: STARTER_SCRIPT_AI_WRITING_TEAM_ID,
+      long: STARTER_LONG_AI_WRITING_TEAM_ID
+    });
     expect(await store.resolve("mystery", "mystery")).toEqual([]);
 
     await store.setEnabled({ teamId: mysteryTeam.id, enabled: true });
@@ -455,7 +492,9 @@ describe("AgentTeamConfigStore", () => {
     });
     await store.save({ teamId: second.id, settings });
 
-    expect(await store.resolve("short", "short")).toEqual([]);
+    expect(
+      (await store.resolve("short", "short")).some((m) => m.id === "reviewer")
+    ).toBe(false);
     const enabled = await store.setEnabled({
       teamId: second.id,
       enabled: true
@@ -516,6 +555,7 @@ describe("AgentTeamConfigStore", () => {
 
     expect(result.enabledTeamIds).toEqual({
       short: secondShort.id,
+      script: STARTER_SCRIPT_AI_WRITING_TEAM_ID,
       long: long.id
     });
   });
@@ -542,7 +582,9 @@ describe("AgentTeamConfigStore", () => {
     expect(installed.team.id).not.toBe(source.id);
     expect(installed.team.name).toBe(`${source.name} (2)`);
     expect(installed.team.settings).toEqual(settings);
-    expect(installed.catalog.enabledTeamIds.short).toBeUndefined();
+    expect(installed.catalog.enabledTeamIds.short).toBe(
+      STARTER_SHORT_AI_WRITING_TEAM_ID
+    );
   });
 
   it("rejects duplicate names and invalid legacy input without overwriting it", async () => {

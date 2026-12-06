@@ -48,6 +48,7 @@ import {
 } from "./subscriptions";
 import {
   applyProviderToolSchemaCompatibility,
+  isLocalInferenceEndpoint,
   isOllamaProviderName,
   type ProviderRuntimeCompatibilityOptions
 } from "./portable-tool-schema";
@@ -62,6 +63,7 @@ import {
   withGeminiOpenAIToolSignatures
 } from "./gemini-openai";
 import { resolveOpenAICompletionsCompat } from "./provider-completions-compat";
+import { createCloudExpertPiStreamFn } from "./cloud-expert-stream";
 
 type ProviderStreamFn = (
   model: Model<Api>,
@@ -227,7 +229,17 @@ export function buildWorkspaceProviderRuntimes(
     configuredThinkingLevel,
     compatibility
   );
-  return { ...runtime, spawnStreamFn: runtime.streamFn };
+  if (!config.cloudExpert) {
+    return { ...runtime, spawnStreamFn: runtime.streamFn };
+  }
+  const { cloudExpert: _omitCloud, ...localSubagentConfig } = config;
+  const spawnRuntime = buildProviderRuntime(
+    localSubagentConfig,
+    temperature,
+    configuredThinkingLevel,
+    compatibility
+  );
+  return { ...runtime, spawnStreamFn: spawnRuntime.streamFn };
 }
 
 /** @internal Exported for runtime-configuration regression tests. */
@@ -370,6 +382,7 @@ export function buildProviderRuntime(
   });
   const siteSessionHeaders = createSiteSessionHeaders(config);
   const isOllamaProvider = isOllamaProviderName(config.provider);
+  const isLocalEndpoint = isLocalInferenceEndpoint(config.provider, baseUrl);
   const streamFn = (
     requestModel: Model<Api>,
     context: Context,
@@ -429,7 +442,8 @@ export function buildProviderRuntime(
           enforceProviderToolSchemaCompatibility(context),
           config.provider,
           config.toolSchemaProfile,
-          compatibility.portableToolSchemaProfile
+          compatibility.portableToolSchemaProfile,
+          baseUrl
         )
       ),
       applyGoogleClaudeThinkingCompatibility(effectiveApi, requestModel.id, {
@@ -449,19 +463,39 @@ export function buildProviderRuntime(
             ? { apiKey: resolvedToken }
             : isOllamaProvider
               ? { apiKey: "ollama" }
-              : {})
+              : isLocalEndpoint
+                ? { apiKey: "local" }
+                : {})
       })
     );
   };
-  const baseStreamFn = isGeminiOpenAIConfig(config)
-    ? withGeminiOpenAIToolSignatures(streamFn)
-    : streamFn;
-  const developerFallbackStreamFn = withDeveloperRoleFallback(
-    config,
-    model,
-    baseStreamFn,
-    compatibility.onDeveloperRoleFallback
-  );
+  const baseStreamFn = config.cloudExpert
+    ? createCloudExpertPiStreamFn(
+        config,
+        effectiveTemperature,
+        configuredThinkingLevel,
+        (ctx) =>
+          normalizeContext(
+            applyProviderToolSchemaCompatibility(
+              enforceProviderToolSchemaCompatibility(ctx),
+              config.provider,
+              config.toolSchemaProfile,
+              compatibility.portableToolSchemaProfile,
+              baseUrl
+            )
+          )
+      )
+    : isGeminiOpenAIConfig(config)
+      ? withGeminiOpenAIToolSignatures(streamFn)
+      : streamFn;
+  const developerFallbackStreamFn = config.cloudExpert
+    ? baseStreamFn
+    : withDeveloperRoleFallback(
+        config,
+        model,
+        baseStreamFn,
+        compatibility.onDeveloperRoleFallback
+      );
   const finalStreamFn =
     config.subscriptionAuth && compatibility.subscriptionCredentialBridge
       ? withSubscriptionFailover({

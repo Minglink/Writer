@@ -239,6 +239,12 @@ export interface BuildSpawnSubagentToolInput {
   ) => AgentTool[];
   /** Whether the main agent has search; members in `inherit` mode follow it. */
   mainWebSearch?: boolean;
+  /** Optional workspace child task augmenter (e.g., single-chapter canon prefetch). */
+  augmentChildTask?: (
+    definition: RuntimeSubagentDefinition,
+    task: string,
+    signal?: AbortSignal
+  ) => Promise<string | undefined>;
   prepareChild?: (
     definition: RuntimeSubagentDefinition,
     libraryId: string | undefined,

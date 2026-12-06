@@ -60,7 +60,7 @@ export function buildLedgerCommitTool(ctx: LongToolContext): AgentTool {
     name: "propose_continuity_commit",
     label: "保存连续性记录",
     description:
-      "复核已有记录时传 review_commit_id（从连续性 list 获取），先完整读取批次正文和末章连续性文件并核对，需修订记录时先 edit 对应文件；复核只更新原账本正文依据、不新增账本。可通过 documents 一次提交末章的 chapter_end_state、handoff、可选 world_reveals 与 characters（character_id、current_state、history），形成一张文件差异与账本合并审批卡；正文与各连续性文件均校验版本，失败不登记。省略 documents 保留分步流程。将同一本书中按叙事顺序连续、已有正文且尚未记录的一批章节登记为一个连续性批次。chapter_card_ids 按顺序传入；仅一章时也可用 chapter_card_id 或当前章。批次只读取全部正文作为证据，并只绑定末章的章末状态、接续包、人物状态/历史、世界观揭露与整批伏笔变化。必须逐项提交整批伏笔总览候选触点的结果和正文证据；没有候选时传空数组。",
+      '复核已有记录时传 review_commit_id（从连续性 list 获取），先完整读取批次正文和末章连续性文件并核对，需修订记录时先 edit 对应文件；复核只更新原账本正文依据、不新增账本。可通过 documents 一次提交末章的 chapter_end_state、handoff、可选 world_reveals 与 characters（character_id、current_state、history），形成一张文件差异与账本合并审批卡；正文与各连续性文件均校验版本，失败不登记。省略 documents 保留分步流程。将同一本书中按叙事顺序连续、已有正文且尚未记录的一批章节登记为一个连续性批次。chapter_card_ids 按顺序传入章卡字符串 ID 数组；仅一章时也可用 chapter_card_id。批次只读取全部正文作为证据，并只绑定末章的章末状态、接续包、人物状态/历史、世界观揭露与整批伏笔变化。必须逐项提交整批伏笔总览候选触点的结果（status 只能填 "committed" 表示本章正文已按计划写出该触点动作——包括 plant 埋设/reinforce 强化/payoff 回收，或填 "missed" 表示漏写；严禁填 "planted"！）和正文证据；没有候选时传空数组 []。',
     parameters: strictObject({
       review_commit_id: Type.Optional(
         Type.String({
@@ -89,22 +89,45 @@ export function buildLedgerCommitTool(ctx: LongToolContext): AgentTool {
           )
         })
       ),
-      chapter_card_id: Type.Optional(stableIdParameter("chapter")),
+      chapter_card_id: Type.Optional(
+        stableIdParameter(
+          "chapter",
+          "单章归档时的章卡字符串 ID（如 chapter_xxx）；传了 chapter_card_ids 时无需重复传本字段，切勿传对象。"
+        )
+      ),
       chapter_card_ids: Type.Optional(
-        Type.Array(stableIdParameter("chapter"), {
-          minItems: 1,
-          maxItems: 100_000
-        })
+        Type.Array(
+          stableIdParameter("chapter", "章卡字符串 ID（如 chapter_xxx）。"),
+          {
+            minItems: 1,
+            maxItems: 100_000,
+            description:
+              '按叙事顺序排列的连续章卡字符串 ID 数组（如 ["chapter_xxx"]）。'
+          }
+        )
       ),
       summary: Type.String({ minLength: 1, maxLength: 1_000 }),
       foreshadowing_touchpoint_decisions: Type.Array(
         strictObject({
-          foreshadowing_id: stableIdParameter("foreshadow"),
-          beat_id: stableIdParameter("beat"),
-          status: StringEnum(["committed", "missed"] as const),
+          foreshadowing_id: stableIdParameter(
+            "foreshadow",
+            "本章既有候选伏笔线的真实字符串 ID（如 foreshadow_xxx）。"
+          ),
+          beat_id: stableIdParameter(
+            "beat",
+            "本章既有候选伏笔触点的真实字符串 ID（如 beat_xxx）。"
+          ),
+          status: StringEnum(["committed", "missed"] as const, {
+            description:
+              '触点兑现结果，只能精确填 "committed"（本章正文已兑现）或 "missed"（本章未兑现），严禁填 planted/open 等其他值。'
+          }),
           evidence: Type.String({ minLength: 1, maxLength: 4_000 })
         }),
-        { maxItems: 100_000 }
+        {
+          maxItems: 100_000,
+          description:
+            '逐项核验本章/本批在伏笔总览中已登记的候选触点（每项包含 foreshadowing_id、beat_id、evidence，且 status 只能填 "committed"——哪怕是 plant 埋设触点只要正文已写出即填 "committed"，漏写填 "missed"，严禁填 "planted"；没有候选触点时传 []）。'
+        }
       )
     }),
     executionMode: "sequential",
@@ -124,7 +147,12 @@ export function buildLedgerCommitTool(ctx: LongToolContext): AgentTool {
           signal
         );
       }
-      if (params.chapter_card_id && params.chapter_card_ids) {
+      if (
+        params.chapter_card_id &&
+        params.chapter_card_ids &&
+        (params.chapter_card_ids.length !== 1 ||
+          params.chapter_card_ids[0] !== params.chapter_card_id)
+      ) {
         throw new Error(
           "chapter_card_id 与 chapter_card_ids 只能选择一种传入。"
         );

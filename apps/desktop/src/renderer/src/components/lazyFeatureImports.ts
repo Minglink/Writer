@@ -8,6 +8,17 @@ export const loadLongBookAnalysisPage = async () =>
   (await import("../extras/long-book-analysis/loader")).loadPage();
 export const loadLongWorkspaceModule = () =>
   import("./LongWorkspaceModule.vue");
+
+let longWorkspaceModulePrefetch: Promise<unknown> | null = null;
+
+/** Warm the long workspace chunk before the first open click. */
+export function prefetchLongWorkspaceModule(): Promise<unknown> {
+  longWorkspaceModulePrefetch ??= loadLongWorkspaceModule().catch((error) => {
+    longWorkspaceModulePrefetch = null;
+    throw error;
+  });
+  return longWorkspaceModulePrefetch;
+}
 export const loadMysteryWorkspaceModule = () =>
   import("../features/mystery/MysteryWorkspaceModule.vue");
 export const loadSettingsPage = () => import("./SettingsPage.vue");
@@ -83,6 +94,14 @@ export const loadDeviceSyncPage = () =>
   import("../extras/device-sync/DeviceSyncPage.vue");
 export const loadStyleComparisonPage = () =>
   import("../extras/style-comparison/StyleComparisonPage.vue");
+export const loadImitationWritingPage = () =>
+  import("../extras/imitation-writing/ImitationWritingPage.vue");
+export const loadCharacterTheaterPage = () =>
+  import("../extras/character-theater/CharacterTheaterPage.vue");
+export const loadBrainholeStudioPage = () =>
+  import("../extras/brainhole-studio/BrainholeStudioPage.vue");
+export const loadStoryStudioPage = () =>
+  import("../extras/story-studio/StoryStudioPage.vue");
 export const loadRevisionAnalysisPage = async () =>
   (await import("../extras/revision-analysis/loader")).loadPage();
 

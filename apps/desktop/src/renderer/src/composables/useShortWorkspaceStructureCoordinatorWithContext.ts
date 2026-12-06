@@ -26,3 +26,7 @@ export function useShortWorkspaceStructureCoordinatorWithContext(
     saveWritingContext: writingContext.save
   };
 }
+
+export type ShortWorkspaceStructureCoordinatorWithContext = ReturnType<
+  typeof useShortWorkspaceStructureCoordinatorWithContext
+>;

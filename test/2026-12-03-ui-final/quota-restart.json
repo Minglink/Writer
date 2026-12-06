@@ -1,0 +1,244 @@
+{
+  "scenario": "restart",
+  "books": [
+    {
+      "title": "QA 重启 A 原任务",
+      "id": "longbook_74f2baa4"
+    },
+    {
+      "title": "QA 重启 B 切换目标",
+      "id": "longbook_2584043b"
+    }
+  ],
+  "before": [
+    {
+      "id": "longbook_74f2baa4",
+      "chapters": [
+        [
+          "第一章",
+          25
+        ]
+      ]
+    },
+    {
+      "id": "longbook_2584043b",
+      "chapters": [
+        [
+          "第一章",
+          25
+        ]
+      ]
+    }
+  ],
+  "aWaiting": {
+    "status": "额度限流挂起（等待自动续跑） (60s)",
+    "selected": "longbook_74f2baa4",
+    "selectedTitle": "QA 重启 A 原任务",
+    "log": "03:58:43触发模型额度/限流（429: {\"message\":\"429 Too Many Requests: quota exceeded.\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}），已自动挂起，将在 1 分钟后自动续跑《QA 重启 A 原任务》。\n03:58:43开始撰写第 2 章（已回看最近 1 章前文）…\n03:58:42启动自动连写：《QA 重启 A 原任务》，目标 5,000 字，每轮 1 章。",
+    "notice": [],
+    "persisted": {
+      "bookId": "longbook_74f2baa4",
+      "status": "waiting_quota",
+      "nextRetryAt": 1796241583243,
+      "activeJobBookId": "longbook_74f2baa4",
+      "activeJobTitle": "QA 重启 A 原任务",
+      "logCounts": {
+        "longbook_74f2baa4": 3
+      },
+      "fields": [
+        "config",
+        "status",
+        "totalWrittenWords",
+        "chaptersWrittenInRun",
+        "currentChapterNumber",
+        "nextRetryAt",
+        "lastError",
+        "logs",
+        "activeJob",
+        "logsByBook"
+      ]
+    }
+  },
+  "bWhileWaiting": {
+    "status": "待机",
+    "selected": "longbook_2584043b",
+    "selectedTitle": "QA 重启 B 切换目标",
+    "log": "尚未启动连写任务。选择长篇作品并点击「开始 / 继续自动连写」即可按轮次持续推进。",
+    "notice": [],
+    "persisted": {
+      "bookId": "longbook_2584043b",
+      "status": "waiting_quota",
+      "nextRetryAt": 1796241583243,
+      "activeJobBookId": "longbook_74f2baa4",
+      "activeJobTitle": "QA 重启 A 原任务",
+      "logCounts": {
+        "longbook_74f2baa4": 3
+      },
+      "fields": [
+        "config",
+        "status",
+        "totalWrittenWords",
+        "chaptersWrittenInRun",
+        "currentChapterNumber",
+        "nextRetryAt",
+        "lastError",
+        "logs",
+        "activeJob",
+        "logsByBook"
+      ]
+    }
+  },
+  "nativeMinimum": {
+    "app": "Writer",
+    "vp": [
+      1200,
+      800
+    ],
+    "outer": [
+      1216,
+      808
+    ],
+    "draft": "document-editor transient-scrollbar",
+    "theme": "dark",
+    "fonts": "16px",
+    "shell": "desktop-shell is-right-collapsed is-editor-agent-layout",
+    "rails": [
+      [
+        "icon-button editor-pane-toggle",
+        "",
+        "展开智能体栏"
+      ]
+    ]
+  },
+  "reopened": {
+    "status": "待机",
+    "selected": "longbook_2584043b",
+    "selectedTitle": "QA 重启 B 切换目标",
+    "log": "尚未启动连写任务。选择长篇作品并点击「开始 / 继续自动连写」即可按轮次持续推进。",
+    "notice": [],
+    "persisted": {
+      "bookId": "longbook_2584043b",
+      "status": "waiting_quota",
+      "nextRetryAt": 1796241583243,
+      "activeJobBookId": "longbook_74f2baa4",
+      "activeJobTitle": "QA 重启 A 原任务",
+      "logCounts": {
+        "longbook_74f2baa4": 3
+      },
+      "fields": [
+        "config",
+        "status",
+        "totalWrittenWords",
+        "chaptersWrittenInRun",
+        "currentChapterNumber",
+        "nextRetryAt",
+        "lastError",
+        "logs",
+        "activeJob",
+        "logsByBook"
+      ]
+    }
+  },
+  "after": [
+    {
+      "id": "longbook_74f2baa4",
+      "chapters": [
+        [
+          "第一章",
+          25
+        ],
+        [
+          "第2章 渡船的借据",
+          77
+        ]
+      ]
+    },
+    {
+      "id": "longbook_2584043b",
+      "chapters": [
+        [
+          "第一章",
+          25
+        ]
+      ]
+    }
+  ],
+  "result": [
+    2,
+    1
+  ],
+  "disk": [
+    {
+      "id": "longbook_74f2baa4",
+      "bodyFiles": [
+        75,
+        231
+      ]
+    },
+    {
+      "id": "longbook_2584043b",
+      "bodyFiles": [
+        75
+      ]
+    }
+  ],
+  "visibleAfter": {
+    "status": "已暂停",
+    "selected": "longbook_2584043b",
+    "selectedTitle": "QA 重启 B 切换目标",
+    "log": "尚未启动连写任务。选择长篇作品并点击「开始 / 继续自动连写」即可按轮次持续推进。",
+    "notice": [],
+    "persisted": {
+      "bookId": "longbook_2584043b",
+      "status": "paused",
+      "nextRetryAt": null,
+      "logCounts": {
+        "longbook_74f2baa4": 9
+      },
+      "fields": [
+        "config",
+        "status",
+        "totalWrittenWords",
+        "chaptersWrittenInRun",
+        "currentChapterNumber",
+        "nextRetryAt",
+        "lastError",
+        "logs",
+        "activeJob",
+        "logsByBook"
+      ]
+    }
+  },
+  "finalStatus": {
+    "status": "已暂停",
+    "selected": "longbook_74f2baa4",
+    "selectedTitle": "QA 重启 A 原任务",
+    "log": "03:59:43已按设置在本轮结束后暂停，请审阅后点击继续。\n03:59:43本轮 1 章已完成，累计 102 字（2%），下一章为第 3 章。\n03:59:43第 2 章《第2章 渡船的借据》落盘成功（77 字，未配置对照原文）。\n03:59:43开始撰写第 2 章（已回看最近 1 章前文）…\n03:59:43启动自动连写：《QA 重启 A 原任务》，目标 5,000 字，每轮 1 章。\n03:59:43等待周期结束，尝试自动恢复《QA 重启 A 原任务》连写…\n03:58:43触发模型额度/限流（429: {\"message\":\"429 Too Many Requests: quota exceeded.\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}），已自动挂起，将在 1 分钟后自动续跑《QA 重启 A 原任务》。\n03:58:43开始撰写第 2 章（已回看最近 1 章前文）…\n03:58:42启动自动连写：《QA 重启 A 原任务》，目标 5,000 字，每轮 1 章。",
+    "notice": [],
+    "persisted": {
+      "bookId": "longbook_2584043b",
+      "status": "paused",
+      "nextRetryAt": null,
+      "logCounts": {
+        "longbook_74f2baa4": 9
+      },
+      "fields": [
+        "config",
+        "status",
+        "totalWrittenWords",
+        "chaptersWrittenInRun",
+        "currentChapterNumber",
+        "nextRetryAt",
+        "lastError",
+        "logs",
+        "activeJob",
+        "logsByBook"
+      ]
+    }
+  },
+  "bAfterSelectingAgain": {
+    "status": "已暂停",
+    "book": "QA 重启 B 切换目标",
+    "log": "尚未启动连写任务。选择长篇作品并点击「开始 / 继续自动连写」即可按轮次持续推进。"
+  }
+}

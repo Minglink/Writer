@@ -76,7 +76,7 @@ describe("long-form renderer vertical slice: navigation-and-characters", () => {
       "if (currentIsPlotPointForeshadowing.value)"
     );
     expect(appSource).toContain(
-      '@mutation="handleActiveLongStructureMutation"'
+      '@mutation="longStructure.handleActiveLongStructureMutation"'
     );
     expect(foreshadowingFiltersSource).toContain(
       '"overview" | "volume" | "plotPoint"'
@@ -171,7 +171,7 @@ describe("long-form renderer vertical slice: navigation-and-characters", () => {
       'emit("deleteStructure", input, completion)'
     );
     expect(appSource).toContain(
-      '@delete-structure="deleteActiveLongNavigationStructure"'
+      '@delete-structure="longStructure.deleteActiveLongNavigationStructure"'
     );
     expect(longStructureTransactionsSource).toContain(
       "builder.deleteCharacter(target.id)"
@@ -197,9 +197,11 @@ describe("long-form renderer vertical slice: navigation-and-characters", () => {
     expect(editorSource).toContain("createFirstCharacter");
     expect(editorSource).toContain("createFirstPlotPoint");
     expect(editorSource).toContain('@click="createFirstCollectionItem"');
-    expect(appSource).toContain('@create-character="openLongCharacterCreate"');
     expect(appSource).toContain(
-      '@create-worldbuilding-item="openLongWorldbuildingItemCreate"'
+      '@create-character="longStructure.openLongCharacterCreate"'
+    );
+    expect(appSource).toContain(
+      '@create-worldbuilding-item="longStructure.openLongWorldbuildingItemCreate"'
     );
     expect(longWorkspaceResourceTreeSource).toContain(
       "catalogWorkspace.plotDesign"
@@ -259,11 +261,15 @@ describe("long-form renderer vertical slice: navigation-and-characters", () => {
     expect(editorSource).toContain("newVolume");
     expect(editorStructureSource).toContain('emit("createVolume")');
     expect(editorSource).toContain('"saveVolumeOutline"');
-    expect(appSource).toContain('@create-volume="openLongVolumeCreate"');
-    expect(appSource).toContain('@save-volume-outline="saveLongVolumeOutline"');
+    expect(appSource).toContain(
+      '@create-volume="longStructure.openLongVolumeCreate"'
+    );
+    expect(appSource).toContain(
+      '@save-volume-outline="longStructure.saveLongVolumeOutline"'
+    );
     expect(editorSource).toContain('"savePlotPointContent"');
     expect(appSource).toContain(
-      '@save-plot-point-content="saveLongPlotPointContent"'
+      '@save-plot-point-content="longStructure.saveLongPlotPointContent"'
     );
     expect(editorSource).toContain("chapterCardContent");
     expect(editorSource).not.toContain("activeChapterCardTab");
@@ -287,14 +293,14 @@ describe("long-form renderer vertical slice: navigation-and-characters", () => {
     expect(workspaceDialogLayerSource).toContain(':source="module.source"');
     expect(dialogCoordinatorSource).toContain("source: volumeCreation.source");
     expect(appSource).toContain(
-      '@submit-create-long-volume="createLongVolume"'
+      '@submit-create-long-volume="longStructure.createLongVolume"'
     );
     expect(workspaceDialogLayerSource).toContain("<CreateLongPlotPointDialog");
     expect(workspaceDialogLayerSource).toContain(
       "@submit=\"emit('submitCreateLongPlotPoint', $event)\""
     );
     expect(appSource).toContain(
-      '@submit-create-long-plot-point="createLongPlotPoint"'
+      '@submit-create-long-plot-point="longStructure.createLongPlotPoint"'
     );
     expect(workspaceDialogLayerSource).toContain(
       "<CreateLongWorldbuildingItemDialog"
@@ -302,15 +308,15 @@ describe("long-form renderer vertical slice: navigation-and-characters", () => {
     expect(workspaceDialogLayerSource).toContain(
       "@submit=\"emit('submitCreateLongWorldbuildingItem', $event)\""
     );
-    expect(appSource).toContain(
-      '@submit-create-long-worldbuilding-item="createLongWorldbuildingItem"'
+    expect(appSource).toMatch(
+      /@submit-create-long-worldbuilding-item="\s*longStructure\.createLongWorldbuildingItem\s*"/u
     );
     expect(workspaceDialogLayerSource).toContain(
       "<CreateLongChapterCardDialog"
     );
     expect(workspaceDialogLayerSource).toContain(':source="module.source"');
     expect(appSource).toContain(
-      '@submit-create-long-chapter-card="createLongChapterCard"'
+      '@submit-create-long-chapter-card="longStructure.createLongChapterCard"'
     );
     expect(longWorkspaceDraftTreeSource).toContain(
       "longDraftVolumeId: volume.id"
@@ -334,7 +340,7 @@ describe("long-form renderer vertical slice: navigation-and-characters", () => {
       "<DeleteLongDraftSectionDialog"
     );
     expect(appSource).toContain(
-      '@confirm-delete-long-draft="confirmDeleteLongDraftSection"'
+      '@confirm-delete-long-draft="longStructure.confirmDeleteLongDraftSection"'
     );
     expect(longStructureTransactionsSource).toContain(
       "createLongStructureMutationBuilder(index).reorderChapter"
@@ -425,7 +431,9 @@ describe("long-form renderer vertical slice: navigation-and-characters", () => {
     expect(longStructureTransactionsSource).toContain(
       "createLongStructureMutationBuilder(index).createCharacter"
     );
-    expect(appSource).toContain('@select-character="selectLongCharacterTab"');
+    expect(appSource).toContain(
+      '@select-character="longWorkspaceSession.selectCharacterTab"'
+    );
     expect(editorSource).toContain(
       '<LongCharacterNavigation\n        v-if="currentUsesTopCharacterTabs"'
     );
@@ -465,7 +473,9 @@ describe("long-form renderer vertical slice: navigation-and-characters", () => {
     expect(editorStructureSource).toContain(
       'emit("renameCharacter", { characterId, name }'
     );
-    expect(appSource).toContain('@rename-character="renameLongCharacter"');
+    expect(appSource).toContain(
+      '@rename-character="longStructure.renameLongCharacter"'
+    );
     expect(longStructureTransactionsSource).toContain(
       "createLongStructureMutationBuilder(index).updateCharacter"
     );

@@ -15,20 +15,20 @@ export function useConversationContentGroups(options: {
     // Keep parent nodes stable when crossing the optimization threshold so
     // existing native selections and focused editors are never reparented.
     const size = CONVERSATION_RENDER_GROUP_SIZE;
+    const totalGroups = Math.ceil(messages.length / size);
     const eligible =
       options.enabled() &&
       messages.length >= CONVERSATION_RENDER_GROUP_THRESHOLD;
-    return Array.from(
-      { length: Math.ceil(messages.length / size) },
-      (_, index) => {
-        const items = messages.slice(index * size, (index + 1) * size);
-        return {
-          id: items[0]!.id,
-          messages: items,
-          eligible
-        };
-      }
-    );
+    return Array.from({ length: totalGroups }, (_, index) => {
+      const items = messages.slice(index * size, (index + 1) * size);
+      return {
+        id: items[0]!.id,
+        messages: items,
+        // Never defer the trailing group so opening long sessions lands on
+        // the real tail height instead of a 320px intrinsic estimate.
+        eligible: eligible && index < totalGroups - 1
+      };
+    });
   });
 
   function canDefer(group: {

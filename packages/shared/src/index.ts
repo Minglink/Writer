@@ -1,3 +1,6 @@
+export * from "./imitation-dedupe";
+export * from "./novel-chapter-splitter";
+
 export function nowIso(): string {
   return new Date().toISOString();
 }

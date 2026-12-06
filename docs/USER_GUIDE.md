@@ -21,17 +21,17 @@
 
 ## 1. 下载安装与首次配置
 
-1. 前往 [**GitHub Releases**](https://github.com/Minglink/Writer/releases/latest) 下载最新的 Windows x64 安装包（例如 `Writer-0.1.8-win-x64.exe`）并双击安装。
+1. 前往 [**GitHub Releases**](https://github.com/Minglink/Writer/releases/latest) 或官方网站下载中心获取最新的 Windows x64 安装包（例如 `Writer-0.2.0-win-x64.exe`）并双击安装。
 2. 首次启动时选择一个本地文件夹作为**作品根目录**：
-   - 所有作品均以标准 `writer.json` + **UTF-8 Markdown** 文件夹保存在你自己的硬盘中，随时可用资源管理器、Git 或网盘同步备份。
-3. 打开左下角 **设置 → 模型配置**，填写你常用的大模型 API 地址与密钥（支持 OpenAI Completions / Responses、Anthropic Messages、Google Generative AI 等兼容接口），点击「测试连接」通过后即可开写。
-   - **安全说明**：API Key 由操作系统级 `SafeStorage` 加密保存在主进程中，渲染界面永远不接触明文密钥。
+   - 所有作品均以标准 `writer.json` + **UTF-8 Markdown** 文件夹保存在你自己的硬盘中，随时可用资源管理器、Git 或网盘同步备份；已写旧书支持导入章节文件夹或**单个全本 TXT / Markdown 文件**自动分章分卷续写。
+3. 打开左下角 **设置 → 模型与连接**，连接订阅账号、本地大模型（如 LM Studio / Ollama）或自定义 API Key；亦可在左下角头像菜单点击 **登录官网账号（云端同步）**，双向同步「专家市场」收藏夹、已认领 `WEXP` 卡密与本人发布的创作专家（76+ 项开源免费写作专家免卡密即点即用）。
+   - **安全与架构详情**：API Key 与云端会话令牌均由操作系统级 `SafeStorage` 加密保存在主进程中，二次开发与项目构建交底请参阅 [ARCHITECTURE_AND_AI_HANDOFF.md](./ARCHITECTURE_AND_AI_HANDOFF.md)。
 
 ---
 
 ## 2. 订阅模型管理（直连已订阅 AI 账号）
 
-如果你已经订阅了主流 AI 编程/对话平台，无需额外部署第三方代理工具，打开左下角 **设置 → 模型与用量 → 订阅模型管理** 即可将已订阅账号直接接入 Writer，作为创作空间、编剧室子智能体与扩展功能的内置模型甚至全局默认 API 使用：
+如果你已经订阅了主流 AI 编程/对话平台，无需额外部署第三方代理工具，打开左下角 **设置 → 模型与连接 → 订阅模型管理** 即可将已订阅账号直接接入 Writer，作为创作空间、编剧室子智能体与扩展功能的内置模型甚至全局默认 API 使用：
 
 - **支持平台**：Google Gemini CLI、Google Antigravity、OpenAI Codex（ChatGPT Plus/Pro）、GitHub Copilot、Claude（Pro/Max）、Kiro（AWS）、Cursor、Windsurf、CodeBuddy。
   - 其中部分社区适配渠道（如 Google Antigravity、Cursor、Windsurf）会在页面顶部展示弱底提示条，若上游接口临时调整可随时切换其他渠道。

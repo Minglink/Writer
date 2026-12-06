@@ -21,7 +21,13 @@ describe("more features settings", () => {
       "agent-team-marketplace",
       "short-book-analysis",
       "long-book-analysis",
-      "device-sync"
+      "device-sync",
+      "style-comparison",
+      "imitation-writing",
+      "character-theater",
+      "brainhole-studio",
+      "story-studio",
+      "book-identity"
     ]);
     expect(MoreFeaturesSettingsSchema.parse(defaults)).toEqual(defaults);
   });

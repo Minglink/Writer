@@ -1,9 +1,12 @@
 export default {
-  marketplace: "Marketplace",
+  groupWriting: "Creative studios",
+  groupAnalysis: "Analysis & craft",
+  groupSync: "Resources & sync",
+  marketplace: "Expert Market",
   discoverSkillsAndTeams:
-    "Discover, install, and publish skills and agent teams",
-  chat: "Chat",
-  openStandaloneChatAssistant: "Open standalone chat assistant",
+    "Browse cloud writing experts, verify keys, and mount into workspaces",
+  chat: "Quick chat",
+  openStandaloneChatAssistant: "Open standalone writing chat assistant",
   revisionAnalysis: "Revision analysis",
   learnReusableSkillsFromManuscriptRevisions:
     "Learn reusable skills from manuscript revisions",

@@ -21,7 +21,7 @@ export const WRITING_EDIT_OVERWRITE_DESCRIPTION =
   "仅与 content 配合：目标已有非空正文，且用户明确要求对该目标全文重制、重写、替换或清空时，必须显式传 replace_all，并先用 read 完整读取目标。用户已经明确上述要求且目标范围清楚时，无需为此参数重复询问；仅要求局部修改时使用 replacements，不要整篇覆盖。目标为空或使用 replacements、meta 时省略。";
 
 export const WRITING_EDIT_CONTENT_DESCRIPTION =
-  '目标对象自身重制后的完整正式正文，不是局部补丁。content 会替换目标全文；content="" 表示清空目标正文，保留对象。对已有非空正文进行内容重制、整篇重写或清空时，先完整 read，再同时传入 overwrite_mode=replace_all；局部修改使用 replacements。不得混入标题、相邻章节、分析过程、操作说明或聊天回复。';
+  '空白目标首次起稿写入或已有正文整篇重制时的完整正式正文文本（不是局部补丁）。空白目标直接传 content；content="" 表示清空目标正文，保留对象。对已有非空正文进行内容重制、整篇重写或清空时，先完整 read，再同时传入 overwrite_mode=replace_all；局部修改使用 replacements。不得混入标题、相邻章节、分析过程、操作说明或聊天回复。';
 
 export const WRITING_EDIT_OVERWRITE_RECOVERY =
   "未修改：目标已有正文，整篇覆盖需设置 overwrite_mode=replace_all。未生成修改提案。若用户已明确要求对该目标全文进行内容重制、整篇重写或清空，请先确保已用 read 完整读取，再用完整 content 和 overwrite_mode=replace_all 重新调用 edit，无需为覆盖参数重复询问。若只需局部修改，请改用 replacements；目标或重写范围不明确时先询问用户。";

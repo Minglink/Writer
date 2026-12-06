@@ -1,0 +1,30 @@
+{
+  "mouse": {
+    "entered": {
+      "tag": "INPUT",
+      "text": "",
+      "inDialog": true,
+      "focusVisible": true
+    },
+    "restored": {
+      "tag": "BUTTON",
+      "text": "新建书籍\nCtrl N",
+      "inDialog": false,
+      "focusVisible": true
+    }
+  },
+  "keyboard": {
+    "entered": {
+      "tag": "INPUT",
+      "text": "",
+      "inDialog": true,
+      "focusVisible": true
+    },
+    "restored": {
+      "tag": "BUTTON",
+      "text": "新建书籍\nCtrl N",
+      "inDialog": false,
+      "focusVisible": true
+    }
+  }
+}

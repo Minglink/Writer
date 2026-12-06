@@ -206,19 +206,44 @@ async function runSearch(): Promise<void> {
   pending.value = true;
   errorText.value = "";
   try {
-    const result = await api.search({
-      bookId: props.bookId,
-      query: trimmed,
-      scope: scope.value,
-      limit: 50,
-      maxSnippetCharacters: 180
-    });
-    if (token !== requestToken) {
-      return;
+    const MAX_UI_HITS = 50;
+    const MAX_SCAN_PAGES = 200;
+    const collected: typeof hits.value = [];
+    let cursor: string | undefined;
+    let hasMore = false;
+    const seenCursors = new Set<string>();
+    for (let page = 0; page < MAX_SCAN_PAGES; page += 1) {
+      const result = await api.search({
+        bookId: props.bookId,
+        query: trimmed,
+        scope: scope.value,
+        limit: MAX_UI_HITS - collected.length,
+        maxSnippetCharacters: 180,
+        ...(cursor ? { cursor } : {})
+      });
+      if (token !== requestToken) {
+        return;
+      }
+      if (result.hits.length > 0) {
+        collected.push(...result.hits);
+        hits.value = [...collected];
+        if (page === 0) activeIndex.value = 0;
+      }
+      if (collected.length >= MAX_UI_HITS) {
+        hasMore = Boolean(result.nextCursor);
+        break;
+      }
+      if (!result.nextCursor || seenCursors.has(result.nextCursor)) {
+        hasMore = false;
+        break;
+      }
+      seenCursors.add(result.nextCursor);
+      cursor = result.nextCursor;
+      hasMore = true;
     }
-    hits.value = result.hits;
-    truncated.value = result.hits.length >= 50;
-    activeIndex.value = 0;
+    hits.value = collected;
+    truncated.value = hasMore || collected.length >= MAX_UI_HITS;
+    if (collected.length === 0) activeIndex.value = 0;
   } catch {
     if (token !== requestToken) {
       return;

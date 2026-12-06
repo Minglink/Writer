@@ -1,0 +1,234 @@
+{
+  "installed": {
+    "version": "0.1.8.0",
+    "lastWriteTime": "2026-12-03T05:20:50+08:00",
+    "packagedWindow": true
+  },
+  "steps": {
+    "fixture": {
+      "pass": true,
+      "bookA": "longbook_e50f3b2f",
+      "bookB": "longbook_a03c67cc",
+      "profileAndWorkspaceIsolated": true,
+      "initialA": {
+        "sha256": "74548632f5d83190ca316b9126b0e1600e22099b786392f6fd07e57f7609a6b7",
+        "bytes": 199
+      },
+      "initialB": {
+        "sha256": "ba0ead18b24d5406c6874e28c06032da48b95f24c55c3439df24066cbf158845",
+        "bytes": 199
+      },
+      "display": {
+        "app": "Writer",
+        "vp": [
+          1000,
+          680
+        ],
+        "outer": [
+          1216,
+          808
+        ],
+        "theme": "dark",
+        "fonts": "16px",
+        "title": "图谱与提示词台",
+        "shell": "desktop-shell is-right-collapsed is-editor-agent-layout",
+        "rails": []
+      }
+    },
+    "rejectStaleOutlineRevision": {
+      "pass": true,
+      "loadedRevision": "v1:99:ad74ddca",
+      "concurrentRevision": "v1:166:ecd8eabc",
+      "click": {
+        "x": 746.46875,
+        "y": 335.046875,
+        "hit": true,
+        "disabled": false,
+        "hint": ""
+      },
+      "messages": [
+        "写回失败。"
+      ],
+      "aBefore": {
+        "sha256": "515512291371c3d2fa9981a836821adf8fdeb8ac4ad781ad4832186243059e7e",
+        "bytes": 306
+      },
+      "aAfter": {
+        "sha256": "515512291371c3d2fa9981a836821adf8fdeb8ac4ad781ad4832186243059e7e",
+        "bytes": 306
+      },
+      "bBefore": {
+        "sha256": "ba0ead18b24d5406c6874e28c06032da48b95f24c55c3439df24066cbf158845",
+        "bytes": 199
+      },
+      "bAfter": {
+        "sha256": "ba0ead18b24d5406c6874e28c06032da48b95f24c55c3439df24066cbf158845",
+        "bytes": 199
+      },
+      "newerPreserved": true
+    },
+    "reloadAndWriteCurrentOutline": {
+      "pass": true,
+      "click": {
+        "x": 746.46875,
+        "y": 335.046875,
+        "hit": true,
+        "disabled": false,
+        "hint": ""
+      },
+      "messages": [
+        "已将优化稿写回「本书创作总纲 (AGENTS.md)」。"
+      ],
+      "revisionBefore": "v1:166:ecd8eabc",
+      "revisionAfter": "v1:544:24e2a4e8",
+      "preview": {
+        "sha256": "8e19cb7997909117e542287e62385098cd10e90db515fc526cad10d79d3b47d1",
+        "bytes": 1278
+      },
+      "aBefore": {
+        "sha256": "515512291371c3d2fa9981a836821adf8fdeb8ac4ad781ad4832186243059e7e",
+        "bytes": 306
+      },
+      "aAfter": {
+        "sha256": "8e19cb7997909117e542287e62385098cd10e90db515fc526cad10d79d3b47d1",
+        "bytes": 1278
+      },
+      "bBefore": {
+        "sha256": "ba0ead18b24d5406c6874e28c06032da48b95f24c55c3439df24066cbf158845",
+        "bytes": 199
+      },
+      "bAfter": {
+        "sha256": "ba0ead18b24d5406c6874e28c06032da48b95f24c55c3439df24066cbf158845",
+        "bytes": 199
+      },
+      "newerPreserved": true
+    },
+    "writeAgainWithoutReloadUsingRefreshedRevision": {
+      "pass": true,
+      "click": {
+        "x": 746.46875,
+        "y": 335.046875,
+        "hit": true,
+        "disabled": false,
+        "hint": ""
+      },
+      "messages": [
+        "已将优化稿写回「本书创作总纲 (AGENTS.md)」。"
+      ],
+      "revisionBefore": "v1:544:24e2a4e8",
+      "revisionAfter": "v1:595:dcf34e61",
+      "aBefore": {
+        "sha256": "8e19cb7997909117e542287e62385098cd10e90db515fc526cad10d79d3b47d1",
+        "bytes": 1278
+      },
+      "aAfter": {
+        "sha256": "6e34ae2423c150d28cd659aa432d60b4873631e9e0866a920412204dc4cbf038",
+        "bytes": 1341
+      },
+      "bBefore": {
+        "sha256": "ba0ead18b24d5406c6874e28c06032da48b95f24c55c3439df24066cbf158845",
+        "bytes": 199
+      },
+      "bAfter": {
+        "sha256": "ba0ead18b24d5406c6874e28c06032da48b95f24c55c3439df24066cbf158845",
+        "bytes": 199
+      },
+      "newerPreserved": true,
+      "distinctNewPreviewPersisted": true,
+      "intermediateReload": false
+    },
+    "crossBookOutlineSwitchGuard": {
+      "pass": true,
+      "click": {
+        "x": 746.46875,
+        "y": 335.046875,
+        "hit": true,
+        "disabled": true,
+        "hint": "当前内容并非所选档案载入，请先点击「载入原设定」后再写回"
+      },
+      "aBefore": {
+        "sha256": "6e34ae2423c150d28cd659aa432d60b4873631e9e0866a920412204dc4cbf038",
+        "bytes": 1341
+      },
+      "aAfter": {
+        "sha256": "6e34ae2423c150d28cd659aa432d60b4873631e9e0866a920412204dc4cbf038",
+        "bytes": 1341
+      },
+      "bBefore": {
+        "sha256": "ba0ead18b24d5406c6874e28c06032da48b95f24c55c3439df24066cbf158845",
+        "bytes": 199
+      },
+      "bAfter": {
+        "sha256": "ba0ead18b24d5406c6874e28c06032da48b95f24c55c3439df24066cbf158845",
+        "bytes": 199
+      }
+    }
+  },
+  "screenshots": {
+    "01-outline-loaded-from-disk.png": {
+      "viewport": [
+        1000,
+        680
+      ],
+      "dark": true,
+      "uiFontSize": 16,
+      "rightAgentPane": "collapsed",
+      "viewportKind": "CDP renderer metrics override on installed native window"
+    },
+    "02-stale-outline-rejected.png": {
+      "viewport": [
+        1000,
+        680
+      ],
+      "dark": true,
+      "uiFontSize": 16,
+      "rightAgentPane": "collapsed",
+      "viewportKind": "CDP renderer metrics override on installed native window"
+    },
+    "03-latest-outline-reloaded.png": {
+      "viewport": [
+        1000,
+        680
+      ],
+      "dark": true,
+      "uiFontSize": 16,
+      "rightAgentPane": "collapsed",
+      "viewportKind": "CDP renderer metrics override on installed native window"
+    },
+    "04-reloaded-outline-written.png": {
+      "viewport": [
+        1000,
+        680
+      ],
+      "dark": true,
+      "uiFontSize": 16,
+      "rightAgentPane": "collapsed",
+      "viewportKind": "CDP renderer metrics override on installed native window"
+    },
+    "05-second-write-without-reload.png": {
+      "viewport": [
+        1000,
+        680
+      ],
+      "dark": true,
+      "uiFontSize": 16,
+      "rightAgentPane": "collapsed",
+      "viewportKind": "CDP renderer metrics override on installed native window"
+    },
+    "06-cross-book-outline-guard.png": {
+      "viewport": [
+        1000,
+        680
+      ],
+      "dark": true,
+      "uiFontSize": 16,
+      "rightAgentPane": "collapsed",
+      "viewportKind": "CDP renderer metrics override on installed native window"
+    }
+  },
+  "consoleErrors": [],
+  "cleanup": {
+    "testProcessClosed": true,
+    "fixtureBooksInTemporaryWorkspace": true
+  }
+}

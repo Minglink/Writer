@@ -1,0 +1,121 @@
+{
+  "package": {
+    "path": "C:/Users/Administrator/AppData/Local/Programs/Writer/Writer.exe",
+    "mtime": "2026-12-02T21:20:50.000Z",
+    "appTarget": "file:///C:/Users/Administrator/AppData/Local/Programs/Writer/resources/app.asar/out/renderer/index.html",
+    "productVersion": "0.1.8.0"
+  },
+  "screenshotConditions": {
+    "app": "Writer",
+    "vp": [
+      1000,
+      680
+    ],
+    "outer": [
+      1216,
+      808
+    ],
+    "theme": "dark",
+    "fonts": "16px",
+    "title": "人物剧场",
+    "shell": "desktop-shell is-right-collapsed is-editor-agent-layout",
+    "rails": [],
+    "viewportMethod": "CDP Emulation.setDeviceMetricsOverride",
+    "deviceScaleFactor": 1
+  },
+  "initial": {
+    "aSha": "7782427d4b79f8a55b1cb780a8db2029adb6ddb4415c6bc9feaa1864fe5ff527",
+    "bSha": "f2f877f3bd3d0d62fb211c96eb48b8be5cffceb03f01917841b78b00c245f75c",
+    "aBytes": 83,
+    "bBytes": 83,
+    "ids": {
+      "a": "longbook_19b07d6d",
+      "b": "longbook_a198aa3e"
+    }
+  },
+  "stageA": {
+    "pass": true,
+    "state": {
+      "buttonExists": true,
+      "disabled": false,
+      "title": "",
+      "book": "[长篇] QA 0520 原舞台 A",
+      "bookSelectDisabled": false,
+      "stage": "导演 / 作者: 只为 A 书演绎灯塔失踪案，记号 QA-剧场-A。\nQA 演绎场景\n吴灯\n(把旧信向桌中央推开)\n吴灯-独立舞台对白-1。\n内心潜台词：我认得那个邮戳，但现在还不能说。",
+      "insight": "人物与关系洞察：只属吴灯的独立洞察。",
+      "empty": null
+    }
+  },
+  "bSwitch": {
+    "pass": true,
+    "state": {
+      "buttonExists": false,
+      "disabled": null,
+      "title": null,
+      "book": "[长篇] QA 0520 新舞台 B",
+      "bookSelectDisabled": false,
+      "stage": null,
+      "insight": null,
+      "empty": null
+    },
+    "aSha": "7782427d4b79f8a55b1cb780a8db2029adb6ddb4415c6bc9feaa1864fe5ff527",
+    "bSha": "f2f877f3bd3d0d62fb211c96eb48b8be5cffceb03f01917841b78b00c245f75c",
+    "aBytes": 83,
+    "bBytes": 83
+  },
+  "bRequest": {
+    "pass": true,
+    "id": 2,
+    "currentCharacter": true,
+    "currentOutline": true,
+    "previousBookMarkers": [],
+    "source": "controlled-model-requests.jsonl"
+  },
+  "bSave": {
+    "pass": true,
+    "state": {
+      "buttonExists": true,
+      "disabled": false,
+      "title": "",
+      "book": "[长篇] QA 0520 新舞台 B",
+      "bookSelectDisabled": false,
+      "stage": "导演 / 作者: 只为 B 书演绎城墙蜡封案，记号 QA-剧场-B。\nQA 演绎场景\n黎齐\n(把旧信向桌中央推开)\n黎齐-独立舞台对白-1。\n内心潜台词：我认得那个邮戳，但现在还不能说。",
+      "insight": "人物与关系洞察：只属黎齐的独立洞察。",
+      "empty": null
+    },
+    "bStageLeak": [],
+    "bDiskLeak": [],
+    "aSha": "7782427d4b79f8a55b1cb780a8db2029adb6ddb4415c6bc9feaa1864fe5ff527",
+    "bSha": "222dbf4e0eda27fc8311a19d90a6bd7a3d8a71c1beca74b64eddb7fa715a20bc",
+    "aBytes": 83,
+    "bBytes": 420
+  },
+  "aRestore": {
+    "pass": true,
+    "state": {
+      "buttonExists": true,
+      "disabled": false,
+      "title": "",
+      "book": "[长篇] QA 0520 原舞台 A",
+      "bookSelectDisabled": false,
+      "stage": "导演 / 作者: 只为 A 书演绎灯塔失踪案，记号 QA-剧场-A。\nQA 演绎场景\n吴灯\n(把旧信向桌中央推开)\n吴灯-独立舞台对白-1。\n内心潜台词：我认得那个邮戳，但现在还不能说。",
+      "insight": "人物与关系洞察：只属吴灯的独立洞察。",
+      "empty": null
+    }
+  },
+  "aSave": {
+    "pass": true,
+    "aDiskLeak": [],
+    "aSha": "3c665cabd0c2eb392bb84796e8d9baeb0a606547708349702a4aea42f94e1675",
+    "bSha": "222dbf4e0eda27fc8311a19d90a6bd7a3d8a71c1beca74b64eddb7fa715a20bc",
+    "aBytes": 420,
+    "bBytes": 420
+  },
+  "corePass": true,
+  "consoleErrors": [],
+  "lateResponse": {
+    "status": "blocked-by-ui",
+    "bookSelectDisabled": true,
+    "requestId": 3
+  }
+}

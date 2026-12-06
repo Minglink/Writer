@@ -1,6 +1,7 @@
 import {
   ANTIGRAVITY_HUB_USER_AGENT,
-  GOOGLE_ANTIGRAVITY_DEFAULT_BASE_URL as ANTIGRAVITY_DEFAULT_ENDPOINT
+  GOOGLE_ANTIGRAVITY_DEFAULT_BASE_URL as ANTIGRAVITY_DEFAULT_ENDPOINT,
+  GOOGLE_ANTIGRAVITY_FALLBACK_BASE_URLS
 } from "@writer/agent-runtime";
 import { readdir } from "node:fs/promises";
 import {
@@ -219,31 +220,77 @@ function formatAntigravityTier(rawTier: unknown): string | undefined {
   return id;
 }
 
+const ANTIGRAVITY_FAILOVER_STATUSES = new Set([429, 500, 502, 503, 504]);
+
+function resolveAntigravityEndpoints(endpointUrl: string): string[] {
+  const normalized = endpointUrl.replace(/\/+$/u, "");
+  const defaults = GOOGLE_ANTIGRAVITY_FALLBACK_BASE_URLS.map((u) =>
+    u.replace(/\/+$/u, "")
+  );
+  if (!defaults.includes(normalized)) return [normalized];
+  return [normalized, ...defaults.filter((u) => u !== normalized)];
+}
+
+async function fetchAntigravityWithFallback(
+  fetcher: SubscriptionFetcher,
+  endpointUrl: string,
+  pathSuffix: string,
+  init: RequestInit
+): Promise<Response> {
+  const endpoints = resolveAntigravityEndpoints(endpointUrl);
+  let lastError: unknown;
+  for (let i = 0; i < endpoints.length; i += 1) {
+    const root = endpoints[i]!;
+    const hasNext = i + 1 < endpoints.length;
+    try {
+      const response = await fetcher(`${root}${pathSuffix}`, init);
+      if (
+        !response.ok &&
+        hasNext &&
+        ANTIGRAVITY_FAILOVER_STATUSES.has(response.status)
+      ) {
+        continue;
+      }
+      return response;
+    } catch (error: unknown) {
+      lastError = error;
+      if (!hasNext) throw error;
+    }
+  }
+  throw lastError instanceof Error
+    ? lastError
+    : new Error("Google Antigravity 节点连接失败。");
+}
+
 async function loadAntigravityCodeAssist(
   fetcher: SubscriptionFetcher,
   endpointUrl: string,
   accessToken: string,
   signal?: AbortSignal
 ): Promise<{ projectId?: string; planTier?: string }> {
-  const root = endpointUrl.replace(/\/+$/u, "");
   try {
-    const response = await fetcher(`${root}/v1internal:loadCodeAssist`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Accept: "application/json",
-        Authorization: `Bearer ${accessToken}`,
-        "User-Agent": ANTIGRAVITY_HUB_USER_AGENT
-      },
-      body: JSON.stringify({
-        metadata: {
-          ideType: "ANTIGRAVITY",
-          platform: "PLATFORM_UNSPECIFIED",
-          pluginType: "GEMINI"
-        }
-      }),
-      ...(signal ? { signal } : {})
-    });
+    const response = await fetchAntigravityWithFallback(
+      fetcher,
+      endpointUrl,
+      "/v1internal:loadCodeAssist",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+          Authorization: `Bearer ${accessToken}`,
+          "User-Agent": ANTIGRAVITY_HUB_USER_AGENT
+        },
+        body: JSON.stringify({
+          metadata: {
+            ideType: "ANTIGRAVITY",
+            platform: "PLATFORM_UNSPECIFIED",
+            pluginType: "GEMINI"
+          }
+        }),
+        ...(signal ? { signal } : {})
+      }
+    );
     if (!response.ok) return {};
     const data = (await response.json()) as unknown;
     if (!isRecord(data)) return {};
@@ -269,24 +316,29 @@ async function loadAntigravityCodeAssist(
         : undefined;
       if (tierId) {
         try {
-          const onboardRes = await fetcher(`${root}/v1internal:onboardUser`, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Accept: "application/json",
-              Authorization: `Bearer ${accessToken}`,
-              "User-Agent": ANTIGRAVITY_HUB_USER_AGENT
-            },
-            body: JSON.stringify({
-              tierId,
-              metadata: {
-                ideType: "ANTIGRAVITY",
-                platform: "PLATFORM_UNSPECIFIED",
-                pluginType: "GEMINI"
-              }
-            }),
-            ...(signal ? { signal } : {})
-          });
+          const onboardRes = await fetchAntigravityWithFallback(
+            fetcher,
+            endpointUrl,
+            "/v1internal:onboardUser",
+            {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                Accept: "application/json",
+                Authorization: `Bearer ${accessToken}`,
+                "User-Agent": ANTIGRAVITY_HUB_USER_AGENT
+              },
+              body: JSON.stringify({
+                tierId,
+                metadata: {
+                  ideType: "ANTIGRAVITY",
+                  platform: "PLATFORM_UNSPECIFIED",
+                  pluginType: "GEMINI"
+                }
+              }),
+              ...(signal ? { signal } : {})
+            }
+          );
           if (onboardRes.ok) {
             const onboardData = (await onboardRes.json()) as unknown;
             if (isRecord(onboardData)) {
@@ -452,8 +504,10 @@ async function fetchAntigravityModelsAndQuota(
   buckets: SubscriptionQuotaBucket[];
   models: SubscriptionModelDefinition[];
 }> {
-  const response = await fetcher(
-    `${endpointUrl.replace(/\/+$/u, "")}/v1internal:fetchAvailableModels`,
+  const response = await fetchAntigravityWithFallback(
+    fetcher,
+    endpointUrl,
+    "/v1internal:fetchAvailableModels",
     {
       method: "POST",
       headers: {
@@ -869,7 +923,13 @@ export function createGoogleAntigravityAdapter(
         method: "oauth",
         verificationUri,
         completion,
-        cancel: () => loopback.close()
+        cancel: () => loopback.close(),
+        ...(loopback.submitManualCallback
+          ? {
+              submitManualCallback: (rawInput: string) =>
+                loopback.submitManualCallback?.(rawInput)
+            }
+          : {})
       };
     },
 

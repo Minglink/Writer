@@ -38,6 +38,14 @@ export const WRITER_PUBLIC_DATA_API_CONFIGURED =
   WRITER_PUBLIC_DATA_API_BASE_URL !== UNCONFIGURED_PUBLIC_DATA_ORIGIN &&
   configuredValue("MAIN_VITE_WRITER_PUBLIC_DATA_API_KEY") !== "";
 
+export const WRITER_EXPERT_MARKET_BASE_URL = normalizeBaseUrl(
+  configuredValue("MAIN_VITE_WRITER_EXPERT_MARKET_BASE_URL") ||
+    configuredValue("MAIN_VITE_WRITER_PUBLIC_DATA_API_BASE_URL")
+);
+
+export const WRITER_EXPERT_MARKET_CONFIGURED =
+  WRITER_EXPERT_MARKET_BASE_URL !== UNCONFIGURED_PUBLIC_DATA_ORIGIN;
+
 export function deepWritePublicDataUrl(
   fileName: "MODEL.json" | "MODELWRITER.json" | "ALERT.json"
 ): string {

@@ -7,7 +7,7 @@ import {
 
 export const LONG_CHAPTER_NOTES_PATH = "long/chapter-notes.json";
 export const LONG_CHAPTER_NOTES_SCHEMA_VERSION = 1 as const;
-export const LONG_CHAPTER_NOTES_MAX_PER_BOOK = 500;
+export const LONG_CHAPTER_NOTES_MAX_PER_BOOK = 5_000;
 export const LONG_CHAPTER_NOTE_MAX_CHARS = 2_000;
 export const LONG_CHAPTER_NOTE_QUOTE_MAX_CHARS = 240;
 export const LONG_CHAPTER_NOTE_CONTEXT_MAX_CHARS = 80;

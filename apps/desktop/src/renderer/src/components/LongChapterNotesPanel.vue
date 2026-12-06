@@ -185,7 +185,7 @@ function commitEdit(id: string): void {
           </span>
           <button
             type="button"
-            class="long-chapter-notes-submit"
+            class="dialog-primary-button long-chapter-notes-submit"
             :disabled="locked || saving || !draftContent.trim()"
             @click="submitFreeNote"
           >
@@ -317,7 +317,7 @@ function commitEdit(id: string): void {
               </button>
               <button
                 type="button"
-                class="long-chapter-notes-submit"
+                class="dialog-primary-button long-chapter-notes-submit"
                 :disabled="!editingContent.trim()"
                 @click="commitEdit(note.id)"
               >
@@ -348,44 +348,46 @@ function commitEdit(id: string): void {
 .long-chapter-notes-input {
   width: 100%;
   resize: vertical;
-  padding: 7px 9px;
+  padding: 8px 10px;
   border: 1px solid var(--theme-line);
-  border-radius: 7px;
+  border-radius: 8px;
   background: var(--surface-main);
-  color: var(--ink-main);
+  color: var(--text-primary);
   font: inherit;
-  font-size: 13px;
-  line-height: 1.5;
+  font-size: 0.892857rem;
+  line-height: 1.55;
+}
+
+.long-chapter-notes-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.long-chapter-notes-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
 }
 
 .long-chapter-notes-composer-actions {
   display: flex;
+  align-items: center;
   justify-content: flex-end;
   gap: 6px;
 }
 
 .long-chapter-notes-submit {
-  height: 26px;
-  padding: 0 11px;
-  border: none;
-  border-radius: 6px;
-  background: var(--accent-main, #2563eb);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.long-chapter-notes-submit:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
+  min-height: 28px;
+  padding: 0 12px;
+  border-radius: 7px;
+  font-size: 0.785714rem;
+  font-weight: 560;
 }
 
 .long-chapter-notes-empty {
-  margin: 4px 0;
-  font-size: 12.5px;
+  margin: 2px 0;
+  font-size: 0.821429rem;
   line-height: 1.5;
-  color: var(--ink-muted);
+  color: var(--text-tertiary);
 }
 
 .long-chapter-notes-list {
@@ -401,9 +403,9 @@ function commitEdit(id: string): void {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 9px 10px;
-  border: 1px solid var(--theme-line);
-  border-radius: 8px;
+  padding: 9px 11px;
+  border: 1px solid var(--theme-line-soft);
+  border-radius: 9px;
   background: var(--surface-main);
 }
 
@@ -415,15 +417,16 @@ function commitEdit(id: string): void {
 }
 
 .long-chapter-note-tag {
-  font-size: 11px;
+  font-size: 0.714286rem;
   padding: 1px 6px;
   border-radius: 4px;
-  background: var(--surface-subtle);
-  color: var(--ink-muted);
+  background: var(--surface-muted);
+  color: var(--text-secondary);
 }
 
 .long-chapter-note-tag.is-quote {
-  color: var(--accent-main, #2563eb);
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 .long-chapter-note-ops {
@@ -441,31 +444,36 @@ function commitEdit(id: string): void {
   border: 1px solid transparent;
   border-radius: 5px;
   background: transparent;
-  color: var(--ink-muted);
-  font-size: 11.5px;
+  color: var(--text-tertiary);
+  font-size: 0.785714rem;
   cursor: pointer;
 }
 
 .long-chapter-note-icon-btn:hover:not(:disabled) {
-  background: var(--surface-subtle);
-  color: var(--ink-main);
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.long-chapter-note-icon-btn.is-danger:hover:not(:disabled) {
+  background: var(--danger-soft);
+  color: var(--danger-text);
 }
 
 .long-chapter-note-quote-box {
   display: flex;
   flex-direction: column;
   gap: 5px;
-  padding: 6px 8px;
-  border-left: 2px solid var(--accent-main, #2563eb);
-  border-radius: 0 5px 5px 0;
-  background: var(--surface-subtle);
+  padding: 6px 9px;
+  border-left: 2px solid var(--accent);
+  border-radius: 0 6px 6px 0;
+  background: var(--surface-muted);
 }
 
 .long-chapter-note-quote {
   margin: 0;
-  font-size: 12px;
+  font-size: 0.821429rem;
   line-height: 1.45;
-  color: var(--ink-muted);
+  color: var(--text-secondary);
 }
 
 .long-chapter-note-anchor-row {
@@ -482,13 +490,13 @@ function commitEdit(id: string): void {
 }
 
 .long-chapter-note-locate-btn {
-  height: 21px;
+  height: 22px;
   padding: 0 7px;
   border: 1px solid var(--theme-line);
   border-radius: 5px;
   background: var(--surface-main);
-  color: var(--ink-main);
-  font-size: 11px;
+  color: var(--text-primary);
+  font-size: 0.75rem;
   cursor: pointer;
 }
 
@@ -498,26 +506,26 @@ function commitEdit(id: string): void {
 }
 
 .long-chapter-note-status {
-  font-size: 11px;
+  font-size: 0.75rem;
 }
 
 .long-chapter-note-status.is-info {
-  color: var(--ink-muted);
+  color: var(--text-tertiary);
 }
 
 .long-chapter-note-status.is-warn {
-  color: #b45309;
+  color: var(--warning);
 }
 
 .long-chapter-note-status.is-missing {
-  color: #b91c1c;
+  color: var(--danger-text);
 }
 
 .long-chapter-note-body {
   margin: 0;
-  font-size: 13px;
+  font-size: 0.892857rem;
   line-height: 1.55;
-  color: var(--ink-main);
+  color: var(--text-primary);
   white-space: pre-wrap;
   word-break: break-word;
 }

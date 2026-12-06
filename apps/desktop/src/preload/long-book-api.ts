@@ -130,13 +130,15 @@ export async function applyLegacySync(
   );
 }
 
-export async function chooseContinuationImportSource(): Promise<LongChooseContinuationImportSourceResult | null> {
+export async function chooseContinuationImportSource(options?: {
+  sourceKind?: "directory" | "file" | undefined;
+}): Promise<LongChooseContinuationImportSourceResult | null> {
   const id = browserId("cmd_long_choose_continuation_import");
   return LongChooseContinuationImportSourceResultSchema.nullable().parse(
     await invokeCommand<LongChooseContinuationImportSourceResult | null>(
       createEnvelope(
         "long.chooseContinuationImportSource",
-        {},
+        options?.sourceKind ? { sourceKind: options.sourceKind } : {},
         { id, correlationId: id }
       )
     )

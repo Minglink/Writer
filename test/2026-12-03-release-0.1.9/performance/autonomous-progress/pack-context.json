@@ -1,0 +1,94 @@
+{
+  "method": "Run the packaged Writer executable with a separate empty profile. Seed a synthetic >12K-character outline, one unresolved thread and a chapter handoff. Inspect the actual local mock-model POST payload and disk after one paused batch.",
+  "package": {
+    "source": "C:/Users/Administrator/Desktop/Writer/apps/desktop/release/win-unpacked",
+    "asar": {
+      "modifiedUtc": "2026-12-02T23:17:25.612Z",
+      "bytes": 31875651,
+      "sha256": "075b86d489c75fe1508f36b957394bc18aa288fb5925230d774bc19ebfa047c3"
+    },
+    "writerExe": {
+      "modifiedUtc": "2026-12-02T23:17:26.165Z",
+      "bytes": 232351744,
+      "sha256": "8558be700bbb754e48c16c23f649f698adb50f514e8823570b9eef5a024634a0"
+    },
+    "snapshotVerified": true
+  },
+  "pid": 50700,
+  "target": "file:///C:/Users/ADMINI~1/AppData/Local/Temp/writer-019-autonomous-pack-final-snapshot/resources/app.asar/out/renderer/index.html",
+  "before": {
+    "pill": "待机",
+    "progress": "累计字数: 17 / 300,000 (0%)\n下一章：第2章",
+    "log": []
+  },
+  "after": {
+    "pill": "已暂停",
+    "progress": "累计字数: 94 / 300,000 (0%)\n下一章：第3章",
+    "log": [
+      "07:18:45已按设置在本轮结束后暂停，请审阅后点击继续。",
+      "07:18:45本轮 1 章已完成，累计 94 字（0%），下一章为第 3 章。",
+      "07:18:45第 2 章《第2章 渡船的借据》落盘成功（77 字，未配置对照原文）。",
+      "07:18:44开始撰写第 2 章（已回看最近 1 章前文）…",
+      "07:18:44启动自动连写：《QA 019 打包超长总纲与交接》，目标 300,000 字，每轮 1 章。"
+    ]
+  },
+  "request": {
+    "mode": "long-opening",
+    "chapterNumber": 2,
+    "at": "2026-12-02T23:18:44.679Z",
+    "referenceChars": 12000,
+    "referenceSha256": "38d94f83bdb842f8a010402103edc106e903e72f45d4b50f8f0f89099246384d",
+    "markers": {
+      "outlineStart": true,
+      "outlineTail": false,
+      "foreshadowHeading": true,
+      "foreshadowQuestion": true,
+      "foreshadowHiddenTruth": true,
+      "handoffHeading": true,
+      "handoffText": true
+    },
+    "priorChapters": [
+      1
+    ]
+  },
+  "disk": {
+    "bookId": "longbook_80ab381a",
+    "outlineChars": 12455,
+    "outlineCodePoints": 9355,
+    "outlineSha256": "956bb76f1811f7676aaf4af694901c19c80eb7456f2c0704e60b8010b9327e15",
+    "bodies": [
+      {
+        "path": "f2e547bee4db8192acb5249c598c88cb\\body.md",
+        "bytes": 51,
+        "chars": 17,
+        "sha256": "f03772d1676d02a506bc0e0a9937bb0ce232b208f64dece4d8eb60a6646ed89c",
+        "hasModelReply": false
+      },
+      {
+        "path": "chapter_4e682243\\body.md",
+        "bytes": 231,
+        "chars": 77,
+        "sha256": "b9b58a0567e849366df133fc8236cb1f3218c0813fd4215a787db0ad764b6cf0",
+        "hasModelReply": true
+      }
+    ]
+  },
+  "consoleErrors": [],
+  "screenshotConditions": {
+    "app": "Writer",
+    "vp": [
+      1000,
+      680
+    ],
+    "outer": [
+      1216,
+      808
+    ],
+    "theme": "dark",
+    "fonts": "16px",
+    "title": "仿写工坊（仿写 3.0）",
+    "shell": "desktop-shell is-right-collapsed is-editor-agent-layout",
+    "rails": []
+  },
+  "pass": true
+}

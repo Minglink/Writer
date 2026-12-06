@@ -183,6 +183,7 @@ function longBookAction(
       :submitting="module.submitting"
       @close="emit('closeCreateBook')"
       @submit="emit('submitCreateBook', $event)"
+      @open-imitation-workshop="emit('openImitationWorkshop')"
     />
 
     <BookTransferDialog

@@ -2,26 +2,27 @@
 
 # Writer
 
-**A Local-First AI Writing Agent Workbench Built Specifically for Web-Novel & Long-Form Fiction Authors**
+**A Local-First AI Writing Agent Workbench for Web-Novel & Long-Form Fiction Authors (Windows Desktop + Android Mobile)**
 
-*Stay in full command of million-word serials — every foreshadowing thread, character arc, and cliffhanger, without losing your voice.*
+*Stay in full command of million-word serials — every foreshadowing thread, character arc, and cliffhanger. Finish a scene at your desk, pick up seamlessly on your phone.*
 
 [![Release](https://img.shields.io/github/v/release/Minglink/Writer?style=flat-square&label=Release&color=8B5E34)](https://github.com/Minglink/Writer/releases/latest)
-[![Download](https://img.shields.io/badge/Windows_x64-Installer_v0.1.8-2C2824?style=flat-square&logo=windows)](https://github.com/Minglink/Writer/releases/tag/v0.1.8)
+[![Windows Download](https://img.shields.io/badge/Windows_x64-Installer_v0.2.1-2C2824?style=flat-square&logo=windows)](https://github.com/Minglink/Writer/releases/tag/v0.2.1)
+[![Android Download](https://img.shields.io/badge/Android-APK_v0.2.1-3D6F56?style=flat-square&logo=android)](https://github.com/Minglink/Writer/releases/tag/v0.2.1)
+[![Mobile Repo](https://img.shields.io/badge/Mobile_Source-Writer--Mobile-6E5A44?style=flat-square&logo=github)](https://github.com/Minglink/Writer-Mobile)
 [![Agent Kernel](https://img.shields.io/badge/Kernel-DeepSeek_Harness-2F6668?style=flat-square)](./packages/agent-runtime/src/dsh)
 [![Architecture](https://img.shields.io/badge/Electron-5--Process_Isolated-40845A?style=flat-square&logo=electron)](./apps/desktop)
-[![Storage](https://img.shields.io/badge/Local--First-Markdown_%2B_SQLite-6E5A44?style=flat-square)](./AGENTS.md)
 [![License](https://img.shields.io/badge/License-PolyForm_Noncommercial_1.0.0-A94F47?style=flat-square)](./LICENSE)
 [![QQ Group](https://img.shields.io/badge/QQ_Group-1138597895-2F6668?style=flat-square)](#community--support)
 
-[简体中文](./README.md) · **English** · [Illustrated Guide (ZH)](./docs/USER_GUIDE.md) · [Download v0.1.8](https://github.com/Minglink/Writer/releases/tag/v0.1.8) · [GitHub Repository](https://github.com/Minglink/Writer) · [AI Tech Forum](https://openorigin.link/) · [QQ Group: 1138597895](#community--support)
+[简体中文](./README.md) · **English** · [Illustrated Guide (ZH)](./docs/USER_GUIDE.md) · [Architecture Handoff (ZH)](./docs/ARCHITECTURE_AND_AI_HANDOFF.md) · [Android Repo](https://github.com/Minglink/Writer-Mobile) · [Download v0.2.1](https://github.com/Minglink/Writer/releases/tag/v0.2.1) · [AI Tech Forum](https://openorigin.link/) · [QQ Group: 1138597895](#community--support)
 
 </div>
 
 ---
 
 <p align="center">
-  <img src="./docs/images/showcase/long-workbench-overview.png" alt="Writer v0.1.8 Warm Book-Page Workbench" width="100%" />
+  <img src="./docs/images/showcase/v021-desktop-workbench-light.png" alt="Writer v0.2.1 Warm Book-Page 3-Pane Long-Form Workbench" width="100%" />
 </p>
 
 ## Why Writer?
@@ -29,58 +30,53 @@
 Writing a million-word serialized web novel is fundamentally different from drafting a short article:
 
 - **Continuity breaks at scale**: By chapter 200, subtle items, injuries, power-system rules, and uncollected foreshadowing threads buried in early chapters become nearly impossible to track manually.
-- **Generic chat UIs leak spoilers & lose context**: Re-pasting worldbuilding into chat windows wastes time, and revising Chapter 18 when you've already written Chapter 80 often causes generic LLMs to leak future twists ("omniscient spoiler pollution").
-- **Silent overwrites ruin authorial voice**: Most AI writing tools overwrite prose with stiff, generic phrasing and offer no line-by-line diff review.
-- **Friction connecting existing AI subscriptions**: Authors who already subscribe to mainstream AI platforms shouldn't need fragile third-party proxies just to write inside a dedicated local studio.
+- **Generic chat UIs leak spoilers & lose context**: Re-pasting worldbuilding wastes time, and revising Chapter 18 when you've already written Chapter 80 often causes generic LLMs to leak future twists ("omniscient spoiler pollution").
+- **Silent overwrites ruin authorial voice**: Most AI writing tools overwrite prose with stiff clichés and offer no line-by-line diff review.
+- **Cross-device friction**: When inspiration strikes away from your PC, generic mobile note apps break desktop project schemas and continuity metadata.
 - **Eye fatigue during marathon sessions**: Stark white or harsh high-contrast dark screens punish authors writing 5,000–10,000 words a night.
 
-**Writer** is engineered from the ground up to solve these exact problems — combining local-first Markdown storage, direct multi-platform subscription model management, an anti-spoiler long-form continuity engine, book-decomposition craft libraries, a 6-member writers' room, and a mandatory Diff Proposal Gate inside a warm, eye-friendly book-page desktop studio.
+**Writer** solves these exact problems — combining local-first UTF-8 Markdown storage, an 800-chapter zero-lag memory & Lorebook engine, a 76+ free open-source **Expert Skill Marketplace**, four dedicated **Creative Studios**, a 6-role **Writers' Room**, direct multi-platform AI subscription login, and byte-level **WebDAV sync between Windows Desktop and Android Mobile**.
 
 ---
 
-## What's New in v0.1.8
+## What's New in v0.2.1
 
-### 1. Direct Subscription Model Management (9 Platforms + Account Pool Failover)
-Connect your existing AI subscriptions directly inside **Settings → Subscription Model Management** without running external proxy servers:
+### 1. Studio Launchpad, Dual Eye-Care Themes & 800-Chapter Instant Workbench
+Jump from a single-line spark to a structured novel with one-click genre skeletons, `23ms` cold open on 800+ chapter serials, single-file TXT novel auto-splitting, and a two-stage **Target Task Pipeline** (Chapter Card → Prose Drafting → 0-Token De-AI Audit → Continuity Ledger).
 
-- **9 Supported Platforms**: `Google Antigravity`, `Google Gemini CLI`, `OpenAI Codex (ChatGPT)`, `GitHub Copilot`, `Claude (Pro / Max)`, `Kiro (AWS)`, `Cursor`, `Windsurf`, and `CodeBuddy`.
-- **Flexible Sign-In**: Native OAuth / Device Flow login (**Google Antigravity works out of the box** in the installer — no env vars or local proxy needed), **read-only local CLI/IDE & Cockpit-Tools credential import** (never modifies external files), or manual token paste.
-- **Primary-First Account Pool & Collapsible Live Quota**: Pin a primary account to preserve Prompt Cache locality across long-form sessions, automatically fail over to healthy backup accounts on `429` rate limits or quota exhaustion, expand collapsible per-model quota breakdowns with auto-refresh, and toggle individual models into the global workspace model selector.
-- **Local-Only OS Encryption**: OAuth & refresh tokens are encrypted with Electron `SafeStorage` in the Main process only — never exposed to the Renderer and never synced to the cloud.
-
-| Multi-Platform Subscription Pool | Live Quota & Per-Model Toggles |
+| Studio Launchpad & Genre Skeletons | Warm Charcoal Night Mode (`#1B1A18`) |
 | :---: | :---: |
-| ![Subscription Model Management - Multi-Platform Pool](./docs/images/showcase/subscription-providers-pool.jpg) | ![Subscription Model Management - Google Antigravity Quota & Models](./docs/images/showcase/subscription-antigravity.jpg) |
+| ![Writer v0.2.1 Launchpad](./docs/images/showcase/v021-desktop-launchpad-light.png) | ![Writer v0.2.1 Dark Workbench](./docs/images/showcase/v021-desktop-workbench-dark.png) |
+
+### 2. Android Mobile Companion (`Writer-0.2.1-android.apk`) & Lossless WebDAV Sync
+Now available on Android ([source at `Minglink/Writer-Mobile`](https://github.com/Minglink/Writer-Mobile)) with 100% `@writer/contracts` & `SyncRemote` WebDAV protocol compatibility:
+
+- **Write at your desk, continue on your phone**: Pair via `writer.sync.join` connection codes over Jianguoyun or standard HTTPS WebDAV. Syncs long-form novels, short stories, scripts, academic papers, Material Libraries, and custom Skill Libraries with automatic conflict-backup protection.
+- **Full Mobile Feature Parity**: Includes all 5 creation spaces, 7-seat Writers' Room with **Blind Scene Actor Sandbox**, all 5 Creative Studios (Brainhole, Imitation + `4-gram` overlap check, Character Theater, Book Decomposition, Title/Blurb Identity), cross-stage search, 0-Token De-AI Manuscript Audit, and Android Keystore encrypted BYOK API support.
 
 <p align="center">
-  <img src="./docs/images/showcase/workspace-model-switcher.png" alt="Global Workspace Model Switcher" width="100%" />
+  <img src="./docs/images/showcase/v021-desktop-device-sync.png" alt="Desktop WebDAV Cross-Device Sync" width="100%" />
 </p>
 
-### 2. Five Creation Spaces, Genre Blueprints & 5-Stage Long-Form Workbench
-- **5 Dedicated Workspaces**: **Short Fiction**, **Screenplay**, **Long-Form Novel**, **Academic Writing**, and **Murder Mystery (Script Kill)**.
-- **Genre & Pacing Blueprints**: 60+ male/female-oriented web-novel tracks, platform pacing presets (fast-paced serial, long-arc progression, character-driven romance), trope tags, live opening blueprints, and instant binding to **Skill** and **Material** libraries.
-- **5-Stage Long-Form Flow**: Navigate cleanly across **Worldbuilding (7 dimensions)**, **Characters**, **Plot Design**, **Manuscript**, and **Continuity Ledger**.
+| Android 17 Native Bookshelf | Mobile Writers' Room & Diff Gate | Mobile Imitation & `4-gram` Check | Mobile WebDAV Sync |
+| :---: | :---: | :---: | :---: |
+| ![Android Bookshelf](./docs/images/showcase/mobile/v021-android-native-bookshelf.png) | ![Mobile Writers Room](./docs/images/showcase/mobile/v021-mobile-02-writers-room.png) | ![Mobile Imitation Check](./docs/images/showcase/mobile/v021-mobile-04-studio-imitation.png) | ![Mobile WebDAV Sync](./docs/images/showcase/mobile/v021-mobile-05-webdav-sync.png) |
 
-| Creation Spaces & Genre Matrix | Pacing Presets & Trope Tags |
-| :---: | :---: |
-| ![Creation Spaces & Genres](./docs/images/showcase/create-book-types-female.jpg) | ![Pacing Presets & Tags](./docs/images/showcase/create-book-male-pacing.jpg) |
-| **Live Genre Blueprint & Library Binding** | **7-Dimension Worldbuilding & Stage Picker** |
-| ![Opening Blueprint](./docs/images/showcase/create-book-blueprint.jpg) | ![Long-Form Stage Switcher](./docs/images/showcase/long-stage-worldbuilding.jpg) |
-
----
-
-## Core Capabilities
+### 3. Expert Marketplace (76+ Free Open-Source Skills + 9 Team Presets) & 9-Platform Subscription Pool
+- **Built-In Expert Marketplace**: Access **76+ curated free open-source writing skills** and **9 genre-tuned specialist team presets** with zero license keys required.
+- **9 Direct Subscription Platforms**: `Google Antigravity` (bundled OAuth client + multi-endpoint failover), `Google Gemini CLI`, `OpenAI Codex (ChatGPT)`, `GitHub Copilot`, `Claude (Pro / Max)`, `Kiro (AWS)`, `Cursor`, `Windsurf`, and `CodeBuddy` — with automatic system-proxy/PAC resolution, manual callback URL fallback, primary-first account failover, and OS `SafeStorage` encryption.
 
 <p align="center">
-  <img src="./docs/images/webnovel-agent-pipeline.svg" alt="Web-Novel Long-Form Memory and Co-Creation Pipeline" width="100%" />
+  <img src="./docs/images/showcase/v021-desktop-expert-market.png" alt="Expert Marketplace - 76 Free Open-Source Skills and 9 Team Presets" width="100%" />
 </p>
 
-- **Long-Form Continuity & Anti-Spoiler Evidence Engine**: Automatically assembles worldbuilding, character cards, foreshadowing ledgers, margin notes, and inverted-pyramid chapter handoffs (`<=1,000` chars) while strictly truncating future timeline spoilers when revising earlier chapters.
-- **6-Member Writers' Room & Smooth Mid-Serial Pivot**: Built-in specialist team (`Plot Architect`, `Blind Scene Actor`, `Chapter Writer`, `Read-Only Prose Auditor`, `Continuity Recorder`, `Consistency Reviewer`) with coordinator-first delegation and stage-confirmation gates, plus incremental `AGENTS.md` transitions without rewriting published chapters.
-- **Purpose-Built Co-Creation Guardrails**: Switch seamlessly between **Read-Only Brainstorming**, **Read-Only Critique**, and **Selection Rewrite / Chapter Co-Writing**.
-- **Book Decomposition & Reusable Craft Skills**: Decompose full-length novels, compare styles, and analyze your own manuscript revisions to distill reusable **Skills** (`/`) and **Materials** (`@`).
-- **Mandatory Diff Proposal Gate + 0-Token Numeric Conservation Lock**: Agents never silently overwrite your manuscript. Every proposed edit is presented as an inspectable diff; deterministic guards protect critical numbers, timestamps, and quantities from accidental deletion during local prose rewrites, and Core writes atomically with optimistic revision locking.
-- **Book-Page Eye-Care Aesthetics**: Warm slightly-yellowed paper light theme (`#F6F1E4`) and e-reader-inspired low-glare night mode (`#1B1A18` / `#C8C2B6`).
+### 4. Four Creative Studios & Five Creation Spaces
+- **Imitation Studio 3.0** (200–400 word Golden Lead trials + 7-char overlap dedupe guard), **Brainhole Studio**, **Character Theater** (full-persona blind roleplay), and **Story Graph & 5-Layer Snowflake Tree**.
+- **5 Dedicated Workspaces**: **Long-Form Novel**, **Short Fiction**, **Screenplay**, **Academic Writing** (`CiteKey` reference cards), and **Murder Mystery**.
+
+<p align="center">
+  <img src="./docs/images/showcase/v021-desktop-studios-light.png" alt="Imitation Studio 3.0 with 7-Character Overlap Protection" width="100%" />
+</p>
 
 ---
 
@@ -92,14 +88,16 @@ Connect your existing AI subscriptions directly inside **Settings → Subscripti
 
 Writer enforces strict process isolation across five Electron processes (**Renderer**, **Main**, **Core Utility**, **Agent Utility**, and **Tool Utility**) connected via Zod-validated IPC envelopes (`@writer/contracts`), powered by the **DeepSeek Harness** LLM & tool execution seams (`packages/agent-runtime/src/dsh/`).
 
-- **Subscription Pool + BYOK**: Mix directly connected subscription accounts with custom `OpenAI Completions`, `OpenAI Responses`, `Anthropic Messages`, or `Google Generative AI` endpoints, with OS-encrypted credentials (`SafeStorage`) never exposed to the Renderer.
-- **Open Local Files + MCP**: Works are stored as `writer.json` + UTF-8 Markdown folders compatible with Git and cloud drives, with an optional bounded **MCP** interface for external coding/writing agents.
-
 ---
 
 ## Getting Started
 
-Download `Writer-0.1.8-win-x64.exe` (for **Windows 10 / 11 x64**) from [**GitHub Releases**](https://github.com/Minglink/Writer/releases/latest), or run from source (`Node.js >= 24`, `pnpm >= 11`):
+Download the latest `v0.2.1` installers from [**GitHub Releases**](https://github.com/Minglink/Writer/releases/tag/v0.2.1):
+
+- **Windows 10 / 11 (x64)**: [`Writer-0.2.1-win-x64.exe`](https://github.com/Minglink/Writer/releases/download/v0.2.1/Writer-0.2.1-win-x64.exe)
+- **Android 7.0+ (`arm64-v8a` / `x86_64`)**: [`Writer-0.2.1-android.apk`](https://github.com/Minglink/Writer/releases/download/v0.2.1/Writer-0.2.1-android.apk) ([Mobile Source Repository](https://github.com/Minglink/Writer-Mobile))
+
+Or run Desktop from source (`Node.js >= 24`, `pnpm >= 11`):
 
 ```bash
 git clone https://github.com/Minglink/Writer.git
@@ -108,30 +106,16 @@ pnpm install
 pnpm dev
 ```
 
-Build the Windows x64 installer locally:
-
-```bash
-pnpm pack:win
-```
-
 ---
 
 ## Community & Support
 
 - **QQ Group**: `1138597895`
 - **AI Tech Forum**: [https://openorigin.link/](https://openorigin.link/)
-- **Bug Reports & Feature Requests**: [GitHub Issues](https://github.com/Minglink/Writer/issues)
+- **Issues & Feedback**: [GitHub Issues](https://github.com/Minglink/Writer/issues)
 
 ---
 
 ## License
 
-Licensed under the **[PolyForm Noncommercial License 1.0.0](./LICENSE)** — free for personal creation, study, academic research, and non-commercial use and redistribution; commercial use requires separate authorization.
-
----
-
-<div align="center">
-
-[GitHub Repository](https://github.com/Minglink/Writer) · [Releases](https://github.com/Minglink/Writer/releases) · [Issues](https://github.com/Minglink/Writer/issues) · [AI Tech Forum](https://openorigin.link/) · QQ Group: `1138597895`
-
-</div>
+Released under the **[PolyForm Noncommercial License 1.0.0](./LICENSE)**. Free for personal creation, research, academic exchange, and noncommercial use; commercial sale or paid SaaS hosting requires prior authorization.

@@ -292,7 +292,9 @@ export function useLongBookLifecycleCoordinator(
     });
   }
 
-  function chooseContinuationImportSource(): Promise<void> {
+  function chooseContinuationImportSource(
+    sourceKind?: "directory" | "file"
+  ): Promise<void> {
     const api = options.api();
     if (!api) {
       uiMessage.warning(
@@ -310,7 +312,9 @@ export function useLongBookLifecycleCoordinator(
         if (!(await session.saveActiveEditorBeforeLeaving())) return;
         if (!leaseIsCurrent(lease) || !dialogRequestIsCurrent(requestId))
           return;
-        const preview = await api.chooseContinuationImportSource();
+        const preview = await api.chooseContinuationImportSource(
+          sourceKind ? { sourceKind } : undefined
+        );
         if (
           !preview ||
           !leaseIsCurrent(lease) ||

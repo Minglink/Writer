@@ -3,6 +3,7 @@ import {
   SubscriptionCancelAuthResultSchema,
   SubscriptionImportLocalInputSchema,
   SubscriptionImportManualInputSchema,
+  SubscriptionNetworkDiagnosisResultSchema,
   SubscriptionRefreshModelsInputSchema,
   SubscriptionRefreshQuotaInputSchema,
   SubscriptionRemoveAccountInputSchema,
@@ -15,6 +16,8 @@ import {
   SubscriptionSettingsSnapshotSchema,
   SubscriptionStartAuthInputSchema,
   SubscriptionStartAuthResultSchema,
+  SubscriptionSubmitAuthCallbackInputSchema,
+  SubscriptionSubmitAuthCallbackResultSchema,
   createEnvelope,
   type SubscriptionsPreloadApi
 } from "@writer/contracts";
@@ -50,6 +53,33 @@ export const subscriptions: SubscriptionsPreloadApi = {
           id,
           correlationId: id
         })
+      )
+    );
+  },
+  async submitAuthCallback(rawInput) {
+    const input = SubscriptionSubmitAuthCallbackInputSchema.parse(rawInput);
+    const id = browserId("cmd_subscriptions_submit_auth_callback");
+    return SubscriptionSubmitAuthCallbackResultSchema.parse(
+      await invokeCommand(
+        createEnvelope("subscriptions.submitAuthCallback", input, {
+          id,
+          correlationId: id
+        })
+      )
+    );
+  },
+  async diagnoseNetwork() {
+    const id = browserId("cmd_subscriptions_diagnose_network");
+    return SubscriptionNetworkDiagnosisResultSchema.parse(
+      await invokeCommand(
+        createEnvelope(
+          "subscriptions.diagnoseNetwork",
+          {},
+          {
+            id,
+            correlationId: id
+          }
+        )
       )
     );
   },

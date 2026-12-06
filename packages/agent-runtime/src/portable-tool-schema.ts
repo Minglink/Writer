@@ -111,8 +111,50 @@ function cloneToolSchema(
   return output;
 }
 
+const LOCAL_INFERENCE_PROVIDERS = new Set([
+  "ollama",
+  "lmstudio",
+  "lm-studio",
+  "llamacpp",
+  "llama.cpp",
+  "vllm",
+  "sglang",
+  "local",
+  "localai",
+  "jan",
+  "koboldcpp",
+  "mlx"
+]);
+
 export function isOllamaProviderName(provider: string): boolean {
   return provider.trim().toLowerCase() === "ollama";
+}
+
+export function isLocalInferenceBaseUrl(baseUrl?: string): boolean {
+  if (!baseUrl?.trim()) return false;
+  try {
+    const parsed = new URL(baseUrl.trim());
+    const host = parsed.hostname.replace(/^\[|\]$/gu, "").toLowerCase();
+    return (
+      host === "localhost" ||
+      host.endsWith(".localhost") ||
+      host === "127.0.0.1" ||
+      host === "0.0.0.0" ||
+      host === "::1"
+    );
+  } catch {
+    return false;
+  }
+}
+
+export function isLocalInferenceEndpoint(
+  provider: string,
+  baseUrl?: string
+): boolean {
+  return (
+    LOCAL_INFERENCE_PROVIDERS.has(provider.trim().toLowerCase()) ||
+    isLocalInferenceBaseUrl(baseUrl)
+  );
 }
 
 export function resolvePortableToolSchemaProfile(
@@ -122,18 +164,21 @@ export function resolvePortableToolSchemaProfile(
     workspaceContext?.scriptWorkspace ||
     workspaceContext?.longWorkspace ||
     workspaceContext?.academicWorkspace ||
-    workspaceContext?.mysteryWorkspace
+    workspaceContext?.mysteryWorkspace ||
+    workspaceContext?.libraryWorkspace ||
+    workspaceContext?.subagentAuthoring
     ? "writing-workspace"
     : "default";
 }
 
 export function resolveProviderToolSchemaMode(
   provider: string,
-  configuredProfile?: ToolSchemaProfile
+  configuredProfile?: ToolSchemaProfile,
+  baseUrl?: string
 ): ToolSchemaProfile {
   return (
     configuredProfile ??
-    (isOllamaProviderName(provider) ? "portable" : "native")
+    (isLocalInferenceEndpoint(provider, baseUrl) ? "portable" : "native")
   );
 }
 
@@ -168,10 +213,12 @@ export function applyProviderToolSchemaCompatibility(
   context: Context,
   provider: string,
   configuredProfile?: ToolSchemaProfile,
-  profile: PortableToolSchemaProfile = "default"
+  profile: PortableToolSchemaProfile = "default",
+  baseUrl?: string
 ): Context {
   if (
-    resolveProviderToolSchemaMode(provider, configuredProfile) !== "portable"
+    resolveProviderToolSchemaMode(provider, configuredProfile, baseUrl) !==
+    "portable"
   ) {
     return context;
   }

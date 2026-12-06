@@ -1,4 +1,11 @@
 import {
+  createShortWorkspaceContentRevision,
+  LONG_AGENTS_MD_PATH
+} from "@writer/contracts";
+import { vi } from "vitest";
+import * as longProjectIo from "./long-project-store/io";
+import { LongDocumentConflictError } from "./long-project-store/types";
+import {
   FIXED_NOW,
   LONG_BOOK_LINE_FILE_ID,
   LONG_CHARACTER_OVERVIEW_FILE_ID,
@@ -24,6 +31,64 @@ import {
 } from "./long-project-store.test-support";
 
 describe("LongProjectStore: documents-and-structure", () => {
+  it.each(["outline", "document"] as const)(
+    "keeps a concurrent disk edit when a versioned %s write reaches the transaction",
+    async (kind) => {
+      const { projectStore, created } = await createFixture(
+        "versioned-" + kind
+      );
+      const directory = created.projectDirectory;
+      const body = firstChapterFiles(created.book).body;
+      const path = join(
+        directory,
+        kind === "outline" ? LONG_AGENTS_MD_PATH : body.path
+      );
+      const original = await readFile(path, "utf8");
+      const external = original + "\n另一窗口写入的内容。";
+      const commit = longProjectIo.commitLongProjectTransaction;
+      const hook = vi
+        .spyOn(longProjectIo, "commitLongProjectTransaction")
+        .mockImplementationOnce(async (...args) => {
+          await writeFile(path, external, "utf8");
+          return commit(...args);
+        });
+      try {
+        const write =
+          kind === "outline"
+            ? projectStore.writeAgentsMd(
+                directory,
+                "第一窗口稿",
+                createShortWorkspaceContentRevision(original)
+              )
+            : projectStore.writeDocument(directory, {
+                fileId: body.id,
+                content: "第一窗口稿",
+                expectedUpdatedAt: body.updatedAt
+              });
+        await expect(write).rejects.toBeInstanceOf(LongDocumentConflictError);
+        expect(await readFile(path, "utf8")).toBe(external);
+      } finally {
+        hook.mockRestore();
+      }
+    }
+  );
+  it("rejects a stale content revision even when an external editor leaves the book index unchanged", async () => {
+    const { projectStore, created } = await createFixture("external-editor");
+    const file = firstChapterFiles(created.book).body;
+    const path = join(created.projectDirectory, file.path);
+    const previous = await readFile(path, "utf8");
+    await writeFile(path, "外部编辑器保留此行。", "utf8");
+    await expect(
+      projectStore.writeDocument(created.projectDirectory, {
+        fileId: file.id,
+        content: "旧优化稿",
+        expectedUpdatedAt: file.updatedAt,
+        expectedRevision: createShortWorkspaceContentRevision(previous)
+      })
+    ).rejects.toBeInstanceOf(LongDocumentConflictError);
+    expect(await readFile(path, "utf8")).toBe("外部编辑器保留此行。");
+  });
+
   it("updates only long-book bindings and lets the latest edit win", async () => {
     const { projectStore, created } = await createFixture("bindings");
     const updated = await projectStore.updateBindings(

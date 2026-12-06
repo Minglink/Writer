@@ -43,14 +43,11 @@ export const settingsSections: SettingsSection[] = [
         icon: "settings"
       },
       {
-        id: "directory",
+        id: "appearance",
         get label() {
-          return t("storage");
+          return t("appearance");
         },
-        icon: "directory",
-        get keywords() {
-          return t("storageUserDataHistoryDefaultLocationWorkspaceFolder");
-        }
+        icon: "sparkles"
       },
       {
         id: "body-text",
@@ -60,45 +57,21 @@ export const settingsSections: SettingsSection[] = [
         icon: "wand"
       },
       {
-        id: "appearance",
+        id: "directory",
         get label() {
-          return t("appearance");
+          return t("storage");
         },
-        icon: "sparkles"
-      },
-      {
-        id: "configuration",
-        get label() {
-          return t("contextSettings");
-        },
-        icon: "model"
-      },
-      {
-        id: "web-search",
-        get label() {
-          return webSearchT("title");
-        },
+        icon: "directory",
         get keywords() {
-          return webSearchT("keywords");
-        },
-        icon: "globe"
-      },
-      {
-        id: "external-control",
-        get label() {
-          return externalControlT("title");
-        },
-        get keywords() {
-          return externalControlT("keywords");
-        },
-        icon: "brain"
+          return t("storageUserDataHistoryDefaultLocationWorkspaceFolder");
+        }
       }
     ]
   },
   {
     id: "models-and-usage",
     get label() {
-      return t("modelsAndUsage");
+      return t("modelsAndConnections");
     },
     categories: [
       {
@@ -131,6 +104,33 @@ export const settingsSections: SettingsSection[] = [
           return imageModelT("title");
         },
         icon: "image"
+      },
+      {
+        id: "configuration",
+        get label() {
+          return t("contextSettings");
+        },
+        icon: "model"
+      },
+      {
+        id: "web-search",
+        get label() {
+          return webSearchT("title");
+        },
+        get keywords() {
+          return webSearchT("keywords");
+        },
+        icon: "globe"
+      },
+      {
+        id: "external-control",
+        get label() {
+          return externalControlT("title");
+        },
+        get keywords() {
+          return externalControlT("keywords");
+        },
+        icon: "brain"
       }
     ]
   },

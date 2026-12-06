@@ -8,5 +8,6 @@ export default {
   collapseAgentActivityList: "收起智能体执行列表",
   newConversation: "新建对话",
   expandTextPane: "展开文本内容栏",
-  collapseAgentPane: "收起智能体栏"
+  collapseAgentPane: "收起智能体栏",
+  unpinCloudExpert: "卸下云端执笔专家"
 };

@@ -30,5 +30,6 @@ export default {
   rename: "Rename",
   deleteTeam: "Delete team",
   disableThisTeamFirst: "Disable this team first",
-  boundToBooks: "Linked to {arg0} books"
+  boundToBooks: "Linked to {arg0} books",
+  starterBadge: "Starter"
 };

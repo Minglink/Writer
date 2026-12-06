@@ -64,6 +64,11 @@
   --danger: #a94f47;
   --danger-soft: #f8eae8;
   --danger-text: #8f3e37;
+  --ss-node-char: #8b5e34;
+  --ss-node-foreshadow: #b84a39;
+  --ss-node-volume: #2b6668;
+  --ss-node-default: #6e5a44;
+  --ss-edge-stroke: color-mix(in srgb, var(--text-secondary) 75%, transparent);
   --success: #40845a;
   --success-soft: color-mix(in srgb, #40845a 13%, transparent);
   --warning: #c28b35;
@@ -257,6 +262,17 @@ html[data-platform="darwin"] .desktop-shell {
 
 .desktop-shell.is-left-collapsed.is-right-collapsed {
   grid-template-columns: 0 minmax(var(--center-pane-min), 1fr) 0;
+}
+
+.style-comparison-main-view {
+  position: relative;
+  grid-column: 2 / -1;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--surface-main);
+  color: var(--text-primary);
 }
 
 .agent-team-main-view,
@@ -708,6 +724,49 @@ html[data-platform="darwin"] .conversation-header {
   width: min(760px, calc(100% - 48px));
   margin: 0 auto;
   padding: 34px 0 72px;
+  overflow-anchor: none;
+}
+
+.chat-assistant-scroll-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.conversation-scroll-to-bottom {
+  position: absolute;
+  right: 22px;
+  bottom: 14px;
+  z-index: 6;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--theme-line);
+  border-radius: 999px;
+  background: var(--surface-raised);
+  color: var(--text-secondary);
+  box-shadow: 0 4px 14px var(--shadow-color);
+  cursor: pointer;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease,
+    border-color 140ms ease;
+}
+
+.conversation-scroll-to-bottom:hover {
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--theme-line));
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.conversation-scroll-to-bottom-icon {
+  transform: rotate(90deg);
 }
 
 .message {
@@ -4218,6 +4277,12 @@ html[data-theme="dark"]
 
 html[data-theme="dark"] {
   --danger-soft: color-mix(in srgb, var(--danger) 16%, var(--surface-raised));
+  --danger-text: #f39b92;
+  --ss-node-char: #d9a066;
+  --ss-node-foreshadow: #f08376;
+  --ss-node-volume: #6dc2c4;
+  --ss-node-default: #b8a389;
+  --ss-edge-stroke: color-mix(in srgb, var(--text-secondary) 85%, transparent);
   --success-soft: color-mix(in srgb, var(--success) 16%, var(--surface-raised));
   --warning-soft: color-mix(in srgb, var(--warning) 16%, var(--surface-raised));
   --neutral-solid: color-mix(
@@ -4412,7 +4477,6 @@ html[data-theme]
 
 html[data-theme]
   :where(
-    .more-feature-icon,
     .section-action-menu,
     .tree-node-action-menu,
     .message-markdown pre,
@@ -4521,7 +4585,7 @@ html[data-theme="dark"] .dialog-backdrop {
 }
 
 html[data-theme="dark"]
-  :where(.send-button, .save-button, .dialog-primary-button) {
+  :where(.send-button, .save-button, .dialog-primary-button, .em-btn-primary) {
   background: var(--accent);
   color: var(--accent-contrast, #ffffff);
 }

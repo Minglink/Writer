@@ -2,7 +2,7 @@
 import { provideBookImageContext } from "../composables/bookImageContext";
 import { builtinAgentLabel } from "../i18n/builtinLabels";
 import { createScopedTranslator } from "../i18n";
-import { computed, nextTick, watch } from "vue";
+import { computed, nextTick, onMounted, watch } from "vue";
 import type {
   AgentTeamRunMode,
   LongArcId,
@@ -41,13 +41,14 @@ import type {
 import { LONG_WORKSPACE_ROOT_LABELS } from "../utils/longWorkspaceResourceTree";
 import { createEditorReferenceAttachment } from "../utils/editorTextReferences";
 import { uiMessage } from "../ui-feedback";
-import AgentConversation from "./AgentConversation.vue";
+import { AgentConversation } from "./lazyAppComponents";
 import AppIcon from "./AppIcon.vue";
 import LongWorkspaceEditor from "./LongWorkspaceEditor.vue";
 import LongWorkspaceLoading from "./LongWorkspaceLoading.vue";
 import LongWorkspacePanePlaceholder from "./LongWorkspacePanePlaceholder.vue";
 import LongWritingWorkflowGuide from "./LongWritingWorkflowGuide.vue";
 import WorkspacePaneResizer from "./WorkspacePaneResizer.vue";
+import { markTtfe } from "../utils/ttfeMarks";
 
 const t = createScopedTranslator("components.longWorkspaceModule");
 
@@ -73,6 +74,10 @@ const props = defineProps<{
   autoSaveEnabled: boolean;
   rightCollapsed: boolean;
 }>();
+
+onMounted(() => {
+  markTtfe("module.mounted", { bookId: props.book?.id ?? null });
+});
 
 provideBookImageContext(() =>
   props.book

@@ -1,0 +1,46 @@
+{
+  "seeded": {
+    "bookId": "longbook_e72937da"
+  },
+  "imitationCheck": {
+    "hasAutoTab": false,
+    "hasShortLeadMode": true,
+    "menuHeight": 164,
+    "menuWidth": 337,
+    "optionsCount": 3
+  },
+  "theaterCheck": {
+    "hasWrongSystemPrompt": false,
+    "hasRealWorldview": true,
+    "hasTailAfter2000Chars": true
+  },
+  "brainholeCheck": {
+    "minAttr": "1",
+    "val": "1"
+  },
+  "graphCheck": {
+    "loadedRealBook": true,
+    "bodyHasModifiedBadge": true
+  },
+  "adapterCheck": {
+    "hasTeamAdapterSection": true,
+    "bookPickerStillVisible": true
+  },
+  "handoffCheck": {
+    "workspaceOpened": true,
+    "rightPaneVisible": true,
+    "composerDraftHasHandoff": true,
+    "hasAttachmentText": true
+  },
+  "pipelineCheck": {
+    "popoverOpened": true,
+    "popoverText": "目标任务流水线\n长篇创作\n\n按团队工序串联章纲、正文、审校去味与落盘后连续性归档，告别续写串味与字数波动。\n\n快捷预设模板\n标准单章精写闭环（推荐）\n从已有章纲直出正文 + 审校去味 + 连续性报告\n仅推演下一章高密度章纲\n勾选执行步骤\n勾选连续性报告时自动拆为阶段 A 落盘 → 阶段 B 归档\n1. 章纲规划\n阶段 A\n核对或补全目标章 card，写齐视角"
+  },
+  "marketCheck": {
+    "hasPresetsTab": true,
+    "hasXuanhuan": true,
+    "hasSuspense": true,
+    "hasFanfic": true
+  },
+  "consoleErrors": []
+}

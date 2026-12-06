@@ -150,7 +150,17 @@ function writingRuntimeSystemRequirements(
       {
         workspaceType,
         characterFormat: workspace.characterStructure?.format ?? "text",
-        ...(toolNames ? { toolNames } : {})
+        ...(toolNames ? { toolNames } : {}),
+        ...(input.activeCloudExpert
+          ? { activeCloudExpert: input.activeCloudExpert }
+          : input.runtimeConfig?.cloudExpert
+            ? {
+                activeCloudExpert: {
+                  expertId: input.runtimeConfig.cloudExpert.expertId,
+                  expertTitle: input.runtimeConfig.cloudExpert.expertTitle
+                }
+              }
+            : {})
       },
       locale
     ),

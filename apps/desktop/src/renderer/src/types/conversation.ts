@@ -82,7 +82,9 @@ export interface AgentEditProposal {
   deletions: number;
   hunks: AgentTextDiffHunk[];
   truncated?: boolean;
-  statusMessage?: string;
+  statusMessage?: string | undefined;
+  errorCode?: string | undefined;
+  errorDetail?: string | undefined;
   createdAt: string;
   updatedAt: string;
   /** Immutable state needed to safely restore an accepted edit. */
@@ -173,6 +175,8 @@ export interface AgentEditProposal {
     baseProjectRevision?: number;
     /** Directory revision observed after this creation was durably confirmed. */
     acceptedDirectoryRevision?: string;
+    /** Incremented when recovering from a poisoned idempotency operationId. */
+    retryAttempt?: number;
   };
   draftSectionRenameTarget?: {
     change?: import("@writer/contracts/renderer").DraftSectionChange;

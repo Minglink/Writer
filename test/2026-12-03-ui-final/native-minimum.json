@@ -1,0 +1,28 @@
+{
+  "requested": {
+    "width": 1000,
+    "height": 680
+  },
+  "measured": {
+    "app": "Writer",
+    "vp": [
+      1000,
+      680
+    ],
+    "outer": [
+      1016,
+      688
+    ],
+    "draft": "document-editor transient-scrollbar",
+    "theme": "dark",
+    "fonts": "16px",
+    "shell": "desktop-shell is-right-collapsed is-editor-agent-layout",
+    "rails": [
+      [
+        "icon-button editor-pane-toggle",
+        "",
+        "展开智能体栏"
+      ]
+    ]
+  }
+}

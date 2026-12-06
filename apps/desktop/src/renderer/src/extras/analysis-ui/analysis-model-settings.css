@@ -32,7 +32,7 @@
   display: grid;
   gap: 16px;
   box-sizing: border-box;
-  width: min(360px, calc(100vw - 16px));
+  width: min(380px, calc(100vw - 16px));
   max-height: calc(100dvh - 16px);
   overflow: auto;
   padding: 18px;

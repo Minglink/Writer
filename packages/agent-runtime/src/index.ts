@@ -81,6 +81,7 @@ export type {
 export {
   ANTIGRAVITY_HUB_USER_AGENT,
   GOOGLE_ANTIGRAVITY_DEFAULT_BASE_URL,
+  GOOGLE_ANTIGRAVITY_FALLBACK_BASE_URLS,
   GOOGLE_CLOUD_CODE_ASSIST_DEFAULT_BASE_URL,
   buildGoogleSubscriptionRequestEnvelope,
   classifySubscriptionFailure,
@@ -93,3 +94,9 @@ export type {
   GoogleSubscriptionFetcher,
   SubscriptionCredentialBridge
 } from "./subscriptions";
+export {
+  checkBodyWriteHardBlocks,
+  extractBodyConstraintContext,
+  lintProseBody
+} from "./prose-guards";
+export type { BodyConstraintContext, ProseHardBlock } from "./prose-guards";

@@ -1,0 +1,284 @@
+{
+  "interactions": {
+    "differenceGroups": 2,
+    "backgroundCompleted": true,
+    "editedSkillSaved": 1,
+    "duplicateBlocked": true,
+    "headerModelSelection": true,
+    "newResultRequiresDestination": true,
+    "removedDestinationCleared": true
+  },
+  "scrollSamples": [
+    {
+      "before": {
+        "collapsed": false,
+        "length": 1,
+        "clientHeight": 835,
+        "scrollHeight": 1250,
+        "scrollTop": 274,
+        "top": 0,
+        "bottom": 835,
+        "viewportHeight": 835,
+        "saveTop": 860.375,
+        "saveBottom": 894.375,
+        "hostScroll": 0,
+        "shellScroll": 0,
+        "appScroll": 0
+      },
+      "after": {
+        "clientHeight": 835,
+        "scrollHeight": 1250,
+        "scrollTop": 415,
+        "top": 0,
+        "bottom": 835,
+        "viewportHeight": 835,
+        "saveTop": 719.375,
+        "saveBottom": 753.375,
+        "hostScroll": 0,
+        "shellScroll": 0,
+        "appScroll": 0
+      }
+    },
+    {
+      "before": {
+        "collapsed": false,
+        "length": 60,
+        "clientHeight": 835,
+        "scrollHeight": 3480,
+        "scrollTop": 274,
+        "top": 0,
+        "bottom": 835,
+        "viewportHeight": 835,
+        "saveTop": 3090.390625,
+        "saveBottom": 3124.390625,
+        "hostScroll": 0,
+        "shellScroll": 0,
+        "appScroll": 0
+      },
+      "after": {
+        "clientHeight": 835,
+        "scrollHeight": 3480,
+        "scrollTop": 2645,
+        "top": 0,
+        "bottom": 835,
+        "viewportHeight": 835,
+        "saveTop": 719.390625,
+        "saveBottom": 753.390625,
+        "hostScroll": 0,
+        "shellScroll": 0,
+        "appScroll": 0
+      }
+    },
+    {
+      "before": {
+        "collapsed": false,
+        "length": 3,
+        "clientHeight": 835,
+        "scrollHeight": 1326,
+        "scrollTop": 274,
+        "top": 0,
+        "bottom": 835,
+        "viewportHeight": 835,
+        "saveTop": 935.96875,
+        "saveBottom": 969.96875,
+        "hostScroll": 0,
+        "shellScroll": 0,
+        "appScroll": 0
+      },
+      "after": {
+        "clientHeight": 835,
+        "scrollHeight": 1326,
+        "scrollTop": 491,
+        "top": 0,
+        "bottom": 835,
+        "viewportHeight": 835,
+        "saveTop": 718.96875,
+        "saveBottom": 752.96875,
+        "hostScroll": 0,
+        "shellScroll": 0,
+        "appScroll": 0
+      }
+    },
+    {
+      "before": {
+        "collapsed": true,
+        "length": 1,
+        "clientHeight": 835,
+        "scrollHeight": 1274,
+        "scrollTop": 298,
+        "top": 0,
+        "bottom": 835,
+        "viewportHeight": 835,
+        "saveTop": 860.375,
+        "saveBottom": 894.375,
+        "hostScroll": 0,
+        "shellScroll": 0,
+        "appScroll": 0
+      },
+      "after": {
+        "clientHeight": 835,
+        "scrollHeight": 1274,
+        "scrollTop": 439,
+        "top": 0,
+        "bottom": 835,
+        "viewportHeight": 835,
+        "saveTop": 719.375,
+        "saveBottom": 753.375,
+        "hostScroll": 0,
+        "shellScroll": 0,
+        "appScroll": 0
+      }
+    },
+    {
+      "before": {
+        "collapsed": true,
+        "length": 60,
+        "clientHeight": 835,
+        "scrollHeight": 3504,
+        "scrollTop": 298,
+        "top": 0,
+        "bottom": 835,
+        "viewportHeight": 835,
+        "saveTop": 3090.390625,
+        "saveBottom": 3124.390625,
+        "hostScroll": 0,
+        "shellScroll": 0,
+        "appScroll": 0
+      },
+      "after": {
+        "clientHeight": 835,
+        "scrollHeight": 3504,
+        "scrollTop": 2669,
+        "top": 0,
+        "bottom": 835,
+        "viewportHeight": 835,
+        "saveTop": 719.390625,
+        "saveBottom": 753.390625,
+        "hostScroll": 0,
+        "shellScroll": 0,
+        "appScroll": 0
+      }
+    },
+    {
+      "before": {
+        "collapsed": true,
+        "length": 3,
+        "clientHeight": 835,
+        "scrollHeight": 1350,
+        "scrollTop": 298,
+        "top": 0,
+        "bottom": 835,
+        "viewportHeight": 835,
+        "saveTop": 935.96875,
+        "saveBottom": 969.96875,
+        "hostScroll": 0,
+        "shellScroll": 0,
+        "appScroll": 0
+      },
+      "after": {
+        "clientHeight": 835,
+        "scrollHeight": 1350,
+        "scrollTop": 515,
+        "top": 0,
+        "bottom": 835,
+        "viewportHeight": 835,
+        "saveTop": 718.96875,
+        "saveBottom": 752.96875,
+        "hostScroll": 0,
+        "shellScroll": 0,
+        "appScroll": 0
+      }
+    }
+  ],
+  "samples": [
+    {
+      "scheme": "light",
+      "size": 14,
+      "state": "page",
+      "scrollWidth": 1192,
+      "clientWidth": 1192
+    },
+    {
+      "scheme": "dark",
+      "size": 14,
+      "state": "page",
+      "scrollWidth": 1192,
+      "clientWidth": 1192
+    },
+    {
+      "scheme": "light",
+      "size": 24,
+      "state": "page",
+      "scrollWidth": 632,
+      "clientWidth": 632
+    },
+    {
+      "scheme": "dark",
+      "size": 24,
+      "state": "page",
+      "scrollWidth": 632,
+      "clientWidth": 632
+    },
+    {
+      "scheme": "light",
+      "size": 14,
+      "state": "process",
+      "scrollWidth": 1192,
+      "clientWidth": 1192
+    },
+    {
+      "scheme": "dark",
+      "size": 24,
+      "state": "process",
+      "scrollWidth": 632,
+      "clientWidth": 632
+    },
+    {
+      "scheme": "light",
+      "size": 14,
+      "state": "results",
+      "scrollWidth": 1192,
+      "clientWidth": 1192,
+      "bottom": {
+        "clientHeight": 950,
+        "scrollHeight": 1359,
+        "scrollTop": 409,
+        "top": 0,
+        "bottom": 950,
+        "viewportHeight": 950,
+        "saveTop": 832.96875,
+        "saveBottom": 866.96875,
+        "hostScroll": 0,
+        "shellScroll": 0,
+        "appScroll": 0
+      }
+    },
+    {
+      "scheme": "dark",
+      "size": 24,
+      "state": "results",
+      "scrollWidth": 632,
+      "clientWidth": 632,
+      "bottom": {
+        "clientHeight": 800,
+        "scrollHeight": 1768,
+        "scrollTop": 968,
+        "top": 0,
+        "bottom": 800,
+        "viewportHeight": 800,
+        "saveTop": 670.59375,
+        "saveBottom": 716.59375,
+        "hostScroll": 0,
+        "shellScroll": 0,
+        "appScroll": 0
+      }
+    },
+    {
+      "scheme": "light",
+      "size": 24,
+      "state": "menu",
+      "scrollWidth": 632,
+      "clientWidth": 632
+    }
+  ]
+}

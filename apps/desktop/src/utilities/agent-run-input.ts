@@ -167,6 +167,9 @@ export function createAgentRunInput(
       ? { attachments: payload.attachments }
       : {}),
     ...(payload.promptLocale ? { promptLocale: payload.promptLocale } : {}),
+    ...(payload.activeCloudExpert
+      ? { activeCloudExpert: payload.activeCloudExpert }
+      : {}),
     ...(payload.writeApprovalMode
       ? { writeApprovalMode: payload.writeApprovalMode }
       : {}),

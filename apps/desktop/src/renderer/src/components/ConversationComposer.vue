@@ -1,6 +1,28 @@
+<script lang="ts">
+import { shallowRef } from "vue";
+
+const sharedTaskPipelineBadge = shallowRef<{
+  active: boolean;
+  status: "idle" | "running" | "waiting-approval";
+  label: string;
+}>({
+  active: false,
+  status: "idle",
+  label: ""
+});
+</script>
+
 <script setup lang="ts">
-import { createScopedTranslator } from "../i18n";
-import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
+import { createScopedTranslator, locale } from "../i18n";
+import {
+  computed,
+  defineAsyncComponent,
+  nextTick,
+  onMounted,
+  onUnmounted,
+  ref,
+  watch
+} from "vue";
 import type {
   AcademicAgentId,
   AgentTeamRunMode,
@@ -13,7 +35,10 @@ import type {
   UserPromptAttachment,
   WorkspaceAgentId
 } from "@writer/contracts";
-import { maxTextAttachmentCharactersForBudget } from "@writer/contracts/renderer";
+import {
+  PROMPT_ATTACHMENT_MAX_ITEMS,
+  maxTextAttachmentCharactersForBudget
+} from "@writer/contracts/renderer";
 import type {
   AgentApprovalMode,
   ChatMessage,
@@ -34,6 +59,10 @@ import { useVoiceInput } from "../composables/useVoiceInput";
 import { useComposerQueue } from "../composables/useComposerQueue";
 import type { FollowUpQueueController } from "../composables/agent-conversation/follow-up-queue";
 import { useSettingsStore } from "../stores/settingsStore";
+import {
+  consumePendingWorkspacePromptIntent,
+  pendingWorkspacePromptIntent
+} from "../stores/pendingWorkspacePromptIntent";
 import AppIcon from "./AppIcon.vue";
 import PromptAttachmentList from "./PromptAttachmentList.vue";
 import AgentTeamModeSelect from "./AgentTeamModeSelect.vue";
@@ -45,6 +74,10 @@ import ComposerContextBar from "./ComposerContextBar.vue";
 import ComposerMoreSettings from "./ComposerMoreSettings.vue";
 import ComposerQueuedMessages from "./ComposerQueuedMessages.vue";
 import VoiceInputBar from "./VoiceInputBar.vue";
+
+const TaskPipelinePopover = defineAsyncComponent(
+  () => import("./TaskPipelinePopover.vue")
+);
 
 const t = createScopedTranslator("components.conversationComposer");
 
@@ -251,6 +284,7 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
+  clearIntentHydrateTimer();
   window.removeEventListener("resize", updateReferenceMenuHeight);
   window.removeEventListener("scroll", updateReferenceMenuHeight, true);
 });
@@ -298,6 +332,179 @@ function handleApprovalChange(value: string | number): void {
   if (value === "request-approval" || value === "auto-approve")
     emit("selectApproval", value);
 }
+
+const taskPipelineOpen = ref(false);
+const taskPipelineTrigger = ref<HTMLButtonElement | null>(null);
+const taskPipelinePopover = ref<{
+  cancelPipeline: (options?: { stopCurrentRun?: boolean }) => void;
+} | null>(null);
+
+const supportsTaskPipeline = computed(
+  () =>
+    !props.libraryDomain &&
+    Boolean(props.agentBookId) &&
+    (props.agentWorkspaceType === "long" ||
+      props.agentWorkspaceType === "short" ||
+      props.agentWorkspaceType === "script")
+);
+
+const shouldMountTaskPipeline = computed(
+  () =>
+    (supportsTaskPipeline.value && taskPipelineOpen.value) ||
+    sharedTaskPipelineBadge.value.active
+);
+
+const isEnLocale = computed(() => locale.value.startsWith("en"));
+
+const taskPipelineButtonLabel = computed(() => {
+  const badge = sharedTaskPipelineBadge.value;
+  if (badge.active && badge.label) return badge.label;
+  return isEnLocale.value ? "Task pipeline" : "目标任务";
+});
+
+const taskPipelineButtonTitle = computed(() => {
+  if (sharedTaskPipelineBadge.value.active) {
+    return isEnLocale.value
+      ? `${taskPipelineButtonLabel.value} · Click to inspect progress`
+      : `${taskPipelineButtonLabel.value} · 点击查看进度或管理`;
+  }
+  return isEnLocale.value
+    ? "Configure structured writing, de-AI review, and continuity pipeline"
+    : "配置章纲、正文、审校去味与连续性归档目标任务流水线";
+});
+
+const taskPipelineStopLabel = computed(() =>
+  isEnLocale.value ? "Stop task pipeline" : "停止后续目标任务"
+);
+
+function toggleTaskPipelinePopover(): void {
+  closeReferenceMenu();
+  taskPipelineOpen.value = !taskPipelineOpen.value;
+}
+
+function handleTaskPipelineStatusChange(payload: {
+  active: boolean;
+  status: "idle" | "running" | "waiting-approval";
+  label: string;
+}): void {
+  sharedTaskPipelineBadge.value = payload;
+}
+
+function stopTaskPipelineQuick(): void {
+  taskPipelinePopover.value?.cancelPipeline({ stopCurrentRun: false });
+}
+
+function handleStopGeneration(): void {
+  if (sharedTaskPipelineBadge.value.active) {
+    taskPipelinePopover.value?.cancelPipeline({ stopCurrentRun: false });
+  }
+  emit("stop");
+}
+
+watch(supportsTaskPipeline, (supported) => {
+  if (!supported) taskPipelineOpen.value = false;
+});
+
+let intentHydrateTimer: ReturnType<typeof setTimeout> | undefined;
+let hydratingIntentBackup: {
+  key: string;
+  expiresAt: number;
+  draft: string;
+  attachments: UserPromptAttachment[];
+} | null = null;
+
+function clearIntentHydrateTimer(): void {
+  if (intentHydrateTimer !== undefined) {
+    clearTimeout(intentHydrateTimer);
+    intentHydrateTimer = undefined;
+  }
+}
+
+function appendIntentAttachments(
+  attachments: readonly UserPromptAttachment[]
+): void {
+  if (!attachments.length) return;
+  const existingIds = new Set(pendingAttachments.value.map((item) => item.id));
+  const next = attachments.filter((item) => !existingIds.has(item.id));
+  if (next.length) {
+    pendingAttachments.value = [...pendingAttachments.value, ...next].slice(
+      0,
+      PROMPT_ATTACHMENT_MAX_ITEMS
+    );
+  }
+}
+
+function consumeMatchingPromptIntent(allowUnhydrated: boolean): void {
+  clearIntentHydrateTimer();
+  const workspaceType = props.agentWorkspaceType;
+  const bookId = props.agentBookId;
+  const pending = pendingWorkspacePromptIntent.value;
+  if (
+    !workspaceType ||
+    !bookId ||
+    !pending ||
+    pending.project.projectType !== workspaceType ||
+    pending.project.projectId !== bookId
+  ) {
+    return;
+  }
+  const hydrated =
+    Boolean(props.selectedModelId) ||
+    props.modelOptions.length > 0 ||
+    props.messages.length > 0;
+  if (!hydrated && !allowUnhydrated) {
+    intentHydrateTimer = setTimeout(() => {
+      intentHydrateTimer = undefined;
+      consumeMatchingPromptIntent(true);
+    }, 40);
+    return;
+  }
+  const intent = consumePendingWorkspacePromptIntent({
+    projectType: pending.project.projectType,
+    projectId: bookId
+  });
+  if (!intent) return;
+  hydratingIntentBackup = !hydrated
+    ? {
+        key: `${workspaceType}:${bookId}`,
+        expiresAt: Date.now() + 1_000,
+        draft: intent.draft,
+        attachments: intent.attachments ?? []
+      }
+    : null;
+  emit("update:draft", intent.draft);
+  if (intent.attachments?.length) appendIntentAttachments(intent.attachments);
+  focusInput();
+}
+
+watch(
+  [
+    () => props.agentWorkspaceType,
+    () => props.agentBookId,
+    () => pendingWorkspacePromptIntent.value,
+    () => Boolean(props.selectedModelId || props.modelOptions.length),
+    () => props.currentSessionId
+  ] as const,
+  ([workspaceType, bookId, , hydrated]) => {
+    const activeKey = `${workspaceType ?? ""}:${bookId ?? ""}`;
+    if (hydratingIntentBackup) {
+      if (
+        activeKey !== hydratingIntentBackup.key ||
+        Date.now() > hydratingIntentBackup.expiresAt
+      ) {
+        hydratingIntentBackup = null;
+      } else {
+        if (!props.draft && hydratingIntentBackup.draft) {
+          emit("update:draft", hydratingIntentBackup.draft);
+        }
+        appendIntentAttachments(hydratingIntentBackup.attachments);
+        if (hydrated) hydratingIntentBackup = null;
+      }
+    }
+    consumeMatchingPromptIntent(false);
+  },
+  { immediate: true, flush: "post" }
+);
 
 defineExpose({ focusInput });
 </script>
@@ -529,6 +736,50 @@ defineExpose({ focusInput });
                 @select-temperature="emit('selectTemperature', $event)"
                 @toggle-web-search="emit('toggleWebSearch', $event)"
               />
+              <span
+                v-if="supportsTaskPipeline"
+                class="composer-task-pipeline-group"
+                :class="{
+                  'is-active': sharedTaskPipelineBadge.active,
+                  'is-waiting':
+                    sharedTaskPipelineBadge.status === 'waiting-approval',
+                  'is-open': taskPipelineOpen
+                }"
+              >
+                <button
+                  ref="taskPipelineTrigger"
+                  class="composer-task-pipeline-btn"
+                  type="button"
+                  aria-haspopup="dialog"
+                  :aria-expanded="taskPipelineOpen"
+                  :aria-label="taskPipelineButtonLabel"
+                  :title="taskPipelineButtonTitle"
+                  :disabled="
+                    !runtimeAvailable && !sharedTaskPipelineBadge.active
+                  "
+                  @click="toggleTaskPipelinePopover"
+                >
+                  <span
+                    v-if="sharedTaskPipelineBadge.active"
+                    class="composer-task-pipeline-dot"
+                    aria-hidden="true"
+                  />
+                  <AppIcon v-else name="wand" :size="14" />
+                  <span class="composer-task-pipeline-label">{{
+                    taskPipelineButtonLabel
+                  }}</span>
+                </button>
+                <button
+                  v-if="sharedTaskPipelineBadge.active"
+                  class="composer-task-pipeline-stop"
+                  type="button"
+                  :aria-label="taskPipelineStopLabel"
+                  :title="taskPipelineStopLabel"
+                  @click.stop="stopTaskPipelineQuick"
+                >
+                  <AppIcon name="close" :size="12" />
+                </button>
+              </span>
             </div>
             <div class="composer-actions">
               <ComposerMoreSettings>
@@ -605,14 +856,138 @@ defineExpose({ focusInput });
                 :aria-label="t('stopGeneration')"
                 :title="t('stopGeneration')"
                 :disabled="!canStop"
-                @click="emit('stop')"
+                @click="handleStopGeneration"
               >
                 <AppIcon name="stop" :size="15" />
               </button>
             </div>
           </div>
+          <TaskPipelinePopover
+            v-if="shouldMountTaskPipeline"
+            ref="taskPipelinePopover"
+            v-model:open="taskPipelineOpen"
+            :anchor-el="taskPipelineTrigger"
+            :draft="draft"
+            :responding="responding"
+            :can-send="canSend"
+            :runtime-available="runtimeAvailable"
+            :current-session-id="currentSessionId"
+            :messages="messages"
+            :book-title="bookTitle"
+            :approval-mode="approvalMode"
+            :agent-team-mode="agentTeamMode"
+            :agent-id="agentId"
+            :agent-workspace-type="agentWorkspaceType"
+            :agent-book-id="agentBookId"
+            @update:draft="emit('update:draft', $event)"
+            @send="emit('send', $event)"
+            @stop="emit('stop')"
+            @select-approval="emit('selectApproval', $event)"
+            @select-agent-team-mode="emit('selectAgentTeamMode', $event)"
+            @status-change="handleTaskPipelineStatusChange"
+            @return-focus="taskPipelineTrigger?.focus()"
+          />
         </div>
       </div>
     </div>
   </footer>
 </template>
+
+<style scoped>
+.composer-task-pipeline-group {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  min-width: 0;
+  max-width: min(16rem, 100%);
+  height: 28px;
+  border: 1px solid var(--theme-line-soft);
+  border-radius: 999px;
+  background: var(--surface-muted);
+  color: var(--text-secondary);
+}
+
+.composer-task-pipeline-group.is-active {
+  flex: 0 1 auto;
+  min-width: 4.5rem;
+}
+
+.composer-task-pipeline-group:hover,
+.composer-task-pipeline-group.is-open {
+  border-color: var(--theme-line);
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.composer-task-pipeline-group.is-active {
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--theme-line));
+  background: var(--accent-soft);
+  color: var(--text-primary);
+}
+
+.composer-task-pipeline-group.is-waiting {
+  border-color: color-mix(in srgb, var(--warning) 42%, var(--theme-line));
+  background: color-mix(in srgb, var(--warning) 12%, var(--surface-main));
+}
+
+.composer-task-pipeline-btn {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  height: 100%;
+  gap: 5px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.785714rem;
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.composer-task-pipeline-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.composer-task-pipeline-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.composer-task-pipeline-dot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.composer-task-pipeline-group.is-waiting .composer-task-pipeline-dot {
+  background: var(--warning);
+}
+
+.composer-task-pipeline-stop {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin-right: 3px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.composer-task-pipeline-stop:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+</style>

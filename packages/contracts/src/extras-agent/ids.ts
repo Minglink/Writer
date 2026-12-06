@@ -15,6 +15,11 @@ export const EXTRAS_AGENT_IDS = [
   "long-book-decomposition",
   "long-material-guide",
   "style-comparison",
+  "imitation-writing",
+  "character-theater",
+  "brainhole-studio",
+  "story-graph-builder",
+  "team-prompt-adapter",
   "chat-normal",
   "chat-project",
   "chat-roleplay"
@@ -68,6 +73,11 @@ export const EXTRAS_AGENT_USAGE_MODULES = {
   "long-book-decomposition": "long-book-decomposition",
   "long-material-guide": "long-material-pack",
   "style-comparison": "style-comparison",
+  "imitation-writing": "imitation-writing",
+  "character-theater": "character-theater",
+  "brainhole-studio": "brainhole-studio",
+  "story-graph-builder": "long-book-analysis",
+  "team-prompt-adapter": "subagent-authoring",
   "chat-normal": "assistant-chat",
   "chat-project": "assistant-chat",
   "chat-roleplay": "assistant-chat"

@@ -12,6 +12,10 @@ export const MORE_FEATURE_IDS = [
   "long-material-pack",
   "revision-analysis",
   "style-comparison",
+  "imitation-writing",
+  "character-theater",
+  "brainhole-studio",
+  "story-studio",
   "book-identity",
   "cloud-backup"
 ] as const;
@@ -37,6 +41,12 @@ export function createDefaultMoreFeaturesSettings(): MoreFeaturesSettings {
       id === "agent-team-marketplace" ||
       id === "short-book-analysis" ||
       id === "long-book-analysis" ||
+      id === "style-comparison" ||
+      id === "imitation-writing" ||
+      id === "character-theater" ||
+      id === "brainhole-studio" ||
+      id === "story-studio" ||
+      id === "book-identity" ||
       id === "device-sync"
   }));
 }

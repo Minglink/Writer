@@ -2,28 +2,29 @@
 
 # Writer
 
-**专为网文作家与长篇创作者打造的本地优先 AI 写作 Agent 工作台**
+**专为网文作家与长篇创作者打造的本地优先 AI 写作 Agent 工作台（Windows 桌面端 + Android 手机端）**
 
-*不替你喧宾夺主，只陪你稳稳驾驭百万字连载的每一个伏笔、人物与断章钩子。*
+*不替你喧宾夺主，只陪你稳稳驾驭百万字连载的每一个伏笔、人物与断章钩子——在电脑写完一段，拿起手机继续。*
 
 [![Release](https://img.shields.io/github/v/release/Minglink/Writer?style=flat-square&label=Release&color=8B5E34)](https://github.com/Minglink/Writer/releases/latest)
-[![Download](https://img.shields.io/badge/Windows_x64-下载_v0.1.8_安装包-2C2824?style=flat-square&logo=windows)](https://github.com/Minglink/Writer/releases/tag/v0.1.8)
+[![Windows Download](https://img.shields.io/badge/Windows_x64-下载_v0.2.1_安装包-2C2824?style=flat-square&logo=windows)](https://github.com/Minglink/Writer/releases/tag/v0.2.1)
+[![Android Download](https://img.shields.io/badge/Android-下载_v0.2.1_APK-3D6F56?style=flat-square&logo=android)](https://github.com/Minglink/Writer/releases/tag/v0.2.1)
+[![Mobile Repo](https://img.shields.io/badge/Mobile_Source-Writer--Mobile-6E5A44?style=flat-square&logo=github)](https://github.com/Minglink/Writer-Mobile)
 [![Agent Kernel](https://img.shields.io/badge/Kernel-DeepSeek_Harness-2F6668?style=flat-square)](./packages/agent-runtime/src/dsh)
 [![Architecture](https://img.shields.io/badge/Electron-五进程安全隔离-40845A?style=flat-square&logo=electron)](./apps/desktop)
-[![Storage](https://img.shields.io/badge/Local--First-Markdown_%2B_SQLite-6E5A44?style=flat-square)](./AGENTS.md)
 [![License](https://img.shields.io/badge/License-PolyForm_Noncommercial_1.0.0-A94F47?style=flat-square)](./LICENSE)
 [![QQ 交流群](https://img.shields.io/badge/QQ_交流群-1138597895-2F6668?style=flat-square)](#交流与反馈)
 
-`#订阅账号直连` · `#五大创作空间` · `#百万字长篇记忆` · `#限知视角防剧透` · `#拆书炼技` · `#Diff可审阅改稿` · `#6角色编剧室` · `#本地优先`
+`#订阅账号直连` · `#桌面与安卓双端WebDAV同步` · `#五大创作空间` · `#八百章零卡顿记忆` · `#动态Lorebook实体召回` · `#专家市场76+免费技能` · `#拆书仿写查重` · `#Diff可审阅改稿`
 
-**简体中文** · [English](./README.en.md) · [图文使用教程](./docs/USER_GUIDE.md) · [立即下载 v0.1.8](https://github.com/Minglink/Writer/releases/tag/v0.1.8) · [GitHub 主页](https://github.com/Minglink/Writer) · [AI 技术交流论坛](https://openorigin.link/) · [QQ 交流群：1138597895](#交流与反馈)
+**简体中文** · [English](./README.en.md) · [图文使用教程](./docs/USER_GUIDE.md) · [架构与 AI 交底手册](./docs/ARCHITECTURE_AND_AI_HANDOFF.md) · [Android 手机端仓库](https://github.com/Minglink/Writer-Mobile) · [立即下载 v0.2.1](https://github.com/Minglink/Writer/releases/tag/v0.2.1) · [AI 技术交流论坛](https://openorigin.link/) · [QQ 交流群：1138597895](#交流与反馈)
 
 </div>
 
 ---
 
 <p align="center">
-  <img src="./docs/images/showcase/long-workbench-overview.png" alt="Writer v0.1.8 书页护眼长篇写作工作台" width="100%" />
+  <img src="./docs/images/showcase/v021-desktop-workbench-light.png" alt="Writer v0.2.1 宣纸护眼三栏长篇写作工作台实拍" width="100%" />
 </p>
 
 ## 写在前面：为什么要专门给网文作家做一套写作 Agent？
@@ -33,41 +34,66 @@
 - **写长了容易“吃书”**：连载到四十万字，前面随手埋的一枚信物、某个配角的暗伤、上一卷定下的境界代价，翻遍文件夹也找不准原话在哪一章。
 - **普通聊天框根本接不住连载上下文**：每次开新对话都要重新喂一遍世界观、人设和大纲；一旦回改前面的章节，AI 还经常开“上帝视角”，把几十章后才揭晓的底牌提前写漏。
 - **受不了浓重的“AI 腔”和乱改原稿**：很多工具一上来就把你熬夜磨出来的对白改成四平八稳的总结句，甚至直接覆盖正文，连逐行比对和反悔的余地都没有。
-- **模型接入折腾、成本难控**：手里明明已经订阅了主流 AI 平台，写小说时却还要额外买高价中转 API 或折腾本地反代脚本。
+- **出门在外断更焦虑**：电脑上写了半章，通勤或睡前灵光一闪想改两段、推演下章章卡，却没有与电脑工程结构 100% 兼容的随身码字台。
 - **盯屏十小时眼睛吃不消**：纯白刺眼的底色和冷黑高反差界面，根本不是给日更四千到一万字的文字工作者准备的。
 
 **Writer 就是冲着这些真实痛点做的。**  
-它不是那种输一句话吐三千字行活的“代笔玩具”，而是一套**把项目目录、长篇记忆账本、拆书技法库、多智能体编剧室、主流 AI 订阅账号直连与沉浸式书页编辑器焊在一起的专业写作工程台**。你的每一个字都以纯正的 UTF-8 Markdown 留在自己电脑里，AI 的每一次动笔都必须先递交 Diff 提案、由你拍板定夺。
+它不是那种输一句话吐三千字行活的“代笔玩具”，而是一套**把项目目录、八百章高速记忆账本、76+ 开源专家技能市场、四大灵感与仿写工坊、6 角色编剧室、主流 AI 订阅账号直连，以及 Windows 桌面端 ↔ Android 手机端无缝同步焊在一起的专业写作工程台**。你的每一个字都以纯正的 UTF-8 Markdown 留在自己设备里，AI 的每一次动笔都必须先递交 Diff 提案、由你拍板定夺。
 
 ---
 
-## v0.1.8 核心亮点与界面实拍
+## v0.2.1 核心亮点与界面实拍
 
-### 1. 九大 AI 订阅账号原生直连 × 多账号主备自动切号
-手里已有 AI 订阅会员，无需额外部署第三方反代？打开左下角 **`设置 → 订阅模型管理`**，直接把现有订阅账号接入 Writer 全局模型池：
+### 1. 全新书案启动台 × 宣纸昼 / 松烟夜双护眼主题 × 八百章零卡顿工作台
+打开客户端即可从一句话灵感直达完整作品：支持一键套用男频爽文、女频拉扯、强反转短篇、反套路脑洞骨架，800+ 章超长篇开书 `23ms` 瞬开、单文件整本 TXT 智能分章导入，配合**目标任务两阶段写文流水线**（章纲规划 → 正文执笔 → 0-Token 去 AI 味成稿体检 → 连续性归档）稳控单章质量。
 
-- **覆盖 9 大主流平台**：`Google Antigravity`、`Google Gemini CLI`、`OpenAI Codex (ChatGPT)`、`GitHub Copilot`、`Claude 订阅 (Pro / Max)`、`Kiro (AWS)`、`Cursor`、`Windsurf`、`CodeBuddy`。
-- **三种无痛接入方式**：原生 OAuth / 设备码登录（**Google Antigravity 开箱即用**，点「获取登录链接」即可浏览器一键授权，无需环境变量或第三方代理）、本机已登录 CLI / IDE 与 Cockpit-Tools 凭证**只读扫描导入**（绝不修改外部文件）、手动凭证粘贴。
-- **主账号优先 + 自动故障切号 + 折叠配额看板**：同平台可挂多账号，优先复用主账号保住长篇上下文 Prompt Cache 命中率；遇到 `429` 限流或配额耗尽自动切至备用健康账号；配额明细默认单行折叠展示，展开后自动刷新各模型余量与重置时间，并支持按需开关单个模型与设为全局默认。
-- **本机加密零外泄**：所有凭证由操作系统级 `SafeStorage` 加密存于主进程本地，不上传、不参与云端同步、前端界面零接触。
+| 书案启动台（一键套用题材骨架与工坊直达） | 松烟暖炭黑夜间护眼模式 (`#1B1A18`) |
+| :---: | :---: |
+| ![Writer v0.2.1 书案启动台](./docs/images/showcase/v021-desktop-launchpad-light.png) | ![Writer v0.2.1 松烟夜间护眼工作台](./docs/images/showcase/v021-desktop-workbench-dark.png) |
+
+---
+
+### 2. Android 手机版 (`v0.2.1`) 正式上线 × 电脑手机 WebDAV 字节级无缝同步
+全新推出独立原生安装包 **`Writer-0.2.1-android.apk`**（源码开源于 [Minglink/Writer-Mobile](https://github.com/Minglink/Writer-Mobile)），与桌面端共享 100% 一致的 `@writer/contracts` 工程契约与 `SyncRemote` WebDAV 同步协议：
+
+- **在电脑写完一段，拿起手机继续**：支持坚果云与标准 HTTPS WebDAV，桌面端一键生成 `writer.sync.join` 连接码，双向增量同步**长篇、短篇、剧本、学术论文、随身素材库与自定义技能库**；双端离线并发改稿自动生成冲突副本保护，零丢稿风险。
+- **手机端核心功能全兼容**：完整内置**五大创作空间**（含长篇五阶段目录树、四级人物卡、世界观条目、学术 `CiteKey` 文献卡）、**编剧室七席位分工与他者盲演沙盒**、**五大创作工坊**（脑洞裂变 / 仿写 + `4-gram` 查重 / 人物剧场 / 拆书炼技 / 书名简介）、**全书跨阶段检索**、**0-Token 去 AI 味成稿体检**、**Diff 审阅门 + 数字守恒锁**与系统 Keystore 硬件加密 API 接入。
+
+<p align="center">
+  <img src="./docs/images/showcase/v021-desktop-device-sync.png" alt="桌面端双端同步：连接自己的网盘，电脑与手机共享同一创作空间" width="100%" />
+</p>
+
+| Android 17 真机书架（全面屏护眼适配） | 手机端编剧室七席位与盲演沙盒 | 手机端仿写工坊与 `4-gram` 查重 | 手机端 WebDAV 同步连接码 |
+| :---: | :---: | :---: | :---: |
+| ![Android 真机书架](./docs/images/showcase/mobile/v021-android-native-bookshelf.png) | ![手机端编剧室共创](./docs/images/showcase/mobile/v021-mobile-02-writers-room.png) | ![手机端仿写查重](./docs/images/showcase/mobile/v021-mobile-04-studio-imitation.png) | ![手机端双端同步](./docs/images/showcase/mobile/v021-mobile-05-webdav-sync.png) |
+
+---
+
+### 3. 专家市场（76+ 免费免卡密开源技能 + 9 套题材写文团）× 九大 AI 订阅账号直连
+- **内置专家市场直连**：策展收录 **76+ 项免费开源网文/剧本实战技能** 与 **9 套开箱即用的分题材写文团队预设**（玄幻、仙侠、悬疑、现言、古言、同人、爆款短篇等），无需卡密即可一键设为当前执笔或整团克隆入驻本机。
+- **覆盖 9 大主流 AI 订阅平台**：`Google Antigravity`（内置客户端开箱即登 + 多节点自动降级）、`Google Gemini CLI`、`OpenAI Codex (ChatGPT)`、`GitHub Copilot`、`Claude 订阅 (Pro / Max)`、`Kiro (AWS)`、`Cursor`、`Windsurf`、`CodeBuddy`；支持系统代理/PAC 自动穿透、回调链接手动粘贴兜底、多账号主备自动切号与单模型配额看板。
+
+<p align="center">
+  <img src="./docs/images/showcase/v021-desktop-expert-market.png" alt="专家市场：76 项免费开源专家技能与 9 套分题材写文团预设" width="100%" />
+</p>
 
 | 九大订阅平台与多账号主备池 | 实时配额明细与单模型开关 |
 | :---: | :---: |
 | ![订阅模型管理-多平台与账号池](./docs/images/showcase/subscription-providers-pool.jpg) | ![订阅模型管理-Google Antigravity 配额与模型开关](./docs/images/showcase/subscription-antigravity.jpg) |
 
-<p align="center">
-  <img src="./docs/images/showcase/workspace-model-switcher.png" alt="创作空间全局模型选择器一键切换订阅模型与自定义 API" width="100%" />
-</p>
-
 ---
 
-### 2. 五大创作空间 × 精细网文开书蓝图 × 五阶段长篇工作台
-无论你写长篇连载、爆款短篇、影视剧本、学术论文还是剧本杀，都能在开书阶段获得贴合体裁的工程结构：
+### 4. 四大灵感与仿写工坊 × 五大创作空间 × 精细网文开书蓝图
+- **从 0 到 1 四大工坊**：
+  - **仿写工坊 3.0**：支持「200–400 字黄金导语试梗」与完整成文换皮重塑，内置**连续 7 字不重合查重校验**，学节奏骨相而不抄皮毛词句；
+  - **脑洞工坊**：输入一句引子批量裂变反套路设定、代价硬约束与黄金三章钩子，一键转原创开书；
+  - **人物剧场**：加载全量人设档案与真实世界观，在无上帝视角下进行独白访谈、多角色对戏与圆桌推演；
+  - **图谱与大纲**：双层真实人物/伏笔关系拓扑图 + 五层雪花突触树推演，修改标记一键回传右侧主智能体。
+- **五大创作空间**：内置 **长篇小说、短篇故事、剧本/短剧、学术写作、剧本杀** 五套专业工程结构，覆盖男女频 60+ 细分题材与 **番茄快节奏 / 起点长线精品 / 晋江人设情感** 三大平台风向。
 
-- **五大创作空间**：内置 **短篇、剧本、长篇、学术写作、剧本杀** 五套独立目录与工作流。
-- **男频 / 女频精细赛道 + 三大平台节奏风向**：涵盖玄幻、仙侠、历史、都市高武、诡异悬疑、现代言情、宫斗宅斗、穿书等 60+ 细分题材，支持 **番茄快节奏**、**起点长线精品**、**晋江人设情感** 三大平台风向与热门流派标签组合。
-- **实时题材开书蓝图**：选好赛道与标签后，自动生成包含开书定位、核心卖点、关键设定、黄金三章打法与七维世界观初始框架的开书蓝图，并可直接绑定已有**技能库**与**素材库**。
-- **五阶段长篇工作台**：进入长篇后，围绕 **世界观 → 人物设计 → 剧情设计 → 正文 → 连续性账本** 五大阶段联动推进，随时切换当前创作目标与开书进度。
+<p align="center">
+  <img src="./docs/images/showcase/v021-desktop-studios-light.png" alt="仿写工坊 3.0：黄金导语试梗、世界观换皮重塑与连续 7 字查重保护" width="100%" />
+</p>
 
 | 五大创作空间与女频题材分类 | 男频赛道、三大平台节奏与流派标签 |
 | :---: | :---: |
@@ -83,43 +109,27 @@
   <img src="./docs/images/webnovel-agent-pipeline.svg" alt="百万字网文连载防吃书与共创管线" width="100%" />
 </p>
 
-### 3. 百万字长篇记忆与「限知防剧透」取证引擎
-普通 Agent 只会无脑塞入最近几轮聊天；Writer 内置了专门针对长篇小说的**章节连续性选择器与证据组装器（Continuity & Evidence Assembler）**：
-- **动态追踪连载状态**：世界观设定、主线卷纲、人物卡、伏笔账本、章节边注与章末状态自动联动。
-- **严格时间线视角裁剪**：当你站在第 80 章回改第 18 章的铺垫时，取证引擎会自动按第 18 章的时间线截断上下文，绝不把后续章节才揭晓的身份真相污染进早章正文。
-- **原地查阅与一键「继续写」**：在正文里随时呼出全书检索或翻看百章前的人物设定、边注引用，看完一键跳回刚才停笔的精确光标位置，不断思路。
+### 5. 动态 Lorebook 实体召回与「限知防剧透」取证引擎
+- **毫秒级跨卷记忆召回**：800+ 章长篇下动态召回在场人物档案、关联世界设定、未回收伏笔与章节边注（`72ms` 级响应），配合 `<=1,000` 字倒金字塔章末接续包，彻底告别长连载吃书。
+- **严格时间线视角裁剪**：当你站在第 80 章回改第 18 章铺垫时，取证引擎自动按第 18 章时间线截断上下文，绝不把后续章节才揭晓的身份底牌污染进早章正文。
 
-### 4. 懂网文行规的共创护栏（脑暴 / 审毒点 / 局部精修）
-不想让 AI 乱动正文？在对话与选区工具条中，你可以按当下的真实创作意图切换护栏：
-- **卡文脑暴（只读护栏）**：卡在剧情过渡或高潮转折时，让 Agent 结合既有伏笔推演多套破局走法与代价，只出点子，绝不碰正文一个字。
-- **毒点与节奏审稿（只读护栏）**：站在老白读者与责编视角，挑出章节里的憋屈点、人设 OOC、战力崩坏、信息堆砌或断章无力。
-- **选区原地试改 & 章节协作**：框选一段打斗、拉扯对白或情绪高潮，原地发起精修；正文中新写出的关键人物、道具或暗线，还能一键提炼收进设定卡片。
+### 6. 铁律级「Diff 提案审阅门」+ 0-Token 数字守恒锁 + 成稿去 AI 味体检
+- **红绿 Diff 审阅确认落盘**：智能体对任何文稿、大纲、设定的修改一律先生成红绿增删对照提案，经作者确认后由 Core 进程带乐观版本锁原子写入。
+- **0-Token 数字守恒锁与成稿体检**：局部润色自动校验时间点、银两/灵石数量与量词锚点不被误删，拦截跨段未闭合引号与元话语泄密；编辑器内置「成稿体检」一键扫描高频 AI 套话与段落密度问题。
 
-### 5. 拆书炼技闭环：把名作节奏变成你的专属「技能库」
-- **长篇 / 短篇拆书分析**：支持分批拆解百万字级长篇或合集，深度提炼开篇黄金三章钩子、爽点兑现周期、人物弧光与叙事腔调。
-- **改稿复盘 & 文风比对**：对比你自己的初稿与精修稿，让智能体总结你的个人修改习惯，自动沉淀为可复用的 Markdown **技能（Skill）** 与 **素材（Material）**。
-- **`/` 调技能、`@` 引素材**：写作时在输入框随手输入 `/` 挂载黄金三章、断章钩子等技法，输入 `@` 精准喂入参考素材，随用随取。
-
-### 6. 铁律级「Diff 提案审阅门」+ 0-Token 改稿数字守恒锁
-- 智能体对任何文稿、大纲、设定的修改，**一律先生成红绿增删对照的 Diff 提案（Proposal）**，只有你点击接受后，Core 存储内核才会执行带版本锁的原子落盘。
-- **局部改稿数字守恒锁与确定性正文门禁**：局部润色替换正文时，底层自动校验删减域中的时间点、百分比、银两/灵石/物资数量与复合时长，防止 AI 润色时顺手误删关键状态锚点；同时自动拦截跨段未闭合悬空引号与元话语泄密。
-
-### 7. 6 角色专业长篇编剧室 × 连载平滑变轨 × 书页护眼美学
-- **6 角色长篇智能体团队**：内置 `反套路章卡架构师`（多方案自动抽卡）、`他者盲演演员`（纯净无工具盲演沙盒防剧透）、`极净切片章节写手`、`只读总编审校官`、`连续性记录员`（`<=1,000` 字倒金字塔 Handoff 防截断）、`一致性审校`；支持协调者优先派活与阶段确认红线，每个成员均可独立指定模型。
-- **连载中途平滑变轨**：写到几十万字想微调爽点节奏或叠加新流派时，不动已写前文一字，增量更新 `AGENTS.md` 并给出下章自然转轨建议。
-- **为长时间码字调校的书页护眼美学**：浅色模式采用微黄书页护眼色（`#F6F1E4`），夜间模式采用阅读器级暖炭黑（`#1B1A18` + 暖灰字 `#C8C2B6`），支持独立调节 UI 字号与正文字号（宋体 / 楷体 / 仿宋 / 黑体 / 自定义字体导入）。
+### 7. 6 角色专业长篇编剧室 × 拆书炼技闭环
+- **6 角色长篇智能体团队**：内置 `反套路章卡架构师`、`他者盲演演员`（物理屏蔽底牌盲演沙盒）、`极净切片章节写手`、`只读总编审校官`、`连续性记录员`、`一致性审校`，支持按席位独立指派最擅长的模型。
+- **拆书炼技闭环**：支持百万字长篇整书分批拆解、短篇拆书与个人改稿复盘，沉淀为可 `/` 挂载的 **技能（Skill）** 与可 `@` 引用的 **素材（Material）**。
 
 完整分步操作请查看 [**Writer 图文使用教程（docs/USER_GUIDE.md）**](./docs/USER_GUIDE.md)。
 
-| 6 角色长篇专业编剧室 | 连载中途平滑变轨 | 夜间暖炭黑护眼工作台 |
-| :---: | :---: | :---: |
-| ![6 角色长篇专业编剧室](./docs/images/guide/03-writers-room.png) | ![网文定位管理](./docs/images/guide/04-book-positioning.png) | ![夜间护眼工作台](./docs/images/guide/06-workbench-dark.png) |
+| 6 角色长篇专业编剧室 | 连载中途平滑变轨 |
+| :---: | :---: |
+| ![6 角色长篇专业编剧室](./docs/images/guide/03-writers-room.png) | ![网文定位管理](./docs/images/guide/04-book-positioning.png) |
 
 ---
 
 ## 系统架构：五进程安全隔离 × DeepSeek Harness 内核
-
-Writer 没有采用把数据库、密钥和模型请求一股脑塞进前端页面的粗糙做法，而是构建了工业级的 **Electron 五进程边界架构** 与 **DeepSeek Harness 智能体运行时内核**：
 
 <p align="center">
   <img src="./docs/images/system-architecture.svg" alt="Writer 五进程安全隔离与智能体内核架构" width="100%" />
@@ -128,49 +138,41 @@ Writer 没有采用把数据库、密钥和模型请求一股脑塞进前端页�
 | 进程 / 模块 | 核心职责与工程边界 |
 | --- | --- |
 | **Renderer 渲染进程**<br>`apps/desktop/src/renderer` | Vue 3 + ProseMirror 工作台界面。严格通过编译期边界门禁（`lint:boundary`），**零 Node、零 Electron、零 SQLite、零 API Key / 订阅 Token 暴露**。 |
-| **Preload 双向契约桥**<br>`packages/contracts` | 所有跨进程命令与流式事件全部经由 Zod Schema 双向强校验信封（Envelope）传输，杜绝非法载荷穿透。 |
-| **Main 主监管进程**<br>`apps/desktop/src/main` | 负责窗口生命周期、操作系统级 `SafeStorage` 密钥与订阅凭证保险箱、多账号调度器、Utility 进程守护自愈、GitHub Release 自动更新以及外部 MCP 网关。 |
-| **Core Utility 存储进程**<br>`apps/desktop/src/utilities` | **全系统唯一的磁盘写入者**。作品以开放的 `writer.json` + UTF-8 Markdown 文件夹存储，采用临时文件原子重命名 + Revision 乐观锁，配合 SQLite 全文索引，天然兼容 Git 与双端网盘同步。 |
-| **Agent Utility 智能体进程**<br>`packages/agent-runtime` | 搭载 **DeepSeek Harness 内核**（Cordis 运行时 + `LlmAdapter` 统一流式通道 + 作用域工具注册管道 + 订阅故障切号流式引擎），驱动多轮写作 Loop Agent、6 角色编剧室与上下文自动压缩恢复。 |
+| **Preload 双向契约桥**<br>`packages/contracts` | 所有跨进程命令与流式事件全部经由 Zod Schema 双向强校验信封（Envelope）传输，并与 Android 手机端共享同一套作品与同步契约。 |
+| **Main 主监管进程**<br>`apps/desktop/src/main` | 负责窗口生命周期、操作系统级 `SafeStorage` 密钥与订阅凭证保险箱、多账号调度器、系统代理自动穿透、WebDAV 双端同步、GitHub Release 自动更新与外部 MCP 网关。 |
+| **Core Utility 存储进程**<br>`apps/desktop/src/utilities` | **全系统唯一的磁盘写入者**。作品以开放的 `writer.json` + UTF-8 Markdown 文件夹存储，采用临时文件原子重命名 + Revision 乐观锁 + SQLite 全文索引。 |
+| **Agent Utility 智能体进程**<br>`packages/agent-runtime` | 搭载 **DeepSeek Harness 内核**（Cordis 运行时 + `LlmAdapter` 统一流式通道 + 作用域工具注册管道 + 订阅故障切号流式引擎），驱动多轮写作 Loop Agent 与 6 角色编剧室。 |
 | **Tool Utility 工具沙盒**<br>`apps/desktop/src/utilities` | 独立进程运行受控工具、联网检索与大体量拆书批处理，超时与异常完全隔离，绝不卡顿主界面码字帧率。 |
-
-### 自带模型（BYOK）+ 订阅账号池 + 外部智能体协同（MCP）
-- **自定义 API 与订阅模型无缝混用**：既支持通过 **订阅模型管理** 直连 9 大已订阅平台，也支持自定义接入 `OpenAI Completions`、`OpenAI Responses`、`Anthropic Messages`、`Google Generative AI` 等任意兼容接口（DeepSeek、Claude、GPT、Gemini、本地网关均可），并可按创作阶段或编剧室角色分别指定最擅长的模型与思考深度（Thinking Level）。
-- **内置 MCP 外部控制协议**：开启外部智能体开关后，Claude Code、Codex、Cursor 等外部智能体可通过受控白名单安全读写作品上下文（内置占用锁与版本校验，绝不强行覆写正在编辑的章节）。
 
 ---
 
 ## 快速开始
 
-### 方式一：下载安装包（开箱即用）
+### 方式一：下载正式版安装包（Windows 桌面端 & Android 手机端）
 
-前往 [**GitHub Releases**](https://github.com/Minglink/Writer/releases/latest) 下载最新正式版安装包（当前版本 `v0.1.8`）：
+前往 [**GitHub Releases (v0.2.1)**](https://github.com/Minglink/Writer/releases/tag/v0.2.1) 下载最新安装包：
 
 | 平台 | 安装包文件 | 说明 |
 | --- | --- | --- |
-| **Windows 10 / 11 (x64)** | `Writer-0.1.8-win-x64.exe` | 下载后双击按向导安装，支持后续客户端内一键检测 GitHub Release 更新并后台升级 |
+| **Windows 10 / 11 (x64)** | [`Writer-0.2.1-win-x64.exe`](https://github.com/Minglink/Writer/releases/download/v0.2.1/Writer-0.2.1-win-x64.exe) | 双击按向导安装，支持客户端内一键检测 GitHub Release 更新并自动升级 |
+| **Android 7.0+ (`arm64-v8a` / `x86_64`)** | [`Writer-0.2.1-android.apk`](https://github.com/Minglink/Writer/releases/download/v0.2.1/Writer-0.2.1-android.apk) | 手机直接安装即用，支持通过坚果云 / WebDAV 与电脑端双向同步全部作品、素材库与技能库（[查看手机端源码](https://github.com/Minglink/Writer-Mobile)） |
 
 **首次打开三步开写：**
-1. 选择你的本地作品存放目录（纯本地文件夹，随时可用资源管理器或 Git 查看）。
-2. 打开左下角 `Writer → 设置`，在 **`订阅模型管理`** 中一键接入已有的 AI 订阅账号，或在 **`自定义模型`** 中填入 API 地址与密钥并点「测试连接」。
-3. 点击左侧「`+ 新建书籍`」，选好创作空间、题材与节奏风向，开启你的新书连载！
+1. 选择你的本地作品存放目录（纯本地开放 Markdown 文件夹）。
+2. 在 **`设置 → 订阅模型管理 / 模型与连接`** 中一键接入已有的 AI 订阅账号或填入自定义 API Key，也可前往 **`专家市场`** 免费启用 76+ 开源写作专家技能。
+3. 点击「`+ 新建作品`」或在书案启动台一键套用题材骨架，开启你的新书连载；需要手机续写时在 **`双端同步`** 配置网盘连接码即可无缝接力！
 
 ### 方式二：从源码运行与构建
 
-**环境要求：**
-- Windows 10 / 11 (x64)
-- `Node.js` >= 24.0.0
-- `pnpm` >= 11.0.0
+**环境要求：** Windows 10 / 11 (x64)，`Node.js >= 24.0.0`，`pnpm >= 11.0.0`
 
 ```bash
-# 1. 克隆仓库
+# 1. 克隆桌面端主仓库
 git clone https://github.com/Minglink/Writer.git
 cd Writer
 
-# 2. 安装依赖
+# 2. 安装依赖并启动桌面开发环境
 pnpm install
-
-# 3. 启动桌面开发环境（支持渲染层热更新）
 pnpm dev
 ```
 
@@ -188,21 +190,24 @@ pnpm pack:win          # 构建并冒烟校验 Windows x64 正式安装包 (apps
 
 ## 仓库目录导览
 
+完整构建流程、800+ 章超长篇性能机制、云端专家网关协议与继任 AI 扩展红线请参阅 [**《Writer 项目构建与继任 AI 架构交底手册》(./docs/ARCHITECTURE_AND_AI_HANDOFF.md)**](./docs/ARCHITECTURE_AND_AI_HANDOFF.md)。
+
 ```text
 Writer/
 ├── apps/
-│   └── desktop/                 # Electron 桌面客户端
-│       ├── src/main/            # 主进程：窗口、密钥保险箱、订阅账号管理与调度、安全 IPC、自动更新
-│       ├── src/preload/         # Preload：window.writer 受控桥与双向契约校验
-│       ├── src/utilities/       # Core 原子存储、Agent 运行入口、Tool 受控执行沙盒
-│       ├── src/renderer/        # Vue 3 工作台、长篇共创界面、订阅模型管理、ProseMirror 编辑器
-│       └── src/extras/          # 扩展智能体能力（长短篇拆书、改稿复盘、文风比对、双端同步、MCP）
+│   ├── desktop/                 # Electron 桌面客户端
+│   │   ├── src/main/            # 主进程：窗口、密钥保险箱、订阅账号与专家市场协同、安全 IPC、自动更新
+│   │   ├── src/preload/         # Preload：window.writer 受控桥与双向契约校验
+│   │   ├── src/utilities/       # Core 原子存储、Agent 运行入口、Tool 受控执行沙盒
+│   │   ├── src/renderer/        # Vue 3 书案工作台、四大灵感工坊、专家市场、成稿体检与编辑器
+│   │   └── src/extras/          # 扩展智能体能力（拆书、仿写 3.0、人物剧场、脑洞、WebDAV 双端同步、MCP）
+│   └── expert-market/           # 官方网站、专家市场（76+ 免费开源技能 + 团队预设）与安全网关服务
 ├── packages/
-│   ├── contracts/               # 跨进程命令、事件、订阅与领域模型的 Zod 契约单一事实源
-│   ├── agent-runtime/           # 智能体运行时内核、DeepSeek Harness 接缝 (dsh/)、订阅流式切号与取证引擎
-│   └── shared/                  # 无业务耦合的底层通用工具
+│   ├── contracts/               # 跨进程与跨设备（桌面 + Android）领域模型及同步协议 Zod 契约单一事实源
+│   ├── agent-runtime/           # 智能体运行时内核、DeepSeek Harness 接缝 (dsh/)、动态 Lorebook 取证引擎
+│   └── shared/                  # 无业务耦合通用工具（整书 TXT 智能分章、仿写连续 7 字查重器）
 ├── tools/                       # 架构边界门禁、性能预算、多平台打包编排与发布校验脚本
-└── docs/                        # 图文使用教程、设计文档与界面实拍截图
+└── docs/                        # 图文使用教程、架构交底手册及桌面/移动端实拍展示图
 ```
 
 ---
@@ -228,6 +233,6 @@ Writer/
 
 **愿每一本用心构思的长篇，都不被琐碎的记忆负担与粗糙的工具辜负。**  
 如果 **Writer** 对你的码字与创作有帮助，欢迎点亮右上角的 **Star** 支持项目持续迭代！  
-[GitHub 项目主页](https://github.com/Minglink/Writer) · [Releases 下载](https://github.com/Minglink/Writer/releases) · [问题反馈 (Issues)](https://github.com/Minglink/Writer/issues) · [AI 技术交流论坛](https://openorigin.link/) · QQ 交流群：`1138597895`
+[GitHub 主仓库](https://github.com/Minglink/Writer) · [Android 手机端仓库](https://github.com/Minglink/Writer-Mobile) · [Releases 下载](https://github.com/Minglink/Writer/releases) · [问题反馈 (Issues)](https://github.com/Minglink/Writer/issues) · [AI 技术交流论坛](https://openorigin.link/) · QQ 交流群：`1138597895`
 
 </div>

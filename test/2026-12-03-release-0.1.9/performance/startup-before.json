@@ -1,0 +1,122 @@
+{
+  "method": "Local production build from pnpm build, cold initial navigation plus 5 renderer reloads in the same process, disabled Chromium cache for reloads",
+  "app": "file:///C:/Users/Administrator/Desktop/Writer/apps/desktop/out/renderer/index.html",
+  "launchAt": "2026-12-02T22:08:18.7371127Z",
+  "traces": [
+    {
+      "kind": "first-process-navigation",
+      "launchToFcpMs": 2040.60009765625,
+      "timeOrigin": 1796249300013.6,
+      "paint": {
+        "first-paint": 588,
+        "first-contentful-paint": 764
+      },
+      "navigation": {
+        "domContentLoadedMs": 542.0999999940395,
+        "loadEndMs": 542.5999999940395
+      },
+      "workspaceMountedMs": null,
+      "resources": [],
+      "visible": true
+    },
+    {
+      "kind": "renderer-reload-no-cache",
+      "timeOrigin": 1796249519120.1,
+      "paint": {
+        "first-paint": 216,
+        "first-contentful-paint": 304
+      },
+      "navigation": {
+        "domContentLoadedMs": 218.30000001192093,
+        "loadEndMs": 218.5
+      },
+      "workspaceMountedMs": 430.30000001192093,
+      "resources": [],
+      "visible": true
+    },
+    {
+      "kind": "renderer-reload-no-cache",
+      "timeOrigin": 1796249519595.7,
+      "paint": {
+        "first-paint": 216,
+        "first-contentful-paint": 304
+      },
+      "navigation": {
+        "domContentLoadedMs": 216.30000001192093,
+        "loadEndMs": 216.59999999403954
+      },
+      "workspaceMountedMs": 379.90000000596046,
+      "resources": [],
+      "visible": true
+    },
+    {
+      "kind": "renderer-reload-no-cache",
+      "timeOrigin": 1796249520083.2,
+      "paint": {
+        "first-paint": 180,
+        "first-contentful-paint": 256
+      },
+      "navigation": {
+        "domContentLoadedMs": 178.7000000178814,
+        "loadEndMs": 179
+      },
+      "workspaceMountedMs": 334,
+      "resources": [],
+      "visible": true
+    },
+    {
+      "kind": "renderer-reload-no-cache",
+      "timeOrigin": 1796249520531.5,
+      "paint": {
+        "first-paint": 184,
+        "first-contentful-paint": 260
+      },
+      "navigation": {
+        "domContentLoadedMs": 183.90000000596046,
+        "loadEndMs": 184.19999998807907
+      },
+      "workspaceMountedMs": 340.19999998807907,
+      "resources": [],
+      "visible": true
+    },
+    {
+      "kind": "renderer-reload-no-cache",
+      "timeOrigin": 1796249520986.3,
+      "paint": {
+        "first-paint": 188,
+        "first-contentful-paint": 260
+      },
+      "navigation": {
+        "domContentLoadedMs": 188.5,
+        "loadEndMs": 188.7000000178814
+      },
+      "workspaceMountedMs": 343.2000000178814,
+      "resources": [],
+      "visible": true
+    }
+  ],
+  "conditions": {
+    "app": "Writer",
+    "vp": [
+      1200,
+      800
+    ],
+    "outer": [
+      1216,
+      808
+    ],
+    "draft": "document-editor transient-scrollbar",
+    "theme": "light",
+    "fonts": "14px",
+    "shell": "desktop-shell is-right-collapsed is-editor-agent-layout",
+    "rails": [
+      [
+        "icon-button editor-pane-toggle",
+        "",
+        "展开智能体栏"
+      ]
+    ]
+  },
+  "consoleErrors": [],
+  "error": "Error: [\n  {\n    \"expected\": \"object\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"characterState\"\n    ],\n    \"message\": \"Invalid input\"\n  },\n  {\n    \"expected\": \"object\",\n    \"code\": \"invalid_type\",\n    \"path\": [\n      \"handoff\"\n    ],\n    \"message\": \"Invalid input\"\n  }\n]"
+}

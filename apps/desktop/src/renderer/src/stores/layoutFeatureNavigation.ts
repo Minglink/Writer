@@ -9,6 +9,10 @@ export type WorkspaceMainView =
   | "revision-analysis"
   | "short-book-analysis"
   | "style-comparison"
+  | "imitation-writing"
+  | "character-theater"
+  | "brainhole-studio"
+  | "story-studio"
   | "book-identity"
   | "agent-team"
   | "marketplace"
@@ -24,6 +28,10 @@ export type PrimaryFeature =
   | "revision-analysis"
   | "short-book-analysis"
   | "style-comparison"
+  | "imitation-writing"
+  | "character-theater"
+  | "brainhole-studio"
+  | "story-studio"
   | "book-identity"
   | "chat-assistant"
   | "agent-teams"
@@ -50,6 +58,10 @@ export function primaryFeatureForView(
     case "revision-analysis":
     case "short-book-analysis":
     case "style-comparison":
+    case "imitation-writing":
+    case "character-theater":
+    case "brainhole-studio":
+    case "story-studio":
     case "book-identity":
       return view;
     default:

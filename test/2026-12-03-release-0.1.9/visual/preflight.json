@@ -1,0 +1,134 @@
+{
+  "books": {
+    "short": [
+      [
+        "book-b9bbfe3e",
+        "QA 短篇 校验稿"
+      ]
+    ],
+    "long": [
+      [
+        "longbook_754e49f9",
+        "QA 长篇 银潮试稿"
+      ]
+    ]
+  },
+  "nativeCdp": {
+    "error": "'Browser.getWindowForTarget' wasn't found"
+  },
+  "widths": [
+    {
+      "method": "renderer",
+      "target": [
+        1440,
+        900
+      ],
+      "actual": {
+        "app": "Writer",
+        "vp": [
+          1440,
+          900
+        ],
+        "outer": [
+          0,
+          0
+        ],
+        "draft": "document-editor transient-scrollbar",
+        "theme": "light",
+        "fonts": "14px",
+        "shell": "desktop-shell is-right-collapsed is-editor-agent-layout",
+        "rails": [
+          [
+            "icon-button editor-pane-toggle",
+            "",
+            "展开智能体栏"
+          ]
+        ]
+      }
+    },
+    {
+      "method": "renderer",
+      "target": [
+        1000,
+        680
+      ],
+      "actual": {
+        "app": "Writer",
+        "vp": [
+          1000,
+          680
+        ],
+        "outer": [
+          0,
+          0
+        ],
+        "draft": "document-editor transient-scrollbar",
+        "theme": "light",
+        "fonts": "14px",
+        "shell": "desktop-shell is-right-collapsed is-editor-agent-layout",
+        "rails": [
+          [
+            "icon-button editor-pane-toggle",
+            "",
+            "展开智能体栏"
+          ]
+        ]
+      }
+    }
+  ],
+  "short": {
+    "pass": true,
+    "text": "他目光沉沉，嘴角勾起一抹冷笑。总而言之，空气仿佛凝固了。对方发出淫笑，让人不禁皱眉。",
+    "diag": {
+      "app": "Writer",
+      "vp": [
+        1000,
+        680
+      ],
+      "outer": [
+        0,
+        0
+      ],
+      "draft": "document-editor transient-scrollbar",
+      "theme": "light",
+      "fonts": "14px",
+      "title": "从当前短篇阶段开始",
+      "shell": "desktop-shell is-pane-transition-suppressed is-editor-agent-layout",
+      "rails": [
+        [
+          "icon-button",
+          "",
+          "收起智能体栏"
+        ]
+      ]
+    }
+  },
+  "long": {
+    "pass": false,
+    "error": "CDP timeout Runtime.evaluate",
+    "read": {
+      "view": "文件\n视图\n帮助\n新建书籍\nCtrl N\n开箱模式 · 切换专家自定义\n更多功能\n创作空间\nQA 短篇 校验稿\n短篇\n人物\n剧情\n正文\n导语\n第一节\nQA 长篇 银潮试稿\n长篇\n世界观\n7\n人物设计\n3\n剧情设计\n2\n正文\n1\n第一卷\n1 章\n连续性账本\n0\n技能库\n素材库\nW\nWriter\n长篇 · QA 长篇 银潮试稿\n历史对话\n新建对话\nWRITER 长篇工作台\nQA 长篇 银潮试稿\n玄幻\n\n当前目标：正文\n\n继续写正文\n整理开书计划\n展开开书进度与网文技法\n已完成 4/5\nQA 长篇 银潮试稿\n正文\n选择模型\n更多\n编辑\n预览\n成稿体检\n正文\n按分卷和章卡顺序编辑正文。\n0 字\n· 自动保存开启\n已保存",
+      "body": [
+        [
+          "",
+          ""
+        ]
+      ],
+      "tree": [
+        "QA 短篇 校验稿\n短篇",
+        "人物",
+        "剧情",
+        "正文",
+        "导语",
+        "第一节",
+        "QA 长篇 银潮试稿\n长篇",
+        "世界观\n7",
+        "人物设计\n3",
+        "剧情设计\n2",
+        "正文\n1",
+        "第一卷\n1 章",
+        "连续性账本\n0"
+      ]
+    }
+  }
+}

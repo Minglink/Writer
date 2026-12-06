@@ -33,24 +33,49 @@ if (electronFlag === "--electron") {
     win.webContents.on("console-message", (event) => {
       if (event.level === "error") errors.push(event.message);
     });
-    const execute = (script) =>
-      Promise.race([
-        win.webContents.executeJavaScript(script),
-        new Promise((_, reject) => {
-          const timer = setTimeout(
-            () => reject(new Error("Probe timed out")),
-            30000
-          );
-          timer.unref();
-        })
-      ]);
+    const execute = async (
+      script,
+      step = "visual assertion",
+      limit = 30_000
+    ) => {
+      let timer;
+      try {
+        return await Promise.race([
+          win.webContents.executeJavaScript(script),
+          new Promise((_, reject) => {
+            timer = setTimeout(
+              () =>
+                reject(
+                  new Error(
+                    `Probe timed out during ${kind} ${step}${errors.length ? `; renderer: ${errors.join(" | ")}` : ""}`
+                  )
+                ),
+              limit
+            );
+            timer.unref();
+          })
+        ]);
+      } finally {
+        clearTimeout(timer);
+      }
+    };
     try {
       await mkdir(output, { recursive: true });
       await win.loadURL(fixtureUrl);
       await execute(
-        `new Promise(resolve => { const timer = setInterval(() => { if (window.run${suffix}AnalysisProbe) { clearInterval(timer); resolve(); } }, 20); })`
+        `new Promise(resolve => { const timer = setInterval(() => { if (window.run${suffix}AnalysisProbe) { clearInterval(timer); resolve(); } }, 20); })`,
+        "fixture load"
       );
-      const interactions = await execute(`run${suffix}AnalysisProbe()`);
+      // Hidden Windows windows can emit animation frames only once per second.
+      const clock = await execute(
+        "new Promise(resolve => requestAnimationFrame(start => requestAnimationFrame(end => resolve({ frameIntervalMs: end - start, visibility: document.visibilityState }))))",
+        "renderer frame clock"
+      );
+      const interactions = await execute(
+        `run${suffix}AnalysisProbe()`,
+        "interaction assertions",
+        120_000
+      );
       const samples = [];
       for (const [scheme, size, width, height, processOpen] of [
         ["light", 14, 1200, 900, false],
@@ -91,9 +116,10 @@ if (electronFlag === "--electron") {
           await frame();
           const panel = document.querySelector('.analysis-model-panel');
           if (!panel) throw new Error('Model settings panel did not open');
-          panel.querySelector('[role="combobox"]').click();
+          const control = panel.querySelector('[role="combobox"]');
+          control.click();
           await frame();
-          const menu = document.querySelector('.popup-select-menu');
+          const menu = document.getElementById(control.getAttribute('aria-controls'));
           if (!menu) throw new Error('Model menu did not open');
           // Allow Vue's deferred enter transition to start before collecting animations.
           await new Promise(resolve => setTimeout(resolve, 150));
@@ -104,10 +130,34 @@ if (electronFlag === "--electron") {
             if (rect.left < 0 || rect.right > innerWidth + 1 || rect.top < 0 || rect.bottom > innerHeight + 1 || element.scrollWidth > element.clientWidth + 1)
               throw new Error('Model settings must fit the viewport');
           }
-          const option = menu.querySelector('[role="option"]');
-          const rect = option.getBoundingClientRect();
-          if (!menu.contains(document.elementFromPoint(rect.left + 10, rect.top + 10)))
-            throw new Error('Model menu must appear above the settings panel');
+          const menuRect = menu.getBoundingClientRect();
+          let clickableOption = false;
+          const hits = [];
+          for (const option of menu.querySelectorAll('[role="option"]:not(:disabled)')) {
+            const rect = option.getBoundingClientRect();
+            const top = Math.max(menuRect.top, rect.top);
+            const bottom = Math.min(menuRect.bottom, rect.bottom);
+            const left = Math.max(menuRect.left, rect.left);
+            const right = Math.min(menuRect.right, rect.right);
+            if (bottom <= top || right <= left) continue;
+            const x = (left + right) / 2;
+            const y = (top + bottom) / 2;
+            const hit = document.elementFromPoint(x, y);
+            hits.push({ x, y, tag: hit?.tagName, classes: hit?.className });
+            if (option.contains(hit)) {
+              clickableOption = true;
+              break;
+            }
+          }
+          if (!clickableOption)
+            throw new Error('No visible model option received the pointer: ' + JSON.stringify({
+              menuRect: menuRect.toJSON(),
+              panelRect: panel.getBoundingClientRect().toJSON(),
+              menuZ: getComputedStyle(menu).zIndex,
+              menuPointerEvents: getComputedStyle(menu).pointerEvents,
+              menuClass: menu.className,
+              hits
+            }));
           return { scheme: '${scheme}', size: ${size}, modelSettings: true, menuAbovePanel: true };
         })()`)
         );
@@ -130,10 +180,14 @@ if (electronFlag === "--electron") {
       if (errors.length) throw new Error(errors.join("\n"));
       await writeFile(
         join(output, "result.json"),
-        JSON.stringify({ interactions, samples }, null, 2)
+        JSON.stringify({ interactions, samples, clock }, null, 2)
       );
-      console.log(JSON.stringify({ kind, interactions, samples }));
+      console.log(JSON.stringify({ kind, interactions, samples, clock }));
     } catch (error) {
+      await writeFile(
+        join(output, "failure.png"),
+        (await win.capturePage()).toPNG()
+      ).catch(() => {});
       console.error(error);
       process.exitCode = 1;
     } finally {
@@ -150,7 +204,7 @@ if (electronFlag === "--electron") {
     configFile: false,
     publicDir: resolve(root, "apps/desktop/src/renderer/public"),
     plugins: [vue()],
-    server: { port: 0, hmr: false },
+    server: { port: 0, hmr: false, watch: null },
     resolve: {
       alias: [
         {

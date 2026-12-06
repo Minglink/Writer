@@ -6,6 +6,13 @@ import {
   type ExpertDraftSectionSnapshot
 } from "@writer/contracts";
 import { appendWritingContentCounts } from "../writing-content-counts";
+import {
+  checkBodyWriteHardBlocks,
+  extractBodyConstraintContext,
+  formatHardBlockError,
+  formatProseSoftNotices,
+  lintProseBody
+} from "../prose-guards";
 import { draftBodyFeedback } from "./draft-feedback";
 import { shortProposalSummary } from "./unified-proposal";
 import { trackWritingMutation } from "./settlement";
@@ -101,6 +108,24 @@ export function draftSectionCreation(
       item.state ?? ""
     );
   });
+  const bodyConstraints = extractBodyConstraintContext({
+    agentsMd: state.agentsMd.content,
+    isScreenplay: input.workspaceType === "script"
+  });
+  for (const section of prepared) {
+    if (!section.body.content.trim()) continue;
+    const hardBlocks = checkBodyWriteHardBlocks(
+      "",
+      section.body.content,
+      false,
+      bodyConstraints
+    );
+    if (hardBlocks.length > 0) {
+      return textResult(formatHardBlockError(hardBlocks, input.promptLocale), {
+        kind: "none"
+      });
+    }
+  }
   return trackWritingMutation(input, state, () => {
     for (const section of prepared)
       state.expertSections.set(section.id, section);
@@ -127,13 +152,22 @@ export function draftSectionCreation(
         ],
         input.promptLocale
       );
+      const proseHint = section.body.content.trim()
+        ? formatProseSoftNotices(
+            lintProseBody(section.body.content, {
+              firstPersonPov: bodyConstraints.povMode === "first"
+            }).softNotices,
+            input.promptLocale
+          ).trim()
+        : "";
       return [
         counts,
         draftBodyFeedback(
           input,
           section.body.content,
           section.wordCountRequirement
-        )
+        ),
+        proseHint
       ]
         .filter(Boolean)
         .join("\n");

@@ -1,10 +1,13 @@
 import { randomUUID } from "node:crypto";
 import {
+  DEFAULT_LONG_AGENTS_MD,
   LongReadDocumentResultSchema,
   LongWorkspaceIndexResultSchema,
   createEnvelope,
   estimateTextTokens,
-  type LongWorkspaceFileReference
+  latestCommittedContinuityChapter,
+  type LongWorkspaceFileReference,
+  type LongWorkspaceIndexSnapshot
 } from "@writer/contracts";
 import type { AgentRunInput } from "./runtime-types";
 import { LONG_STAGE_ROOTS } from "./long-agent-tools/entity-registry";
@@ -16,13 +19,20 @@ import {
   resolveLongChapterEvidenceTarget,
   type LongChapterWriteIntent
 } from "./long-chapter-evidence-target";
-import { extractPovGuardLinesFromCard } from "./prose-guards";
+import {
+  extractPovGuardLinesFromCard,
+  verifyPureBareSandboxInput
+} from "./prose-guards";
 
 const DEFAULT_TIMEOUT_MS = 8_000;
-const DEFAULT_EVIDENCE_BUDGET_TOKENS = 3_600;
+const DEFAULT_EVIDENCE_BUDGET_TOKENS = 5_200;
+const DEFAULT_LOREBOOK_RESERVED_TOKENS = 1_100;
 const CARD_MAX_CHARS = 2_400;
 const BODY_TAIL_MAX_CHARS = 1_500;
 const HANDOFF_MAX_CHARS = 1_200;
+const CHARACTER_PROFILE_MAX_CHARS = 550;
+const CHARACTER_PRIOR_STATE_MAX_CHARS = 320;
+const WORLDBUILDING_RULE_MAX_CHARS = 450;
 
 export interface LongChapterEvidenceSourceMeta {
   chapterCardId: string;
@@ -61,6 +71,157 @@ interface ReadExcerptResult {
 
 function extractPovGuardLines(cardContent: string): string[] {
   return [...extractPovGuardLinesFromCard(cardContent).guardLines];
+}
+
+function extractAgentsMdRedlines(agentsMd: string | undefined): string[] {
+  if (!agentsMd?.trim()) return [];
+  const normalizedDefault = DEFAULT_LONG_AGENTS_MD.replace(
+    /\r\n/gu,
+    "\n"
+  ).trim();
+  const normalizedInput = agentsMd.replace(/\r\n/gu, "\n");
+  const withoutBoilerplate = normalizedInput.includes(normalizedDefault)
+    ? normalizedInput.replace(normalizedDefault, "").trim()
+    : normalizedInput.trim();
+  if (!withoutBoilerplate) return [];
+
+  const keyPattern =
+    /(?:视角|语域|禁用词|严禁|禁止|不能写破|篇幅|字数|红线|POV|Do not reveal|Must not spoil|Banned)/iu;
+  const authorPriorityLines: string[] = [];
+  const frameworkLines: string[] = [];
+  let inGeneratedFrameworkSection = false;
+
+  for (const raw of withoutBoilerplate.split("\n")) {
+    const line = raw.trim();
+    if (!line) continue;
+    if (/^#{1,6}\s+/u.test(line)) {
+      inGeneratedFrameworkSection = /^##\s*本书网文创作总纲/u.test(line);
+      continue;
+    }
+    if (!keyPattern.test(line)) continue;
+    if (inGeneratedFrameworkSection) {
+      frameworkLines.push(line);
+    } else {
+      authorPriorityLines.push(line);
+    }
+  }
+
+  const picked: string[] = [];
+  const seen = new Set<string>();
+  let totalChars = 0;
+  for (const line of [...authorPriorityLines, ...frameworkLines]) {
+    const clipped = line.length > 220 ? `${line.slice(0, 217)}…` : line;
+    const formatted = clipped.startsWith("-") ? clipped : `- ${clipped}`;
+    if (seen.has(formatted)) continue;
+    if (totalChars + formatted.length > 720 || picked.length >= 8) break;
+    seen.add(formatted);
+    picked.push(formatted);
+    totalChars += formatted.length;
+  }
+  return picked;
+}
+
+function buildGlobalChapterOrderMap(
+  index: LongWorkspaceIndexSnapshot
+): Map<string, number> {
+  const volumeOrder = new Map(
+    index.plot.volumes.map((vol) => [vol.id, vol.order])
+  );
+  return new Map(
+    [...index.plot.chapterCards]
+      .sort(
+        (left, right) =>
+          (volumeOrder.get(left.volumeId) ?? Number.MAX_SAFE_INTEGER) -
+            (volumeOrder.get(right.volumeId) ?? Number.MAX_SAFE_INTEGER) ||
+          left.narrativeOrder - right.narrativeOrder ||
+          left.id.localeCompare(right.id)
+      )
+      .map((card, order) => [card.id, order])
+  );
+}
+
+function extractWorldbuildingMatchTerms(title: string): string[] {
+  const cleaned = title.trim();
+  if (!cleaned) return [];
+  const terms = new Set<string>();
+  if (cleaned.length >= 2) terms.add(cleaned);
+  for (const part of cleaned.split(/[（()）【[\]】·:：/｜|—\-\s]+/u)) {
+    const token = part.trim();
+    if (token.length >= 2) terms.add(token);
+  }
+  return [...terms];
+}
+
+function buildForeshadowingDigest(
+  index: LongWorkspaceIndexSnapshot,
+  chapterCardId: string,
+  targetGlobalOrder: number,
+  globalOrderByChapterId: ReadonlyMap<string, number>
+): string[] {
+  const placementById = new Map(
+    index.plot.narrativePlacements.map((p) => [p.id, p])
+  );
+  const scheduledLines: string[] = [];
+  const priorOpenCandidates: Array<{ order: number; line: string }> = [];
+
+  for (const thread of index.plot.foreshadowing) {
+    if (thread.status === "abandoned") continue;
+    for (const beat of thread.beats) {
+      const resolvedBeatChapterId =
+        beat.chapterCardId ??
+        (beat.placementId
+          ? placementById.get(beat.placementId)?.chapterCardId
+          : undefined);
+      if (resolvedBeatChapterId === chapterCardId) {
+        const question = thread.coreQuestion.trim().slice(0, 80);
+        const note = beat.note.trim().slice(0, 140);
+        const guardHint =
+          beat.type === "plant" ||
+          beat.type === "reinforce" ||
+          beat.type === "misdirect"
+            ? "（仅埋设/强化，切勿提前揭底）"
+            : "";
+        scheduledLines.push(
+          `- [本章节点｜${beat.type}｜foreshadowing_id=${thread.id}｜beat_id=${beat.id}] 《${thread.title}》${guardHint}：${note || question}`
+        );
+      }
+    }
+
+    const priorBeats = thread.beats.filter((b) => {
+      const chId =
+        b.chapterCardId ??
+        (b.placementId
+          ? placementById.get(b.placementId)?.chapterCardId
+          : undefined);
+      if (!chId) return false;
+      const ord = globalOrderByChapterId.get(chId);
+      return ord !== undefined && ord < targetGlobalOrder;
+    });
+    if (priorBeats.length === 0) continue;
+    const resolvedBeforeTarget = priorBeats.some(
+      (b) =>
+        b.status === "committed" && (b.type === "reveal" || b.type === "payoff")
+    );
+    if (resolvedBeforeTarget) continue;
+    const latestPrior = priorBeats[priorBeats.length - 1]!;
+    const latestPriorChId =
+      latestPrior.chapterCardId ??
+      (latestPrior.placementId
+        ? placementById.get(latestPrior.placementId)?.chapterCardId
+        : undefined) ??
+      "前序章";
+    const latestOrder = globalOrderByChapterId.get(latestPriorChId) ?? -1;
+    priorOpenCandidates.push({
+      order: latestOrder,
+      line: `- [前序未回收伏笔｜foreshadowing_id=${thread.id}] 《${thread.title}》（疑问：${thread.coreQuestion.trim().slice(0, 72)}；前序节点 ${latestPriorChId}：${latestPrior.note.trim().slice(0, 90)}）`
+    });
+  }
+
+  priorOpenCandidates.sort((a, b) => b.order - a.order);
+  return [
+    ...scheduledLines.slice(0, 5),
+    ...priorOpenCandidates.slice(0, 5).map((item) => item.line)
+  ];
 }
 
 async function readBoundedExcerpt(
@@ -205,6 +366,10 @@ export async function assembleLongChapterEvidence(
   const canReadCard = readableRoots.has(LONG_STAGE_ROOTS.plot);
   const canReadDraft = readableRoots.has(LONG_STAGE_ROOTS.draft);
   const canReadContinuity = readableRoots.has(LONG_STAGE_ROOTS.continuity);
+  const canReadCharacters = readableRoots.has(LONG_STAGE_ROOTS.character);
+  const canReadWorldbuilding = readableRoots.has(
+    LONG_STAGE_ROOTS.worldbuilding
+  );
   if (!canReadCard && !canReadDraft && !canReadContinuity) return undefined;
 
   const signal = AbortSignal.any([
@@ -361,6 +526,9 @@ export async function assembleLongChapterEvidence(
       targetBodyRes.totalCharacters < 600);
 
   const budgetTokens = options.budgetTokens ?? DEFAULT_EVIDENCE_BUDGET_TOKENS;
+  const loreReserveTokens =
+    options.budgetTokens !== undefined ? 0 : DEFAULT_LOREBOOK_RESERVED_TOKENS;
+  let activeBudgetCap = Math.max(800, budgetTokens - loreReserveTokens);
   const sources: LongChapterEvidenceSourceMeta[] = [];
   const blocks: string[] = [];
   let usedTokens = 0;
@@ -370,7 +538,7 @@ export async function assembleLongChapterEvidence(
     meta?: LongChapterEvidenceSourceMeta
   ): boolean => {
     const cost = estimateTextTokens(text + "\n\n");
-    if (usedTokens + cost > budgetTokens) return false;
+    if (usedTokens + cost > activeBudgetCap) return false;
     usedTokens += cost;
     blocks.push(text);
     if (meta) sources.push(meta);
@@ -489,15 +657,303 @@ export async function assembleLongChapterEvidence(
       updatedAt: handoffRes.updatedAt,
       characters: handoffRes.content.length
     };
+    const olderThanLatestWritten =
+      selection.latestWrittenPrior !== undefined &&
+      cp.chapterCardId !== selection.latestWrittenPrior.chapterCardId;
+    const staleLocationNote = olderThanLatestWritten
+      ? `（注意：本检查点早于最近已写章节《${selection.latestWrittenPrior!.title}》；本章开篇的即时空间位置与动作必须承接上方《${selection.latestWrittenPrior!.title}》结尾，切勿倒退回《${cp.title}》的旧场景！）\n`
+      : "";
     if (
       !tryPushBlock(
-        `${renderEvidenceHeader(`严格早于本章的连续性检查点：${cp.title}`, meta)}\n${handoffRes.content}`,
+        `${renderEvidenceHeader(`严格早于本章的连续性检查点：${cp.title}`, meta)}\n${staleLocationNote}${handoffRes.content}`,
         meta
       )
     ) {
       gaps.push(
         `检查点交接 ${cp.chapterCardId}/handoff 超出本轮取证预算，请按需调用 read。`
       );
+    }
+  }
+
+  const agentsRedlines = extractAgentsMdRedlines(workspace.agentsMd);
+  if (agentsRedlines.length > 0) {
+    tryPushBlock(
+      ["### 全书硬红线摘录（来自 AGENTS.md）", ...agentsRedlines].join("\n")
+    );
+  }
+
+  const secretTerms = Array.from(
+    new Set([
+      ...(cardRes
+        ? extractPovGuardLinesFromCard(cardRes.content).derivedSecretPhrases
+        : []),
+      ...extractPovGuardLinesFromCard(workspace.agentsMd ?? "")
+        .derivedSecretPhrases
+    ])
+  );
+  const scrubSecrets = (rawText: string): string =>
+    secretTerms.length > 0
+      ? verifyPureBareSandboxInput(rawText, secretTerms).sanitizedInput
+      : rawText;
+
+  activeBudgetCap = budgetTokens;
+  const globalOrderByChapterId = buildGlobalChapterOrderMap(index);
+  const targetGlobalOrder =
+    globalOrderByChapterId.get(chapterCardId) ??
+    (index.plot.chapterCards.findIndex((c) => c.id === chapterCardId) >= 0
+      ? index.plot.chapterCards.findIndex((c) => c.id === chapterCardId)
+      : 0);
+
+  const targetCardMeta = index.plot.chapterCards.find(
+    (c) => c.id === chapterCardId
+  );
+
+  if (canReadCard && targetCardMeta) {
+    const volume = index.plot.volumes.find(
+      (v) => v.id === targetCardMeta.volumeId
+    );
+    const arc = targetCardMeta.primaryArcId
+      ? index.plot.arcs.find((a) => a.id === targetCardMeta.primaryArcId)
+      : undefined;
+    const plotLines: string[] = [];
+    if (volume?.summary?.trim()) {
+      plotLines.push(
+        `- 所属分卷《${volume.title}》：${scrubSecrets(volume.summary.trim().slice(0, 260))}`
+      );
+    }
+    const arcText = (arc?.summary?.trim() || arc?.outline?.trim() || "").slice(
+      0,
+      260
+    );
+    if (arc && arcText) {
+      plotLines.push(
+        `- 关联主剧情点《${arc.title}》：${scrubSecrets(arcText)}`
+      );
+    }
+    if (plotLines.length > 0) {
+      tryPushBlock(["### 分卷与剧情点定位", ...plotLines].join("\n"));
+    }
+
+    const foreshadowLines = buildForeshadowingDigest(
+      index,
+      chapterCardId,
+      targetGlobalOrder,
+      globalOrderByChapterId
+    );
+    if (foreshadowLines.length > 0) {
+      tryPushBlock(
+        [
+          "### 本章及前序伏笔约束（严禁提前剧透未到节点）",
+          ...foreshadowLines
+        ].join("\n")
+      );
+    }
+  }
+
+  const readOptionalHead = async (
+    file: LongWorkspaceFileReference | undefined,
+    maxChars: number
+  ): Promise<ReadExcerptResult | undefined> => {
+    if (!file) return undefined;
+    try {
+      return await readBoundedExcerpt(
+        input,
+        workspace.bookId,
+        file,
+        "head",
+        maxChars,
+        signal
+      );
+    } catch (error) {
+      if (signal.aborted) throw error;
+      return undefined;
+    }
+  };
+
+  const matchCorpus = [
+    cardRes?.content ?? "",
+    input.prompt,
+    targetBodyRes?.content ?? "",
+    priorBodyRes?.content ?? ""
+  ].join("\n");
+
+  const latestCommittedOrder = index.ledger.commits.reduce((maxOrd, commit) => {
+    const ord = globalOrderByChapterId.get(commit.chapterCardId);
+    return ord !== undefined && ord > maxOrd ? ord : maxOrd;
+  }, -1);
+  if (
+    canReadContinuity &&
+    index.ledger.projection &&
+    latestCommittedOrder >= 0 &&
+    latestCommittedOrder < targetGlobalOrder
+  ) {
+    const proj = index.ledger.projection;
+    const ledgerLines: string[] = [];
+    for (const fact of proj.facts.slice(-6)) {
+      if (ledgerLines.length >= 4) break;
+      const summary = `${fact.subjectId}·${fact.field}：${fact.value}`.slice(
+        0,
+        140
+      );
+      ledgerLines.push(`- [权威事实] ${scrubSecrets(summary)}`);
+    }
+    for (const loop of proj.openLoops
+      .filter((l) => l.status === "open")
+      .slice(0, 3)) {
+      ledgerLines.push(
+        `- [待圆隐患｜${loop.loopId}] ${scrubSecrets(loop.detail.slice(0, 140))}`
+      );
+    }
+    if (ledgerLines.length > 0) {
+      tryPushBlock(
+        ["### 连续性账本事实与待圆隐患投影", ...ledgerLines].join("\n")
+      );
+    }
+  }
+
+  if (canReadCharacters && index.characters.length > 0) {
+    const matchedChars = index.characters.filter(
+      (ch) =>
+        matchCorpus.includes(ch.name) ||
+        ch.aliases.some(
+          (alias) => alias.length >= 2 && matchCorpus.includes(alias)
+        )
+    );
+    if (matchedChars.length < 2) {
+      for (const ch of index.characters) {
+        if (
+          ch.group === "protagonist" &&
+          !matchedChars.some((m) => m.id === ch.id)
+        ) {
+          matchedChars.push(ch);
+          if (matchedChars.length >= 2) break;
+        }
+      }
+    }
+    const selectedChars = matchedChars.slice(0, 4);
+    const charSections = await Promise.all(
+      selectedChars.map(async (ch) => {
+        const fileEntry = index.characterFiles.find(
+          (f) => f.characterId === ch.id
+        );
+        const profileRes = await readOptionalHead(
+          fileEntry?.coreProfile,
+          CHARACTER_PROFILE_MAX_CHARS
+        );
+        let priorStateSourceChapterId =
+          selection.priorCheckpoint?.checkpoint.chapterCardId;
+        let priorCharCont =
+          canReadContinuity && selection.priorCheckpoint?.handoffUsable
+            ? selection.priorCheckpoint.checkpoint.chapter.characterContinuity.find(
+                (entry) => entry.characterId === ch.id
+              )
+            : undefined;
+        if (!priorCharCont && canReadContinuity && targetGlobalOrder > 0) {
+          const fallbackChapter = latestCommittedContinuityChapter(
+            index,
+            (chapter) => {
+              const ord = globalOrderByChapterId.get(chapter.chapterCardId);
+              return (
+                ord !== undefined &&
+                ord < targetGlobalOrder &&
+                chapter.characterContinuity.some(
+                  (entry) => entry.characterId === ch.id
+                )
+              );
+            }
+          );
+          if (fallbackChapter) {
+            priorStateSourceChapterId = fallbackChapter.chapterCardId;
+            priorCharCont = fallbackChapter.characterContinuity.find(
+              (entry) => entry.characterId === ch.id
+            );
+          }
+        }
+        const priorStateRes = await readOptionalHead(
+          priorCharCont?.currentState,
+          CHARACTER_PRIOR_STATE_MAX_CHARS
+        );
+        if (!profileRes && !priorStateRes) return "";
+        const lines = [`#### ${ch.name}（${ch.id}）`];
+        if (profileRes) {
+          lines.push(`核心人设摘录：${scrubSecrets(profileRes.content)}`);
+        }
+        if (priorStateRes && priorStateSourceChapterId) {
+          lines.push(
+            `截至 ${priorStateSourceChapterId} 已归档状态：${scrubSecrets(priorStateRes.content)}`
+          );
+        }
+        return lines.join("\n");
+      })
+    );
+    const validCharSections = charSections.filter(Boolean);
+    if (validCharSections.length > 0) {
+      tryPushBlock(
+        [
+          "### 出场与核心人物设定摘录（严守声线、软肋与当前状态）",
+          ...validCharSections
+        ].join("\n\n")
+      );
+    }
+  }
+
+  if (canReadWorldbuilding && index.worldbuilding.length > 0) {
+    const isChapterOneDraft =
+      targetGlobalOrder === 0 && intent === "blank_draft";
+    const worldFiles: Array<{
+      label: string;
+      file: LongWorkspaceFileReference;
+    }> = [];
+    for (const cat of index.worldbuilding) {
+      if (worldFiles.length >= 3) break;
+      if (cat.format === "list") {
+        for (const item of cat.items) {
+          if (worldFiles.length >= 3) break;
+          const terms = extractWorldbuildingMatchTerms(item.title);
+          if (
+            terms.some((term) => matchCorpus.includes(term)) ||
+            (isChapterOneDraft && cat.items.length <= 3)
+          ) {
+            worldFiles.push({
+              label: `${cat.title}·${item.title}（${item.id}）`,
+              file: item.file
+            });
+          }
+        }
+      } else if (
+        extractWorldbuildingMatchTerms(cat.title).some((term) =>
+          matchCorpus.includes(term)
+        ) ||
+        (isChapterOneDraft && cat.id === "world_rules")
+      ) {
+        worldFiles.push({
+          label: `${cat.title}（${cat.id}）`,
+          file: cat.file
+        });
+      }
+    }
+    if (worldFiles.length > 0) {
+      const worldSections = (
+        await Promise.all(
+          worldFiles.map(async (entry) => {
+            const res = await readOptionalHead(
+              entry.file,
+              WORLDBUILDING_RULE_MAX_CHARS
+            );
+            return res
+              ? `#### ${entry.label}\n${scrubSecrets(res.content)}`
+              : "";
+          })
+        )
+      ).filter(Boolean);
+      if (worldSections.length > 0) {
+        tryPushBlock(
+          [
+            "### 关联世界观硬规则摘录（禁止违背底层代价与设定）",
+            ...worldSections
+          ].join("\n\n")
+        );
+      }
     }
   }
 

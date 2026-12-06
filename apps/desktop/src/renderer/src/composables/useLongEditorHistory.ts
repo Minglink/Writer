@@ -35,6 +35,7 @@ export function useLongEditorHistory(options: {
     fileId: string
   ) => void;
   scheduleRecoveryWrite: (key: string) => void;
+  onCharacterCounted?: (content: string) => void;
 }): {
   textHistory: ReturnType<typeof createBoundedTextHistory>;
   historyVersion: Ref<number>;
@@ -250,6 +251,7 @@ export function useLongEditorHistory(options: {
         ? countDocumentCharacters(nextContent)
         : Math.max(0, options.characterCount.value + nonWhitespaceDelta);
     lastCountHadImageSyntax = nextContent.includes("![");
+    options.onCharacterCounted?.(nextContent);
   }
 
   async function restoreEditorHistory(

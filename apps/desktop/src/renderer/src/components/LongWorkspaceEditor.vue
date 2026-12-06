@@ -1,5 +1,9 @@
 <script setup lang="ts">
 import {
+  captureManuscriptAuditEditViewport,
+  type ManuscriptAuditEdit
+} from "../composables/manuscriptAuditEdit";
+import {
   createScopedTranslator,
   locale,
   registerFeatureMessages
@@ -32,6 +36,7 @@ import { LONG_EDITOR_LIST_MIN_WIDTH } from "../utils/longEditorPanePreferences";
 import { longDeletionDescription } from "../utils/longDeletionImpact";
 import { longImpactConfirmationDescription } from "../utils/longImpactConfirmation";
 import { countDocumentCharacters } from "../utils/bookImageText";
+import { markTtfe } from "../utils/ttfeMarks";
 import { handleHorizontalOverflowWheel } from "../utils/horizontalOverflow";
 import {
   measureTextareaOffsetTop,
@@ -117,6 +122,7 @@ import { useEditorFindReplace } from "../composables/useEditorFindReplace";
 import { useLongEditorEntrySearch } from "../composables/useLongEditorEntrySearch";
 import { useLongEditorHistory } from "../composables/useLongEditorHistory";
 import { useLongEditorPaneResize } from "../composables/useLongEditorPaneResize";
+import { useContainerBreakpointAttrs } from "../composables/useContainerBreakpointAttrs";
 import {
   longEditorScrollMemoryKey,
   useLongEditorScrollMemory
@@ -980,6 +986,23 @@ const {
   currentIsPlotPointStoryline
 });
 
+const longWorkspaceEditorElement = ref<HTMLElement | null>(null);
+const longStoryPlotWorkspaceElement = ref<HTMLElement | null>(null);
+const longEditorToolbarElement = ref<HTMLElement | null>(null);
+const rootFontPx = 14;
+useContainerBreakpointAttrs(longWorkspaceEditorElement, [
+  { attr: "data-cq-writing-narrow", maxWidth: 38 * rootFontPx },
+  { attr: "data-cq-footer-tight", maxWidth: 27 * rootFontPx },
+  { attr: "data-cq-entry-stack", maxWidth: 26 * rootFontPx }
+]);
+useContainerBreakpointAttrs(longStoryPlotWorkspaceElement, [
+  { attr: "data-cq-story-stack", maxWidth: 31 * rootFontPx }
+]);
+useContainerBreakpointAttrs(longEditorToolbarElement, [
+  { attr: "data-cq-toolbar-compact", maxWidth: 490 },
+  { attr: "data-cq-toolbar-dense", maxWidth: 420 }
+]);
+
 const {
   clearRecoveryRecordForKey,
   readRecoveryRecord,
@@ -1262,7 +1285,10 @@ const {
   updateVisibleContent: (content) => historyHost.updateVisibleContent(content),
   scrollEditorToRange: (input, start) => revealTextareaOffset(input, start),
   clearRecoveryRecordForKey,
-  scheduleRecoveryWrite
+  scheduleRecoveryWrite,
+  onCharacterCounted: (content) => {
+    countedVisibleContent = content;
+  }
 });
 
 const resolveImage = useBookImageResolver();
@@ -1331,6 +1357,30 @@ const {
     updateVisibleCharacterCount(content, delta);
   }
 });
+
+const ManuscriptAuditPanel = defineAsyncComponent(
+  () => import("./ManuscriptAuditPanel.vue")
+);
+const auditPanelOpen = ref(false);
+const auditButtonLabel = computed(() =>
+  locale.value.startsWith("en") ? "Audit" : "成稿体检"
+);
+
+function handleAuditUpdateContent(
+  nextContent: string,
+  edit: ManuscriptAuditEdit
+): void {
+  const viewport = captureManuscriptAuditEditViewport(edit, {
+    input: () => editorInput.value,
+    preview: () => richMarkdownEditorAt(documentPreview.value),
+    documentKey: () => activeEditorScrollMemoryKey.value
+  });
+  const delta = recordProgrammaticChange(nextContent, viewport.selection);
+  viewport.preserveSelectionBeforeRender();
+  historyHost.updateVisibleContent(nextContent);
+  updateVisibleCharacterCount(nextContent, delta);
+  void viewport.restore();
+}
 
 const {
   findPanelElement,
@@ -2097,6 +2147,20 @@ watch(
 );
 
 watch(
+  () =>
+    Boolean(
+      currentState.value?.loaded &&
+      !currentState.value?.loading &&
+      !isDocumentContentBusy.value &&
+      !props.locked &&
+      !showEditorLoading.value
+    ),
+  (editable) => {
+    if (editable) markTtfe("editor.editable", { bookId: props.bookId });
+  }
+);
+
+watch(
   () => [currentVisibleContent.value, currentDirty.value] as const,
   ([, dirty], prev) => {
     if (dirty && currentSelectionFile.value?.role === "body") {
@@ -2511,6 +2575,7 @@ onBeforeUnmount(() => {
     @close="versionOpen = false"
   />
   <section
+    ref="longWorkspaceEditorElement"
     v-long-press-reorder="entryReorder"
     class="long-workspace-editor"
     :class="{
@@ -2804,6 +2869,7 @@ onBeforeUnmount(() => {
             rightPaneCollapsed ||
             (leftCollapsed && rightPane === false)
           "
+          ref="longEditorToolbarElement"
           class="editor-toolbar"
         >
           <div
@@ -2865,6 +2931,15 @@ onBeforeUnmount(() => {
                   @format="formatBody"
                   @versions="versionOpen = true"
                 />
+                <button
+                  type="button"
+                  class="editor-audit-toggle"
+                  :class="{ 'is-active': auditPanelOpen }"
+                  :disabled="!canUseTextTools"
+                  @click="auditPanelOpen = !auditPanelOpen"
+                >
+                  {{ auditButtonLabel }}
+                </button>
                 <PreviewOutlinePopover
                   v-if="viewMode === 'preview' && canUseTextTools"
                   icon-only
@@ -2981,6 +3056,14 @@ onBeforeUnmount(() => {
         :book-id="bookId"
         @select="handleBookSearchSelect"
         @close="closeBookSearchPanel"
+      />
+
+      <ManuscriptAuditPanel
+        v-if="auditPanelOpen && canUseTextTools"
+        :content="currentVisibleContent"
+        :read-only="currentReadOnly"
+        @close="auditPanelOpen = false"
+        @update-content="handleAuditUpdateContent"
       />
 
       <LongMemoryDrawer
@@ -3117,6 +3200,7 @@ onBeforeUnmount(() => {
         />
         <section
           v-else-if="currentIsPlotPointStoryline"
+          ref="longStoryPlotWorkspaceElement"
           class="long-story-plot-workspace"
           :aria-label="
             t('valueStoryEvents', {
@@ -3948,7 +4032,6 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .long-workspace-editor {
-  container-type: inline-size;
   grid-column: 3;
   display: flex;
   flex-direction: column;
@@ -3974,10 +4057,6 @@ onBeforeUnmount(() => {
   min-width: 0;
 }
 
-.editor-toolbar {
-  container-type: inline-size;
-}
-
 .editor-toolbar-actions {
   overflow-x: auto;
   overflow-y: hidden;
@@ -3993,7 +4072,6 @@ onBeforeUnmount(() => {
 }
 
 .long-editor-controls.has-file-controls-only > .editor-toolbar {
-  container-type: normal;
   flex: 0 0 auto;
   padding-left: 0;
 }
@@ -4374,31 +4452,28 @@ onBeforeUnmount(() => {
   line-height: 1.65;
 }
 
-@container (max-width: 38rem) {
-  .long-editor-writing-surface {
-    --long-document-inline-padding: clamp(14px, 4cqw, 20px);
-  }
-
-  .long-document-heading {
-    flex-wrap: wrap;
-    row-gap: 6px;
-  }
-
-  .long-document-heading
-    > :not(.long-document-title-input, .long-document-title) {
-    margin-left: var(--long-document-inline-padding);
-  }
-
-  .long-document-title-input,
-  .long-document-title {
-    font-size: clamp(1.45rem, 7cqw, 2rem);
-  }
+.long-workspace-editor[data-cq-writing-narrow] .long-editor-writing-surface {
+  --long-document-inline-padding: 16px;
 }
 
-@container (max-width: 27rem) {
-  .long-footer-spacer {
-    display: none;
-  }
+.long-workspace-editor[data-cq-writing-narrow] .long-document-heading {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+
+.long-workspace-editor[data-cq-writing-narrow]
+  .long-document-heading
+  > :not(.long-document-title-input, .long-document-title) {
+  margin-left: var(--long-document-inline-padding);
+}
+
+.long-workspace-editor[data-cq-writing-narrow] .long-document-title-input,
+.long-workspace-editor[data-cq-writing-narrow] .long-document-title {
+  font-size: 1.6rem;
+}
+
+.long-workspace-editor[data-cq-footer-tight] .long-footer-spacer {
+  display: none;
 }
 
 @keyframes long-editor-pulse {
@@ -4409,7 +4484,6 @@ onBeforeUnmount(() => {
 }
 
 .long-story-plot-workspace {
-  container-type: inline-size;
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
   min-width: 0;
@@ -4621,50 +4695,53 @@ onBeforeUnmount(() => {
   }
 }
 
-@container (max-width: 26rem) {
+.long-workspace-editor[data-cq-entry-stack]
   .long-editor-document.is-entry-right-list {
-    grid-template-columns: 1fr;
-    grid-template-rows: minmax(0, 1fr) minmax(10rem, 34%);
-  }
-
-  .long-editor-document.is-entry-right-list > :not(.long-entry-list-pane) {
-    grid-row: 1;
-    grid-column: 1;
-  }
-
-  .long-entry-list-pane {
-    grid-row: 2;
-    grid-column: 1;
-    border-top: 1px solid var(--theme-line-soft);
-    border-left: none;
-  }
-
-  .long-entry-list-resizer {
-    display: none;
-  }
+  grid-template-columns: 1fr;
+  grid-template-rows: minmax(0, 1fr) minmax(10rem, 34%);
 }
 
-@container (max-width: 31rem) {
-  .long-story-plot-layout {
-    grid-template-columns: 1fr;
-    grid-template-rows: minmax(0, 1fr) minmax(10rem, 34%);
-  }
+.long-workspace-editor[data-cq-entry-stack]
+  .long-editor-document.is-entry-right-list
+  > :not(.long-entry-list-pane) {
+  grid-row: 1;
+  grid-column: 1;
+}
 
-  .long-story-plot-resizer {
-    display: none;
-  }
+.long-workspace-editor[data-cq-entry-stack] .long-entry-list-pane {
+  grid-row: 2;
+  grid-column: 1;
+  border-top: 1px solid var(--theme-line-soft);
+  border-left: none;
+}
 
-  .long-story-plot-layout > .long-story-plot-pane {
-    grid-row: 2;
-    grid-column: 1;
-    border-top: 1px solid var(--theme-line-soft);
-    border-left: none;
-  }
+.long-workspace-editor[data-cq-entry-stack] .long-entry-list-resizer {
+  display: none;
+}
 
-  .long-story-plot-layout > .long-story-plot-detail {
-    grid-row: 1;
-    grid-column: 1;
-  }
+.long-story-plot-workspace[data-cq-story-stack] .long-story-plot-layout {
+  grid-template-columns: 1fr;
+  grid-template-rows: minmax(0, 1fr) minmax(10rem, 34%);
+}
+
+.long-story-plot-workspace[data-cq-story-stack] .long-story-plot-resizer {
+  display: none;
+}
+
+.long-story-plot-workspace[data-cq-story-stack]
+  .long-story-plot-layout
+  > .long-story-plot-pane {
+  grid-row: 2;
+  grid-column: 1;
+  border-top: 1px solid var(--theme-line-soft);
+  border-left: none;
+}
+
+.long-story-plot-workspace[data-cq-story-stack]
+  .long-story-plot-layout
+  > .long-story-plot-detail {
+  grid-row: 1;
+  grid-column: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -4718,62 +4795,83 @@ onBeforeUnmount(() => {
   color: var(--accent);
 }
 
-@container (max-width: 490px) {
-  .editor-toolbar {
-    gap: 2px;
-    padding: 4px 8px;
-  }
+.editor-toolbar[data-cq-toolbar-compact] {
+  gap: 2px;
+  padding: 4px 8px;
+}
 
-  .editor-toolbar-actions {
-    gap: 2px;
-  }
+.editor-toolbar[data-cq-toolbar-compact] .editor-toolbar-actions {
+  gap: 2px;
+}
 
-  .editor-toolbar .view-tabs button {
-    padding: 0 5px;
-  }
+.editor-toolbar[data-cq-toolbar-compact] .view-tabs button {
+  padding: 0 5px;
+}
 
-  .editor-toolbar .toolbar-separator {
-    margin: 0;
-  }
+.editor-toolbar[data-cq-toolbar-compact] .toolbar-separator {
+  margin: 0;
+}
 
-  .long-editor-text-tools {
-    gap: 1px;
-  }
+.editor-toolbar[data-cq-toolbar-compact] .long-editor-text-tools {
+  gap: 1px;
+}
 
-  .long-editor-text-tools :deep(.text-tool-button),
-  .long-editor-text-tools :deep(.preview-outline-trigger.is-icon-only) {
-    width: 24px;
-    height: max(26px, 1.85em);
-  }
+.editor-toolbar[data-cq-toolbar-compact]
+  .long-editor-text-tools
+  :deep(.text-tool-button),
+.editor-toolbar[data-cq-toolbar-compact]
+  .long-editor-text-tools
+  :deep(.preview-outline-trigger.is-icon-only) {
+  width: 24px;
+  height: max(26px, 1.85em);
+}
 
-  .editor-toolbar :deep(.editor-pane-toggle) {
-    width: 26px;
-    height: 26px;
-  }
+.editor-toolbar[data-cq-toolbar-compact] :deep(.editor-pane-toggle) {
+  width: 26px;
+  height: 26px;
+}
 
-  .long-book-search-trigger {
-    height: max(26px, 1.85em);
-    padding: 0 6px;
-    gap: 3px;
-    font-size: 0.714286rem;
-  }
+.editor-toolbar[data-cq-toolbar-compact] .long-book-search-trigger {
+  height: max(26px, 1.85em);
+  padding: 0 6px;
+  gap: 3px;
+  font-size: 0.714286rem;
+}
 
-  .long-book-search-trigger :deep(svg) {
-    width: 13px;
-    height: 13px;
-  }
+.editor-toolbar[data-cq-toolbar-compact] .long-book-search-trigger :deep(svg) {
+  width: 13px;
+  height: 13px;
+}
 
+.editor-toolbar[data-cq-toolbar-compact]
   .long-book-search-trigger.is-continue-writing {
-    max-width: 120px;
-  }
+  max-width: 120px;
+}
 
-  .long-book-search-label-full {
-    display: none;
-  }
+.editor-toolbar[data-cq-toolbar-compact] .long-book-search-label-full {
+  display: none;
+}
 
-  .long-book-search-label-short {
-    display: inline;
-  }
+.editor-toolbar[data-cq-toolbar-compact] .long-book-search-label-short {
+  display: inline;
+}
+
+.editor-toolbar[data-cq-toolbar-dense] .editor-toolbar-actions {
+  column-gap: 1px;
+}
+
+.editor-toolbar[data-cq-toolbar-dense] .long-book-search-label-short {
+  display: none;
+}
+
+.editor-toolbar[data-cq-toolbar-dense] .long-book-search-trigger {
+  padding: 0 5px;
+}
+
+.editor-toolbar[data-cq-toolbar-dense] .editor-audit-toggle {
+  height: max(26px, 1.85em);
+  padding: 0 5px;
+  font-size: 0.714286rem;
 }
 
 .long-jump-back-bar {

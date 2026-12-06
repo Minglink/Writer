@@ -1,0 +1,14 @@
+{
+  "version": "0.1.9",
+  "filename": "Writer-0.1.9-win-x64.exe",
+  "size": 107029675,
+  "sha256": "a431c495b6aef868e8408f2289bf3532363424ded82d2d2fb023898f1a7082b5",
+  "sha512": "wLCcyiTeaeHUPEhw9y54bhIyRfwhpGAYNrxc+JJxzUDaJEJoOJjVK14MtXQJ4c6yD//EQzCbp691omJnoI706w==",
+  "blockmap": {
+    "size": 113221,
+    "sha256": "799d1a712ff044ca68af34bdd9481c0b94e4c1ff22856d9eb835acd8211064e2",
+    "sha512": "qsbW/pyKzVfd0rsNgfekm3HzU3a7b77Feay99tgVs54yBmB7j3c+RbKmhR5azt8AbsHonIzyXQ3V5kItwogqag=="
+  },
+  "feedVerified": true,
+  "builtUtc": "2026-12-02T23:17:54.446Z"
+}

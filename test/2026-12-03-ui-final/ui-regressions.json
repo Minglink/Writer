@@ -1,0 +1,265 @@
+{
+  "editor": {
+    "initial": {
+      "overflow": 0,
+      "searchHit": true,
+      "searchLabel": "全书搜索",
+      "searchWidth": 25,
+      "panel": [
+        285,
+        7227,
+        0,
+        "auto"
+      ],
+      "list": [
+        6965,
+        6965,
+        "visible"
+      ],
+      "headerPosition": "sticky",
+      "headY": 125,
+      "panelY": 119,
+      "controls": 47
+    },
+    "scrolled": {
+      "overflow": 0,
+      "searchHit": true,
+      "searchLabel": "全书搜索",
+      "searchWidth": 25,
+      "panel": [
+        285,
+        7227,
+        255,
+        "auto"
+      ],
+      "list": [
+        6965,
+        6965,
+        "visible"
+      ],
+      "headerPosition": "sticky",
+      "headY": 119,
+      "panelY": 119,
+      "controls": 47
+    }
+  },
+  "theater": {
+    "initial": {
+      "width": 760,
+      "height": 643,
+      "visibleScroller": [
+        643,
+        1153,
+        0,
+        "auto"
+      ],
+      "shell": [
+        643,
+        643,
+        0
+      ],
+      "over": 0,
+      "tabRows": 1
+    },
+    "after": {
+      "width": 760,
+      "height": 643,
+      "visibleScroller": [
+        643,
+        1321,
+        510,
+        "auto"
+      ],
+      "shell": [
+        643,
+        643,
+        0
+      ],
+      "over": 0,
+      "tabRows": 1
+    }
+  },
+  "graph": {
+    "bg": [
+      43,
+      41,
+      38,
+      1
+    ],
+    "nodes": [
+      {
+        "ratio": 6.334,
+        "color": [
+          217,
+          160,
+          102
+        ],
+        "style": "rgb(217, 160, 102)",
+        "kind": "岑以"
+      },
+      {
+        "ratio": 6.334,
+        "color": [
+          217,
+          160,
+          102
+        ],
+        "style": "rgb(217, 160, 102)",
+        "kind": "温芮"
+      },
+      {
+        "ratio": 6.334,
+        "color": [
+          217,
+          160,
+          102
+        ],
+        "style": "rgb(217, 160, 102)",
+        "kind": "守塔人"
+      },
+      {
+        "ratio": 5.673,
+        "color": [
+          240,
+          131,
+          118
+        ],
+        "style": "rgb(240, 131, 118)",
+        "kind": "旧信邮戳"
+      },
+      {
+        "ratio": 7.02,
+        "color": [
+          109,
+          194,
+          196
+        ],
+        "style": "rgb(109, 194, 196)",
+        "kind": "第一卷"
+      }
+    ],
+    "edges": [
+      {
+        "ratio": 3.85,
+        "color": [
+          136,
+          131,
+          122
+        ],
+        "style": "color(srgb 0.596078 0.576471 0.541176 / 0.85)",
+        "kind": "未回收伏笔",
+        "dash": "none"
+      },
+      {
+        "ratio": 3.85,
+        "color": [
+          136,
+          131,
+          122
+        ],
+        "style": "color(srgb 0.596078 0.576471 0.541176 / 0.85)",
+        "kind": "1 章",
+        "dash": "none"
+      },
+      {
+        "ratio": 3.85,
+        "color": [
+          136,
+          131,
+          122
+        ],
+        "style": "color(srgb 0.596078 0.576471 0.541176 / 0.85)",
+        "kind": "人物关联",
+        "dash": "none"
+      },
+      {
+        "ratio": 3.85,
+        "color": [
+          136,
+          131,
+          122
+        ],
+        "style": "color(srgb 0.596078 0.576471 0.541176 / 0.85)",
+        "kind": "人物关联",
+        "dash": "none"
+      }
+    ],
+    "labels": [
+      {
+        "ratio": 8.183,
+        "color": [
+          200,
+          194,
+          182
+        ],
+        "style": "rgb(200, 194, 182)",
+        "kind": "岑以"
+      },
+      {
+        "ratio": 8.183,
+        "color": [
+          200,
+          194,
+          182
+        ],
+        "style": "rgb(200, 194, 182)",
+        "kind": "温芮"
+      },
+      {
+        "ratio": 8.183,
+        "color": [
+          200,
+          194,
+          182
+        ],
+        "style": "rgb(200, 194, 182)",
+        "kind": "守塔人"
+      },
+      {
+        "ratio": 8.183,
+        "color": [
+          200,
+          194,
+          182
+        ],
+        "style": "rgb(200, 194, 182)",
+        "kind": "旧信邮戳"
+      },
+      {
+        "ratio": 8.183,
+        "color": [
+          200,
+          194,
+          182
+        ],
+        "style": "rgb(200, 194, 182)",
+        "kind": "第一卷"
+      }
+    ],
+    "filterDetail": "节点详情\n旧信邮戳\n\n哪位乘客签了借风合同？（状态：planned）"
+  },
+  "focus": {
+    "opened": {
+      "tag": "INPUT",
+      "text": "",
+      "inside": true,
+      "outline": "rgb(200, 194, 182) none 0px"
+    },
+    "returned": {
+      "tag": "BUTTON",
+      "text": "新建书籍\nCtrl N",
+      "inside": false,
+      "outline": "color(srgb 0.768627 0.603922 0.423529 / 0.55) solid 2px"
+    },
+    "rest": {
+      "draw": "rgba(0, 0, 0, 0)",
+      "fore": "rgb(152, 147, 138)",
+      "outline": "rgb(152, 147, 138) none 3px"
+    },
+    "hover": {
+      "draw": "rgb(51, 50, 46)",
+      "fore": "rgb(200, 194, 182)",
+      "outline": "rgb(200, 194, 182) none 3px"
+    }
+  }
+}

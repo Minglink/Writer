@@ -1,0 +1,14 @@
+{
+  "source": "C:/Users/Administrator/Desktop/Writer/apps/desktop/release/win-unpacked",
+  "asar": {
+    "modifiedUtc": "2026-12-02T23:17:25.612Z",
+    "bytes": 31875651,
+    "sha256": "075b86d489c75fe1508f36b957394bc18aa288fb5925230d774bc19ebfa047c3"
+  },
+  "writerExe": {
+    "modifiedUtc": "2026-12-02T23:17:26.165Z",
+    "bytes": 232351744,
+    "sha256": "8558be700bbb754e48c16c23f649f698adb50f514e8823570b9eef5a024634a0"
+  },
+  "snapshotVerified": true
+}

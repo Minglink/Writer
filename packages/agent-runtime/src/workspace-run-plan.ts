@@ -134,7 +134,17 @@ export function planWorkspaceRun(
           libraryManagementParentPrompt(input),
           teamManagementParentPrompt(input),
           input.longAgentProfile && input.workspaceContext?.longWorkspace
-            ? buildLongRuntimeToolBoundary(tools, input.promptLocale)
+            ? buildLongRuntimeToolBoundary(
+                tools,
+                input.promptLocale,
+                input.activeCloudExpert ??
+                  (input.runtimeConfig?.cloudExpert
+                    ? {
+                        expertId: input.runtimeConfig.cloudExpert.expertId,
+                        expertTitle: input.runtimeConfig.cloudExpert.expertTitle
+                      }
+                    : undefined)
+              )
             : "",
           input.longAgentProfile && input.workspaceContext?.longWorkspace
             ? buildLongCoCreationBoundary(

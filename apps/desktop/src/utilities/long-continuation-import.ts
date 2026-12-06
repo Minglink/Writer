@@ -31,7 +31,7 @@ import {
   type LongWorkspaceFileReference,
   type LongWorkspaceIndexSnapshot
 } from "@writer/contracts";
-import { createId } from "@writer/shared";
+import { createId, splitNovelChapters } from "@writer/shared";
 
 const MAX_DOCUMENT_BYTES = 32 * 1024 * 1024;
 const O_NOFOLLOW = fsConstants.O_NOFOLLOW ?? 0;
@@ -427,13 +427,189 @@ function publicScan(
   });
 }
 
+const AUTO_VOLUME_CHAPTER_SIZE = 100;
+
+async function scanSingleNovelFileSource(
+  requestedFile: string,
+  fileStat: Awaited<ReturnType<typeof lstat>>
+): Promise<ContinuationImportSource> {
+  if (fileStat.nlink !== 1n) {
+    throw new Error(`章节不允许使用硬链接：${basename(requestedFile)}`);
+  }
+  if (fileStat.size <= 0n) {
+    throw new Error(`章节文件为空：${basename(requestedFile)}`);
+  }
+  if (fileStat.size > BigInt(MAX_DOCUMENT_BYTES)) {
+    throw new Error(
+      `单文件导入超过 32 MiB 安全上限：${basename(requestedFile)}`
+    );
+  }
+  const sourceFile = await realpath(requestedFile);
+  const ext = extname(sourceFile).toLowerCase();
+  if (ext !== ".txt" && ext !== ".md" && ext !== ".markdown") {
+    throw new Error("单文件续写导入仅支持 .txt 或 .md 小说文本。");
+  }
+  const handle = await open(sourceFile, fsConstants.O_RDONLY | O_NOFOLLOW);
+  let bytes: Buffer;
+  try {
+    const after = await handle.stat({ bigint: true });
+    if (
+      !after.isFile() ||
+      after.nlink !== 1n ||
+      after.dev !== fileStat.dev ||
+      after.ino !== fileStat.ino ||
+      after.size !== fileStat.size
+    ) {
+      throw new Error(`扫描期间小说文件发生变化：${basename(sourceFile)}`);
+    }
+    bytes = await handle.readFile();
+  } finally {
+    await handle.close();
+  }
+
+  const fileName = basename(sourceFile);
+  const decoded = decodeChapter(bytes, fileName);
+  const baseBookTitle = safeTitle(
+    fileName.slice(0, -extname(fileName).length),
+    "续写导入"
+  );
+  const split = splitNovelChapters(decoded.content, baseBookTitle);
+  if (split.chapters.length === 0) {
+    throw new Error(`章节内容为空：${fileName}`);
+  }
+
+  const warnings: string[] = [];
+  if (!split.foundHeadings) {
+    warnings.push("未识别到分章标题，已按单章导入全文。");
+  }
+  if (split.preface) {
+    warnings.push("已将首章标题前的楔子/引子单独保留为首章前序章节。");
+  }
+  if (split.emptyHeadingCount > 0) {
+    warnings.push(
+      `已自动跳过 ${split.emptyHeadingCount} 个无正文的空目录标题。`
+    );
+  }
+
+  const allItems = [
+    ...(split.preface
+      ? [
+          {
+            title: "楔子",
+            volume: split.chapters[0]?.volume,
+            content: split.preface
+          }
+        ]
+      : []),
+    ...split.chapters.map((ch) => ({
+      title: ch.title,
+      volume: ch.volume,
+      content: ch.content
+    }))
+  ];
+
+  const hasExplicitVolumes = allItems.some((item) => Boolean(item.volume));
+  const volumes: ScannedVolume[] = [];
+  const encodeUtf8 = new TextEncoder();
+
+  if (hasExplicitVolumes) {
+    const grouped = new Map<string, typeof allItems>();
+    for (const item of allItems) {
+      const volName = safeTitle(item.volume ?? "第一卷", "分卷");
+      const list = grouped.get(volName) ?? [];
+      list.push(item);
+      grouped.set(volName, list);
+    }
+    let volIndex = 0;
+    for (const [volTitle, items] of grouped.entries()) {
+      volIndex += 1;
+      volumes.push({
+        sourceName: volTitle,
+        title: volTitle,
+        order: volIndex,
+        chapters: items.map((item, idx) => {
+          const itemBytes = encodeUtf8.encode(item.content);
+          const chTitle = safeTitle(item.title, "章节");
+          return {
+            sourceName: `${chTitle}.txt`,
+            title: chTitle,
+            order: idx + 1,
+            byteLength: itemBytes.byteLength,
+            encoding: decoded.encoding,
+            relativePath: `${volTitle}/${idx + 1}-${chTitle}`,
+            content: item.content,
+            contentSha256: sha256(itemBytes)
+          };
+        })
+      });
+    }
+  } else {
+    const bucketCount = Math.ceil(allItems.length / AUTO_VOLUME_CHAPTER_SIZE);
+    for (let v = 0; v < bucketCount; v += 1) {
+      const slice = allItems.slice(
+        v * AUTO_VOLUME_CHAPTER_SIZE,
+        (v + 1) * AUTO_VOLUME_CHAPTER_SIZE
+      );
+      const volTitle = bucketCount === 1 ? "第一卷" : `第${v + 1}卷`;
+      volumes.push({
+        sourceName: volTitle,
+        title: volTitle,
+        order: v + 1,
+        chapters: slice.map((item, idx) => {
+          const itemBytes = encodeUtf8.encode(item.content);
+          const chTitle = safeTitle(item.title, "章节");
+          return {
+            sourceName: `${chTitle}.txt`,
+            title: chTitle,
+            order: idx + 1,
+            byteLength: itemBytes.byteLength,
+            encoding: decoded.encoding,
+            relativePath: `${volTitle}/${idx + 1}-${chTitle}`,
+            content: item.content,
+            contentSha256: sha256(itemBytes)
+          };
+        })
+      });
+    }
+    if (bucketCount > 1) {
+      warnings.push(
+        `检测到单文件共 ${allItems.length} 章，已按每 ${AUTO_VOLUME_CHAPTER_SIZE} 章自动划分为 ${bucketCount} 卷，确保百章以上目录极速展开。`
+      );
+    }
+  }
+
+  const fingerprint = sha256(
+    JSON.stringify({
+      mode: "single_file",
+      fileName: fileName.normalize("NFC"),
+      byteLength: bytes.byteLength,
+      contentSha256: sha256(bytes)
+    })
+  );
+
+  return {
+    sourceRoot: sourceFile,
+    sourceFingerprint: fingerprint,
+    mode: volumes.length > 1 ? "volume_folders" : "flat",
+    defaultTitle: Array.from(baseBookTitle).slice(0, 256).join(""),
+    volumes,
+    warnings: [...new Set(warnings)]
+  };
+}
+
 export async function scanContinuationImportSource(
   rawSourcePath: string
 ): Promise<ContinuationImportSource> {
   const requestedRoot = resolve(rawSourcePath);
   const rootStat = await lstat(requestedRoot, { bigint: true });
-  if (!rootStat.isDirectory() || rootStat.isSymbolicLink()) {
-    throw new Error("续写导入来源必须是普通文件夹，不能是符号链接。");
+  if (rootStat.isSymbolicLink()) {
+    throw new Error("续写导入来源不能是符号链接。");
+  }
+  if (rootStat.isFile()) {
+    return await scanSingleNovelFileSource(requestedRoot, rootStat);
+  }
+  if (!rootStat.isDirectory()) {
+    throw new Error("续写导入来源必须是普通文件夹或 TXT/MD 小说文件。");
   }
   const sourceRoot = await realpath(requestedRoot);
   const entries = (await readdir(sourceRoot, { withFileTypes: true })).filter(

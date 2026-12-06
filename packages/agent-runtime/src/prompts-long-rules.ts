@@ -1,4 +1,8 @@
-import type { LongCoCreationMode, PromptLocale } from "@writer/contracts";
+import type {
+  CloudExpertRef,
+  LongCoCreationMode,
+  PromptLocale
+} from "@writer/contracts";
 
 import { joinNames } from "./prompt-locale";
 
@@ -23,7 +27,7 @@ const LONG_WORKSPACE_QUERY_RULES_ZH = `【对象定位】
 - read 默认返回完整文本；range=head 或 tail 配合 max_chars 读取开头或结尾，默认 2,000、上限 8,000 字符；单独传 max_chars 时默认读开头片段。片段和 search 命中都不等于完整读取，修改已有文本前仍须 read 全文。全文未变且仍在上下文时，重复 read 只提示沿用上文；剪枝或摘要移出原文后会重新返回全文。
 - 写章节先读本章章卡和上一章正文结尾（range=tail）；章卡写作上下文够用就直接写，缺什么只读那一个对象。章卡没有写作上下文时照章卡写，不额外提问。
 - 接着同一场戏写，查上章留下的行动或承诺；换视角、换线或倒叙，按章卡定位此刻的时间和叙述视角，新视角人物只能动用当时能知道的事。
-- 写正文时不读人物 history、relationships 或整份 core_profile，不读没出场的人物、本章不涉及的设定，也不读其他章的整章正文；需要时只读片段。若章卡与已写事实冲突，写作时沿用故事当时已成立的事实，在交回时标明哪张章卡需要调整。作者明确要改前文时，找出受影响的后续章卡，按本轮范围提议修订。新事实留入连续性账本，不抄进后续章卡。`;
+- 写正文时按需读取本章出场人物的 core_profile、relationships、最新已归档 current_state 及本章涉及的世界观条目（若系统单章取证已附上摘录可直接沿用），不读未出场人物、本章无关设定或其他章的整章正文；需要时用 range=head 或 tail 读取片段。若章卡与已写事实冲突，写作时沿用故事当时已成立的事实，在交回时标明哪张章卡需要调整。作者明确要改前文时，找出受影响的后续章卡，按本轮范围提议修订。新事实留入连续性账本，不抄进后续章卡。`;
 
 const LONG_WORKSPACE_WRITE_RULES_ZH = `【写入克制与阶段确认纪律】
 - 讨论默认不落盘：当用户说“探讨、聊聊、看看、出个方案、完善思路、给几个方向”且未明确要求写入时，只在对话里给出分析或草案，严禁擅自调用 create、edit、delete 写入作品；只有用户明确说出“写入、落盘、保存、改进去”或确认草案后，才调用写入工具。
@@ -66,7 +70,7 @@ const LONG_WORKSPACE_WRITE_RULES_ZH = `【写入克制与阶段确认纪律】
 - 如新题材缺少世界观分类或需要下一章过渡钩子，先在对话回复中给出增量补齐建议，等作者确认后再创建或落笔。
 
 【写回内容】
-content 只放对象自身的正文。写小说正文时不要包含章节标题、相邻章节、分析、写作说明或连续性内容。`;
+content 只放对象自身的正文。写小说正文时不要包含章节标题、相邻章节、分析、写作说明或连续性内容。起稿或修改时请直接发起 create / edit 工具调用并将完整正文传入工具的 content 参数（局部修改传入 replacements），切勿先在聊天回复里把整篇正文写一遍再去调工具（聊天文字不会写入作品，且漏传 content 会导致写入失败）；工具返回后在回复中只做简短说明。`;
 
 const LONG_WORKSPACE_TOOL_RULES_EN = `[Long-form tools]
 The base tools are list, read, search, create, edit, delete, query_linked_material_entries, load_skill, propose_continuity_commit and ask_user_question; optional tools may be added by the current configuration. The tool list for this turn is authoritative. Use search to find text in the saved book.
@@ -84,7 +88,7 @@ Every object is addressed by one stable business id, and its prefix sets its typ
 - read returns full text by default. Use range=head or tail with max_chars for an excerpt (default 2,000, maximum 8,000 characters); max_chars alone defaults to a head excerpt. Excerpts and search hits do not count as a full read; read existing text in full before editing. Re-reading unchanged text still retained in context returns a reminder; after pruning or a summary removes it, read returns the full text again.
 - Before drafting, read this chapter's card and the preceding manuscript ending (range=tail). If its writing context suffices, start writing; otherwise read only the missing object. If the card has no writing-context section, write from the card without another question.
 - When a scene continues, pick up an unfinished action or promise from the preceding chapter. For another viewpoint, storyline or a flashback, locate this scene in time using its card. A viewpoint character can act only on information available to them then.
-- While drafting, do not read character history, relationships or entire core profiles, absent characters, unrelated setting, or entire other chapters; use excerpts as needed. If the card conflicts with written events, follow the facts established by that point in the story and identify the card that needs updating in the handoff. When the author explicitly revises earlier events, identify affected later cards and propose revisions within the requested scope. Put new facts in the continuity ledger, not later chapter cards.`;
+- While drafting, read appearing characters' core_profile, relationships, latest committed current_state and relevant worldbuilding entries as needed (or reuse the excerpts prefetched in this turn's chapter evidence); skip absent characters, unrelated setting, or entire other chapters, using range=head or tail excerpts as needed. If the card conflicts with written events, follow the facts established by that point in the story and identify the card that needs updating in the handoff. When the author explicitly revises earlier events, identify affected later cards and propose revisions within the requested scope. Put new facts in the continuity ledger, not later chapter cards.`;
 
 const LONG_WORKSPACE_WRITE_RULES_EN = `[Write restraint and stage-gate discipline]
 - Discussion stays in chat by default: when the user asks to brainstorm, discuss, compare directions, or refine ideas without explicitly asking to save or write, keep drafts in your reply and never call create, edit, or delete. Call write tools only after the user explicitly asks to write/save or approves the draft.
@@ -127,7 +131,7 @@ Every object is a body of text plus compact metadata, including objects without 
 - If the new direction lacks a worldbuilding category or needs a next-chapter transition hook, first offer incremental suggestions in your reply and wait for the author's confirmation before creating entries or drafting prose.
 
 [What to write back]
-content holds only the object's own body. Manuscript prose never includes the chapter title, neighboring chapters, analysis, writing notes or continuity content.`;
+content holds only the object's own body. Manuscript prose never includes the chapter title, neighboring chapters, analysis, writing notes or continuity content. When drafting or revising, call create / edit directly with the full text inside the tool's content parameter (or local changes in replacements); never output the full manuscript in your chat reply before calling the tool (chat text is not saved, and omitting content fails the write). Keep your post-tool reply brief.`;
 
 export function buildLongWorkspaceRules(
   locale: PromptLocale,
@@ -170,7 +174,8 @@ export function buildLongReadOnlyWorkspaceRules(locale: PromptLocale): string {
 /** Authoritative per-run capabilities, including for saved legacy role prompts. */
 export function buildLongRuntimeToolBoundary(
   tools: readonly { name: string }[],
-  locale?: PromptLocale
+  locale?: PromptLocale,
+  activeCloudExpert?: CloudExpertRef
 ): string {
   const names = tools.map((tool) => tool.name);
   const delegation = names.includes("spawn_subagent");
@@ -180,7 +185,9 @@ export function buildLongRuntimeToolBoundary(
       `Tools actually available this turn: ${joinNames(names, locale)}.`,
       "Tool access follows this list, which overrides any fixed counts, older lists or earlier replies in the role prompt; unlisted tools cannot be called.",
       delegation
-        ? "spawn_subagent is available (Team mode active — orchestrator first): your primary role this turn is coordinator, not solo worker. Whenever a task matches an enabled subagent's specialty listed in spawn_subagent, you MUST delegate it via spawn_subagent instead of bypassing the team to write or audit it yourself. Work assigned with #member must go to that member verbatim. Act directly only when no enabled member covers the task, for light directory lookups, or when the user explicitly asks you to handle it yourself. After subagents return, summarize results clearly and wait for the author's confirmation before proceeding to the next stage. Do not claim delegation is unavailable because an older prompt or reply did not mention the tool."
+        ? activeCloudExpert
+          ? `spawn_subagent is available alongside Active Cloud Co-Writer "${activeCloudExpert.expertTitle}" (stage: ${activeCloudExpert.stageTag ?? "general"}): execute work matching your active cloud specialty directly yourself, and delegate other pipeline stages (or #member requests) to the corresponding team subagents via spawn_subagent.`
+          : "spawn_subagent is available (Team mode active — orchestrator first): your primary role this turn is coordinator, not solo worker. Whenever a task matches an enabled subagent's specialty listed in spawn_subagent, you MUST delegate it via spawn_subagent instead of bypassing the team to write or audit it yourself. Work assigned with #member must go to that member verbatim. When delegating drafting, editing or continuity archiving to a non-read-only subagent, instruct it in task to call create/edit/propose_continuity_commit directly on the target object ID (never tell it to return plain text only); if a subagent returns draft text without having submitted a write proposal, call edit/create yourself to save it before reporting that the file was written. Act directly only when no enabled member covers the task, for light directory lookups, or when the user explicitly asks you to handle it yourself. After subagents return, summarize results clearly and wait for the author's confirmation before proceeding to the next stage. Do not claim delegation is unavailable because an older prompt or reply did not mention the tool."
         : "There is no spawn_subagent this turn: you cannot call subagents and must not claim to have delegated."
     ].join("\n");
   }
@@ -189,7 +196,9 @@ export function buildLongRuntimeToolBoundary(
     `本轮实际可用工具：${joinNames(names, locale)}。`,
     "工具权限以本轮实际清单为准，优先于角色提示词中的固定数量、旧清单与历史回复；未列出的工具不可调用。",
     delegation
-      ? "spawn_subagent 已开放（当前已启用团队模式，必须调度优先、严禁越位代劳）：你本轮的首要身份是总编协调者，而不是包办一切的写手。凡是可用子智能体职责覆盖的工作（包括脑洞抽卡、章卡架构、盲演推演、章节正文起稿、审校与连续性归档，以及用户自定义成员职责），必须优先调用 spawn_subagent 委派给对应成员完成，不得懒得派活而自己直接越位干完；用户以 #成员名 点名的工作更必须原样交给该成员。只有当没有任何已启用成员匹配该任务、仅需轻量目录核对，或用户明确指定由主智能体亲自执行时，才可直接动笔。收到子智能体结果后先向作者汇报并等待确认再进入下一阶段；不要因旧提示词或历史回复未提及委派工具而声称不能调用。"
+      ? activeCloudExpert
+        ? `spawn_subagent 已开放，且当前主智能体已挂载云端伴写专家「${activeCloudExpert.expertTitle}」（专攻 stage=${activeCloudExpert.stageTag ?? "general"}）：凡命中该伴写专家专攻环节的任务由你亲自执笔完成，以发挥云端专家秘技；其余上下游环节（或用户以 #成员名 点名的任务）则调用 spawn_subagent 委派给对应团队成员（标有［云端专家优先］的挂载成员优先于同环节通用成员），收到结果后汇总请作者确认。`
+        : "spawn_subagent 已开放（当前已启用团队模式，必须调度优先、严禁越位代劳）：你本轮的首要身份是总编协调者，而不是包办一切的写手。凡是可用子智能体职责覆盖的工作（包括脑洞抽卡、章卡架构、盲演推演、章节正文起稿、审校与连续性归档，以及用户自定义成员职责），必须优先调用 spawn_subagent 委派给对应成员完成，不得懒得派活而自己直接越位干完；用户以 #成员名 点名的工作更必须原样交给该成员。向具备写入权限的子智能体委派建档、起稿、润色或归档任务时，必须在 task 中明确要求其亲自调用 create / edit / propose_continuity_commit 将成果写入目标对象 ID（切勿要求其仅以纯文本返回）；若子智能体仅在回复中返回了文本而未调用写入工具落盘，你必须亲自调用 edit / create 补齐写入提案后才可汇报“已写入”。只有当没有任何已启用成员匹配该任务、仅需轻量目录核对，或用户明确指定由主智能体亲自执行时，才可直接动笔。收到子智能体结果后先向作者汇报并等待确认再进入下一阶段；不要因旧提示词或历史回复未提及委派工具而声称不能调用。"
       : "本轮没有 spawn_subagent，不能调用子智能体，也不得声称已委派。"
   ].join("\n");
 }

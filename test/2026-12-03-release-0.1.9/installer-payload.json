@@ -1,0 +1,29 @@
+{
+  "payload": [
+    {
+      "file": "resources/app.asar",
+      "sha256": "075b86d489c75fe1508f36b957394bc18aa288fb5925230d774bc19ebfa047c3",
+      "bytes": 31875651,
+      "exactMatch": true
+    },
+    {
+      "file": "Writer.exe",
+      "sha256": "8558be700bbb754e48c16c23f649f698adb50f514e8823570b9eef5a024634a0",
+      "bytes": 232351744,
+      "exactMatch": true
+    }
+  ],
+  "exeVersion": "0.1.9.0",
+  "archive": "embedded 7z payload tested; installer overlay checked separately by NSIS packaging smoke",
+  "smokeFirstOpen": true,
+  "smokeSecondOpen": true,
+  "signals": [
+    "Renderer JS: strict initial 180,713 B raw / 69,590 B gzip; app-ready 1,255,512 B raw / 398,975 B gzip (49.9% below baseline).",
+    "Renderer language data: 833,596 B raw / 247,674 B gzip; total app-ready JS + language data 2,089,108 B raw.",
+    "Renderer application JS: 1,207,690 B raw; internationalization runtime: 47,822 B raw / 16,282 B gzip.",
+    "PACKAGE_RUNTIME_FILES_OK entries=2051 checkedModules=42",
+    "PACKAGE_CONVERSATION_SMOKE_OK reopened=false chunkPages=20 metadataChunkPages=20",
+    "PACKAGE_CONVERSATION_SMOKE_OK reopened=true chunkPages=20 metadataChunkPages=20",
+    "PACKAGE_TEST_OK target=win-x64 bytes=107029675"
+  ]
+}

@@ -22,6 +22,21 @@ import type {
   MarketplaceBindEmailInput,
   MarketplaceEmailLoginInput
 } from "./marketplace-email";
+import type {
+  ExpertMarketAddKeyInput,
+  ExpertMarketAuthResult,
+  ExpertMarketCaptcha,
+  ExpertMarketDetail,
+  ExpertMarketInspectResult,
+  ExpertMarketListFilter,
+  ExpertMarketLoginInput,
+  ExpertMarketMountToTeamInput,
+  ExpertMarketMountToTeamResult,
+  ExpertMarketRegisterInput,
+  ExpertMarketSnapshot,
+  ExpertMarketSummary,
+  ExpertMarketToggleFavoriteInput
+} from "./expert-market";
 import type { TextContextMenuPreloadApi } from "./text-context-menu";
 import type { ConversationExportApi } from "./conversation-export";
 import type { LongPreloadApi } from "./long-preload-api";
@@ -278,6 +293,26 @@ export interface WriterApi extends TextContextMenuPreloadApi {
     installMaterial(
       ref: MarketplaceMaterialRef
     ): Promise<MarketplaceMaterialInstallResult>;
+  };
+  expertMarket: {
+    snapshot(filter?: ExpertMarketListFilter): Promise<ExpertMarketSnapshot>;
+    list(filter?: ExpertMarketListFilter): Promise<ExpertMarketSummary[]>;
+    detail(idOrSlug: string): Promise<ExpertMarketDetail>;
+    inspectKey(keyCode: string): Promise<ExpertMarketInspectResult>;
+    addKey(input: ExpertMarketAddKeyInput): Promise<ExpertMarketSnapshot>;
+    removeKey(licenseId: string): Promise<ExpertMarketSnapshot>;
+    setActiveExpert(expertId: string | null): Promise<ExpertMarketSnapshot>;
+    mountToTeam(
+      input: ExpertMarketMountToTeamInput
+    ): Promise<ExpertMarketMountToTeamResult>;
+    captcha(): Promise<ExpertMarketCaptcha>;
+    login(input: ExpertMarketLoginInput): Promise<ExpertMarketAuthResult>;
+    register(input: ExpertMarketRegisterInput): Promise<ExpertMarketAuthResult>;
+    logout(): Promise<ExpertMarketSnapshot>;
+    syncAccount(): Promise<ExpertMarketSnapshot>;
+    toggleFavorite(
+      input: ExpertMarketToggleFavoriteInput
+    ): Promise<ExpertMarketSnapshot>;
   };
   /** Whole-team plaza; sign-in goes through `marketplace`. */
   agentTeamMarketplace: {

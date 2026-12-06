@@ -29,6 +29,10 @@ const t = registerFeatureMessages("longMemoryDrawer", {
     commitToCard: "记入章卡",
     openForeshadowingTitle: "待回收伏笔",
     noOpenForeshadowing: "当前没有待回收的伏笔记录。",
+    scheduledHereTag: "本章节点",
+    lorebookRadarTitle: "本章动态触发设定雷达（自动召回入上下文）",
+    lorebookRadarEmpty:
+      "正文中提及已建档的人物名、别名或世界观词条时，将在此实时点亮。",
     archiveReadyTitle: "本章正文已落盘，尚未归档连续性账本",
     archiveAction: "整理并归档本章记忆",
     archiveCommitted: "本章已归档连续性账本",
@@ -60,6 +64,10 @@ const t = registerFeatureMessages("longMemoryDrawer", {
     commitToCard: "Commit to card",
     openForeshadowingTitle: "Open foreshadowing",
     noOpenForeshadowing: "No open foreshadowing items right now.",
+    scheduledHereTag: "Scheduled here",
+    lorebookRadarTitle: "Active Lorebook & Entity Radar",
+    lorebookRadarEmpty:
+      "Mentioned characters, aliases, and worldbuilding entries light up here automatically.",
     archiveReadyTitle: "Draft is saved on disk, pending continuity archive",
     archiveAction: "Archive chapter continuity",
     archiveCommitted: "Continuity ledger archived for this chapter",
@@ -125,7 +133,11 @@ const bookMemorySavedFlash = ref(false);
 const bookMemoryError = ref("");
 
 const summary = computed(() =>
-  buildLongChapterMemorySummary(props.workspaceIndex, props.activeChapterCardId)
+  buildLongChapterMemorySummary(
+    props.workspaceIndex,
+    props.activeChapterCardId,
+    `${currentCardExcerpt.value}\n${props.currentBodyText ?? ""}`
+  )
 );
 
 function trimExcerpt(text: string, limit = 160): string {
@@ -396,12 +408,37 @@ onMounted(() => {
             v-for="item in summary.openForeshadowings"
             :key="item.id"
             class="long-memory-pill"
+            :class="{ 'is-scheduled-here': item.scheduledHere }"
           >
+            <strong v-if="item.scheduledHere" class="long-memory-pill-tag">{{
+              t("scheduledHereTag")
+            }}</strong>
             {{ item.title }}
           </span>
         </div>
         <p v-else class="long-memory-excerpt">
           {{ t("noOpenForeshadowing") }}
+        </p>
+      </div>
+
+      <div class="long-memory-foreshadowing">
+        <div class="long-memory-card-head">
+          <strong>{{ t("lorebookRadarTitle") }}</strong>
+        </div>
+        <div v-if="summary.lorebookHits.length > 0" class="long-memory-pills">
+          <button
+            v-for="hit in summary.lorebookHits"
+            :key="`${hit.kind}:${hit.id}`"
+            type="button"
+            class="long-memory-pill is-interactive"
+            :disabled="!hit.fileId"
+            @click="hit.fileId && emit('jumpToFile', hit.fileId)"
+          >
+            {{ hit.label }}
+          </button>
+        </div>
+        <p v-else class="long-memory-excerpt">
+          {{ t("lorebookRadarEmpty") }}
         </p>
       </div>
 
@@ -449,7 +486,7 @@ onMounted(() => {
         </span>
         <button
           type="button"
-          class="long-memory-save-btn"
+          class="dialog-primary-button long-memory-save-btn"
           :disabled="locked || bookMemorySaving || !bookMemoryDirty"
           @click="saveBookMemory"
         >
@@ -464,8 +501,8 @@ onMounted(() => {
 .long-memory-drawer {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 10px 14px;
+  gap: 10px;
+  padding: 12px clamp(14px, 3.5%, 28px) 14px;
   border-bottom: 1px solid var(--theme-line-soft);
   background: var(--surface-raised, var(--surface-main));
 }
@@ -480,24 +517,37 @@ onMounted(() => {
 .long-memory-drawer-tabs {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--theme-line-soft);
+  border-radius: 8px;
+  background: var(--surface-muted);
 }
 
 .long-memory-drawer-tab {
-  padding: 3px 10px;
-  border: 1px solid var(--theme-line-soft);
-  border-radius: 999px;
-  background: var(--surface-main);
+  min-height: 25px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
   color: var(--text-secondary);
   font-size: 0.785714rem;
   cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+}
+
+.long-memory-drawer-tab:hover:not(.is-active) {
+  color: var(--text-primary);
 }
 
 .long-memory-drawer-tab.is-active {
-  border-color: color-mix(in srgb, var(--accent) 45%, var(--theme-line-soft));
-  background: color-mix(in srgb, var(--accent) 12%, var(--surface-main));
-  color: var(--accent);
-  font-weight: 500;
+  background: var(--surface-main);
+  color: var(--text-primary);
+  font-weight: 580;
+  box-shadow: 0 1px 2px
+    color-mix(in srgb, var(--theme-foreground) 9%, transparent);
 }
 
 .long-memory-drawer-close {
@@ -625,6 +675,27 @@ onMounted(() => {
   color: var(--success);
 }
 
+.long-memory-pill.is-scheduled-here {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--theme-line));
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface-main));
+  color: var(--text-primary);
+}
+
+.long-memory-pill-tag {
+  margin-right: 4px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.long-memory-pill.is-interactive {
+  cursor: pointer;
+}
+
+.long-memory-pill.is-interactive:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .long-memory-boundary-note {
   margin: 0;
   font-size: 0.714286rem;
@@ -687,19 +758,10 @@ onMounted(() => {
 }
 
 .long-memory-save-btn {
-  height: 28px;
+  min-height: 28px;
   padding: 0 12px;
-  border: 1px solid var(--accent);
-  border-radius: 6px;
-  background: var(--accent);
-  color: var(--accent-ink, #fff);
+  border-radius: 7px;
   font-size: 0.785714rem;
-  font-weight: 500;
-  cursor: pointer;
-}
-
-.long-memory-save-btn:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+  font-weight: 560;
 }
 </style>

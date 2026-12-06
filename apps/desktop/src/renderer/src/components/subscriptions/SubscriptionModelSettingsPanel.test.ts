@@ -388,7 +388,16 @@ describe("Subscription model settings UI, composable, and wiring", () => {
       setDefaultModel: vi.fn(async ({ modelId }: { modelId: string }) => {
         state = { ...state, defaultModelId: modelId };
         return state;
-      })
+      }),
+      submitAuthCallback: vi.fn(async () => ({ accepted: true })),
+      diagnoseNetwork: vi.fn(async () => ({
+        proxyEnabled: true,
+        proxyMode: "system" as const,
+        proxySource: "system-pac" as const,
+        proxyUrl: "http://127.0.0.1:7890",
+        checkedAt: "2026-12-06T05:00:00.000Z",
+        probes: []
+      }))
     };
 
     const modelsTest = vi.fn(async () => ({

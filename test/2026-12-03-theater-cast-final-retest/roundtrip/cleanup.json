@@ -1,0 +1,26 @@
+{
+  "ClosedOwnedProcesses": [
+    50308,
+    23664
+  ],
+  "PortsWithoutListeners": [
+    9302,
+    9402
+  ],
+  "Projects": [
+    {
+      "Id": "longbook_ec49ff47",
+      "OldPathPresent": false,
+      "Archive": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\writer-pillar-cast-final-roundtrip-261203\\archived-test-books\\QA 0552 有卡原书 A",
+      "Bytes": 86,
+      "Sha256": "a79bfac0925ff4b919f98823601d83252cab192ee1c248e3baaa1d1b94e955f7"
+    },
+    {
+      "Id": "longbook_0a17854d",
+      "OldPathPresent": false,
+      "Archive": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\writer-pillar-cast-final-roundtrip-261203\\archived-test-books\\QA 0552 无卡目标 B",
+      "Bytes": 423,
+      "Sha256": "9e62eae0fddb80453cf712ff9dd3a81008b83cb7d9b747a863597db4b7455db4"
+    }
+  ]
+}

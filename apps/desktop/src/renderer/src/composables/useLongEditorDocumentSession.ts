@@ -26,6 +26,8 @@ import {
 } from "../types/longWorkspace";
 import type { LongEditorRecoveryRecord } from "./useLongEditorRecovery";
 import { createLongDocumentLoadQueue } from "./longDocumentLoadQueue";
+import { takeLongDocumentOpenPrefetch } from "../utils/longDocumentOpenPrefetch";
+import { markTtfe } from "../utils/ttfeMarks";
 
 const t = createScopedTranslator("workspace.longEditorDocumentSession");
 
@@ -192,11 +194,35 @@ export function useLongEditorDocumentSession(options: {
     return Boolean(state?.loadError && !state.loaded && !state.content);
   });
 
+  const MAX_CLEAN_DOCUMENT_STATES = 24;
+
   function replaceDocumentState(key: string, state: LongDocumentState): void {
-    documentStates.value = {
-      ...documentStates.value,
-      [key]: state
-    };
+    const current = documentStates.value;
+    const next: Record<string, LongDocumentState> = {};
+    const activeKey = options.currentSelectionFile.value
+      ? stateKey(options.currentSelectionFile.value.file.id)
+      : "";
+    const cleanSameBookKeys: string[] = [];
+    for (const [entryKey, entryState] of Object.entries(current)) {
+      if (entryKey === key) continue;
+      const isDirtyOrBusy =
+        entryState.loading ||
+        entryState.saving ||
+        Boolean(entryState.loadError) ||
+        (entryState.loaded && entryState.content !== entryState.savedContent) ||
+        entryKey === activeKey;
+      if (isDirtyOrBusy) {
+        next[entryKey] = entryState;
+      } else if (entryState.bookId === props.bookId) {
+        cleanSameBookKeys.push(entryKey);
+      }
+    }
+    const keepCleanKeys = cleanSameBookKeys.slice(-MAX_CLEAN_DOCUMENT_STATES);
+    for (const keepKey of keepCleanKeys) {
+      next[keepKey] = current[keepKey]!;
+    }
+    next[key] = state;
+    documentStates.value = next;
   }
 
   function currentEditorViewportKey(): string {
@@ -422,51 +448,69 @@ export function useLongEditorDocumentSession(options: {
     let loadPromise: Promise<void> | null = null;
     loadPromise = (async () => {
       try {
-        let offset = 0;
-        const contentChunks: string[] = [];
-        let firstPage: LongReadDocumentResult | undefined;
-        while (true) {
-          const page = await api.readDocument({
-            bookId,
-            fileId: selectedFile.file.id,
-            offset,
-            maxCharacters: DOCUMENT_PAGE_CHARACTERS
-          });
+        const prefetchPromise = takeLongDocumentOpenPrefetch(
+          bookId,
+          selectedFile.file.id
+        );
+        const prefetched = prefetchPromise ? await prefetchPromise : null;
+        let content: string;
+        let loadedFile = selectedFile.file;
+        if (
+          prefetched &&
+          prefetched.bookId === bookId &&
+          prefetched.file.id === selectedFile.file.id
+        ) {
           if (requestClockByFile.get(key) !== ownRequest) return;
-          if (page.file.id !== selectedFile.file.id) {
-            throw new Error(t("theLoadedLongFormDocumentDoesNotMatchThe"));
+          content = prefetched.content;
+          loadedFile = prefetched.file;
+        } else {
+          let offset = 0;
+          const contentChunks: string[] = [];
+          let firstPage: LongReadDocumentResult | undefined;
+          while (true) {
+            const page = await api.readDocument({
+              bookId,
+              fileId: selectedFile.file.id,
+              offset,
+              maxCharacters: DOCUMENT_PAGE_CHARACTERS
+            });
+            if (requestClockByFile.get(key) !== ownRequest) return;
+            if (page.file.id !== selectedFile.file.id) {
+              throw new Error(t("theLoadedLongFormDocumentDoesNotMatchThe"));
+            }
+            if (firstPage) {
+              assertSameReadSnapshot(firstPage, page);
+            } else {
+              firstPage = page;
+            }
+            contentChunks.push(page.content);
+            if (page.nextOffset === null) break;
+            if (page.nextOffset <= offset) {
+              throw new Error(
+                t("theLongFormDocumentHasAnInvalidPaginationCursor")
+              );
+            }
+            offset = page.nextOffset;
           }
-          if (firstPage) {
-            assertSameReadSnapshot(firstPage, page);
-          } else {
-            firstPage = page;
-          }
-          contentChunks.push(page.content);
-          if (page.nextOffset === null) break;
-          if (page.nextOffset <= offset) {
-            throw new Error(
-              t("theLongFormDocumentHasAnInvalidPaginationCursor")
-            );
-          }
-          offset = page.nextOffset;
-        }
 
-        if (!firstPage || requestClockByFile.get(key) !== ownRequest) return;
-        const content = contentChunks.join("");
+          if (!firstPage || requestClockByFile.get(key) !== ownRequest) return;
+          content = contentChunks.join("");
+          loadedFile = firstPage.file;
+        }
         // `locked` is a transient write barrier (proposal approval / send
         // preflight), not a property of the document. Recovery still needs to be
         // discovered while that barrier is active so it is not silently skipped
         // until a later remount.
         const editable =
-          !selectedFile.readOnly && isEditableLongFile(firstPage.file);
+          !selectedFile.readOnly && isEditableLongFile(loadedFile);
         const recovery = editable
-          ? options.readRecoveryRecord(bookId, firstPage.file.id)
+          ? options.readRecoveryRecord(bookId, loadedFile.id)
           : null;
         const recoveredContent =
           recovery && recovery.content !== content ? recovery.content : content;
         replaceDocumentState(key, {
           bookId,
-          file: firstPage.file,
+          file: loadedFile,
           content: recoveredContent,
           savedContent: content,
           loading: false,
@@ -474,23 +518,28 @@ export function useLongEditorDocumentSession(options: {
           loaded: true,
           loadError: null
         });
+        markTtfe("document.loaded", {
+          bookId,
+          fileId: loadedFile.id,
+          prefetched: Boolean(prefetched)
+        });
         if (recovery?.content === content) {
-          options.clearRecoveryRecordForKey(key, bookId, firstPage.file.id);
+          options.clearRecoveryRecordForKey(key, bookId, loadedFile.id);
         } else if (recovery) {
           uiMessage.info(
             t("restoredUnsavedLocalContentFor", {
-              value: props.selection?.title ?? firstPage.file.path
+              value: props.selection?.title ?? loadedFile.path
             })
           );
         }
         if (
           props.bookId === bookId &&
           !props.selection?.key.startsWith("chapter:") &&
-          options.currentSelectionFile.value?.file.id === firstPage.file.id
+          options.currentSelectionFile.value?.file.id === loadedFile.id
         ) {
           emit("contextChange", {
             bookId,
-            fileId: firstPage.file.id
+            fileId: loadedFile.id
           });
         }
       } catch (error: unknown) {
@@ -870,7 +919,9 @@ export function useLongEditorDocumentSession(options: {
       ...Object.entries(documentStates.value)
         .filter(
           ([key, state]) =>
-            key.startsWith(`${props.bookId}\u0000`) && state.loaded
+            key.startsWith(`${props.bookId}\u0000`) &&
+            state.loaded &&
+            state.content !== state.savedContent
         )
         .flatMap(([key, state]) => [key, state.content]),
       ...Object.entries(options.volumeOutlineDrafts.value).flatMap(

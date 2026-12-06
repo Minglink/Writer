@@ -84,7 +84,11 @@ export const LongImportPortableAtPathCommandEnvelopeSchema =
 export const LongChooseContinuationImportSourceCommandEnvelopeSchema =
   EnvelopeBaseSchema.extend({
     type: z.literal("long.chooseContinuationImportSource"),
-    payload: z.object({}).strict()
+    payload: z
+      .object({
+        sourceKind: z.enum(["directory", "file"]).optional()
+      })
+      .strict()
   });
 export const LongPreviewContinuationImportAtPathCommandEnvelopeSchema =
   EnvelopeBaseSchema.extend({

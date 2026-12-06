@@ -3,6 +3,7 @@ import {
   SUBSCRIPTION_ACCOUNT_ID_MAX_LENGTH,
   SubscriptionProviderIdSchema
 } from "./subscriptions/providers";
+import { CloudExpertGatewayRuntimeConfigSchema } from "./expert-market";
 
 export const BUILT_IN_REASONING_LEVELS = [
   "minimal",
@@ -295,7 +296,8 @@ export type SubscriptionRuntimeAuth = z.infer<
 export const AgentProviderRuntimeConfigSchema = ModelIdentitySchema.and(
   z.object({
     apiKey: z.string().max(16_000),
-    subscriptionAuth: SubscriptionRuntimeAuthSchema.optional()
+    subscriptionAuth: SubscriptionRuntimeAuthSchema.optional(),
+    cloudExpert: CloudExpertGatewayRuntimeConfigSchema.optional()
   })
 );
 export type AgentProviderRuntimeConfig = z.infer<

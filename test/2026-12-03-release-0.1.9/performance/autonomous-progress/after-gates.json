@@ -1,0 +1,50 @@
+{
+  "tag": "after",
+  "method": "Seed the existing isolated A/B test workspace with a snapshot of A waiting for a future retry, then exercise the normal B-view controls",
+  "appFolder": "writer-019-autonomous-progress-fixed",
+  "process": 30896,
+  "initial": {
+    "status": "待机",
+    "view": "longbook_9541adaf",
+    "button": {
+      "start": true,
+      "reset": true
+    },
+    "hint": "《QA 019 限流 A 原任务》有后台连写任务。运行结束或回到该书后可继续操作。 (60s)",
+    "state": {
+      "status": "waiting_quota",
+      "activeJob": "longbook_bdd0716e",
+      "deadline": 1796252929229
+    }
+  },
+  "afterSecond": {
+    "status": "待机",
+    "view": "longbook_9541adaf",
+    "button": {
+      "start": true,
+      "reset": true
+    },
+    "hint": "《QA 019 限流 A 原任务》有后台连写任务。运行结束或回到该书后可继续操作。 (58s)",
+    "state": {
+      "status": "waiting_quota",
+      "activeJob": "longbook_bdd0716e",
+      "deadline": 1796252929229
+    }
+  },
+  "afterBControls": {
+    "status": "待机",
+    "view": "longbook_9541adaf",
+    "button": {
+      "start": true,
+      "reset": true
+    },
+    "hint": "《QA 019 限流 A 原任务》有后台连写任务。运行结束或回到该书后可继续操作。 (58s)",
+    "state": {
+      "status": "waiting_quota",
+      "activeJob": "longbook_bdd0716e",
+      "deadline": 1796252929229
+    }
+  },
+  "pass": true,
+  "errors": []
+}

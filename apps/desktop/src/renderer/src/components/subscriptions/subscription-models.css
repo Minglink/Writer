@@ -365,10 +365,6 @@ html[data-theme="dark"] .sub-model-btn.is-primary:hover:not(:disabled) {
   border-bottom: 1px solid var(--theme-line-soft);
 }
 
-.sub-model-account-row.is-disabled {
-  opacity: 0.72;
-}
-
 .sub-model-account-top {
   display: flex;
   flex-wrap: wrap;
@@ -378,12 +374,23 @@ html[data-theme="dark"] .sub-model-btn.is-primary:hover:not(:disabled) {
 }
 
 .sub-model-account-identity {
-  display: flex;
-  flex: 1 1 240px;
+  display: grid;
+  flex: 1 1 min(100%, 30rem);
+  grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
-  flex-wrap: wrap;
-  gap: 6px 8px;
+  gap: 4px 8px;
   min-width: 0;
+}
+
+.sub-model-account-badges {
+  display: flex;
+  grid-column: 2;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+}
+
+.sub-model-account-badges .sub-model-pill.is-muted {
+  color: color-mix(in srgb, var(--text-primary) 16%, var(--text-secondary));
 }
 
 .sub-model-account-name {
@@ -876,4 +883,89 @@ html[data-theme="dark"] .sub-model-btn.is-primary:hover:not(:disabled) {
   .sub-model-quota-details summary time {
     margin-inline-start: 0;
   }
+}
+
+.sub-model-manual-fallback {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-muted);
+}
+
+.sub-model-manual-fallback > summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.sub-model-manual-fallback-hint {
+  margin: 8px 0 6px;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+
+.sub-model-manual-fallback-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.sub-model-manual-fallback-row .sub-model-oauth-link-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sub-model-network-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-raised);
+}
+
+.sub-model-network-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sub-model-network-probes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 8px;
+}
+
+.sub-model-network-probe {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+  font-size: 12px;
+}
+
+.sub-model-network-probe-label {
+  font-weight: 500;
+  color: var(--text);
+}
+
+.sub-model-network-probe-meta {
+  color: var(--text-muted);
+}
+
+.sub-model-network-probe.is-ok .sub-model-network-probe-meta {
+  color: var(--success, #2d7a47);
+}
+
+.sub-model-network-probe.is-fail .sub-model-network-probe-meta {
+  color: var(--danger, #c43d3d);
 }

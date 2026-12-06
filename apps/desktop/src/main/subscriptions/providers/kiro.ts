@@ -582,7 +582,13 @@ export function createKiroAdapter(
           method: "oauth",
           verificationUri,
           completion,
-          cancel: () => loopback.close()
+          cancel: () => loopback.close(),
+          ...(loopback.submitManualCallback
+            ? {
+                submitManualCallback: (rawInput: string) =>
+                  loopback.submitManualCallback?.(rawInput)
+              }
+            : {})
         };
       }
 

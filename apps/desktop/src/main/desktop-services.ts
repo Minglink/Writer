@@ -31,6 +31,7 @@ import { LibraryAgentConfigStore } from "./library-agent-config-store";
 import { LongAgentConfigStore } from "./long-agent-config-store";
 import { MysteryAgentConfigStore } from "./mystery-agent-config-store";
 import { MarketplaceClient } from "./marketplace-client";
+import { ExpertMarketService } from "./expert-market/expert-market-service";
 import { ModelConfigStore } from "./model-config-store";
 import {
   SubscriptionAccountManager,
@@ -39,6 +40,7 @@ import {
   type SubscriptionEventSink
 } from "./subscriptions";
 import { electronRemoteFetch } from "./electron-remote-fetch";
+import { getNetworkProxyStatus } from "./network-proxy-preference";
 import { ModelUsageStore } from "./model-usage-store";
 import { SoftwareTokenUsageReporter } from "./software-token-usage-reporter";
 import type { StartupLog } from "./startup-log";
@@ -81,6 +83,8 @@ export function createDesktopServices(options: DesktopServiceOptions) {
       }),
       secureStorage: safeStorage,
       openExternalUrl: (url) => shell.openExternal(url),
+      fetcher: subscriptionRemoteFetch,
+      getProxyStatus: getNetworkProxyStatus,
       ...(options.subscriptionEvents
         ? { events: options.subscriptionEvents }
         : {})
@@ -192,6 +196,9 @@ export function createDesktopServices(options: DesktopServiceOptions) {
       models: modelConfigStore
     }),
     marketplaceClient,
+    expertMarketService: new ExpertMarketService(configurationPath, {
+      agentTeamConfigStore
+    }),
     agentTeamMarketplaceClient: new AgentTeamMarketplaceClient(
       marketplaceClient,
       agentTeamConfigStore

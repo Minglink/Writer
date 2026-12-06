@@ -1,0 +1,204 @@
+{
+  "tag": "after",
+  "method": "Use the two original synthetic books after A actually completed a quota-resume round, refresh the current selection and exit/restart the entire process",
+  "profileKind": "existing dedicated temporary QA profile",
+  "chaptersOnDisk": {
+    "a": [
+      41,
+      77
+    ],
+    "b": [
+      42
+    ]
+  },
+  "appFolder": "writer-019-autonomous-progress-fixed",
+  "processes": [
+    49852,
+    40432
+  ],
+  "app": "file:///C:/Users/ADMINI~1/AppData/Local/Temp/writer-019-autonomous-progress-fixed/out/renderer/index.html",
+  "first": {
+    "book": "longbook_bdd0716e",
+    "title": "QA 019 限流 A 原任务",
+    "status": "已暂停",
+    "progress": [
+      "累计字数: — / 5,000",
+      "下一章：第—章"
+    ],
+    "log": [
+      "06:29:06已按设置在本轮结束后暂停，请审阅后点击继续。",
+      "06:29:06本轮 1 章已完成，累计 118 字（2%），下一章为第 3 章。",
+      "06:29:06第 2 章《第2章 渡船的借据》落盘成功（77 字，7 字查重通过 (0 重合)）。",
+      "06:29:06开始撰写第 2 章（已回看最近 1 章前文）…",
+      "06:29:06启动自动连写：《QA 019 限流 A 原任务》，目标 5,000 字，每轮 1 章。",
+      "06:29:06等待周期结束，尝试自动恢复《QA 019 限流 A 原任务》连写…",
+      "06:28:06触发模型额度/限流（429: {\"message\":\"429 Too Many Requests: quota exceeded.\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}），已自动挂起，将在 1 分钟后自动续跑《QA 019 限流 A 原任务》。",
+      "06:28:05开始撰写第 2 章（已回看最近 1 章前文）…",
+      "06:28:05启动自动连写：《QA 019 限流 A 原任务》，目标 5,000 字，每轮 1 章。"
+    ],
+    "persisted": {
+      "bookId": "longbook_bdd0716e",
+      "status": "paused",
+      "statusBookId": "longbook_bdd0716e",
+      "activeJob": null,
+      "words": 118,
+      "next": 3
+    }
+  },
+  "beforeSwitch": {
+    "book": "longbook_9541adaf",
+    "title": "QA 019 限流 B 切换目标",
+    "status": "待机",
+    "progress": [
+      "累计字数: 42 / 5,000 (1%)",
+      "下一章：第2章"
+    ],
+    "log": [],
+    "persisted": {
+      "bookId": "longbook_9541adaf",
+      "status": "paused",
+      "statusBookId": "longbook_bdd0716e",
+      "activeJob": null,
+      "words": 42,
+      "next": 2
+    }
+  },
+  "immediateA": {
+    "book": "longbook_bdd0716e",
+    "title": "QA 019 限流 A 原任务",
+    "status": "已暂停",
+    "progress": [
+      "累计字数: — / 5,000",
+      "下一章：第—章"
+    ],
+    "log": [
+      "06:29:06已按设置在本轮结束后暂停，请审阅后点击继续。",
+      "06:29:06本轮 1 章已完成，累计 118 字（2%），下一章为第 3 章。",
+      "06:29:06第 2 章《第2章 渡船的借据》落盘成功（77 字，7 字查重通过 (0 重合)）。",
+      "06:29:06开始撰写第 2 章（已回看最近 1 章前文）…",
+      "06:29:06启动自动连写：《QA 019 限流 A 原任务》，目标 5,000 字，每轮 1 章。",
+      "06:29:06等待周期结束，尝试自动恢复《QA 019 限流 A 原任务》连写…",
+      "06:28:06触发模型额度/限流（429: {\"message\":\"429 Too Many Requests: quota exceeded.\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}），已自动挂起，将在 1 分钟后自动续跑《QA 019 限流 A 原任务》。",
+      "06:28:05开始撰写第 2 章（已回看最近 1 章前文）…",
+      "06:28:05启动自动连写：《QA 019 限流 A 原任务》，目标 5,000 字，每轮 1 章。"
+    ],
+    "persisted": {
+      "bookId": "longbook_bdd0716e",
+      "status": "paused",
+      "statusBookId": "longbook_bdd0716e",
+      "activeJob": null,
+      "words": 0,
+      "next": 1
+    }
+  },
+  "stableA": {
+    "book": "longbook_bdd0716e",
+    "title": "QA 019 限流 A 原任务",
+    "status": "已暂停",
+    "progress": [
+      "累计字数: 118 / 5,000 (2%)",
+      "下一章：第3章"
+    ],
+    "log": [
+      "06:29:06已按设置在本轮结束后暂停，请审阅后点击继续。",
+      "06:29:06本轮 1 章已完成，累计 118 字（2%），下一章为第 3 章。",
+      "06:29:06第 2 章《第2章 渡船的借据》落盘成功（77 字，7 字查重通过 (0 重合)）。",
+      "06:29:06开始撰写第 2 章（已回看最近 1 章前文）…",
+      "06:29:06启动自动连写：《QA 019 限流 A 原任务》，目标 5,000 字，每轮 1 章。",
+      "06:29:06等待周期结束，尝试自动恢复《QA 019 限流 A 原任务》连写…",
+      "06:28:06触发模型额度/限流（429: {\"message\":\"429 Too Many Requests: quota exceeded.\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}），已自动挂起，将在 1 分钟后自动续跑《QA 019 限流 A 原任务》。",
+      "06:28:05开始撰写第 2 章（已回看最近 1 章前文）…",
+      "06:28:05启动自动连写：《QA 019 限流 A 原任务》，目标 5,000 字，每轮 1 章。"
+    ],
+    "persisted": {
+      "bookId": "longbook_bdd0716e",
+      "status": "paused",
+      "statusBookId": "longbook_bdd0716e",
+      "activeJob": null,
+      "words": 118,
+      "next": 3
+    }
+  },
+  "bBeforeExit": {
+    "book": "longbook_9541adaf",
+    "title": "QA 019 限流 B 切换目标",
+    "status": "待机",
+    "progress": [
+      "累计字数: 42 / 5,000 (1%)",
+      "下一章：第2章"
+    ],
+    "log": [],
+    "persisted": {
+      "bookId": "longbook_9541adaf",
+      "status": "paused",
+      "statusBookId": "longbook_bdd0716e",
+      "activeJob": null,
+      "words": 42,
+      "next": 2
+    }
+  },
+  "reopenedB": {
+    "book": "longbook_9541adaf",
+    "title": "QA 019 限流 B 切换目标",
+    "status": "待机",
+    "progress": [
+      "累计字数: 42 / 5,000 (1%)",
+      "下一章：第2章"
+    ],
+    "log": [],
+    "persisted": {
+      "bookId": "longbook_9541adaf",
+      "status": "paused",
+      "statusBookId": "longbook_bdd0716e",
+      "activeJob": null,
+      "words": 42,
+      "next": 2
+    }
+  },
+  "reopenedA": {
+    "book": "longbook_bdd0716e",
+    "title": "QA 019 限流 A 原任务",
+    "status": "已暂停",
+    "progress": [
+      "累计字数: 118 / 5,000 (2%)",
+      "下一章：第3章"
+    ],
+    "log": [
+      "06:29:06已按设置在本轮结束后暂停，请审阅后点击继续。",
+      "06:29:06本轮 1 章已完成，累计 118 字（2%），下一章为第 3 章。",
+      "06:29:06第 2 章《第2章 渡船的借据》落盘成功（77 字，7 字查重通过 (0 重合)）。",
+      "06:29:06开始撰写第 2 章（已回看最近 1 章前文）…",
+      "06:29:06启动自动连写：《QA 019 限流 A 原任务》，目标 5,000 字，每轮 1 章。",
+      "06:29:06等待周期结束，尝试自动恢复《QA 019 限流 A 原任务》连写…",
+      "06:28:06触发模型额度/限流（429: {\"message\":\"429 Too Many Requests: quota exceeded.\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}），已自动挂起，将在 1 分钟后自动续跑《QA 019 限流 A 原任务》。",
+      "06:28:05开始撰写第 2 章（已回看最近 1 章前文）…",
+      "06:28:05启动自动连写：《QA 019 限流 A 原任务》，目标 5,000 字，每轮 1 章。"
+    ],
+    "persisted": {
+      "bookId": "longbook_bdd0716e",
+      "status": "paused",
+      "statusBookId": "longbook_bdd0716e",
+      "activeJob": null,
+      "words": 118,
+      "next": 3
+    }
+  },
+  "errors": [],
+  "screenshotConditions": {
+    "app": "Writer",
+    "vp": [
+      1000,
+      680
+    ],
+    "outer": [
+      1016,
+      688
+    ],
+    "theme": "dark",
+    "fonts": "16px",
+    "title": "仿写工坊（仿写 3.0）",
+    "shell": "desktop-shell is-right-collapsed is-editor-agent-layout",
+    "rails": []
+  },
+  "pass": true
+}

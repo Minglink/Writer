@@ -1,0 +1,285 @@
+{
+  "build": "pnpm dev, 0.1.9 candidate sources",
+  "steps": {
+    "fixture": {
+      "pass": true,
+      "ids": {
+        "shortId": "book-2d26f6eb"
+      }
+    },
+    "short": {
+      "pass": true,
+      "display": {
+        "app": "Writer",
+        "vp": [
+          1000,
+          680
+        ],
+        "outer": [
+          1216,
+          808
+        ],
+        "draft": "document-editor transient-scrollbar is-scrollbar-active",
+        "theme": "dark",
+        "fonts": "16px",
+        "shell": "desktop-shell is-right-collapsed is-editor-agent-layout",
+        "rails": [
+          [
+            "icon-button editor-pane-toggle",
+            "",
+            "展开智能体栏"
+          ]
+        ]
+      },
+      "initialCustomTermPersistedAcrossDoc": true,
+      "cadence": "对话 0% · 均段 18",
+      "hints": "有 1 段超过 160 字，移动端阅读易发闷，建议拆段\n对话占比 0% 偏低，建议增加人物直接交锋",
+      "matches": [
+        {
+          "term": "归根结底",
+          "category": "ma-mark is-ai-cliche is-selected"
+        },
+        {
+          "term": "嘴角勾起一抹",
+          "category": "ma-mark is-ai-cliche"
+        },
+        {
+          "term": "淫笑",
+          "category": "ma-mark is-sensitive"
+        },
+        {
+          "term": "潮戳疑问",
+          "category": "ma-mark is-custom"
+        }
+      ],
+      "checks": [
+        {
+          "term": "归根结底",
+          "view": "highlight",
+          "expectedCaret": 2711,
+          "before": {
+            "start": 2712,
+            "scroll": 611,
+            "hash": "f4937c969f77efff5b9a102002cf3574f1501b8ed913ce3a05148c075365b1c7"
+          },
+          "changed": {
+            "start": 2711,
+            "scroll": 611,
+            "focused": true,
+            "hash": "20dd4d109d8b75731feee6e6ea655b7ceb286c576b5ed16217e2dc35719e4296"
+          },
+          "undone": {
+            "start": 2712,
+            "hash": "f4937c969f77efff5b9a102002cf3574f1501b8ed913ce3a05148c075365b1c7"
+          },
+          "click": {
+            "x": 571.3203125,
+            "y": 323.5,
+            "hit": true,
+            "disabled": false
+          },
+          "pass": true
+        },
+        {
+          "term": "淫笑",
+          "view": "highlight",
+          "expectedCaret": 2710,
+          "before": {
+            "start": 2712,
+            "scroll": 611,
+            "hash": "f4937c969f77efff5b9a102002cf3574f1501b8ed913ce3a05148c075365b1c7"
+          },
+          "changed": {
+            "start": 2710,
+            "scroll": 611,
+            "focused": true,
+            "hash": "5021485d579b0b4a5ab01b2df4369fb67783a25795d3fb280e60555e5d77c275"
+          },
+          "undone": {
+            "start": 2712,
+            "hash": "f4937c969f77efff5b9a102002cf3574f1501b8ed913ce3a05148c075365b1c7"
+          },
+          "click": {
+            "x": 734.15625,
+            "y": 323.5,
+            "hit": true,
+            "disabled": false
+          },
+          "pass": true
+        },
+        {
+          "term": "潮戳疑问",
+          "view": "list",
+          "expectedCaret": 2712,
+          "before": {
+            "start": 2712,
+            "scroll": 611,
+            "hash": "f4937c969f77efff5b9a102002cf3574f1501b8ed913ce3a05148c075365b1c7"
+          },
+          "changed": {
+            "start": 2712,
+            "scroll": 611,
+            "focused": true,
+            "hash": "b804f27cc635666f69cebe0b63af2e42e73e0b3b45c99909a16757de5e0186b8"
+          },
+          "undone": {
+            "start": 2712,
+            "hash": "f4937c969f77efff5b9a102002cf3574f1501b8ed913ce3a05148c075365b1c7"
+          },
+          "click": {
+            "x": 502.5546875,
+            "y": 393.5,
+            "hit": true,
+            "disabled": false
+          },
+          "pass": true
+        }
+      ],
+      "saved": true,
+      "savedHash": "b804f27cc635666f69cebe0b63af2e42e73e0b3b45c99909a16757de5e0186b8"
+    },
+    "long": {
+      "pass": true,
+      "display": {
+        "app": "Writer",
+        "vp": [
+          1000,
+          680
+        ],
+        "outer": [
+          1216,
+          808
+        ],
+        "theme": "dark",
+        "fonts": "16px",
+        "title": "QA 长篇体检闭环复验",
+        "shell": "desktop-shell is-right-collapsed is-editor-agent-layout",
+        "rails": [
+          [
+            "icon-button",
+            "",
+            "收起智能体栏"
+          ],
+          [
+            "icon-button editor-pane-toggle",
+            "",
+            "展开智能体栏"
+          ]
+        ]
+      },
+      "initialCustomTermPersistedAcrossDoc": true,
+      "cadence": "对话 0% · 均段 18",
+      "hints": "有 1 段超过 160 字，移动端阅读易发闷，建议拆段\n对话占比 0% 偏低，建议增加人物直接交锋",
+      "matches": [
+        {
+          "term": "归根结底",
+          "category": "ma-mark is-ai-cliche is-selected"
+        },
+        {
+          "term": "嘴角勾起一抹",
+          "category": "ma-mark is-ai-cliche"
+        },
+        {
+          "term": "淫笑",
+          "category": "ma-mark is-sensitive"
+        },
+        {
+          "term": "潮戳疑问",
+          "category": "ma-mark is-custom"
+        }
+      ],
+      "checks": [
+        {
+          "term": "归根结底",
+          "view": "highlight",
+          "expectedCaret": 2711,
+          "before": {
+            "start": 2712,
+            "scroll": 611,
+            "hash": "f4937c969f77efff5b9a102002cf3574f1501b8ed913ce3a05148c075365b1c7"
+          },
+          "changed": {
+            "start": 2711,
+            "scroll": 611,
+            "focused": true,
+            "hash": "20dd4d109d8b75731feee6e6ea655b7ceb286c576b5ed16217e2dc35719e4296"
+          },
+          "undone": {
+            "start": 2712,
+            "hash": "f4937c969f77efff5b9a102002cf3574f1501b8ed913ce3a05148c075365b1c7"
+          },
+          "click": {
+            "x": 571.3203125,
+            "y": 323.5,
+            "hit": true,
+            "disabled": false
+          },
+          "pass": true
+        },
+        {
+          "term": "淫笑",
+          "view": "highlight",
+          "expectedCaret": 2710,
+          "before": {
+            "start": 2712,
+            "scroll": 611,
+            "hash": "f4937c969f77efff5b9a102002cf3574f1501b8ed913ce3a05148c075365b1c7"
+          },
+          "changed": {
+            "start": 2710,
+            "scroll": 611,
+            "focused": true,
+            "hash": "5021485d579b0b4a5ab01b2df4369fb67783a25795d3fb280e60555e5d77c275"
+          },
+          "undone": {
+            "start": 2712,
+            "hash": "f4937c969f77efff5b9a102002cf3574f1501b8ed913ce3a05148c075365b1c7"
+          },
+          "click": {
+            "x": 734.15625,
+            "y": 323.5,
+            "hit": true,
+            "disabled": false
+          },
+          "pass": true
+        },
+        {
+          "term": "潮戳疑问",
+          "view": "list",
+          "expectedCaret": 2712,
+          "before": {
+            "start": 2712,
+            "scroll": 611,
+            "hash": "f4937c969f77efff5b9a102002cf3574f1501b8ed913ce3a05148c075365b1c7"
+          },
+          "changed": {
+            "start": 2712,
+            "scroll": 611,
+            "focused": true,
+            "hash": "b804f27cc635666f69cebe0b63af2e42e73e0b3b45c99909a16757de5e0186b8"
+          },
+          "undone": {
+            "start": 2712,
+            "hash": "f4937c969f77efff5b9a102002cf3574f1501b8ed913ce3a05148c075365b1c7"
+          },
+          "click": {
+            "x": 502.5546875,
+            "y": 393.5,
+            "hit": true,
+            "disabled": false
+          },
+          "pass": true
+        }
+      ],
+      "saved": true,
+      "savedHash": "b804f27cc635666f69cebe0b63af2e42e73e0b3b45c99909a16757de5e0186b8"
+    },
+    "shortFixture": {
+      "pass": true,
+      "ids": {
+        "shortId": "book-6bd2e27f"
+      }
+    }
+  },
+  "consoleErrors": []
+}

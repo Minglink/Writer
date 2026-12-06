@@ -56,7 +56,7 @@ type WritingConversationContext = Readonly<
   >
 >;
 
-type WritingEditorViewModel = Readonly<
+export type WritingEditorViewModel = Readonly<
   Pick<
     RightEditorPanePublicProps,
     | "document"

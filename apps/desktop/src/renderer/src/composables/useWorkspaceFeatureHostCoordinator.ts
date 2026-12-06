@@ -180,6 +180,9 @@ export function useWorkspaceFeatureHostCoordinator(
         mode === "revision-analysis" ||
         mode === "short-book-analysis" ||
         mode === "style-comparison" ||
+        mode === "imitation-writing" ||
+        mode === "character-theater" ||
+        mode === "brainhole-studio" ||
         mode === "long-material-pack" ||
         mode === "book-identity") &&
       (!settingsStore.modelSettings || mode === "book-identity") &&

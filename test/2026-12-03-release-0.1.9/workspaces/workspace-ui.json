@@ -1,0 +1,125 @@
+{
+  "rows": [
+    {
+      "id": "short",
+      "title": "回归验收019-short",
+      "label": "短篇",
+      "confirm": "创建短篇",
+      "dialogClosed": true,
+      "visible": true,
+      "bodyOverflow": 0,
+      "visibleAfterReload": true,
+      "editor": {
+        "selected": "catalog:book-document:book-e2e08f09:character_design",
+        "marker": "回归验收写盘-short-v019",
+        "file": "books\\回归验收019-short\\stages\\character_design.md",
+        "bytes": 30,
+        "sha256": "f0e70e6e9ef02e3789a019b52c7c374e1e1d4afba4b3438b67e227cb12b4734c",
+        "reopened": true,
+        "reopenedSelected": "catalog:book-document:book-e2e08f09:character_design",
+        "reopenedDocument": "人物",
+        "reopenedSelector": "textarea.document-editor",
+        "reopenedMatchesSavedMarkdown": true,
+        "reopenedSha256": "f0e70e6e9ef02e3789a019b52c7c374e1e1d4afba4b3438b67e227cb12b4734c"
+      }
+    },
+    {
+      "id": "script",
+      "title": "回归验收019-script",
+      "label": "剧本",
+      "confirm": "创建剧本",
+      "dialogClosed": true,
+      "visible": true,
+      "bodyOverflow": 0,
+      "visibleAfterReload": true,
+      "editor": {
+        "selected": "catalog:book-document:book-deb6bc29:character_design",
+        "marker": "回归验收写盘-script-v019",
+        "file": "books\\回归验收019-script\\stages\\character_design.md",
+        "bytes": 31,
+        "sha256": "f05538b80b9754208fe97a04eb63d42c56b0d0783ca436331db226459b623708",
+        "reopened": true,
+        "reopenedSelected": "catalog:book-document:book-deb6bc29:character_design",
+        "reopenedDocument": "人物",
+        "reopenedSelector": "textarea.document-editor",
+        "reopenedMatchesSavedMarkdown": true,
+        "reopenedSha256": "f05538b80b9754208fe97a04eb63d42c56b0d0783ca436331db226459b623708"
+      }
+    },
+    {
+      "id": "long",
+      "title": "回归验收019-long",
+      "label": "长篇",
+      "confirm": "创建长篇",
+      "dialogClosed": true,
+      "visible": true,
+      "bodyOverflow": 0,
+      "visibleAfterReload": true,
+      "editor": {
+        "selected": "long-book:longbook_458d5121",
+        "marker": "回归验收写盘-long-v019",
+        "file": "books\\回归验收019-long\\long\\chapters\\21c7e30c396bd5e6178ba823556cf4d2\\body.md",
+        "bytes": 29,
+        "sha256": "6f2f7e10d0fca1cacaa889ddf6b73857db14fde2ea7e59b3db417ab82dbd7a75",
+        "reopened": true,
+        "reopenedSelected": "long-book:longbook_458d5121:chapter:chapter_6585ef44",
+        "reopenedDocument": "第一章",
+        "reopenedSelector": "textarea.long-document-editor",
+        "reopenedMatchesSavedMarkdown": true,
+        "reopenedSha256": "6f2f7e10d0fca1cacaa889ddf6b73857db14fde2ea7e59b3db417ab82dbd7a75"
+      }
+    },
+    {
+      "id": "academic",
+      "title": "回归验收019-academic",
+      "label": "学术写作",
+      "confirm": "创建学术作品",
+      "dialogClosed": true,
+      "visible": true,
+      "bodyOverflow": 0,
+      "visibleAfterReload": true,
+      "editor": {
+        "selected": "catalog:book-document:book-df353834:thesis_overview",
+        "marker": "回归验收写盘-academic-v019",
+        "file": "books\\回归验收019-academic\\foundation\\thesis-overview.md",
+        "bytes": 33,
+        "sha256": "044d813e65636220d06007134496a4e93cb27f04d522a13945efb2376d5d1ef2",
+        "reopened": true,
+        "reopenedSelected": "catalog:book-document:book-df353834:thesis_overview",
+        "reopenedDocument": "研究立意与核心贡献",
+        "reopenedSelector": "textarea.document-editor",
+        "reopenedMatchesSavedMarkdown": true,
+        "reopenedSha256": "044d813e65636220d06007134496a4e93cb27f04d522a13945efb2376d5d1ef2"
+      }
+    },
+    {
+      "id": "mystery",
+      "title": "回归验收019-mystery",
+      "label": "剧本杀",
+      "confirm": "创建剧本杀",
+      "dialogClosed": true,
+      "visible": true,
+      "bodyOverflow": 0,
+      "visibleAfterReload": true,
+      "editor": {
+        "selected": "mystery-document:mys_ce2d331d:truth_doc:core_truth",
+        "marker": "回归验收写盘-mystery-v019",
+        "file": "mystery-books\\回归验收019-mystery\\truth\\core_truth.md",
+        "bytes": 32,
+        "sha256": "a089e6a4fc59acf21a0a1f0925139126592ad9e7051ee4f95724ca7f102a2a92",
+        "reopened": true,
+        "reopenedSelected": "mystery-document:mys_ce2d331d:truth_doc:core_truth",
+        "reopenedDocument": "故事真相与核心设计",
+        "reopenedSelector": "textarea.document-editor",
+        "reopenedMatchesSavedMarkdown": true,
+        "reopenedSha256": "a089e6a4fc59acf21a0a1f0925139126592ad9e7051ee4f95724ca7f102a2a92"
+      }
+    }
+  ],
+  "errors": [],
+  "reopenVerification": {
+    "profile": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\writer-019-workspaces-13422f0187614156aea9cdb5673dbcec",
+    "method": "CDP Page.reload then explicitly click each document tree node",
+    "viewsVerified": 5
+  }
+}

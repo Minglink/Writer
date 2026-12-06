@@ -66,7 +66,9 @@ export interface LongPreloadApi {
     input: LongApplyLegacySyncInput
   ): Promise<LongApplyLegacySyncResult>;
   importPortable(): Promise<LongImportPortableResult | null>;
-  chooseContinuationImportSource(): Promise<LongChooseContinuationImportSourceResult | null>;
+  chooseContinuationImportSource(options?: {
+    sourceKind?: "directory" | "file" | undefined;
+  }): Promise<LongChooseContinuationImportSourceResult | null>;
   importContinuation(
     input: LongImportContinuationInput
   ): Promise<LongImportContinuationResult | null>;

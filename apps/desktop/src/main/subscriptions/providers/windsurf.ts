@@ -445,6 +445,27 @@ export function createWindsurfAdapter(
         );
       }
       if (input.browserToken) {
+        let firebaseToken = raw;
+        if (raw.includes("://") || raw.includes("?")) {
+          try {
+            const parsedUrl = raw.includes("://")
+              ? new URL(raw)
+              : new URL(
+                  raw.startsWith("?")
+                    ? `https://windsurf.com/callback${raw}`
+                    : `https://windsurf.com/callback?${raw}`
+                );
+            const extracted =
+              parsedUrl.searchParams.get("token") ??
+              parsedUrl.searchParams.get("access_token") ??
+              parsedUrl.searchParams.get("code");
+            if (extracted?.trim()) {
+              firebaseToken = extracted.trim();
+            }
+          } catch {
+            // Fall through with raw token.
+          }
+        }
         const response = await ctx.fetcher(
           "https://api.codeium.com/register_user/",
           {
@@ -454,7 +475,7 @@ export function createWindsurfAdapter(
               "Content-Type": "application/json",
               Accept: "application/json"
             },
-            body: JSON.stringify({ firebase_id_token: raw })
+            body: JSON.stringify({ firebase_id_token: firebaseToken })
           }
         );
         if (!response.ok && ![400, 401, 403].includes(response.status)) {
@@ -470,7 +491,7 @@ export function createWindsurfAdapter(
             "Windsurf 授权码无效或已过期，请重新登录。"
           );
         const email =
-          nonEmptyString(decodeJwtPayload(raw)?.email) ??
+          nonEmptyString(decodeJwtPayload(firebaseToken)?.email) ??
           nonEmptyString(input.email);
         return {
           displayName: email ?? "Windsurf",

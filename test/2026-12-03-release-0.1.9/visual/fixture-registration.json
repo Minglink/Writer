@@ -1,0 +1,251 @@
+{
+  "before": {
+    "longApi": [
+      "resolveConflicts",
+      "list",
+      "create",
+      "duplicateBook",
+      "rename",
+      "updateBindings",
+      "updatePositioning",
+      "chooseLegacySyncSource",
+      "applyLegacySync",
+      "importPortable",
+      "chooseContinuationImportSource",
+      "importContinuation",
+      "open",
+      "openExisting",
+      "getWorkspaceIndex",
+      "readDocument",
+      "search",
+      "writeDocument",
+      "readAgentsMd",
+      "writeAgentsMd",
+      "readChapterNotes",
+      "writeChapterNotes",
+      "previewOperations",
+      "applyOperations",
+      "restoreOperations",
+      "writeChapter",
+      "commitChapter",
+      "deleteLedgerCommit",
+      "unregister",
+      "delete"
+    ],
+    "list": {
+      "updatedAt": "2026-12-02T19:43:12.514Z",
+      "books": [],
+      "diagnostics": [
+        {
+          "bookId": "longbook_754e49f9",
+          "code": "invalid",
+          "message": "长篇项目注册路径不是规范化真实路径。"
+        }
+      ]
+    },
+    "workspace": [
+      null,
+      1
+    ]
+  },
+  "after": {
+    "longApi": [
+      "resolveConflicts",
+      "list",
+      "create",
+      "duplicateBook",
+      "rename",
+      "updateBindings",
+      "updatePositioning",
+      "chooseLegacySyncSource",
+      "applyLegacySync",
+      "importPortable",
+      "chooseContinuationImportSource",
+      "importContinuation",
+      "open",
+      "openExisting",
+      "getWorkspaceIndex",
+      "readDocument",
+      "search",
+      "writeDocument",
+      "readAgentsMd",
+      "writeAgentsMd",
+      "readChapterNotes",
+      "writeChapterNotes",
+      "previewOperations",
+      "applyOperations",
+      "restoreOperations",
+      "writeChapter",
+      "commitChapter",
+      "deleteLedgerCommit",
+      "unregister",
+      "delete"
+    ],
+    "list": {
+      "updatedAt": "2026-12-02T19:43:12.514Z",
+      "books": [
+        {
+          "schemaVersion": 1,
+          "kind": "writer.long-book",
+          "id": "longbook_754e49f9",
+          "title": "QA 长篇 银潮试稿",
+          "bookType": "long",
+          "genre": "玄幻",
+          "pacingMode": "fanqie",
+          "tropes": [
+            "系统",
+            "面板加点"
+          ],
+          "status": "editing",
+          "linkedMaterialIdsByKind": {
+            "character": [],
+            "gimmick": [],
+            "plot": [],
+            "draft": [],
+            "other": []
+          },
+          "linkedSkillIdsByKind": {
+            "general": [],
+            "plot": [],
+            "style": [],
+            "other": []
+          },
+          "createdAt": "2026-12-02T17:52:30.701Z",
+          "updatedAt": "2026-12-02T18:28:11.043Z",
+          "navigation": {
+            "schemaVersion": 1,
+            "bookId": "longbook_754e49f9",
+            "updatedAt": "2026-12-02T18:28:11.043Z",
+            "counts": {
+              "worldbuildingCategories": 7,
+              "characters": 3,
+              "volumes": 1,
+              "arcs": 1,
+              "chapterCards": 1,
+              "storyEvents": 0,
+              "storyPlots": 0,
+              "foreshadowingThreads": 1,
+              "committedChapters": 0
+            },
+            "worldbuilding": [
+              {
+                "id": "world_rules",
+                "title": "核心规则与金手指",
+                "order": 1,
+                "format": "list"
+              },
+              {
+                "id": "world_factions",
+                "title": "宗门与各方势力",
+                "order": 2,
+                "format": "list"
+              },
+              {
+                "id": "world_geography",
+                "title": "三层换图版图",
+                "order": 3,
+                "format": "list"
+              },
+              {
+                "id": "world_history",
+                "title": "纪元与旧案秘辛",
+                "order": 4,
+                "format": "list"
+              },
+              {
+                "id": "world_terminology",
+                "title": "稀缺资源与货币",
+                "order": 5,
+                "format": "list"
+              },
+              {
+                "id": "world_realms",
+                "title": "境界与战力天花板",
+                "order": 6,
+                "format": "list"
+              },
+              {
+                "id": "world_items",
+                "title": "功法法宝与奇物",
+                "order": 7,
+                "format": "list"
+              }
+            ],
+            "characterTypes": [
+              {
+                "id": "protagonist",
+                "title": "主角",
+                "order": 1
+              },
+              {
+                "id": "major_supporting",
+                "title": "主要配角",
+                "order": 2
+              },
+              {
+                "id": "minor_supporting",
+                "title": "次要配角",
+                "order": 3
+              },
+              {
+                "id": "passerby",
+                "title": "路人",
+                "order": 4
+              }
+            ],
+            "characters": [
+              {
+                "id": "character_qa1",
+                "name": "岑以",
+                "group": "protagonist",
+                "order": 1
+              },
+              {
+                "id": "character_qa2",
+                "name": "温芮",
+                "group": "protagonist",
+                "order": 2
+              },
+              {
+                "id": "character_qa3",
+                "name": "守塔人",
+                "group": "protagonist",
+                "order": 3
+              }
+            ],
+            "volumes": [
+              {
+                "id": "volume_c4b53cf9",
+                "title": "第一卷",
+                "order": 1
+              }
+            ],
+            "arcs": [
+              {
+                "id": "arc_f7433de6",
+                "volumeId": "volume_c4b53cf9",
+                "title": "第一剧情点",
+                "order": 1
+              }
+            ],
+            "chapterCards": [
+              {
+                "id": "chapter_4087bd84",
+                "volumeId": "volume_c4b53cf9",
+                "primaryArcId": "arc_f7433de6",
+                "title": "第一章",
+                "narrativeOrder": 1,
+                "bodyStatus": "written"
+              }
+            ],
+            "committedThroughChapterId": null
+          }
+        }
+      ]
+    },
+    "workspace": [
+      null,
+      1
+    ]
+  }
+}

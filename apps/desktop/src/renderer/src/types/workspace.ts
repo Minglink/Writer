@@ -100,6 +100,7 @@ export type ResourceSectionAction =
   | "refresh-long-books"
   | "import-portable-long-book"
   | "import-continuation-long-book"
+  | "import-continuation-long-file"
   | "import-library-package"
   | "import-external-library";
 
@@ -499,4 +500,8 @@ export type DialogMode =
   | "revision-analysis"
   | "short-book-analysis"
   | "style-comparison"
+  | "imitation-writing"
+  | "character-theater"
+  | "brainhole-studio"
+  | "story-studio"
   | "book-identity";

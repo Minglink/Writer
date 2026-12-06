@@ -153,11 +153,50 @@ export const SubscriptionStartAuthResultSchema = z
     method: SubscriptionInteractiveAuthMethodSchema,
     verificationUri: z.url().max(2_000).optional(),
     userCode: z.string().min(1).max(64).optional(),
-    expiresAt: z.string().datetime().optional()
+    expiresAt: z.string().datetime().optional(),
+    supportsManualCallback: z.boolean().optional()
   })
   .strict();
 export type SubscriptionStartAuthResult = z.infer<
   typeof SubscriptionStartAuthResultSchema
+>;
+
+export const SubscriptionSubmitAuthCallbackResultSchema = z
+  .object({
+    accepted: z.boolean()
+  })
+  .strict();
+export type SubscriptionSubmitAuthCallbackResult = z.infer<
+  typeof SubscriptionSubmitAuthCallbackResultSchema
+>;
+
+export const SubscriptionNetworkProbeItemSchema = z
+  .object({
+    id: z.string().min(1).max(64),
+    label: z.string().min(1).max(120),
+    host: z.string().min(1).max(180),
+    reachable: z.boolean(),
+    statusCode: z.number().int().min(100).max(599).optional(),
+    latencyMs: z.number().int().min(0).max(60_000),
+    error: z.string().max(240).optional()
+  })
+  .strict();
+export type SubscriptionNetworkProbeItem = z.infer<
+  typeof SubscriptionNetworkProbeItemSchema
+>;
+
+export const SubscriptionNetworkDiagnosisResultSchema = z
+  .object({
+    proxyEnabled: z.boolean(),
+    proxyMode: z.enum(["system", "direct"]),
+    proxySource: z.enum(["env", "system-pac", "direct"]),
+    proxyUrl: z.string().max(240).optional(),
+    checkedAt: z.string().datetime(),
+    probes: z.array(SubscriptionNetworkProbeItemSchema).max(12)
+  })
+  .strict();
+export type SubscriptionNetworkDiagnosisResult = z.infer<
+  typeof SubscriptionNetworkDiagnosisResultSchema
 >;
 
 export const SubscriptionCancelAuthResultSchema = z

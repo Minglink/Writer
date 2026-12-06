@@ -19,6 +19,7 @@ import {
   validateSubagentCustomModel,
   type ShortAgentSubagentModelMode
 } from "./subagent-settings";
+import { CloudExpertRefSchema } from "./expert-market";
 
 export * from "./subagent-settings";
 
@@ -82,7 +83,9 @@ export const ShortAgentSubagentDefinitionSchema = z
     thinkingLevel: ThinkingLevelSchema.optional(),
     temperature: TemperatureSchema.optional(),
     /** Older settings and packages omit it: draw mode off. */
-    draw: SubagentDrawSettingsSchema.optional()
+    draw: SubagentDrawSettingsSchema.optional(),
+    /** Optional bound Cloud Expert from Expert Market (`apps/expert-market`). */
+    cloudExpert: CloudExpertRefSchema.optional()
   })
   .superRefine((value, context) => validateSubagentCustomModel(value, context));
 export type ShortAgentSubagentDefinition = z.infer<

@@ -3,7 +3,12 @@ import {
   MORE_FEATURE_IDS,
   createDefaultMoreFeaturesSettings
 } from "@writer/contracts/renderer";
-import { configuredMoreFeatures, moreFeatures } from "./sidebarMoreFeatures";
+import {
+  MORE_FEATURE_GROUPS,
+  configuredMoreFeatures,
+  groupMoreFeatures,
+  moreFeatures
+} from "./sidebarMoreFeatures";
 
 describe("sidebar more features configuration", () => {
   it("covers every configurable feature in the default settings order", () => {
@@ -46,6 +51,37 @@ describe("sidebar more features configuration", () => {
       { id: "device-sync", visible: true }
     ]);
   });
+  it("buckets every sidebar feature into writing, analysis, or sync", () => {
+    const grouped = groupMoreFeatures(
+      configuredMoreFeatures(createDefaultMoreFeaturesSettings())
+    );
+    expect(grouped.map(({ id }) => id)).toEqual(
+      MORE_FEATURE_GROUPS.map(({ id }) => id)
+    );
+    expect(grouped.map(({ items }) => items.map(({ id }) => id))).toEqual([
+      [
+        "chat-assistant",
+        "imitation-writing",
+        "character-theater",
+        "brainhole-studio",
+        "story-studio"
+      ],
+      [
+        "short-book-analysis",
+        "long-book-analysis",
+        "long-book-decomposition",
+        "long-material-pack",
+        "revision-analysis",
+        "style-comparison",
+        "book-identity"
+      ],
+      ["skill-marketplace", "device-sync"]
+    ]);
+    expect(
+      new Set(grouped.flatMap(({ items }) => items.map(({ id }) => id))).size
+    ).toBe(moreFeatures.length - 1);
+  });
+
   it("merges legacy marketplace visibility into one entry at the first marketplace position", () => {
     for (const skillVisible of [false, true]) {
       for (const teamVisible of [false, true]) {

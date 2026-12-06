@@ -60,6 +60,8 @@ import {
   academicSubtypeLabel
 } from "./academic/academicTreeLabels";
 import type { CreateCreativeBookPayload } from "./WorkspaceDialogLayer.types";
+import { useImitationWritingStore } from "../extras/imitation-writing/store";
+import { pendingCreateBookPresetId } from "../stores/createBookLaunchIntent";
 
 const t = createScopedTranslator("components.createBookDialog");
 
@@ -86,7 +88,115 @@ const props = withDefaults(
 const emit = defineEmits<{
   close: [];
   submit: [payload: CreateCreativeBookPayload];
+  openImitationWorkshop: [];
 }>();
+
+interface StarterPresetPack {
+  id: string;
+  label: string;
+  desc: string;
+  workspaceType: "short" | "long";
+  channel: BookGenreChannel;
+  genre: string;
+  longPacing?: LongWebNovelPacingMode;
+  shortPacing?: ShortWebNovelPacingMode;
+  tropes: string[];
+}
+
+const starterPresetHeading = computed(() =>
+  locale.value.startsWith("en") ? "Quick-Start Templates" : "新手快速开书预设"
+);
+
+const starterPresets = computed<readonly StarterPresetPack[]>(() => {
+  const en = locale.value.startsWith("en");
+  return [
+    {
+      id: "fanqie-male-fast",
+      label: en ? "Fast Male Fantasy / System" : "番茄快节奏男频爽文",
+      desc: en
+        ? "Long-form · Fast hooks & payoff every chapter"
+        : "长篇 · 男频玄幻/系统流 · 高频打脸与断章钩子",
+      workspaceType: "long",
+      channel: "male",
+      genre: LONG_BOOK_GENRE_CHANNELS.male[0],
+      longPacing: "fanqie",
+      tropes: WEB_NOVEL_CHANNEL_TROPES.male.slice(0, 2).map((x) => x.tag)
+    },
+    {
+      id: "jinjiang-female-romance",
+      label: en ? "Emotional Female Romance" : "晋江情感拉扯女频",
+      desc: en
+        ? "Long-form · Character tension & emotional arc"
+        : "长篇 · 女频人设情感 · 强拉扯与细腻人物弧光",
+      workspaceType: "long",
+      channel: "female",
+      genre: LONG_BOOK_GENRE_CHANNELS.female[0],
+      longPacing: "jinjiang",
+      tropes: WEB_NOVEL_CHANNEL_TROPES.female.slice(0, 2).map((x) => x.tag)
+    },
+    {
+      id: "viral-short-twist",
+      label: en ? "High-Twist Viral Short" : "爆款强反转短篇",
+      desc: en
+        ? "Short story · Opening hook & sharp reversal"
+        : "短篇 · 开篇直入冲突 · 高密度爽感与结尾反转",
+      workspaceType: "short",
+      channel: "female",
+      genre: SHORT_BOOK_GENRE_CHANNELS.female[0],
+      shortPacing: "viral_short",
+      tropes: []
+    },
+    {
+      id: "comedy-brainhole",
+      label: en ? "Anti-Trope Comedy Brainhole" : "反套路沙雕脑洞长篇",
+      desc: en
+        ? "Long-form · Comedic contrast & misunderstanding"
+        : "长篇 · 迪化反差搞笑 · 轻松快节奏不压抑",
+      workspaceType: "long",
+      channel: "male",
+      genre:
+        LONG_BOOK_GENRE_CHANNELS.male.find((g) => g.includes("脑洞")) ??
+        LONG_BOOK_GENRE_CHANNELS.male[0],
+      longPacing: "fanqie",
+      tropes: WEB_NOVEL_CHANNEL_TROPES.male.slice(0, 3).map((x) => x.tag)
+    }
+  ];
+});
+
+const activeStarterPresetId = ref<string | null>(null);
+
+async function applyStarterPreset(preset: StarterPresetPack): Promise<void> {
+  activeStarterPresetId.value = preset.id;
+  workspaceType.value = preset.workspaceType;
+  await nextTick();
+  genreChannel.value = preset.channel;
+  await nextTick();
+  genre.value = preset.genre;
+  await nextTick();
+  if (preset.longPacing) {
+    longPacingMode.value = preset.longPacing;
+    pacingManuallyOverridden.value = true;
+  }
+  if (preset.shortPacing) {
+    shortPacingMode.value = preset.shortPacing;
+  }
+  selectedTropes.value = preset.tropes.filter((tag) =>
+    ALLOWED_TROPES_BY_CHANNEL[preset.channel].has(tag)
+  );
+  void nextTick(() => titleInput.value?.focus());
+}
+
+const imitationShortcutLabel = computed(() =>
+  locale.value.startsWith("en")
+    ? "Adapt from reference in Imitation Studio →"
+    : "从参考范文仿写开书 →"
+);
+
+function openImitationShortcut(): void {
+  const store = useImitationWritingStore();
+  store.track = workspaceType.value === "long" ? "long" : "short";
+  emit("openImitationWorkshop");
+}
 
 const title = ref("");
 const workspaceType = ref<"short" | "script" | "long" | "academic" | "mystery">(
@@ -472,12 +582,47 @@ function handleKeydown(event: KeyboardEvent): void {
   if (props.open && event.key === "Escape") requestClose();
 }
 
+let previouslyFocusedElement: HTMLElement | null = null;
+const backdropPointerStarted = ref(false);
+
+function handleBackdropPointerDown(event: PointerEvent): void {
+  backdropPointerStarted.value = event.target === event.currentTarget;
+}
+
+function handleBackdropClick(event: MouseEvent): void {
+  if (backdropPointerStarted.value && event.target === event.currentTarget) {
+    requestClose();
+  }
+  backdropPointerStarted.value = false;
+}
+
 watch(
   () => props.open,
-  (open) => {
-    if (!open) return;
-    resetDraft();
-    void nextTick(() => titleInput.value?.focus());
+  (open, wasOpen) => {
+    if (open) {
+      previouslyFocusedElement =
+        document.activeElement instanceof HTMLElement
+          ? document.activeElement
+          : null;
+      resetDraft();
+      const requestedPresetId = pendingCreateBookPresetId.value;
+      pendingCreateBookPresetId.value = null;
+      if (requestedPresetId) {
+        const matched = starterPresets.value.find(
+          (item) => item.id === requestedPresetId
+        );
+        if (matched) void applyStarterPreset(matched);
+      } else {
+        activeStarterPresetId.value = null;
+      }
+      void nextTick(() => titleInput.value?.focus());
+    } else if (wasOpen) {
+      const target = previouslyFocusedElement;
+      previouslyFocusedElement = null;
+      if (target && target.isConnected) {
+        void nextTick(() => target.focus());
+      }
+    }
   },
   { immediate: true }
 );
@@ -515,18 +660,37 @@ watch(genre, (nextGenre) => {
   }
 });
 
+function restorePreviousFocus(): void {
+  const target = previouslyFocusedElement;
+  previouslyFocusedElement = null;
+  if (target && target.isConnected) {
+    requestAnimationFrame(() => {
+      if (target.isConnected) target.focus();
+    });
+  }
+}
+
 onMounted(() => document.addEventListener("keydown", handleKeydown));
-onBeforeUnmount(() => document.removeEventListener("keydown", handleKeydown));
+onBeforeUnmount(() => {
+  document.removeEventListener("keydown", handleKeydown);
+  restorePreviousFocus();
+});
 </script>
 
 <template>
   <Teleport to="body">
-    <div v-if="open" class="dialog-backdrop" @mousedown.self="requestClose">
+    <div
+      v-if="open"
+      class="dialog-backdrop"
+      @pointerdown="handleBackdropPointerDown"
+      @click="handleBackdropClick"
+    >
       <section
         class="workspace-dialog create-short-book-dialog"
         role="dialog"
         aria-modal="true"
         aria-labelledby="create-book-title"
+        @pointerdown.stop
       >
         <header>
           <div>
@@ -567,6 +731,38 @@ onBeforeUnmount(() => document.removeEventListener("keydown", handleKeydown));
           class="dialog-content create-short-book-form"
           @submit.prevent="submit"
         >
+          <section class="create-short-book-basics">
+            <div class="create-section-head-row">
+              <h3>{{ starterPresetHeading }}</h3>
+              <button
+                type="button"
+                class="dialog-secondary-button create-imitation-shortcut"
+                :disabled="submitting"
+                @click="openImitationShortcut"
+              >
+                {{ imitationShortcutLabel }}
+              </button>
+            </div>
+            <div
+              class="create-short-binding-modes create-workspace-type-options is-four-col"
+            >
+              <button
+                v-for="preset in starterPresets"
+                :key="preset.id"
+                class="create-workspace-type-tab"
+                :class="{ 'is-selected': activeStarterPresetId === preset.id }"
+                type="button"
+                :disabled="submitting"
+                @click="applyStarterPreset(preset)"
+              >
+                <span>
+                  <strong>{{ preset.label }}</strong>
+                  <small>{{ preset.desc }}</small>
+                </span>
+              </button>
+            </div>
+          </section>
+
           <section
             class="create-short-book-basics"
             aria-labelledby="create-workspace-type-heading"
@@ -1053,10 +1249,22 @@ onBeforeUnmount(() => document.removeEventListener("keydown", handleKeydown));
   background: var(--surface-main);
 }
 
+.create-section-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 .create-short-binding-modes.create-workspace-type-options {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 4px;
+}
+
+.create-short-binding-modes.create-workspace-type-options.is-four-col {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
 .create-short-book-field input.is-invalid {
@@ -1351,5 +1559,28 @@ onBeforeUnmount(() => document.removeEventListener("keydown", handleKeydown));
   .create-short-binding-modes.create-workspace-type-options {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+
+  .create-short-binding-modes.create-workspace-type-options.is-four-col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.create-imitation-shortcut {
+  min-height: 27px;
+  padding: 0 10px;
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 560;
+}
+
+.dialog-close {
+  color: color-mix(in srgb, var(--text-secondary) 80%, var(--text-primary));
+}
+
+input::placeholder,
+:deep(.lib-picker-search-input::placeholder) {
+  color: color-mix(in srgb, var(--text-secondary) 80%, var(--text-primary));
+  opacity: 1;
 }
 </style>

@@ -1,0 +1,22 @@
+[
+  {
+    "lastWriteTime": "2026-12-02T22:04:37.3985796Z",
+    "name": "package.json",
+    "sha256": "9118DE6CF393B57D834422CAE9BE2048CBA08E0ED3561B6B2B59E7AC39ED4253"
+  },
+  {
+    "lastWriteTime": "2026-12-02T22:22:03.6422579Z",
+    "name": "out\\main\\index.js",
+    "sha256": "D5103D6E8D56B8AA6F4F7DC44D2E1053865A680703E63A01F43275564BC02F85"
+  },
+  {
+    "lastWriteTime": "2026-12-02T22:22:03.8224244Z",
+    "name": "out\\preload\\index.js",
+    "sha256": "035067478501CB6DCD12479E6E64A5E728071859BCD62D226BF3FB091308800B"
+  },
+  {
+    "lastWriteTime": "2026-12-02T22:22:07.6106797Z",
+    "name": "out\\renderer\\index.html",
+    "sha256": "48D0439B09A3B76680D61DEEC1869603B7F44EADFDDF4EEB4ADCA2D14A6D62B0"
+  }
+]

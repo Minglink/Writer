@@ -1,0 +1,131 @@
+{
+  "method": "Writer standalone normal chat from independent production build; direct Ollama native OpenAI-compatible endpoint on loopback; a non-credential placeholder and no subscription account or proxy",
+  "candidateRendererBuiltAt": "2026-12-02T22:41:08.053Z",
+  "prompt": "请只用一行回答 17 + 26 等于多少，格式为“纸桥：数字”。",
+  "model": "qwen2.5:0.5b",
+  "ollamaVersion": "0.40.6",
+  "tags": [
+    {
+      "name": "qwen2.5:0.5b",
+      "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+      "size": 397821319
+    }
+  ],
+  "modelBefore": [],
+  "app": "file:///C:/Users/Administrator/AppData/Local/Temp/writer-019-local-ollama-candidate-261203/out/renderer/index.html",
+  "config": {
+    "defaultModelId": "qa-ollama-local-019",
+    "provider": "ollama",
+    "modelId": "qwen2.5:0.5b"
+  },
+  "afterSend": {
+    "mode": "普通模式",
+    "conversationTitle": "请只用一行回答 17 + 26 等于多少，格式为“纸桥：数字”。",
+    "modelLabel": "Ollama（本机） qwen2.5:0.5b\n· 温度 0.7",
+    "messages": [
+      {
+        "id": "user_fb55a105",
+        "role": "user",
+        "body": "请只用一行回答 17 + 26 等于多少，格式为“纸桥：数字”。",
+        "streaming": false,
+        "error": null
+      },
+      {
+        "id": "assistant_e36dda77",
+        "role": "assistant",
+        "body": null,
+        "streaming": false,
+        "error": null
+      }
+    ],
+    "stopVisible": false,
+    "browserErrors": []
+  },
+  "response": {
+    "mode": "普通模式",
+    "conversationTitle": "请只用一行回答 17 + 26 等于多少，格式为“纸桥：数字”。",
+    "modelLabel": "Ollama（本机） qwen2.5:0.5b\n· 温度 0.7",
+    "messages": [
+      {
+        "id": "user_fb55a105",
+        "role": "user",
+        "body": "请只用一行回答 17 + 26 等于多少，格式为“纸桥：数字”。",
+        "streaming": false,
+        "error": null
+      },
+      {
+        "id": "run_ad6ceb1f_assistant",
+        "role": "assistant",
+        "body": "纸桥：数字",
+        "streaming": false,
+        "error": null
+      }
+    ],
+    "stopVisible": false,
+    "browserErrors": []
+  },
+  "responseMs": 5699,
+  "modelAfter": [
+    {
+      "model": "qwen2.5:0.5b",
+      "digest": "a8b0c51577010a279d933d14c2a8ab4b268079d44c5c8830c0a93900f1827c67",
+      "loadedBytes": 536629738
+    }
+  ],
+  "responseHash": "e39c2c1f1cc64ae1a5c61c91c207dd6f7c995bcf6a06df2a4310a97af096f59a",
+  "hasCorrectArithmetic": false,
+  "conditions": {
+    "app": "Writer",
+    "vp": [
+      1200,
+      800
+    ],
+    "outer": [
+      1216,
+      808
+    ],
+    "draft": "document-editor transient-scrollbar",
+    "theme": "light",
+    "fonts": "14px",
+    "shell": "desktop-shell is-right-collapsed is-editor-agent-layout",
+    "rails": [
+      [
+        "icon-button editor-pane-toggle",
+        "",
+        "展开智能体栏"
+      ]
+    ]
+  },
+  "consoleBeforeRestart": [],
+  "firstCloseTransport": "fetch failed",
+  "firstProcessExited": true,
+  "secondProcessId": 51572,
+  "historyItem": "请只用一行回答 17 + 26 等于多少，格式为“纸桥：数字”。\n06:45\n纸桥：数字",
+  "reopened": {
+    "mode": "普通模式",
+    "conversationTitle": "请只用一行回答 17 + 26 等于多少，格式为“纸桥：数字”。",
+    "modelLabel": "Ollama（本机） qwen2.5:0.5b\n· 温度 0.7",
+    "messages": [
+      {
+        "id": "user_fb55a105",
+        "role": "user",
+        "body": "请只用一行回答 17 + 26 等于多少，格式为“纸桥：数字”。",
+        "streaming": false,
+        "error": null
+      },
+      {
+        "id": "run_ad6ceb1f_assistant",
+        "role": "assistant",
+        "body": "纸桥：数字",
+        "streaming": false,
+        "error": null
+      }
+    ],
+    "stopVisible": false,
+    "browserErrors": []
+  },
+  "modelConfigRestored": true,
+  "identical": true,
+  "consoleAfterRestart": [],
+  "pass": true
+}

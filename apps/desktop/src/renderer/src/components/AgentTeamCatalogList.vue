@@ -4,7 +4,10 @@ import type {
   AgentTeamProfile,
   AgentTeamWorkspaceType
 } from "@writer/contracts/renderer";
-import { agentTeamBoundBookCount } from "@writer/contracts/renderer";
+import {
+  agentTeamBoundBookCount,
+  isStarterWritingTeamId
+} from "@writer/contracts/renderer";
 import { computed, ref } from "vue";
 import { createScopedTranslator } from "../i18n";
 import { academicAgentT } from "./academic/academicAgentLabels";
@@ -48,11 +51,20 @@ type TypeFilter = AgentTeamWorkspaceType | "all";
 const typeFilter = ref<TypeFilter>("all");
 const busy = computed(() => props.saving || !props.runtimeAvailable);
 const teams = computed(() => props.catalog?.teams ?? []);
-const visibleTeams = computed(() =>
-  typeFilter.value === "all"
-    ? teams.value
-    : teams.value.filter((team) => team.workspaceType === typeFilter.value)
-);
+const visibleTeams = computed(() => {
+  const list =
+    typeFilter.value === "all"
+      ? teams.value
+      : teams.value.filter((team) => team.workspaceType === typeFilter.value);
+  return [...list].sort((a, b) => {
+    const enabledDiff = Number(isEnabled(b)) - Number(isEnabled(a));
+    if (enabledDiff !== 0) return enabledDiff;
+    return (
+      Number(isStarterWritingTeamId(b.id)) -
+      Number(isStarterWritingTeamId(a.id))
+    );
+  });
+});
 const filters = computed<{ value: TypeFilter; label: string }[]>(() => [
   { value: "all", label: t("all") },
   ...WORKSPACE_TYPES.map((value) => ({
@@ -94,6 +106,13 @@ function subagentCount(team: AgentTeamProfile): number {
     (total, item) => total + item.subagents.length,
     0
   );
+}
+
+function memberNamesPreview(team: AgentTeamProfile): string {
+  const names = team.settings.teams.flatMap((item) =>
+    item.subagents.map((sub) => sub.name)
+  );
+  return names.slice(0, 5).join(" · ");
 }
 </script>
 
@@ -203,9 +222,20 @@ function subagentCount(team: AgentTeamProfile): number {
             >
               <span class="team-title-row">
                 <strong>{{ team.name }}</strong>
-                <span class="type-badge">{{
-                  workspaceTypeLabel(team.workspaceType)
-                }}</span>
+                <span class="team-badges">
+                  <span
+                    v-if="isStarterWritingTeamId(team.id)"
+                    class="starter-badge"
+                  >
+                    {{ t("starterBadge") }}
+                  </span>
+                  <span class="type-badge">{{
+                    workspaceTypeLabel(team.workspaceType)
+                  }}</span>
+                </span>
+              </span>
+              <span v-if="memberNamesPreview(team)" class="team-member-preview">
+                {{ memberNamesPreview(team) }}
               </span>
               <span class="team-meta">
                 <span>{{

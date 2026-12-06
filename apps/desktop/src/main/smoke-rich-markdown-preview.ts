@@ -96,8 +96,7 @@ export async function exerciseRichMarkdownPreview(
   if ((await readSaved()) !== original)
     throw new Error("Selecting preview text wrote changes to disk.");
   await caret(bold, 1);
-  const samples: number[] = [];
-  async function type(text: string, composing = false) {
+  function dispatchText(text: string, composing = false) {
     editor.dispatchEvent(
       new InputEvent("beforeinput", {
         bubbles: true,
@@ -109,16 +108,27 @@ export async function exerciseRichMarkdownPreview(
     );
     if (!document.execCommand("insertText", false, text))
       throw new Error("Native contenteditable input failed.");
+  }
+  async function type(text: string, composing = false) {
+    dispatchText(text, composing);
     await frame();
   }
-  for (const text of ["甲", "乙", "丙", "丁", "戊"]) {
+  const inputSamples: number[] = [];
+  const inputBurstStarted = performance.now();
+  const continuousText = "甲乙丙丁戊";
+  let typed = "";
+  for (const text of continuousText) {
     const started = performance.now();
-    await type(text);
-    samples.push(performance.now() - started);
+    dispatchText(text);
+    // Flush this edit without tying the next key to an occluded window's frame clock.
+    await Promise.resolve();
+    inputSamples.push(performance.now() - started);
+    typed += text;
     if (
       preview.querySelector(".editable-markdown-document") !== editor ||
       document.activeElement !== editor ||
       !bold.isConnected ||
+      bold.textContent !== `粗${typed}体` ||
       !untouched.isConnected ||
       preview.querySelector(".markdown-image img") !== image
     )
@@ -126,6 +136,10 @@ export async function exerciseRichMarkdownPreview(
         "Typing replaced the editor, formatted text, untouched block or image."
       );
   }
+  const inputBurstMs = performance.now() - inputBurstStarted;
+  const frameRequested = performance.now();
+  await frame();
+  const nextPaintFrameMs = performance.now() - frameRequested;
   await until(
     async () => (await readSaved()).includes("**粗甲乙丙丁戊体**"),
     "bold edits automatically saved as Markdown"
@@ -144,7 +158,7 @@ export async function exerciseRichMarkdownPreview(
   );
   await until(
     () => editor.querySelector("strong")?.textContent === "粗体",
-    "shared undo"
+    `shared undo after a ${Math.round(inputBurstMs)}ms input burst`
   );
   if (
     preview.querySelector(".editable-markdown-document") !== editor ||
@@ -439,7 +453,7 @@ export async function exerciseRichMarkdownPreview(
     "heading text redo retained unescaped Markdown"
   );
   return {
-    consecutiveEdits: samples.length,
+    consecutiveEdits: inputSamples.length,
     automaticallySaved: true,
     sharedUndo: true,
     sharedRedo: true,
@@ -453,6 +467,8 @@ export async function exerciseRichMarkdownPreview(
     typedHeadingSaved: true,
     tailImageDeletion: true,
     hiddenImageCaption: true,
-    maxInputFrameMs: Math.max(...samples)
+    maxInputDispatchMs: Math.max(...inputSamples),
+    inputBurstMs,
+    nextPaintFrameMs
   };
 }

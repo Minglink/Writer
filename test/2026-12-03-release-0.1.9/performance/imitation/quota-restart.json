@@ -1,0 +1,253 @@
+{
+  "scenario": "restart",
+  "books": [
+    {
+      "title": "QA 019 限流 A 原任务",
+      "id": "longbook_bdd0716e"
+    },
+    {
+      "title": "QA 019 限流 B 切换目标",
+      "id": "longbook_9541adaf"
+    }
+  ],
+  "before": [
+    {
+      "id": "longbook_bdd0716e",
+      "chapters": [
+        [
+          "第一章",
+          "QA 019 限流 A 原任务：银潮港灯塔熄灭。第一位旅人从港口带来未署名的风契。"
+        ]
+      ]
+    },
+    {
+      "id": "longbook_9541adaf",
+      "chapters": [
+        [
+          "第一章",
+          "QA 019 限流 B 切换目标：银潮港灯塔熄灭。第一位旅人从港口带来未署名的风契。"
+        ]
+      ]
+    }
+  ],
+  "aWaiting": {
+    "status": "额度限流挂起（等待自动续跑） (60s)",
+    "selected": "longbook_bdd0716e",
+    "selectedTitle": "QA 019 限流 A 原任务",
+    "log": "06:28:06触发模型额度/限流（429: {\"message\":\"429 Too Many Requests: quota exceeded.\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}），已自动挂起，将在 1 分钟后自动续跑《QA 019 限流 A 原任务》。\n06:28:05开始撰写第 2 章（已回看最近 1 章前文）…\n06:28:05启动自动连写：《QA 019 限流 A 原任务》，目标 5,000 字，每轮 1 章。",
+    "notice": [],
+    "persisted": {
+      "bookId": "longbook_bdd0716e",
+      "status": "waiting_quota",
+      "nextRetryAt": 1796250546011,
+      "activeJobBookId": "longbook_bdd0716e",
+      "activeJobTitle": "QA 019 限流 A 原任务",
+      "logCounts": {
+        "longbook_bdd0716e": 3
+      },
+      "fields": [
+        "config",
+        "status",
+        "totalWrittenWords",
+        "chaptersWrittenInRun",
+        "currentChapterNumber",
+        "nextRetryAt",
+        "lastError",
+        "logs",
+        "activeJob",
+        "logsByBook"
+      ]
+    }
+  },
+  "bWhileWaiting": {
+    "status": "待机",
+    "selected": "longbook_9541adaf",
+    "selectedTitle": "QA 019 限流 B 切换目标",
+    "log": "尚未启动连写任务。选择长篇作品并点击「开始 / 继续自动连写」即可按轮次持续推进。",
+    "notice": [],
+    "persisted": {
+      "bookId": "longbook_9541adaf",
+      "status": "waiting_quota",
+      "nextRetryAt": 1796250546011,
+      "activeJobBookId": "longbook_bdd0716e",
+      "activeJobTitle": "QA 019 限流 A 原任务",
+      "logCounts": {
+        "longbook_bdd0716e": 3
+      },
+      "fields": [
+        "config",
+        "status",
+        "totalWrittenWords",
+        "chaptersWrittenInRun",
+        "currentChapterNumber",
+        "nextRetryAt",
+        "lastError",
+        "logs",
+        "activeJob",
+        "logsByBook"
+      ]
+    }
+  },
+  "nativeMinimum": {
+    "app": "Writer",
+    "vp": [
+      1000,
+      680
+    ],
+    "outer": [
+      1016,
+      688
+    ],
+    "theme": "dark",
+    "fonts": "16px",
+    "shell": "desktop-shell is-right-collapsed is-editor-agent-layout",
+    "rails": [
+      [
+        "icon-button editor-pane-toggle",
+        "",
+        "展开智能体栏"
+      ]
+    ]
+  },
+  "reopened": {
+    "status": "待机",
+    "selected": "longbook_9541adaf",
+    "selectedTitle": "QA 019 限流 B 切换目标",
+    "log": "尚未启动连写任务。选择长篇作品并点击「开始 / 继续自动连写」即可按轮次持续推进。",
+    "notice": [],
+    "persisted": {
+      "bookId": "longbook_9541adaf",
+      "status": "waiting_quota",
+      "nextRetryAt": 1796250546011,
+      "activeJobBookId": "longbook_bdd0716e",
+      "activeJobTitle": "QA 019 限流 A 原任务",
+      "logCounts": {
+        "longbook_bdd0716e": 3
+      },
+      "fields": [
+        "config",
+        "status",
+        "totalWrittenWords",
+        "chaptersWrittenInRun",
+        "currentChapterNumber",
+        "nextRetryAt",
+        "lastError",
+        "logs",
+        "activeJob",
+        "logsByBook"
+      ]
+    }
+  },
+  "after": [
+    {
+      "id": "longbook_bdd0716e",
+      "chapters": [
+        [
+          "第一章",
+          "QA 019 限流 A 原任务：银潮港灯塔熄灭。第一位旅人从港口带来未署名的风契。"
+        ],
+        [
+          "第2章 渡船的借据",
+          "渡船回到了空码头。温芮拆下舵轮上的铜铃，里面塞着退潮前的账单。岑以没有碰那张纸，她朝守塔人点头，唤醒最后一班船工。名单上空了一格，而有人已经替那行签了字。"
+        ]
+      ]
+    },
+    {
+      "id": "longbook_9541adaf",
+      "chapters": [
+        [
+          "第一章",
+          "QA 019 限流 B 切换目标：银潮港灯塔熄灭。第一位旅人从港口带来未署名的风契。"
+        ]
+      ]
+    }
+  ],
+  "result": [
+    2,
+    1
+  ],
+  "disk": [
+    {
+      "id": "longbook_bdd0716e",
+      "bodyFiles": [
+        103,
+        231
+      ]
+    },
+    {
+      "id": "longbook_9541adaf",
+      "bodyFiles": [
+        106
+      ]
+    }
+  ],
+  "requestTrail": [
+    {
+      "date": "2026-12-02T22:28:05.991Z",
+      "allowed": false,
+      "requestIncludesHandoffA": true,
+      "requestIncludesHandoffB": false
+    },
+    {
+      "date": "2026-12-02T22:29:06.125Z",
+      "allowed": true,
+      "requestIncludesHandoffA": true,
+      "requestIncludesHandoffB": false
+    }
+  ],
+  "visibleAfter": {
+    "status": "待机",
+    "selected": "longbook_9541adaf",
+    "selectedTitle": "QA 019 限流 B 切换目标",
+    "log": "尚未启动连写任务。选择长篇作品并点击「开始 / 继续自动连写」即可按轮次持续推进。",
+    "notice": [],
+    "persisted": {
+      "bookId": "longbook_9541adaf",
+      "status": "paused",
+      "nextRetryAt": null,
+      "logCounts": {
+        "longbook_bdd0716e": 9
+      },
+      "fields": [
+        "config",
+        "status",
+        "totalWrittenWords",
+        "chaptersWrittenInRun",
+        "currentChapterNumber",
+        "nextRetryAt",
+        "lastError",
+        "logs",
+        "activeJob",
+        "logsByBook"
+      ]
+    }
+  },
+  "pass": true,
+  "finalStatus": {
+    "status": "已暂停",
+    "selected": "longbook_bdd0716e",
+    "selectedTitle": "QA 019 限流 A 原任务",
+    "log": "06:29:06已按设置在本轮结束后暂停，请审阅后点击继续。\n06:29:06本轮 1 章已完成，累计 118 字（2%），下一章为第 3 章。\n06:29:06第 2 章《第2章 渡船的借据》落盘成功（77 字，7 字查重通过 (0 重合)）。\n06:29:06开始撰写第 2 章（已回看最近 1 章前文）…\n06:29:06启动自动连写：《QA 019 限流 A 原任务》，目标 5,000 字，每轮 1 章。\n06:29:06等待周期结束，尝试自动恢复《QA 019 限流 A 原任务》连写…\n06:28:06触发模型额度/限流（429: {\"message\":\"429 Too Many Requests: quota exceeded.\",\"type\":\"rate_limit_error\",\"code\":\"rate_limit_exceeded\"}），已自动挂起，将在 1 分钟后自动续跑《QA 019 限流 A 原任务》。\n06:28:05开始撰写第 2 章（已回看最近 1 章前文）…\n06:28:05启动自动连写：《QA 019 限流 A 原任务》，目标 5,000 字，每轮 1 章。",
+    "notice": [],
+    "persisted": {
+      "bookId": "longbook_9541adaf",
+      "status": "paused",
+      "nextRetryAt": null,
+      "logCounts": {
+        "longbook_bdd0716e": 9
+      },
+      "fields": [
+        "config",
+        "status",
+        "totalWrittenWords",
+        "chaptersWrittenInRun",
+        "currentChapterNumber",
+        "nextRetryAt",
+        "lastError",
+        "logs",
+        "activeJob",
+        "logsByBook"
+      ]
+    }
+  }
+}

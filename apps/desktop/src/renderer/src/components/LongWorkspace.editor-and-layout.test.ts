@@ -38,7 +38,7 @@ describe("long-form renderer vertical slice: editor-and-layout", () => {
       'emit(\n      "renameStructureTitle"'
     );
     expect(appSource).toContain(
-      '@rename-structure-title="renameLongStructureTitle"'
+      '@rename-structure-title="longStructure.renameLongStructureTitle"'
     );
     expect(longStructureTransactionsSource).toContain(
       "createLongStructureMutationBuilder(index)"
@@ -150,7 +150,7 @@ describe("long-form renderer vertical slice: editor-and-layout", () => {
     expect(worldbuildingNavigationSource).toContain("worldbuildingEntries");
     expect(worldbuildingNavigationSource).toContain("long-entry-list-pane");
     expect(worldbuildingNavigationSource).toContain("items.length");
-    expect(editorSource).toContain("@container (max-width: 26rem)");
+    expect(editorSource).toContain("data-cq-entry-stack");
     expect(editorSource).toContain("!currentIsWorldbuildingList.value");
     expect(editorSource).toContain('v-if="showGenericFileTabs"');
     expect(editorSource).toContain("currentState.value?.content");
@@ -311,7 +311,9 @@ describe("long-form renderer vertical slice: editor-and-layout", () => {
     );
     expect(writingWorkspaceSource).toContain("<RightEditorPane");
     expect(workspaceDialogLayerSource).toContain("<CreateBookDialog");
-    expect(appSource).toContain('@submit-create-book="createCreativeBook"');
+    expect(appSource).toContain(
+      '@submit-create-book="creativeBook.createCreativeBook"'
+    );
     expect(creationSource).toContain("async function createCreativeBook(");
     expect(creationSubmitSource).toContain("withShortBookDefaultPlotStages(");
     expect(workspaceTypeSource).toContain(

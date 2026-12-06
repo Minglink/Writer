@@ -26,8 +26,9 @@ describe("App performance boundaries", () => {
       "useWorkspaceResourceCoordinator(options)"
     );
     expect(source).toContain("useWorkspaceResourceTreeCoordinator");
-    expect(source).toContain("useShortConversationCoordinator");
-    expect(source).toContain("useShortWorkspaceStructureCoordinator");
+    expect(source).toContain("useLazyShortConversationCoordinator");
+    expect(source).toContain("useLazyLongConversationCoordinator");
+    expect(source).toContain("useLazyShortWorkspaceStructureCoordinator");
     expect(source).toContain("useLazyShortBookLifecycleCoordinator");
     expect(source).toContain("useWorkspaceDialogModuleCoordinator");
     expect(source).toContain("useWorkspaceFeatureHostCoordinator");

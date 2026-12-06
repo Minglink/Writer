@@ -5,6 +5,7 @@ import type {
   SubscriptionInteractiveAuthMethod,
   SubscriptionProviderOverview
 } from "@writer/contracts/renderer";
+import { locale } from "../../i18n";
 import AgentTeamSwitch from "../AgentTeamSwitch.vue";
 import SubscriptionAccountQuota from "./SubscriptionAccountQuota.vue";
 import SubscriptionAuthDialog from "./SubscriptionAuthDialog.vue";
@@ -29,6 +30,31 @@ const emit = defineEmits<{
 const c = useSubscriptionModelSettings({
   onModelsChanged: () => emit("modelsChanged")
 });
+
+const isEn = computed(() => locale.value.startsWith("en"));
+const networkCopy = computed(() =>
+  isEn.value
+    ? {
+        diagnoseBtn: "Network & Proxy Check",
+        diagnosingBtn: "Checking...",
+        proxyActive: "System proxy active",
+        proxyDirect:
+          "Direct mode (enable System Proxy in General settings if overseas providers time out)",
+        close: "Dismiss",
+        ok: "Reachable",
+        fail: "Unreachable"
+      }
+    : {
+        diagnoseBtn: "网络与代理自检",
+        diagnosingBtn: "自检中...",
+        proxyActive: "已自动穿透代理",
+        proxyDirect:
+          "当前直连模式（访问 Google/OpenAI/Claude 超时请在「设置 → 通用」开启使用系统代理）",
+        close: "收起",
+        ok: "连通",
+        fail: "超时/不可达"
+      }
+);
 
 const providerNames = computed<Record<string, string>>(() => {
   const map: Record<string, string> = {};
@@ -117,6 +143,18 @@ function sourceLabel(source: SubscriptionAccountSummary["source"]): string {
         <button
           type="button"
           class="sub-model-btn"
+          :disabled="!props.runtimeAvailable || c.diagnosingNetwork.value"
+          @click="c.runNetworkDiagnosis()"
+        >
+          {{
+            c.diagnosingNetwork.value
+              ? networkCopy.diagnosingBtn
+              : networkCopy.diagnoseBtn
+          }}
+        </button>
+        <button
+          type="button"
+          class="sub-model-btn"
           :disabled="
             !props.runtimeAvailable || !c.loaded.value || c.isQuotaPending()
           "
@@ -128,6 +166,50 @@ function sourceLabel(source: SubscriptionAccountSummary["source"]): string {
               : subT("refreshQuotaButton")
           }}
         </button>
+      </div>
+    </div>
+
+    <div v-if="c.networkDiagnosis.value" class="sub-model-network-card">
+      <div class="sub-model-network-head">
+        <div class="sub-model-network-proxy">
+          <span
+            class="sub-model-status-pill"
+            :class="
+              c.networkDiagnosis.value.proxyUrl ? 'is-success' : 'is-warning'
+            "
+          >
+            {{
+              c.networkDiagnosis.value.proxyUrl
+                ? `${networkCopy.proxyActive}: ${c.networkDiagnosis.value.proxyUrl}`
+                : networkCopy.proxyDirect
+            }}
+          </span>
+        </div>
+        <button
+          type="button"
+          class="sub-model-btn"
+          @click="c.clearNetworkDiagnosis()"
+        >
+          {{ networkCopy.close }}
+        </button>
+      </div>
+      <div class="sub-model-network-probes">
+        <div
+          v-for="probe in c.networkDiagnosis.value.probes"
+          :key="probe.id"
+          class="sub-model-network-probe"
+          :class="probe.reachable ? 'is-ok' : 'is-fail'"
+          :title="probe.error || probe.host"
+        >
+          <span class="sub-model-network-probe-label">{{ probe.label }}</span>
+          <span class="sub-model-network-probe-meta">
+            {{
+              probe.reachable
+                ? `${networkCopy.ok} · ${probe.latencyMs}ms`
+                : `${networkCopy.fail} · ${probe.latencyMs}ms`
+            }}
+          </span>
+        </div>
       </div>
     </div>
 
@@ -332,21 +414,26 @@ function sourceLabel(source: SubscriptionAccountSummary["source"]): string {
                   :title="account.email || account.displayName"
                   >{{ account.email || account.displayName }}</span
                 >
-                <span v-if="account.planTier" class="sub-model-pill">{{
-                  account.planTier
-                }}</span>
-                <span v-if="account.isPrimary" class="sub-model-pill is-accent">
-                  {{ subT("primaryBadge") }}
-                </span>
-                <span
-                  class="sub-model-pill"
-                  :class="accountStatusTone(account)"
-                >
-                  {{ accountStatusText(account) }}
-                </span>
-                <span class="sub-model-pill is-muted">{{
-                  sourceLabel(account.source)
-                }}</span>
+                <div class="sub-model-account-badges">
+                  <span v-if="account.planTier" class="sub-model-pill">{{
+                    account.planTier
+                  }}</span>
+                  <span
+                    v-if="account.isPrimary"
+                    class="sub-model-pill is-accent"
+                  >
+                    {{ subT("primaryBadge") }}
+                  </span>
+                  <span
+                    class="sub-model-pill"
+                    :class="accountStatusTone(account)"
+                  >
+                    {{ accountStatusText(account) }}
+                  </span>
+                  <span class="sub-model-pill is-muted">{{
+                    sourceLabel(account.source)
+                  }}</span>
+                </div>
               </div>
 
               <div class="sub-model-account-actions">
@@ -548,7 +635,9 @@ function sourceLabel(source: SubscriptionAccountSummary["source"]): string {
           c.isPending(`cancelAuth:${c.authSession.value.authSessionId}`)
         )
       "
+      :submitting-callback="c.submittingCallback.value"
       @close="c.closeAuthDialog"
+      @submit-callback="c.submitAuthCallback"
     />
 
     <SubscriptionLocalScanDialog

@@ -1,0 +1,50 @@
+{
+  "processes": {
+    "writerPid": 39976,
+    "fixturePid": 48180,
+    "closedListenPorts": [
+      9293,
+      9393,
+      9302,
+      9402
+    ]
+  },
+  "projects": [
+    {
+      "id": "longbook_dea0e9fd",
+      "matchedId": true,
+      "original": "C:\\Users\\Administrator\\Documents\\WriterBooks\\books\\QA 0520 源人物 A",
+      "oldPathPresent": false,
+      "archive": "C:/Users/Administrator/AppData/Local/Temp/writer-pillar-final-theater-edge-261203/archived-test-books/QA 0520 源人物 A",
+      "agentsMdBytes": 83,
+      "sha256": "96d1c202ab05d9eff92bb51d12965940316873eba97ad02bcfcd34a994184e7b"
+    },
+    {
+      "id": "longbook_6cbee52a",
+      "matchedId": true,
+      "original": "C:\\Users\\Administrator\\Documents\\WriterBooks\\books\\QA 0520 无卡作品 B",
+      "oldPathPresent": false,
+      "archive": "C:/Users/Administrator/AppData/Local/Temp/writer-pillar-final-theater-edge-261203/archived-test-books/QA 0520 无卡作品 B",
+      "agentsMdBytes": 423,
+      "sha256": "eed0b4685640af97c48b21749569658c588cbad7bb181a6cc65feb9126c1c03a"
+    },
+    {
+      "id": "longbook_04dd649f",
+      "matchedId": true,
+      "original": "C:\\Users\\Administrator\\Documents\\WriterBooks\\books\\QA 0520 保存竞态 A",
+      "oldPathPresent": false,
+      "archive": "C:/Users/Administrator/AppData/Local/Temp/writer-pillar-final-theater-edge-261203/archived-test-books/QA 0520 保存竞态 A",
+      "agentsMdBytes": 423,
+      "sha256": "e2d6784b392d540e9d3bc6f5b515199ca931b42a240a8ef1164daa83adea9372"
+    },
+    {
+      "id": "longbook_35a5d6ac",
+      "matchedId": true,
+      "original": "C:\\Users\\Administrator\\Documents\\WriterBooks\\books\\QA 0520 保存竞态 C",
+      "oldPathPresent": false,
+      "archive": "C:/Users/Administrator/AppData/Local/Temp/writer-pillar-final-theater-edge-261203/archived-test-books/QA 0520 保存竞态 C",
+      "agentsMdBytes": 86,
+      "sha256": "e545358125a2cb781aefaf3d022999691d97a0582aa2799312dd9970aa38107d"
+    }
+  ]
+}

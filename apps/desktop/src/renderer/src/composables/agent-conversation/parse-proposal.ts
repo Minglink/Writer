@@ -97,6 +97,9 @@ export function parseStoredEditProposal(
     (value.truncated !== undefined && typeof value.truncated !== "boolean") ||
     (value.statusMessage !== undefined &&
       typeof value.statusMessage !== "string") ||
+    (value.errorCode !== undefined && typeof value.errorCode !== "string") ||
+    (value.errorDetail !== undefined &&
+      typeof value.errorDetail !== "string") ||
     (value.laneId !== undefined && typeof value.laneId !== "string") ||
     (value.generation !== undefined &&
       (!nonnegativeInteger(value.generation) || value.generation < 1)) ||
@@ -288,6 +291,12 @@ export function parseStoredEditProposal(
     hunks,
     ...(value.truncated === undefined ? {} : { truncated: value.truncated }),
     ...(statusMessage === undefined ? {} : { statusMessage }),
+    ...(typeof value.errorCode === "string"
+      ? { errorCode: value.errorCode }
+      : {}),
+    ...(typeof value.errorDetail === "string"
+      ? { errorDetail: value.errorDetail }
+      : {}),
     createdAt: value.createdAt,
     updatedAt: value.updatedAt,
     ...(discardSnapshot &&

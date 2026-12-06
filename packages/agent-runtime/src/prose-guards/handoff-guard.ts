@@ -1,7 +1,22 @@
-const RE_POV_GUARD_LINE =
-  /^(?:[-*]\s*)?(?:视角|禁止透露|不能写破|知情边界|POV|Do not reveal|Must not spoil|Knowledge boundary)[：:]/iu;
-const RE_SECRET_EXTRACT =
-  /^(?:[-*]\s*)?(?:禁止透露|不能写破|Do not reveal|Must not spoil)[：:]\s*(.+)$/iu;
+const RE_MD_KEY_PREFIX =
+  String.raw`^(?:[-*+]\s*|\d+[.、．]\s*|#{1,6}\s*)?[*_` +
+  "`" +
+  String.raw`]{0,3}`;
+const RE_MD_COLON =
+  String.raw`[*_` +
+  "`" +
+  String.raw`]{0,3}\s*[：:]\s*[*_` +
+  "`" +
+  String.raw`]{0,3}\s*`;
+
+const RE_POV_GUARD_LINE = new RegExp(
+  `${RE_MD_KEY_PREFIX}(?:视角|叙述视角|禁止透露|不能写破|知情边界|POV|Do not reveal|Must not spoil|Knowledge boundary)${RE_MD_COLON}`,
+  "iu"
+);
+const RE_SECRET_EXTRACT = new RegExp(
+  `${RE_MD_KEY_PREFIX}(?:禁止透露|不能写破|Do not reveal|Must not spoil)${RE_MD_COLON}(.+)$`,
+  "iu"
+);
 const RE_EMPTY_SECRET_PLACEHOLDER =
   /^(?:无|暂无|本章无.*|无特殊.*|无额外.*|无隐藏.*|none|n\/a)$/iu;
 
@@ -11,11 +26,163 @@ export interface PovGuardExtraction {
   readonly derivedSecretPhrases: readonly string[];
 }
 
+const RE_BANNED_PHRASE_EXTRACT = new RegExp(
+  `${RE_MD_KEY_PREFIX}(?:禁止透露|不能写破|禁用词|严禁出现|禁止出现|Do not reveal|Must not spoil|Banned words?)${RE_MD_COLON}(.+)$`,
+  "iu"
+);
+const RE_POV_VALUE_EXTRACT = new RegExp(
+  `${RE_MD_KEY_PREFIX}(?:视角|叙述视角|POV)${RE_MD_COLON}(.+)$`,
+  "iu"
+);
+const RE_INLINE_POV_DIAL = /(?:视角|POV)[：:]\s*([^｜|）)\n]+)/iu;
+const RE_NEGATED_POV_CLAUSE =
+  /(?:严禁|禁止|不得|不可|切勿|莫要|不要|忌用?|禁用?|避免|拒绝|不采用|不使用|不用)[^，。；！？,;!?\n）”】]{0,20}?(?:第一人称|第三人称|第二人称|first[- ]person|third[- ]person)|\b(?:no|not|never|avoid|forbid(?:den)?|without)\b[^,.;!?\n)]{0,24}?\b(?:first[- ]person|third[- ]person)\b/giu;
+const RE_QUOTED_SECRET_TOKEN =
+  /“([^”\r\n]{2,24})”|「([^」\r\n]{2,24})」|『([^』\r\n]{2,24})』|"([^"\r\n]{2,24})"/gu;
+const RE_SECRET_INSTRUCTION_PREFIX =
+  /^(?:严禁|禁止|不可|不得|切勿|不能|暂不|不要)(?:提前|直接|在正文中|向读者|过早)?(?:透露|揭晓|写破|点破|出现|提及|写出|暴露|点明|说明)\s*/u;
+const RE_SECRET_INSTRUCTION_SUFFIX =
+  /(?:的真实身份|的真实底细|的底细|的下落|的真相|字样|一事)$/u;
+
+export interface BodyConstraintContext {
+  readonly forbiddenPhrases?: readonly string[];
+  readonly povMode?: "first" | "third";
+  readonly strictClassicalRegister?: boolean;
+  readonly isScreenplay?: boolean;
+}
+
+function detectPovModeFromLine(line: string): "first" | "third" | undefined {
+  const cleaned = line.replace(RE_NEGATED_POV_CLAUSE, " ");
+  const hasFirst = /第一人称|first[- ]person/iu.test(cleaned);
+  const hasThird =
+    /第三人称|双主角按章轮转视角|多视角群像|third[- ]person/iu.test(cleaned);
+  if (hasFirst && !hasThird) return "first";
+  if (hasThird && !hasFirst) return "third";
+  return undefined;
+}
+
+function extractSecretPhrasesFromValue(rawValue: string): string[] {
+  const results: string[] = [];
+  const pushValid = (candidate: string) => {
+    const cleaned = candidate
+      .replace(
+        /^[\s*_`。！？“”"'「」『』（）()]+|[\s*_`。！？“”"'「」『』（）()]+$/gu,
+        ""
+      )
+      .trim();
+    if (
+      cleaned.length >= 2 &&
+      cleaned.length <= 24 &&
+      !RE_EMPTY_SECRET_PLACEHOLDER.test(cleaned) &&
+      !/^(?:第一人称|第二人称|第三人称|叙述旁白)$/u.test(cleaned)
+    ) {
+      results.push(cleaned);
+    }
+  };
+
+  RE_QUOTED_SECRET_TOKEN.lastIndex = 0;
+  for (const m of rawValue.matchAll(RE_QUOTED_SECRET_TOKEN)) {
+    const quoted = m[1] ?? m[2] ?? m[3] ?? m[4] ?? "";
+    if (quoted) pushValid(quoted);
+  }
+
+  for (const part of rawValue.split(/[、，,；;｜|/]+/u)) {
+    const outerCleaned = part
+      .replace(
+        /^[\s*_`。！？“”"'「」『』（）()]+|[\s*_`。！？“”"'「」『』（）()]+$/gu,
+        ""
+      )
+      .trim();
+    if (!outerCleaned || RE_EMPTY_SECRET_PLACEHOLDER.test(outerCleaned)) {
+      continue;
+    }
+    const stripped = outerCleaned
+      .replace(RE_SECRET_INSTRUCTION_PREFIX, "")
+      .replace(RE_SECRET_INSTRUCTION_SUFFIX, "")
+      .replace(/[“”"'「」『』]/gu, "")
+      .trim();
+    if (stripped) {
+      pushValid(stripped);
+    } else {
+      pushValid(outerCleaned);
+    }
+  }
+
+  return Array.from(new Set(results));
+}
+
+export function extractBodyConstraintContext(input: {
+  cardContent?: string | undefined;
+  agentsMd?: string | undefined;
+  isScreenplay?: boolean | undefined;
+}): BodyConstraintContext {
+  const forbidden = new Set<string>();
+  const card = input.cardContent ?? "";
+  const agents = input.agentsMd ?? "";
+
+  for (const phrase of extractPovGuardLinesFromCard(card)
+    .derivedSecretPhrases) {
+    forbidden.add(phrase);
+  }
+
+  let cardPov: "first" | "third" | undefined;
+  for (const rawLine of card.split(/\r?\n/u)) {
+    const trimmed = rawLine.trim();
+    const povMatch = RE_POV_VALUE_EXTRACT.exec(trimmed);
+    if (povMatch?.[1] && !cardPov) {
+      cardPov = detectPovModeFromLine(povMatch[1]);
+    }
+  }
+
+  let explicitAgentsPov: "first" | "third" | undefined;
+  let fallbackAgentsPov: "first" | "third" | undefined;
+  for (const rawLine of agents.split(/\r?\n/u)) {
+    const trimmed = rawLine.trim();
+    const banMatch = RE_BANNED_PHRASE_EXTRACT.exec(trimmed);
+    if (banMatch?.[1]) {
+      for (const phrase of extractSecretPhrasesFromValue(banMatch[1])) {
+        forbidden.add(phrase);
+      }
+    }
+    const povLineMatch = RE_POV_VALUE_EXTRACT.exec(trimmed);
+    if (povLineMatch?.[1]) {
+      const detected = detectPovModeFromLine(povLineMatch[1]);
+      if (detected) explicitAgentsPov = detected;
+      continue;
+    }
+    const inlineDialMatch = RE_INLINE_POV_DIAL.exec(trimmed);
+    if (inlineDialMatch?.[1]) {
+      const detected = detectPovModeFromLine(inlineDialMatch[1]);
+      if (detected && !explicitAgentsPov) explicitAgentsPov = detected;
+      continue;
+    }
+    if (!fallbackAgentsPov) {
+      fallbackAgentsPov = detectPovModeFromLine(trimmed);
+    }
+  }
+  const agentsPov = explicitAgentsPov ?? fallbackAgentsPov;
+
+  const strictClassicalRegister =
+    /古典\/仙侠语域|纯古风|传统武侠|古典仙侠/u.test(agents) &&
+    !/科幻\/系统语域|都市\/商战语域|系统流|绑定系统|快穿|穿越到|身穿|魂穿|无限流|赛博/u.test(
+      agents
+    );
+
+  const resolvedPov = input.isScreenplay ? undefined : (cardPov ?? agentsPov);
+
+  return {
+    ...(forbidden.size > 0 ? { forbiddenPhrases: [...forbidden] } : {}),
+    ...(resolvedPov ? { povMode: resolvedPov } : {}),
+    ...(strictClassicalRegister ? { strictClassicalRegister: true } : {}),
+    ...(input.isScreenplay ? { isScreenplay: true } : {})
+  };
+}
+
 export function extractPovGuardLinesFromCard(
   cardContent: string
 ): PovGuardExtraction {
   const guardLines: string[] = [];
-  const derivedSecretPhrases: string[] = [];
+  const derivedSecretSet = new Set<string>();
 
   for (const rawLine of (cardContent || "").split(/\r?\n/u)) {
     const trimmed = rawLine.trim();
@@ -23,18 +190,8 @@ export function extractPovGuardLinesFromCard(
     guardLines.push(trimmed);
     const secMatch = RE_SECRET_EXTRACT.exec(trimmed);
     if (secMatch?.[1]) {
-      for (const part of secMatch[1].split(/[、，,；;｜|/]+/u)) {
-        const cleaned = part.replace(
-          /^[\s。！？“”"'（）()]+|[\s。！？“”"'（）()]+$/gu,
-          ""
-        );
-        if (
-          cleaned.length >= 2 &&
-          cleaned.length <= 24 &&
-          !RE_EMPTY_SECRET_PLACEHOLDER.test(cleaned)
-        ) {
-          derivedSecretPhrases.push(cleaned);
-        }
+      for (const phrase of extractSecretPhrasesFromValue(secMatch[1])) {
+        derivedSecretSet.add(phrase);
       }
     }
   }
@@ -42,7 +199,7 @@ export function extractPovGuardLinesFromCard(
   return {
     hasPovGuard: guardLines.length > 0,
     guardLines,
-    derivedSecretPhrases
+    derivedSecretPhrases: [...derivedSecretSet]
   };
 }
 

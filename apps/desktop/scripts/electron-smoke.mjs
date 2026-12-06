@@ -58,7 +58,9 @@ const hasXvfb =
 const smokeUserData = await realpath(
   await mkdtemp(join(tmpdir(), "writer-electron-smoke-"))
 );
-await prepareSmokeWorkspace(smokeUserData);
+await prepareSmokeWorkspace(smokeUserData, {
+  enableDecomposition: presetProtectionOnly || decompositionOnly
+});
 const command = !hasDisplay && hasXvfb ? "xvfb-run" : electronBinary;
 const args =
   !hasDisplay && hasXvfb
@@ -67,11 +69,13 @@ const args =
         electronBinary,
         ".",
         `--user-data-dir=${smokeUserData}`,
+        "--disable-audio-output",
         "--use-fake-device-for-media-stream"
       ]
     : [
         ".",
         `--user-data-dir=${smokeUserData}`,
+        "--disable-audio-output",
         "--use-fake-device-for-media-stream"
       ];
 if (process.platform === "darwin") args.push("--use-mock-keychain");
@@ -411,7 +415,7 @@ child.on("close", async (code) => {
     summary.voice?.cancelled !== true ||
     summary.voice?.secretsHidden !== true ||
     summary.voiceUi?.status !== "ok" ||
-    summary.voiceUi?.settingsTest !== true ||
+    summary.voiceUi?.transcribing !== true ||
     summary.voiceUi?.chatDraft !== true ||
     summary.voiceUi?.cancelled !== true ||
     !localizationPassed ||

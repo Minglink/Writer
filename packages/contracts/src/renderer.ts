@@ -137,6 +137,46 @@ export {
   StyleComparisonResultSchema,
   StyleComparisonRuntimeContextSchema
 } from "./style-comparison";
+export type * from "./imitation-writing";
+export {
+  IMITATION_REFERENCE_LIMIT,
+  IMITATION_STYLE_LIMIT,
+  IMITATION_METHOD_LIMIT,
+  IMITATION_DIRECTION_LIMIT,
+  IMITATION_CONTENT_LIMIT,
+  IMITATION_WRITING_MODES,
+  toImitationOverlapSnippet,
+  ImitationWritingModeSchema,
+  ImitationWritingInputSchema,
+  ImitationWritingRuntimeContextSchema,
+  ImitationPivotPlanSchema,
+  ImitationWritingResultSchema
+} from "./imitation-writing";
+export type * from "./character-theater";
+export {
+  CHARACTER_THEATER_MODES,
+  CHARACTER_THEATER_METHOD_LIMIT,
+  CharacterTheaterModeSchema,
+  TheaterCharacterSchema,
+  TheaterTranscriptEntrySchema,
+  CharacterTheaterInputSchema,
+  CharacterTheaterRuntimeContextSchema,
+  CharacterTheaterResultSchema
+} from "./character-theater";
+export type * from "./brainhole-studio";
+export {
+  BRAINHOLE_MODES,
+  BrainholeStudioInputSchema,
+  BrainholeStudioRuntimeContextSchema
+} from "./brainhole-studio";
+export type * from "./story-studio";
+export {
+  TEAM_PROMPT_ADAPTER_MODES,
+  StoryGraphBuilderTaskInputSchema,
+  StoryGraphBuilderResultSchema,
+  TeamPromptAdapterInputSchema,
+  TeamPromptAdapterResultSchema
+} from "./story-studio";
 export {
   latestCommittedContinuityChapter,
   isLongChapterContinuityReadOnly
@@ -164,6 +204,7 @@ export {
   loadDefaultStyleComparisonMethod,
   loadStyleComparisonMethods
 } from "./load-style-comparison-method";
+export { loadDefaultImitationWritingMethod } from "./load-imitation-writing-method";
 export type * from "./long-ledger";
 export type * from "./long-manuscript-export";
 export type * from "./long-workspace";
@@ -306,6 +347,13 @@ export {
   agentTeamCustomModelCount,
   agentTeamMemberCount
 } from "./agent-team-marketplace";
+export {
+  STARTER_LONG_AI_WRITING_TEAM_ID,
+  STARTER_SCRIPT_AI_WRITING_TEAM_ID,
+  STARTER_SHORT_AI_WRITING_TEAM_ID,
+  STARTER_WRITING_TEAM_IDS,
+  isStarterWritingTeamId
+} from "./starter-writing-agent-team-ids";
 export {
   ACADEMIC_BOOK_SUBTYPES,
   ACADEMIC_CITATION_STYLES,
@@ -793,3 +841,35 @@ export {
   SubscriptionStateChangedPayloadSchema,
   SubscriptionStateChangedReasonSchema
 } from "./subscriptions/schemas";
+export {
+  EXPERT_MARKET_PRICING_FILTERS,
+  EXPERT_MARKET_SORT_MODES,
+  EXPERT_MARKET_STAGE_TAGS,
+  EXPERT_MARKET_WORKSPACE_TYPES,
+  canRouteRuntimeThroughCloudExpert,
+  isCloudExpertCompatibleWithWorkspace,
+  type CloudExpertRef,
+  type ExpertMarketAccountSession,
+  type ExpertMarketAccountUser,
+  type ExpertMarketAddKeyInput,
+  type ExpertMarketAuthResult,
+  type ExpertMarketCaptcha,
+  type ExpertMarketDetail,
+  type ExpertMarketInspectResult,
+  type ExpertMarketLicenseInspection,
+  type ExpertMarketLicenseStatus,
+  type ExpertMarketListFilter,
+  type ExpertMarketLoginInput,
+  type ExpertMarketMountToTeamInput,
+  type ExpertMarketMountToTeamResult,
+  type ExpertMarketPricingFilter,
+  type ExpertMarketRegisterInput,
+  type ExpertMarketSnapshot,
+  type ExpertMarketSortMode,
+  type ExpertMarketStageTag,
+  type ExpertMarketSummary,
+  type ExpertMarketToggleFavoriteInput,
+  type ExpertMarketVaultItem,
+  type ExpertMarketWorkspaceType
+} from "./expert-market";
+export { installZodErrorMap } from "./zod-error-map";

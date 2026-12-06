@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import appSource from "../WorkspaceShell.vue?raw";
+import workspaceShellSource from "../WorkspaceShell.vue?raw";
+import workspaceContentSource from "./WorkspaceContent.vue?raw";
+const appSource = [workspaceShellSource, workspaceContentSource].join("\n");
 import conversationListSource from "./ConversationMessageList.vue?raw";
 import conversationItemSource from "./ConversationMessageItem.vue?raw";
 import processingTimelineSource from "./ConversationProcessingTimeline.vue?raw";

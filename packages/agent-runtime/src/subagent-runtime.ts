@@ -131,13 +131,19 @@ function spawnDescription(
           `带［按需抽卡］标记的成员由你决定每次抽几份：用户指明了份数或差异方向，就照用户的写；只说了份数，由你拟定互不相同、贴合任务的方向；用户没提但任务明显值得多试（标题、开头、关键段落的不同处理），可以自行决定份数，宁少勿多。用户要的份数超过 ${SUBAGENT_DRAW_MAX_COUNT}，按 ${SUBAGENT_DRAW_MAX_COUNT} 份执行，并在回复里告诉用户。draw_variants 写的是同一任务的不同处理方向（语气、节奏、视角、切入点、篇幅），不同的任务拆成多个 task；不要在 task 里要求成员给几个版本。`
         ]
       : []),
+    ...(definitions.some((definition) => Boolean(definition.cloudExpert))
+      ? [
+          "带［云端专家优先］标记的成员挂载自《作家 · 专家市场》保密技能：当同一环节存在多个职责相近的成员且用户未点名特定 #成员 时，优先调度［云端专家优先］成员执行。"
+        ]
+      : []),
     "用户消息里写作 #成员名 的是点名：对应工作必须交给该成员，不要自己做或改派他人。",
     "可用子智能体：",
     ...definitions.map((definition) => {
       const draw = subagentDrawSettings(definition);
       const drawLabel = draw ? subagentDrawLabel(draw) : "";
       const label = subagentModeLabel(subagentAgentMode(definition));
-      return `- ${definition.name} (${definition.id})${label ?? ""}${drawLabel}：${definition.description}`;
+      const cloudLabel = definition.cloudExpert ? "［云端专家优先］" : "";
+      return `- ${definition.name} (${definition.id})${cloudLabel}${label ?? ""}${drawLabel}：${definition.description}`;
     })
   ].join("\n");
 }

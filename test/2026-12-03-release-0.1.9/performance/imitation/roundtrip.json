@@ -1,0 +1,125 @@
+{
+  "app": "file:///C:/Users/Administrator/AppData/Local/Temp/writer-019-performance-candidate-app-fixed/out/renderer/index.html",
+  "screenshotConditions": {
+    "app": "Writer",
+    "vp": [
+      1000,
+      680
+    ],
+    "outer": [
+      1216,
+      808
+    ],
+    "draft": "document-editor transient-scrollbar",
+    "theme": "dark",
+    "fonts": "16px",
+    "shell": "desktop-shell is-right-collapsed is-editor-agent-layout",
+    "rails": [
+      [
+        "icon-button editor-pane-toggle",
+        "",
+        "展开智能体栏"
+      ]
+    ]
+  },
+  "shortGate": {
+    "pass": true,
+    "normal": {
+      "disabled": false,
+      "color": "rgb(200, 194, 182)",
+      "bg": "rgb(43, 41, 38)"
+    },
+    "failed": {
+      "disabled": true,
+      "title": "一键去重润色",
+      "describedBy": "iw-dedupe-status",
+      "description": "检出 1 处连续 ≥7 字重合（最长 11 字）当前正文字数：90 字",
+      "opacity": "0.5",
+      "cursor": "not-allowed",
+      "warning": [
+        "检出 1 处连续 ≥7 字重合（最长 11 字）当前正文字数：90 字"
+      ],
+      "marks": [
+        "校门口的钟响了第十三下"
+      ]
+    },
+    "enabledAfterDedupe": true,
+    "saved": {
+      "id": "book-585e6766",
+      "prose": [
+        {
+          "relative": "draft\\section-2.body.md",
+          "chars": 77,
+          "sha256": "b9b58a0567e849366df133fc8236cb1f3218c0813fd4215a787db0ad764b6cf0",
+          "injectedOriginal": false
+        }
+      ]
+    }
+  },
+  "longBuild": {
+    "pass": true,
+    "first": {
+      "id": "longbook_9c65fa23",
+      "agents": 267,
+      "volumes": [
+        "第一卷"
+      ],
+      "chapters": [
+        [
+          "第1章 渡船的借据",
+          77
+        ]
+      ]
+    },
+    "second": {
+      "id": "longbook_6b121ae2",
+      "agents": 267,
+      "volumes": [
+        "第一卷"
+      ],
+      "chapters": [
+        [
+          "第1章 渡船的借据",
+          77
+        ]
+      ]
+    },
+    "selected": "longbook_6b121ae2",
+    "route": true,
+    "snapshots": [
+      {
+        "id": "longbook_9c65fa23",
+        "agentsChars": 267,
+        "agentsSha": "214812832b19b7f6539501dd562e27c01602302493e6709784919d9bc313bf1b",
+        "volumes": [
+          "第一卷"
+        ],
+        "bodies": [
+          {
+            "relative": "5961d526d5a584396df7a9afa4c67b23\\body.md",
+            "chars": 77,
+            "sha256": "b9b58a0567e849366df133fc8236cb1f3218c0813fd4215a787db0ad764b6cf0",
+            "hasDraft": true
+          }
+        ]
+      },
+      {
+        "id": "longbook_6b121ae2",
+        "agentsChars": 267,
+        "agentsSha": "214812832b19b7f6539501dd562e27c01602302493e6709784919d9bc313bf1b",
+        "volumes": [
+          "第一卷"
+        ],
+        "bodies": [
+          {
+            "relative": "45314c24699cdc2df15dd7f9e166de30\\body.md",
+            "chars": 77,
+            "sha256": "b9b58a0567e849366df133fc8236cb1f3218c0813fd4215a787db0ad764b6cf0",
+            "hasDraft": true
+          }
+        ]
+      }
+    ]
+  },
+  "console": []
+}

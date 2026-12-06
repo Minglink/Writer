@@ -158,6 +158,18 @@ export const DeviceSyncPage = lazyFeature((features) =>
 export const StyleComparisonPage = lazyFeature((features) =>
   features.loadStyleComparisonPage()
 );
+export const ImitationWritingPage = lazyFeature((features) =>
+  features.loadImitationWritingPage()
+);
+export const CharacterTheaterPage = lazyFeature((features) =>
+  features.loadCharacterTheaterPage()
+);
+export const BrainholeStudioPage = lazyFeature((features) =>
+  features.loadBrainholeStudioPage()
+);
+export const StoryStudioPage = lazyFeature((features) =>
+  features.loadStoryStudioPage()
+);
 export const RevisionAnalysisPage = lazyFeature((features) =>
   features.loadRevisionAnalysisPage()
 );

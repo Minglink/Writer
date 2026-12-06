@@ -1,0 +1,14 @@
+{
+  "01-normal-chat-input.png": [
+    1200,
+    800
+  ],
+  "02-normal-chat-ollama-reply.png": [
+    1200,
+    800
+  ],
+  "03-normal-chat-reopened-after-exit.png": [
+    1200,
+    800
+  ]
+}

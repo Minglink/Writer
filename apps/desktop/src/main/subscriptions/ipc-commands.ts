@@ -1,8 +1,10 @@
 import {
   SubscriptionCancelAuthResultSchema,
+  SubscriptionNetworkDiagnosisResultSchema,
   SubscriptionScanLocalResultSchema,
   SubscriptionSettingsSnapshotSchema,
   SubscriptionStartAuthResultSchema,
+  SubscriptionSubmitAuthCallbackResultSchema,
   type CommandEnvelope,
   type CommandResult
 } from "@writer/contracts";
@@ -45,6 +47,16 @@ export async function handleSubscriptionCommands(
       case "subscriptions.cancelAuth":
         payload = SubscriptionCancelAuthResultSchema.parse(
           await manager.cancelAuth(command.payload)
+        );
+        break;
+      case "subscriptions.submitAuthCallback":
+        payload = SubscriptionSubmitAuthCallbackResultSchema.parse(
+          await manager.submitAuthCallback(command.payload)
+        );
+        break;
+      case "subscriptions.diagnoseNetwork":
+        payload = SubscriptionNetworkDiagnosisResultSchema.parse(
+          await manager.diagnoseNetwork()
         );
         break;
       case "subscriptions.scanLocal":

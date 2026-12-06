@@ -13,7 +13,7 @@ import {
   secureDirectory,
   serializeJson
 } from "./io";
-import { loadProject } from "./load-project";
+import { loadProjectForRead } from "./read-project";
 import type { LongProjectStoreContext } from "./store-context";
 import { LongDocumentConflictError, MAX_LEDGER_RECORD_BYTES } from "./types";
 
@@ -71,7 +71,7 @@ export async function readChapterNotes(
 ): Promise<ChapterNotesReadState> {
   const canonical = await secureDirectory(projectDirectory, "长篇项目目录");
   return await ctx.runExclusive(canonical, async () => {
-    await loadProject(ctx, canonical);
+    await loadProjectForRead(ctx, canonical);
     const existing = await tryReadChapterNotesFile(canonical);
     return {
       notes: existing?.notes ?? [],
@@ -88,7 +88,7 @@ export async function writeChapterNotes(
 ): Promise<ChapterNotesReadState> {
   const canonical = await secureDirectory(projectDirectory, "长篇项目目录");
   return await ctx.runExclusive(canonical, async () => {
-    await loadProject(ctx, canonical);
+    await loadProjectForRead(ctx, canonical);
     const existing = await tryReadChapterNotesFile(canonical);
     const currentRevision = existing?.sha256 ?? "";
     if (

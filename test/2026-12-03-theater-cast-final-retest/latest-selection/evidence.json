@@ -1,0 +1,226 @@
+{
+  "package": {
+    "path": "C:/Users/Administrator/AppData/Local/Programs/Writer/Writer.exe",
+    "mtime": "2026-12-02T21:52:52.000Z",
+    "appTarget": "file:///C:/Users/Administrator/AppData/Local/Programs/Writer/resources/app.asar/out/renderer/index.html"
+  },
+  "initial": {
+    "ids": {
+      "a": "longbook_e6eb7eaf",
+      "b": "longbook_05e97e5e",
+      "c": "longbook_f28e35e5"
+    },
+    "files": {
+      "a": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\writer-pillar-cast-final-latest-selection-261203\\qa-works\\books\\QA 0552 交叉加载 A\\AGENTS.md",
+      "b": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\writer-pillar-cast-final-latest-selection-261203\\qa-works\\books\\QA 0552 交叉加载 B\\AGENTS.md",
+      "c": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\writer-pillar-cast-final-latest-selection-261203\\qa-works\\books\\QA 0552 交叉加载 C\\AGENTS.md"
+    },
+    "hashes": {
+      "a": {
+        "sha": "949a3479bbef5ff78fdb31ba71f1d5ea33a297650d0ba6222560d77033502b3c",
+        "bytes": 68
+      },
+      "b": {
+        "sha": "09ceee3943abd02624b48a308316b78bee955bae074b372d7a1fdaa81c7b95f8",
+        "bytes": 68
+      },
+      "c": {
+        "sha": "3d8aa6fa27e25e8d1a1dcb1797e29364a7371c7b3f519544168f13df967aba19",
+        "bytes": 68
+      }
+    },
+    "casts": {
+      "a": 1,
+      "b": 12,
+      "c": 1
+    }
+  },
+  "initialA": {
+    "book": "[长篇] QA 0552 交叉加载 A",
+    "selectDisabled": false,
+    "cast": [
+      {
+        "name": "迟鹤",
+        "selected": true
+      }
+    ],
+    "worldContext": "# QA 0552 交叉加载 A\n\n独有总纲标记 QA-CAST-X-OUTLINE-A。",
+    "submitDisabled": true,
+    "stage": null
+  },
+  "screenshotConditions": {
+    "app": "Writer",
+    "vp": [
+      1000,
+      680
+    ],
+    "outer": [
+      1216,
+      808
+    ],
+    "theme": "dark",
+    "fonts": "16px",
+    "title": "人物剧场",
+    "shell": "desktop-shell is-right-collapsed is-editor-agent-layout",
+    "rails": [],
+    "viewportMethod": "CDP Emulation.setDeviceMetricsOverride",
+    "deviceScaleFactor": 1
+  },
+  "instrumentation": {
+    "method": "non-pausing CDP logpoint immediately before packaged request-sequence guard",
+    "asset": "CharacterTheaterPage-C2ad6X9C.js",
+    "guard": "if(t!==X)return;w.applyLoadedCast(r)",
+    "requested": {
+      "scriptId": "615",
+      "lineNumber": 4,
+      "columnNumber": 4410
+    },
+    "actual": {
+      "scriptId": "615",
+      "lineNumber": 4,
+      "columnNumber": 4410
+    }
+  },
+  "dispatch": {
+    "before": {
+      "book": "[长篇] QA 0552 交叉加载 A",
+      "selectDisabled": false,
+      "cast": [
+        {
+          "name": "迟鹤",
+          "selected": true
+        }
+      ],
+      "worldContext": "# QA 0552 交叉加载 A\n\n独有总纲标记 QA-CAST-X-OUTLINE-A。",
+      "submitDisabled": true,
+      "stage": null
+    },
+    "selectedB": {
+      "title": "QA 0552 交叉加载 B",
+      "at": 859.5,
+      "trusted": false
+    },
+    "bPending": {
+      "book": "[长篇] QA 0552 交叉加载 B",
+      "selectDisabled": true,
+      "cast": [],
+      "worldContext": "",
+      "submitDisabled": true,
+      "stage": null
+    },
+    "selectedC": {
+      "title": "QA 0552 交叉加载 C",
+      "at": 860.9000000059605,
+      "trusted": false
+    },
+    "cPending": {
+      "book": "[长篇] QA 0552 交叉加载 C",
+      "selectDisabled": true,
+      "cast": [],
+      "worldContext": "",
+      "submitDisabled": true,
+      "stage": null
+    },
+    "dispatchGapMs": 1.4000000059604645
+  },
+  "loadOrder": [
+    {
+      "seq": 3,
+      "latest": 3,
+      "book": "QA 0552 交叉加载 C",
+      "worldContext": "# QA 0552 交叉加载 C\n\n独有总纲标记 QA-CAST-X-OUTLINE-C。",
+      "cast": [
+        "闻烛"
+      ],
+      "discarded": false,
+      "t": 912
+    },
+    {
+      "seq": 2,
+      "latest": 3,
+      "book": "QA 0552 交叉加载 B",
+      "worldContext": "# QA 0552 交叉加载 B\n\n独有总纲标记 QA-CAST-X-OUTLINE-B。",
+      "cast": [
+        "乙岚1",
+        "乙岚2",
+        "乙岚3",
+        "乙岚4",
+        "乙岚5",
+        "乙岚6",
+        "乙岚7",
+        "乙岚8",
+        "乙岚9",
+        "乙岚10",
+        "乙岚11",
+        "乙岚12"
+      ],
+      "discarded": true,
+      "t": 981.4000000059605
+    }
+  ],
+  "orderProven": true,
+  "cLoaded": {
+    "book": "[长篇] QA 0552 交叉加载 C",
+    "selectDisabled": false,
+    "cast": [
+      {
+        "name": "闻烛",
+        "selected": true
+      }
+    ],
+    "worldContext": "# QA 0552 交叉加载 C\n\n独有总纲标记 QA-CAST-X-OUTLINE-C。",
+    "submitDisabled": true,
+    "stage": null
+  },
+  "afterBoth": {
+    "book": "[长篇] QA 0552 交叉加载 C",
+    "selectDisabled": false,
+    "cast": [
+      {
+        "name": "闻烛",
+        "selected": true
+      }
+    ],
+    "worldContext": "# QA 0552 交叉加载 C\n\n独有总纲标记 QA-CAST-X-OUTLINE-C。",
+    "submitDisabled": true,
+    "stage": null
+  },
+  "model": {
+    "pass": true,
+    "id": 2,
+    "foreign": [],
+    "modelInputs": [
+      "controlled-model-requests.jsonl"
+    ],
+    "stage": {
+      "book": "[长篇] QA 0552 交叉加载 C",
+      "selectDisabled": false,
+      "cast": [
+        {
+          "name": "闻烛",
+          "selected": true
+        }
+      ],
+      "worldContext": "# QA 0552 交叉加载 C\n\n独有总纲标记 QA-CAST-X-OUTLINE-C。",
+      "submitDisabled": true,
+      "stage": "导演 / 作者: 只询问 C 独有的第三次报站，标记 QA-CAST-X-C-REQUEST-RECOUNT。\nQA 演绎场景\n闻烛\n(把旧信向桌中央推开)\n闻烛-独立舞台对白-1。\n内心潜台词：我认得那个邮戳，但现在还不能说。"
+    }
+  },
+  "finalDisk": {
+    "a": {
+      "sha": "949a3479bbef5ff78fdb31ba71f1d5ea33a297650d0ba6222560d77033502b3c",
+      "bytes": 68
+    },
+    "b": {
+      "sha": "09ceee3943abd02624b48a308316b78bee955bae074b372d7a1fdaa81c7b95f8",
+      "bytes": 68
+    },
+    "c": {
+      "sha": "3d8aa6fa27e25e8d1a1dcb1797e29364a7371c7b3f519544168f13df967aba19",
+      "bytes": 68
+    }
+  },
+  "noDiskChanges": true,
+  "latestSelectionPass": true,
+  "consoleErrors": []
+}

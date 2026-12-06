@@ -442,6 +442,50 @@ function createDeferredApi(): {
       },
       async acknowledgeDesktop() {}
     },
+    expertMarket: {
+      async snapshot() {
+        throw new Error("ExpertMarket is not used by conversation tests.");
+      },
+      async list() {
+        throw new Error("ExpertMarket is not used by conversation tests.");
+      },
+      async detail() {
+        throw new Error("ExpertMarket is not used by conversation tests.");
+      },
+      async inspectKey() {
+        throw new Error("ExpertMarket is not used by conversation tests.");
+      },
+      async addKey() {
+        throw new Error("ExpertMarket is not used by conversation tests.");
+      },
+      async removeKey() {
+        throw new Error("ExpertMarket is not used by conversation tests.");
+      },
+      async setActiveExpert() {
+        throw new Error("ExpertMarket is not used by conversation tests.");
+      },
+      async mountToTeam() {
+        throw new Error("ExpertMarket is not used by conversation tests.");
+      },
+      async captcha() {
+        throw new Error("ExpertMarket is not used by conversation tests.");
+      },
+      async login() {
+        throw new Error("ExpertMarket is not used by conversation tests.");
+      },
+      async register() {
+        throw new Error("ExpertMarket is not used by conversation tests.");
+      },
+      async logout() {
+        throw new Error("ExpertMarket is not used by conversation tests.");
+      },
+      async syncAccount() {
+        throw new Error("ExpertMarket is not used by conversation tests.");
+      },
+      async toggleFavorite() {
+        throw new Error("ExpertMarket is not used by conversation tests.");
+      }
+    },
     marketplace: {
       async sendEmailCode() {
         throw new Error("Marketplace is not used by conversation tests.");

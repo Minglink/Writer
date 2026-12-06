@@ -72,6 +72,10 @@ export function buildWorkspaceFeatureModule(
         catalogSnapshot: options.catalogSnapshot.value
       };
     case "style-comparison":
+    case "imitation-writing":
+    case "character-theater":
+    case "brainhole-studio":
+    case "story-studio":
     case "long-material-pack":
     case "book-identity":
       return {

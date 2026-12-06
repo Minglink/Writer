@@ -152,4 +152,70 @@ describe("harness stream seam", () => {
       tasks: [{ key: "t1", subagent_id: "long_subagent_1", task: "抽卡脑洞" }]
     });
   });
+
+  it("preserves parsed object arguments on replayed assistant toolCalls across multi-turn tool loops", async () => {
+    const seen: unknown[] = [];
+    const streamFn = createHarnessStreamFn(fakeStream("done", seen), model);
+    const stream = await streamFn(
+      model,
+      {
+        messages: [
+          { role: "system", content: "Use tools.", timestamp: 0 },
+          { role: "user", content: "Read sec_01", timestamp: 1 },
+          {
+            role: "assistant",
+            content: [
+              {
+                type: "toolCall",
+                id: "call_1",
+                name: "read",
+                arguments: { kind: "draft_section", id: "sec_01" }
+              }
+            ],
+            api: model.api,
+            provider: model.provider,
+            model: model.id,
+            usage: {
+              input: 1,
+              output: 1,
+              cacheRead: 0,
+              cacheWrite: 0,
+              totalTokens: 2,
+              cost: {
+                input: 0,
+                output: 0,
+                cacheRead: 0,
+                cacheWrite: 0,
+                total: 0
+              }
+            },
+            stopReason: "toolUse",
+            timestamp: 2
+          },
+          {
+            role: "toolResult",
+            toolCallId: "call_1",
+            toolName: "read",
+            content: [{ type: "text", text: "section body" }],
+            isError: false,
+            timestamp: 3
+          }
+        ]
+      } as unknown as Parameters<StreamFn>[1],
+      {}
+    );
+    for await (const _event of stream) void _event;
+
+    const forwardedMessages = seen[0] as Array<{
+      role: string;
+      content: Array<{ type: string; arguments?: unknown }>;
+    }>;
+    const replayedAssistant = forwardedMessages.find(
+      (m) => m.role === "assistant"
+    );
+    expect(replayedAssistant?.content[0]).toMatchObject({
+      type: "toolCall",
+      arguments: { kind: "draft_section", id: "sec_01" }
+    });
+  });
 });

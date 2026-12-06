@@ -21,7 +21,10 @@ import type {
   ResourceTreeNode,
   ResourceTreeSection
 } from "../types/workspace";
-import { configuredMoreFeatures } from "./sidebarMoreFeatures";
+import {
+  configuredMoreFeatures,
+  groupMoreFeatures
+} from "./sidebarMoreFeatures";
 import type {
   MarketplaceSession,
   MoreFeaturesSettings
@@ -172,13 +175,29 @@ const navItems: Array<{
   }
 ];
 
-const moreExpanded = ref(false);
-const visibleMoreFeatures = computed(() =>
-  configuredMoreFeatures(
-    props.moreFeaturesSettings ?? createDefaultMoreFeaturesSettings()
-  )
-    .filter(({ visible }) => visible)
-    .map(({ feature }) => feature)
+const TOOLS_EXPANDED_KEY = "writer.sidebarToolsExpanded.v1";
+function loadToolsExpanded(): boolean {
+  try {
+    return localStorage.getItem(TOOLS_EXPANDED_KEY) !== "false";
+  } catch {
+    return true;
+  }
+}
+const moreExpanded = ref(loadToolsExpanded());
+function toggleMoreExpanded(): void {
+  moreExpanded.value = !moreExpanded.value;
+  try {
+    localStorage.setItem(TOOLS_EXPANDED_KEY, String(moreExpanded.value));
+  } catch {
+    // Ignore storage errors.
+  }
+}
+const visibleMoreFeatureGroups = computed(() =>
+  groupMoreFeatures(
+    configuredMoreFeatures(
+      props.moreFeaturesSettings ?? createDefaultMoreFeaturesSettings()
+    ).filter(({ visible }) => visible)
+  ).filter((group) => group.items.length > 0)
 );
 
 function activateMoreFeature(
@@ -190,6 +209,10 @@ function activateMoreFeature(
     | "revision-analysis"
     | "short-book-analysis"
     | "style-comparison"
+    | "imitation-writing"
+    | "character-theater"
+    | "brainhole-studio"
+    | "story-studio"
     | "book-identity"
     | "skill-marketplace"
     | "agent-team-marketplace"
@@ -211,6 +234,22 @@ function activateMoreFeature(
   }
   if (id === "style-comparison") {
     emit("openDialog", "style-comparison");
+    return;
+  }
+  if (id === "imitation-writing") {
+    emit("openDialog", "imitation-writing");
+    return;
+  }
+  if (id === "character-theater") {
+    emit("openDialog", "character-theater");
+    return;
+  }
+  if (id === "brainhole-studio") {
+    emit("openDialog", "brainhole-studio");
+    return;
+  }
+  if (id === "story-studio") {
+    emit("openDialog", "story-studio");
     return;
   }
   if (id === "short-book-analysis") {
@@ -287,16 +326,29 @@ function activateNav(id: "create-book" | PrimaryFeatureId): void {
     </header>
 
     <nav class="primary-nav new-book-nav" :aria-label="t('newBook')">
-      <button
-        class="nav-row"
-        type="button"
-        :data-nav-id="newBookItem.id"
-        @click="activateNav(newBookItem.id)"
-      >
-        <AppIcon :name="newBookItem.icon" :size="17" />
-        <span>{{ newBookItem.label }}</span>
-        <kbd>{{ newBookItem.shortcut }}</kbd>
-      </button>
+      <div class="sidebar-quick-bar">
+        <button
+          class="nav-create-book-btn"
+          type="button"
+          :data-nav-id="newBookItem.id"
+          @click="activateNav(newBookItem.id)"
+        >
+          <span class="nav-create-book-icon" aria-hidden="true">
+            <AppIcon :name="newBookItem.icon" :size="15" />
+          </span>
+          <span class="nav-create-book-label">{{ newBookItem.label }}</span>
+          <kbd>{{ newBookItem.shortcut }}</kbd>
+        </button>
+        <button
+          class="nav-quick-models-btn"
+          type="button"
+          :title="t('modelSetup')"
+          :aria-label="t('modelSetup')"
+          @click="emit('openSettings', 'subscription-models')"
+        >
+          <AppIcon name="model" :size="16" />
+        </button>
+      </div>
     </nav>
 
     <div
@@ -308,10 +360,98 @@ function activateNav(id: "create-book" | PrimaryFeatureId): void {
         class="primary-nav scrollable-primary-nav"
         :aria-label="t('mainFeatures')"
       >
+        <div class="sidebar-section-bar">
+          <button
+            class="sidebar-section-toggle more-toggle"
+            :class="{ 'is-expanded': moreExpanded }"
+            type="button"
+            data-nav-id="more"
+            :aria-expanded="moreExpanded"
+            aria-controls="more-feature-list"
+            @click="toggleMoreExpanded"
+          >
+            <AppIcon class="more-toggle-chevron" name="chevron" :size="12" />
+            <span>{{ t("moreFeatures") }}</span>
+          </button>
+          <button
+            class="section-action"
+            type="button"
+            data-more-features-settings
+            :aria-label="t('configureMoreFeatures')"
+            :title="t('configureMoreFeatures')"
+            @click="emit('openSettings', 'more-features')"
+          >
+            <AppIcon name="settings" :size="14" />
+          </button>
+        </div>
+
+        <div
+          v-if="moreExpanded"
+          id="more-feature-list"
+          class="more-feature-list"
+        >
+          <div
+            v-for="group in visibleMoreFeatureGroups"
+            :key="group.id"
+            class="more-feature-group"
+          >
+            <p class="more-feature-group-label">{{ group.label }}</p>
+            <button
+              v-for="{ feature } in group.items"
+              :key="feature.id"
+              class="more-feature-row"
+              :class="{ 'is-active': feature.id === activeMoreFeature }"
+              type="button"
+              :data-feature-id="feature.id"
+              :title="feature.description"
+              :aria-current="
+                feature.id === activeMoreFeature ? 'page' : undefined
+              "
+              @click="activateMoreFeature(feature.id)"
+            >
+              <span class="more-feature-icon"
+                ><AppIcon :name="feature.icon" :size="15"
+              /></span>
+              <span class="more-feature-copy">
+                <strong>{{ feature.label }}</strong>
+              </span>
+              <span
+                v-if="
+                  (feature.id === 'revision-analysis' &&
+                    props.revisionAnalysisRunning) ||
+                  (feature.id === 'short-book-analysis' &&
+                    props.shortBookAnalysisRunning) ||
+                  (feature.id === 'long-book-analysis' &&
+                    props.longBookAnalysisRunning) ||
+                  (feature.id === 'book-identity' && bookIdentityRunning) ||
+                  (feature.id === 'long-material-pack' &&
+                    longMaterialPackRunning) ||
+                  (feature.id === 'long-book-decomposition' &&
+                    props.longBookDecompositionRunning)
+                "
+                class="nav-background-status"
+                :title="
+                  feature.id === 'book-identity'
+                    ? identityT('backgroundRunning')
+                    : feature.id === 'long-material-pack'
+                      ? packT('backgroundRunning')
+                      : feature.id === 'revision-analysis'
+                        ? t('revisionAnalysisIsRunningInTheBackground')
+                        : feature.id === 'short-book-analysis'
+                          ? t('shortStoryAnalysisIsRunningInTheBackground')
+                          : t('novelAnalysisIsRunningInTheBackground')
+                "
+              >
+                <i aria-hidden="true" />{{ t("inBackground") }}
+              </span>
+            </button>
+          </div>
+        </div>
+
         <button
           v-for="item in navItems"
           :key="item.id"
-          class="nav-row"
+          class="nav-row nav-team-row"
           :class="{ 'is-active': item.id === props.activePrimaryFeature }"
           type="button"
           :data-nav-id="item.id"
@@ -320,97 +460,14 @@ function activateNav(id: "create-book" | PrimaryFeatureId): void {
           "
           @click="activateNav(item.id)"
         >
-          <AppIcon :name="item.icon" :size="17" />
+          <AppIcon :name="item.icon" :size="16" />
           <span>{{ item.label }}</span>
         </button>
-
-        <button
-          class="nav-row more-toggle"
-          :class="{ 'is-expanded': moreExpanded }"
-          type="button"
-          data-nav-id="more"
-          :aria-expanded="moreExpanded"
-          aria-controls="more-feature-list"
-          @click="moreExpanded = !moreExpanded"
-        >
-          <AppIcon name="more" :size="17" />
-          <span>{{ t("moreFeatures") }}</span>
-          <AppIcon class="more-toggle-chevron" name="chevron" :size="13" />
-        </button>
-
-        <div
-          v-if="moreExpanded"
-          id="more-feature-list"
-          class="more-feature-list"
-        >
-          <button
-            v-for="feature in visibleMoreFeatures"
-            :key="feature.id"
-            class="more-feature-row"
-            :class="{ 'is-active': feature.id === activeMoreFeature }"
-            type="button"
-            :data-feature-id="feature.id"
-            :title="feature.description"
-            :aria-current="
-              feature.id === activeMoreFeature ? 'page' : undefined
-            "
-            @click="activateMoreFeature(feature.id)"
-          >
-            <span class="more-feature-icon"
-              ><AppIcon :name="feature.icon" :size="15"
-            /></span>
-            <span class="more-feature-copy">
-              <strong>{{ feature.label }}</strong>
-              <small>{{ feature.description }}</small>
-            </span>
-            <span
-              v-if="
-                (feature.id === 'revision-analysis' &&
-                  props.revisionAnalysisRunning) ||
-                (feature.id === 'short-book-analysis' &&
-                  props.shortBookAnalysisRunning) ||
-                (feature.id === 'long-book-analysis' &&
-                  props.longBookAnalysisRunning) ||
-                (feature.id === 'book-identity' && bookIdentityRunning) ||
-                (feature.id === 'long-material-pack' &&
-                  longMaterialPackRunning) ||
-                (feature.id === 'long-book-decomposition' &&
-                  props.longBookDecompositionRunning)
-              "
-              class="nav-background-status"
-              :title="
-                feature.id === 'book-identity'
-                  ? identityT('backgroundRunning')
-                  : feature.id === 'long-material-pack'
-                    ? packT('backgroundRunning')
-                    : feature.id === 'revision-analysis'
-                      ? t('revisionAnalysisIsRunningInTheBackground')
-                      : feature.id === 'short-book-analysis'
-                        ? t('shortStoryAnalysisIsRunningInTheBackground')
-                        : t('novelAnalysisIsRunningInTheBackground')
-              "
-            >
-              <i aria-hidden="true" />{{ t("inBackground") }}
-            </span>
-          </button>
-          <button
-            class="more-feature-row"
-            type="button"
-            data-more-features-settings
-            :aria-label="t('configureMoreFeatures')"
-            :title="t('configureMoreFeatures')"
-            @click="emit('openSettings', 'more-features')"
-          >
-            <span class="more-feature-icon"
-              ><AppIcon name="more" :size="15"
-            /></span>
-            <span class="more-feature-copy">
-              <strong>{{ t("enableMoreFeatures") }}</strong>
-              <small>{{ t("enableMoreFeaturesDescription") }}</small>
-            </span>
-          </button>
-        </div>
       </nav>
+
+      <div class="sidebar-workspace-divider" role="presentation">
+        <span>{{ t("worksAndLibraries") }}</span>
+      </div>
 
       <SidebarResourceList
         :sections="sections"

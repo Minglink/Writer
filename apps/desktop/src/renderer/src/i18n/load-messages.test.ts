@@ -1,7 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { messageCatalogKeys } from "../../../localization/message-catalog";
 import { messages } from "./messages";
-import { loadMessageCatalogs } from "./load-messages";
+import {
+  loadActiveMessageCatalog,
+  preloadOtherMessageCatalogs
+} from "./load-messages";
 import { i18n, setAppLanguage, t } from "./index";
 
 vi.mock("virtual:writer-locale-resources", async () => ({
@@ -47,16 +50,21 @@ class FakeRequest {
     else {
       this.status = result.status;
       this.response = result.response;
-      this.onload?.();
     }
+    this.onload?.();
   }
 }
-function startLoad(): Promise<void> {
+function startLoad(language: "zh-CN" | "en-US"): Promise<void> {
   vi.stubGlobal("XMLHttpRequest", FakeRequest);
-  return loadMessageCatalogs();
+  return loadActiveMessageCatalog(language);
 }
 function finishRequest(index: number, result: Response): void {
   requests[index]!.finish(result);
+}
+/** Lets fetch → validate → register settle before assertions. */
+async function flushLoadChain(): Promise<void> {
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  await new Promise((resolve) => setTimeout(resolve, 0));
 }
 
 afterEach(() => {
@@ -67,31 +75,49 @@ afterEach(() => {
 });
 
 describe("language resource loading", () => {
-  it("awaits both catalogs and supports packaged file responses before registration", async () => {
+  it("loads only the active catalog before registration", async () => {
     const register = vi.spyOn(i18n.global, "setLocaleMessage");
-    const loading = startLoad();
+    const loading = startLoad("zh-CN");
     expect(requests.map((request) => request.url)).toEqual([
-      "file:///application/locales/zh-CN.json",
-      "file:///application/locales/en-US.json"
+      "file:///application/locales/zh-CN.json"
     ]);
     finishRequest(0, { status: 0, response: messages["zh-CN"] });
-    await Promise.resolve();
-    expect(register).not.toHaveBeenCalled();
-    finishRequest(1, { status: 0, response: messages["en-US"] });
     await loading;
-    expect(register).toHaveBeenCalledTimes(2);
+    expect(register).toHaveBeenCalledTimes(1);
+    expect(register).toHaveBeenCalledWith("zh-CN", messages["zh-CN"]);
+    expect(t("foundation.language")).toBe("语言");
+  });
+
+  it("preloads the other catalog after mount without waiting", async () => {
+    vi.stubGlobal("XMLHttpRequest", FakeRequest);
+    const register = vi.spyOn(i18n.global, "setLocaleMessage");
+    preloadOtherMessageCatalogs("zh-CN");
+    expect(requests.map((request) => request.url)).toEqual([
+      "file:///application/locales/en-US.json"
+    ]);
+    finishRequest(0, { status: 0, response: messages["en-US"] });
+    await flushLoadChain();
+    expect(register).toHaveBeenCalledWith("en-US", messages["en-US"]);
     setAppLanguage("en-US", "zh-CN");
     expect(t("foundation.language")).toBe("Language");
+  });
+
+  it("only warns when the background catalog fails", async () => {
+    vi.stubGlobal("XMLHttpRequest", FakeRequest);
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    preloadOtherMessageCatalogs("zh-CN");
+    finishRequest(0, "network");
+    await flushLoadChain();
+    expect(warn).toHaveBeenCalledOnce();
   });
 
   it.each(["network", "timeout"] as const)(
     "rejects %s failures without registering partial catalogs",
     async (failure) => {
       const register = vi.spyOn(i18n.global, "setLocaleMessage");
-      const loading = startLoad();
+      const loading = startLoad("zh-CN");
       const rejected = expect(loading).rejects.toThrow("resources");
-      finishRequest(0, { status: 200, response: messages["zh-CN"] });
-      finishRequest(1, failure);
+      finishRequest(0, failure);
       await rejected;
       expect(register).not.toHaveBeenCalled();
     }
@@ -101,10 +127,9 @@ describe("language resource loading", () => {
     "rejects malformed or incomplete catalogs before registration: %j",
     async (response) => {
       const register = vi.spyOn(i18n.global, "setLocaleMessage");
-      const loading = startLoad();
+      const loading = startLoad("zh-CN");
       const rejected = expect(loading).rejects.toThrow("catalog");
-      finishRequest(0, { status: 200, response: messages["zh-CN"] });
-      finishRequest(1, { status: 200, response });
+      finishRequest(0, { status: 200, response });
       await rejected;
       expect(register).not.toHaveBeenCalled();
     }

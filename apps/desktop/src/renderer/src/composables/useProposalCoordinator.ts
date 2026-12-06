@@ -13,7 +13,7 @@ import {
 import { createAcademicProposalLane } from "./proposal-coordinator/academic-proposal-lane";
 import { createAgentsMdProposalLane } from "./proposal-coordinator/agents-md-lane";
 import { longRestorePatch } from "./proposal-coordinator/long-restore";
-import { formatError } from "../i18n/errors";
+import { formatError, getErrorCode, getErrorDetail } from "../i18n/errors";
 import { createScopedTranslator } from "../i18n";
 import { createLongWorldbuildingProposalLane } from "./proposal-coordinator/long-worldbuilding-lane";
 import { createLibraryProposalStager } from "./proposal-coordinator/library-staging";
@@ -696,10 +696,7 @@ export function useProposalCoordinator(context: ProposalCoordinatorContext) {
   ): void {
     for (const message of conversation.messages.value) {
       for (const proposal of message.editProposals ?? []) {
-        if (
-          proposal.status !== "accepted" ||
-          !proposal.draftSectionCreationTarget
-        ) {
+        if (!proposal.draftSectionCreationTarget) {
           continue;
         }
         const mapping = new Map<string, string>();
@@ -838,14 +835,41 @@ export function useProposalCoordinator(context: ProposalCoordinatorContext) {
   }
 
   function draftSectionCreationOperationId(
-    proposal: AgentEditProposal
+    proposal: AgentEditProposal,
+    retryAttempt = 0
   ): string {
-    return [
+    const base = [
       "agent-draft-sections",
       proposal.proposedRevision,
       proposal.runId.slice(-120),
       proposal.id.slice(-240)
     ].join(":");
+    return retryAttempt > 0 ? `${base}:retry-${retryAttempt}` : base;
+  }
+
+  function formatProposalActionError(
+    error: unknown,
+    fallback: string
+  ): { message: string; errorCode?: string; errorDetail?: string } {
+    const formatted = formatError(error, fallback);
+    const errorCode = getErrorCode(error);
+    const errorDetail = getErrorDetail(error);
+    const message =
+      formatted !== fallback
+        ? formatted
+        : errorDetail && errorDetail !== fallback
+          ? `${fallback}（${errorDetail}）`
+          : fallback;
+    return {
+      message,
+      ...(errorCode ? { errorCode } : {}),
+      ...(errorDetail ? { errorDetail } : {})
+    };
+  }
+
+  function isPoisonedDraftSectionOperationError(error: unknown): boolean {
+    const detail = getErrorDetail(error) ?? "";
+    return /请求内容与首次提交不一致|对应的正文小节已被删除/u.test(detail);
   }
 
   function latestProposalForLane(
@@ -2762,8 +2786,7 @@ export function useProposalCoordinator(context: ProposalCoordinatorContext) {
     if (
       (proposal.status === "accepting" && !reserved) ||
       proposal.status === "accepted" ||
-      proposal.status === "rejected" ||
-      proposal.status === "conflict"
+      proposal.status === "rejected"
     ) {
       return;
     }
@@ -2789,16 +2812,23 @@ export function useProposalCoordinator(context: ProposalCoordinatorContext) {
       uiMessage.error(message);
       return;
     }
-    const directory = catalogProjection.value?.draftDirectories.find(
+    let directory = catalogProjection.value?.draftDirectories.find(
       (candidate) => candidate.workspaceId === proposal.workspaceId
     );
-    const book = catalogBook(proposal.workspaceId);
+    let book = catalogBook(proposal.workspaceId);
+    if (!directory || !book) {
+      await loadCatalogSnapshot();
+      directory = catalogProjection.value?.draftDirectories.find(
+        (candidate) => candidate.workspaceId === proposal.workspaceId
+      );
+      book = catalogBook(proposal.workspaceId);
+    }
     if (!directory || !book) {
       const message = t(
         "proposalCoordinator.theManuscriptDirectoryIsUnavailableChaptersCannotBeCreated"
       );
       conversation.updateEditProposal(request.runId, request.proposalId, {
-        status: "conflict",
+        status: "error",
         statusMessage: message
       });
       uiMessage.warning(message);
@@ -2827,6 +2857,8 @@ export function useProposalCoordinator(context: ProposalCoordinatorContext) {
 
     conversation.updateEditProposal(request.runId, request.proposalId, {
       status: "accepting",
+      errorCode: undefined,
+      errorDetail: undefined,
       statusMessage: automatic
         ? t(
             "proposalCoordinator.automaticallyApprovingAndCreatingBlankChapterFiles"
@@ -2836,13 +2868,16 @@ export function useProposalCoordinator(context: ProposalCoordinatorContext) {
     setAgentEditWorkspaceAccepting(proposal.workspaceId, true);
     let lastCreatedSectionId: string | undefined;
     const createdMapping = new Map<string, string>();
+    let activeRetryAttempt = target.retryAttempt ?? 0;
     try {
-      const created = await currentApi.catalog.createDraftSections({
-        operationId: draftSectionCreationOperationId(proposal),
+      const buildCreationPayload = (
+        sectionsToCreate: typeof target.sections,
+        attempt: number,
+        afterId: string | undefined
+      ) => ({
+        operationId: draftSectionCreationOperationId(proposal, attempt),
         bookId: proposal.workspaceId,
-        ...(resolvedAfterSectionId
-          ? { afterSectionId: resolvedAfterSectionId }
-          : {}),
+        ...(afterId ? { afterSectionId: afterId } : {}),
         force: true,
         ...(target.createWithContents
           ? {
@@ -2853,7 +2888,7 @@ export function useProposalCoordinator(context: ProposalCoordinatorContext) {
               )
             }
           : {}),
-        sections: target.sections.map((section) => ({
+        sections: sectionsToCreate.map((section) => ({
           ...(target.createWithContents && section.bodyContent
             ? { bodyContent: section.bodyContent }
             : {}),
@@ -2867,8 +2902,94 @@ export function useProposalCoordinator(context: ProposalCoordinatorContext) {
             : {})
         }))
       });
-      const createdCount = created.sections.length;
-      for (const result of created.sections) {
+
+      let createdSectionsList: Awaited<
+        ReturnType<typeof currentApi.catalog.createDraftSections>
+      >["sections"];
+      try {
+        const created = await currentApi.catalog.createDraftSections(
+          buildCreationPayload(
+            target.sections,
+            activeRetryAttempt,
+            resolvedAfterSectionId
+          )
+        );
+        createdSectionsList = created.sections;
+      } catch (firstError: unknown) {
+        if (!isPoisonedDraftSectionOperationError(firstError)) {
+          throw firstError;
+        }
+        if (target.sections.some((sec) => Boolean(sec.realSectionId))) {
+          await loadCatalogSnapshot();
+        }
+        const latestBook = catalogBook(proposal.workspaceId);
+        const existingSections =
+          latestBook && "draft" in latestBook ? latestBook.draft.sections : [];
+        const existingSectionMap = new Map(
+          existingSections.map((sec) => [sec.id, sec])
+        );
+        const recovered: typeof createdSectionsList = [];
+        const missingSections: typeof target.sections = [];
+        for (const section of target.sections) {
+          const knownReal = section.realSectionId
+            ? existingSectionMap.get(section.realSectionId)
+            : undefined;
+          if (knownReal) {
+            recovered.push({
+              clientSectionId: section.provisionalSectionId,
+              section: {
+                id: knownReal.id,
+                title: knownReal.title,
+                wordCountRequirement: knownReal.wordCountRequirement,
+                body: {
+                  id: knownReal.body.id,
+                  title: knownReal.body.title,
+                  content: knownReal.body.content ?? "",
+                  createdAt: knownReal.body.createdAt,
+                  updatedAt: knownReal.body.updatedAt
+                },
+                characterState: {
+                  id: knownReal.characterState.id,
+                  title: knownReal.characterState.title,
+                  content: knownReal.characterState.content ?? "",
+                  createdAt: knownReal.characterState.createdAt,
+                  updatedAt: knownReal.characterState.updatedAt
+                },
+                createdAt: knownReal.createdAt,
+                updatedAt: knownReal.updatedAt
+              }
+            });
+          } else {
+            missingSections.push(section);
+          }
+        }
+        activeRetryAttempt += 1;
+        conversation.updateEditProposal(request.runId, request.proposalId, {
+          draftSectionCreationTarget: {
+            ...target,
+            retryAttempt: activeRetryAttempt
+          }
+        });
+        if (missingSections.length > 0) {
+          const validAfter =
+            resolvedAfterSectionId &&
+            existingSectionMap.has(resolvedAfterSectionId)
+              ? resolvedAfterSectionId
+              : undefined;
+          const retried = await currentApi.catalog.createDraftSections(
+            buildCreationPayload(
+              missingSections,
+              activeRetryAttempt,
+              validAfter
+            )
+          );
+          recovered.push(...retried.sections);
+        }
+        createdSectionsList = recovered;
+      }
+
+      const createdCount = createdSectionsList.length;
+      for (const result of createdSectionsList) {
         lastCreatedSectionId = result.section.id;
         createdMapping.set(result.clientSectionId, result.section.id);
         rememberProvisionalExpertSectionMapping(
@@ -2878,6 +2999,25 @@ export function useProposalCoordinator(context: ProposalCoordinatorContext) {
           result.section.id
         );
       }
+
+      const mappedTarget: NonNullable<
+        AgentEditProposal["draftSectionCreationTarget"]
+      > = {
+        ...target,
+        ...(activeRetryAttempt > 0 ? { retryAttempt: activeRetryAttempt } : {}),
+        sections: target.sections.map((section) => ({
+          ...section,
+          ...(createdMapping.get(section.provisionalSectionId)
+            ? {
+                realSectionId: createdMapping.get(section.provisionalSectionId)!
+              }
+            : {})
+        }))
+      };
+      conversation.updateEditProposal(request.runId, request.proposalId, {
+        draftSectionCreationTarget: mappedTarget
+      });
+
       if (!target.createWithContents)
         await saveCreatedDraftSectionContents(currentApi.catalog, {
           versionOrigin: conversationVersionOrigin(
@@ -2887,14 +3027,22 @@ export function useProposalCoordinator(context: ProposalCoordinatorContext) {
           ),
           bookId: proposal.workspaceId,
           requested: target.sections,
-          created: created.sections
+          created: createdSectionsList
         });
       await loadCatalogSnapshot();
-      const refreshedDirectory = catalogProjection.value?.draftDirectories.find(
+      let refreshedDirectory = catalogProjection.value?.draftDirectories.find(
         (candidate) => candidate.workspaceId === proposal.workspaceId
       );
       if (
-        !createdDraftSectionsAreVisible(refreshedDirectory, created.sections)
+        !createdDraftSectionsAreVisible(refreshedDirectory, createdSectionsList)
+      ) {
+        await loadCatalogSnapshot();
+        refreshedDirectory = catalogProjection.value?.draftDirectories.find(
+          (candidate) => candidate.workspaceId === proposal.workspaceId
+        );
+      }
+      if (
+        !createdDraftSectionsAreVisible(refreshedDirectory, createdSectionsList)
       ) {
         throw new Error(
           t("proposalCoordinator.chaptersCreatedButTheNewChaptersCouldNotBe")
@@ -2923,19 +3071,9 @@ export function useProposalCoordinator(context: ProposalCoordinatorContext) {
       conversation.updateEditProposal(request.runId, request.proposalId, {
         status: "accepted",
         proposedText: undefined,
-        draftSectionCreationTarget: {
-          ...target,
-          sections: target.sections.map((section) => ({
-            ...section,
-            ...(createdMapping.get(section.provisionalSectionId)
-              ? {
-                  realSectionId: createdMapping.get(
-                    section.provisionalSectionId
-                  )!
-                }
-              : {})
-          }))
-        },
+        errorCode: undefined,
+        errorDetail: undefined,
+        draftSectionCreationTarget: mappedTarget,
         statusMessage: automatic
           ? t(
               "proposalCoordinator.automaticallyApprovedAndCreatedChaptersIncludingTheirSubmittedProse",
@@ -2956,13 +3094,15 @@ export function useProposalCoordinator(context: ProposalCoordinatorContext) {
     } catch (error: unknown) {
       await loadCatalogSnapshot();
       const conflict = isCatalogConflict(error);
-      const message = formatError(
+      const { message, errorCode, errorDetail } = formatProposalActionError(
         error,
         t("proposalCoordinator.failedToCreateBlankChapters")
       );
       conversation.updateEditProposal(request.runId, request.proposalId, {
         status: conflict ? "conflict" : "error",
-        statusMessage: message
+        statusMessage: message,
+        ...(errorCode ? { errorCode } : {}),
+        ...(errorDetail ? { errorDetail } : {})
       });
       if (conflict) {
         conflictDependentProvisionalFileProposals(
@@ -4397,7 +4537,7 @@ export function useProposalCoordinator(context: ProposalCoordinatorContext) {
       (proposal.status === "accepting" && !reserved) ||
       proposal.status === "accepted" ||
       proposal.status === "rejected" ||
-      proposal.status === "conflict"
+      (proposal.status === "conflict" && !proposal.draftSectionCreationTarget)
     ) {
       return;
     }

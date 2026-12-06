@@ -3,7 +3,8 @@ import { Type } from "@earendil-works/pi-ai";
 import {
   LongSearchCommandEnvelopeSchema,
   LongSearchResultSchema,
-  createEnvelope
+  createEnvelope,
+  type LongSearchResult
 } from "@writer/contracts";
 import { strictObject, stageParameter } from "./schemas";
 import { LONG_STAGE_ROOTS, type LongStage } from "./entity-registry";
@@ -33,36 +34,60 @@ export function buildSearchTool(ctx: LongToolContext): AgentTool {
       if (!stage && ctx.readableRoots.size !== 5)
         throw new Error("读取权限受限时，请指定有权限的 stage。");
       const scope = stage ? LONG_STAGE_ROOTS[stage] : "all";
-      const command = LongSearchCommandEnvelopeSchema.parse(
-        createEnvelope(
-          "long.search",
-          {
-            bookId: ctx.workspace.bookId,
-            query,
-            scope,
-            ...(params.cursor ? { cursor: params.cursor } : {})
-          },
-          {
-            id: `long-query-${ctx.input.runId}-search-${++sequence}`,
-            context: {
-              sessionId: ctx.input.sessionId,
-              runId: ctx.input.runId,
-              resourceId: ctx.workspace.bookId
+      const collectedHits: LongSearchResult["hits"] = [];
+      let currentCursor = params.cursor;
+      let nextCursor: string | null = null;
+      const MAX_EMPTY_FAST_FORWARD_PAGES = 128;
+      let scannedPages = 0;
+      const seenCursors = new Set<string>();
+
+      while (scannedPages < MAX_EMPTY_FAST_FORWARD_PAGES) {
+        if (signal?.aborted) break;
+        const command = LongSearchCommandEnvelopeSchema.parse(
+          createEnvelope(
+            "long.search",
+            {
+              bookId: ctx.workspace.bookId,
+              query,
+              scope,
+              ...(currentCursor ? { cursor: currentCursor } : {})
+            },
+            {
+              id: `long-query-${ctx.input.runId}-search-${++sequence}`,
+              context: {
+                sessionId: ctx.input.sessionId,
+                runId: ctx.input.runId,
+                resourceId: ctx.workspace.bookId
+              }
             }
-          }
-        )
-      );
-      const result = LongSearchResultSchema.parse(
-        await ctx.execute(command, signal)
-      );
-      if (
-        result.bookId !== ctx.workspace.bookId ||
-        result.query !== query.normalize("NFC") ||
-        result.scope !== scope
-      )
-        throw new Error("Core returned a different long search.");
+          )
+        );
+        const result = LongSearchResultSchema.parse(
+          await ctx.execute(command, signal)
+        );
+        if (
+          result.bookId !== ctx.workspace.bookId ||
+          result.query !== query.normalize("NFC") ||
+          result.scope !== scope
+        ) {
+          throw new Error("Core returned a different long search.");
+        }
+        scannedPages += 1;
+        collectedHits.push(...result.hits);
+        nextCursor = result.nextCursor;
+        if (
+          collectedHits.length > 0 ||
+          !nextCursor ||
+          seenCursors.has(nextCursor)
+        ) {
+          break;
+        }
+        seenCursors.add(nextCursor);
+        currentCursor = nextCursor;
+      }
+
       const targets = longSearchTargets(await ctx.reloadIndex(signal));
-      const hits = result.hits.flatMap((hit) => {
+      const hits = collectedHits.flatMap((hit) => {
         const target = targets.get(hit.fileId);
         if (!target || !ctx.readableRoots.has(hit.root)) return [];
         return [
@@ -75,9 +100,7 @@ export function buildSearchTool(ctx: LongToolContext): AgentTool {
         [
           `检索 ${JSON.stringify(query)}，命中 ${hits.length} 条。检索片段不等于已读，修改前须 read 全文。`,
           ...hits,
-          result.nextCursor
-            ? `下一页 cursor=${result.nextCursor}`
-            : "已检索完毕。"
+          nextCursor ? `下一页 cursor=${nextCursor}` : "已检索完毕。"
         ].join("\n")
       );
     }

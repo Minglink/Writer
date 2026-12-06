@@ -1,0 +1,39 @@
+{
+  "pass": true,
+  "requestId": 4,
+  "requestToReplyMs": 4013,
+  "targetHostIsControlledFixture": true,
+  "beforeClick": {
+    "book": "[长篇] QA 0520 原舞台 A",
+    "disabled": true,
+    "stage": "导演 / 作者: 只为 A 书演绎灯塔失踪案，记号 QA-剧场-A。\nQA 演绎场景\n吴灯\n(把旧信向桌中央推开)\n吴灯-独立舞台对白-1。\n内心潜台词：我认得那个邮戳，但现在还不能说。\n导演 / 作者: A 书延迟回执标记 QA-LATE-A-0520，火车站佚名信。\nQA 演绎场景\n吴灯\n(把旧信向桌中央推开)\n吴灯-独立舞台对白-1。\n内心潜台词：我认得那个邮戳，但现在还不能说。\n导演 / 作者: 只为 A 书额外演绎一轮，记号 QA-LATE-A-0520-NATIVE。",
+    "insight": "人物与关系洞察：只属吴灯的独立洞察。"
+  },
+  "afterClick": {
+    "book": "[长篇] QA 0520 原舞台 A",
+    "disabled": true,
+    "stage": "导演 / 作者: 只为 A 书演绎灯塔失踪案，记号 QA-剧场-A。\nQA 演绎场景\n吴灯\n(把旧信向桌中央推开)\n吴灯-独立舞台对白-1。\n内心潜台词：我认得那个邮戳，但现在还不能说。\n导演 / 作者: A 书延迟回执标记 QA-LATE-A-0520，火车站佚名信。\nQA 演绎场景\n吴灯\n(把旧信向桌中央推开)\n吴灯-独立舞台对白-1。\n内心潜台词：我认得那个邮戳，但现在还不能说。\n导演 / 作者: 只为 A 书额外演绎一轮，记号 QA-LATE-A-0520-NATIVE。",
+    "insight": "人物与关系洞察：只属吴灯的独立洞察。"
+  },
+  "afterDelivery": {
+    "book": "[长篇] QA 0520 原舞台 A",
+    "disabled": false,
+    "stage": "导演 / 作者: 只为 A 书演绎灯塔失踪案，记号 QA-剧场-A。\nQA 演绎场景\n吴灯\n(把旧信向桌中央推开)\n吴灯-独立舞台对白-1。\n内心潜台词：我认得那个邮戳，但现在还不能说。\n导演 / 作者: A 书延迟回执标记 QA-LATE-A-0520，火车站佚名信。\nQA 演绎场景\n吴灯\n(把旧信向桌中央推开)\n吴灯-独立舞台对白-1。\n内心潜台词：我认得那个邮戳，但现在还不能说。\n导演 / 作者: 只为 A 书额外演绎一轮，记号 QA-LATE-A-0520-NATIVE。\nQA 演绎场景\n吴灯\n(把旧信向桌中央推开)\n吴灯-独立舞台对白-1。\n内心潜台词：我认得那个邮戳，但现在还不能说。",
+    "insight": "人物与关系洞察：只属吴灯的独立洞察。"
+  },
+  "bAfter": {
+    "book": "[长篇] QA 0520 新舞台 B",
+    "disabled": false,
+    "stage": "导演 / 作者: 只为 B 书演绎城墙蜡封案，记号 QA-剧场-B。\nQA 演绎场景\n黎齐\n(把旧信向桌中央推开)\n黎齐-独立舞台对白-1。\n内心潜台词：我认得那个邮戳，但现在还不能说。",
+    "insight": "人物与关系洞察：只属黎齐的独立洞察。"
+  },
+  "hashes": {
+    "a": "3c665cabd0c2eb392bb84796e8d9baeb0a606547708349702a4aea42f94e1675",
+    "b": "222dbf4e0eda27fc8311a19d90a6bd7a3d8a71c1beca74b64eddb7fa715a20bc"
+  },
+  "consoleErrors": [],
+  "proof": [
+    "07-theater-A-select-disabled-during-model-request.png",
+    "08-theater-B-after-A-model-replied.png"
+  ]
+}

@@ -421,6 +421,7 @@ export interface WorkspaceDialogLayerEmits {
   confirmLibraryRemoval: [];
   closeCreateBook: [];
   openTemplateSettings: [];
+  openImitationWorkshop: [];
   submitCreateBook: [payload: CreateCreativeBookPayload];
   closeBookTransfer: [];
   selectBookTransfer: [action: BookTransferAction];

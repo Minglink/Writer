@@ -1,0 +1,288 @@
+.imitation-writing-page {
+  container-type: inline-size;
+}
+
+.imitation-writing-page .iw-track-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.imitation-writing-page .iw-track-tabs {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--surface-muted);
+  border: 1px solid var(--theme-line-soft);
+  gap: 3px;
+  flex-wrap: wrap;
+}
+
+.imitation-writing-page .iw-track-tab {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  min-height: 30px;
+  padding: 0 13px;
+  border-radius: 7px;
+  font-size: 0.857143rem;
+  font-weight: 540;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.imitation-writing-page .iw-track-tab:hover:not(.is-active) {
+  color: var(--text-primary);
+}
+
+.imitation-writing-page .iw-track-tab.is-active {
+  background: var(--surface-main);
+  color: var(--text-primary);
+  font-weight: 600;
+  box-shadow: 0 1px 2px
+    color-mix(in srgb, var(--theme-foreground) 10%, transparent);
+}
+
+.imitation-writing-page .analysis-card:has(.iw-grid-two),
+.imitation-writing-page .iw-grid-two {
+  container-type: inline-size;
+}
+
+.imitation-writing-page .iw-grid-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@container (max-width: 680px) {
+  .imitation-writing-page .iw-grid-two,
+  .imitation-writing-page .iw-pivot-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.imitation-writing-page .iw-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.928rem;
+}
+
+.imitation-writing-page .iw-field-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.imitation-writing-page .iw-field-label {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.imitation-writing-page .iw-field-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.imitation-writing-page .iw-textarea {
+  width: 100%;
+  min-height: 140px;
+  resize: vertical;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--theme-line);
+  background: var(--surface-main);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.892857rem;
+  line-height: 1.65;
+}
+
+.imitation-writing-page .iw-textarea-compact {
+  min-height: 76px;
+}
+
+.imitation-writing-page .iw-input {
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid var(--theme-line);
+  background: var(--surface-main);
+  color: var(--text-primary);
+  font-size: 0.857143rem;
+}
+
+.imitation-writing-page .iw-input:focus,
+.imitation-writing-page .iw-textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.imitation-writing-page .iw-action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.imitation-writing-page .iw-btn-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.imitation-writing-page .iw-design-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.928rem;
+  line-height: 1.65;
+}
+
+.imitation-writing-page .iw-gate-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.928rem;
+  border: 1px solid var(--theme-line);
+}
+
+.imitation-writing-page .iw-gate-banner.is-pass {
+  background: var(--success-soft, rgba(64, 132, 90, 0.14));
+  border-color: var(--success, #40845a);
+}
+
+.imitation-writing-page .iw-gate-banner.is-warn {
+  background: var(--danger-soft, rgba(169, 79, 71, 0.16));
+  border-color: var(--danger, #a94f47);
+}
+
+.imitation-writing-page .iw-preview-prose {
+  white-space: pre-wrap;
+  line-height: 1.9;
+  font-size: 1rem;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--surface-muted);
+  color: var(--text-primary);
+  max-height: 520px;
+  overflow-y: auto;
+}
+
+.imitation-writing-page .iw-overlap-mark {
+  background: var(--danger-soft, rgba(214, 69, 69, 0.28));
+  color: var(--text-primary);
+  border-bottom: 2px solid var(--danger, #c94545);
+  border-radius: 3px;
+  padding: 0 2px;
+  cursor: help;
+}
+
+.imitation-writing-page .iw-chapter-pills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.imitation-writing-page .iw-chapter-pill {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--theme-line);
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 0.857rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.imitation-writing-page .iw-chapter-pill.is-active {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: transparent;
+}
+
+.imitation-writing-page .iw-json-pre {
+  margin: 8px 0 0;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--surface-muted);
+  color: var(--text-primary);
+  font-size: 0.857rem;
+  line-height: 1.5;
+  overflow-x: auto;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 300px;
+}
+
+.imitation-writing-page .iw-submode-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--theme-line-soft);
+}
+
+.imitation-writing-page .iw-pivot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.imitation-writing-page .iw-outline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.imitation-writing-page .iw-outline-item {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--theme-line-soft);
+  background: var(--surface-muted);
+  font-size: 0.928rem;
+  line-height: 1.6;
+}
+
+.imitation-writing-page .iw-progress-box {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--surface-muted);
+  border: 1px solid var(--theme-line-soft);
+}
+
+.imitation-writing-page .iw-progress-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--theme-line-soft);
+  margin-top: 8px;
+  overflow: hidden;
+}
+
+.imitation-writing-page .iw-progress-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.25s ease;
+}

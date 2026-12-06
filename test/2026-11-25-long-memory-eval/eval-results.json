@@ -130,7 +130,7 @@
     }
   ],
   "summary": {
-    "generatedAt": "2026-11-28T10:47:52.445Z",
+    "generatedAt": "2026-12-05T01:34:50.629Z",
     "arms": [
       {
         "arm": "current_writer",
@@ -147,7 +147,7 @@
           "model_misuse": 0
         },
         "avgToolCalls": 0,
-        "p95DurationMs": 25
+        "p95DurationMs": 91
       },
       {
         "arm": "long_context",
@@ -164,7 +164,7 @@
           "model_misuse": 0
         },
         "avgToolCalls": 0,
-        "p95DurationMs": 7
+        "p95DurationMs": 17
       },
       {
         "arm": "oracle_evidence",
@@ -181,7 +181,7 @@
           "model_misuse": 0
         },
         "avgToolCalls": 0,
-        "p95DurationMs": 6
+        "p95DurationMs": 18
       },
       {
         "arm": "p1_chapter_evidence",
@@ -198,7 +198,7 @@
           "model_misuse": 0
         },
         "avgToolCalls": 0,
-        "p95DurationMs": 13
+        "p95DurationMs": 28
       }
     ],
     "results": [
@@ -217,14 +217,14 @@
         "versionCorrect": true,
         "failureAttribution": "missing_evidence",
         "toolCalls": 0,
-        "ttftMs": 22,
-        "durationMs": 25,
+        "ttftMs": 34,
+        "durationMs": 39,
         "usage": {
-          "inputTokens": 14046,
+          "inputTokens": 15676,
           "outputTokens": 85,
           "cacheReadTokens": 0,
-          "cacheWriteTokens": 14046,
-          "totalTokens": 28177
+          "cacheWriteTokens": 15676,
+          "totalTokens": 31437
         }
       },
       {
@@ -242,14 +242,14 @@
         "versionCorrect": true,
         "failureAttribution": "missing_evidence",
         "toolCalls": 0,
-        "ttftMs": 6,
-        "durationMs": 7,
+        "ttftMs": 17,
+        "durationMs": 19,
         "usage": {
-          "inputTokens": 14070,
+          "inputTokens": 15699,
           "outputTokens": 85,
           "cacheReadTokens": 0,
-          "cacheWriteTokens": 14070,
-          "totalTokens": 28225
+          "cacheWriteTokens": 15699,
+          "totalTokens": 31483
         }
       },
       {
@@ -267,14 +267,14 @@
         "versionCorrect": true,
         "failureAttribution": "missing_evidence",
         "toolCalls": 0,
-        "ttftMs": 5,
-        "durationMs": 6,
+        "ttftMs": 12,
+        "durationMs": 20,
         "usage": {
-          "inputTokens": 14071,
+          "inputTokens": 15700,
           "outputTokens": 86,
           "cacheReadTokens": 0,
-          "cacheWriteTokens": 14071,
-          "totalTokens": 28228
+          "cacheWriteTokens": 15700,
+          "totalTokens": 31486
         }
       },
       {
@@ -293,14 +293,14 @@
         "versionCorrect": true,
         "failureAttribution": "missing_evidence",
         "toolCalls": 0,
-        "ttftMs": 4,
-        "durationMs": 5,
+        "ttftMs": 65,
+        "durationMs": 91,
         "usage": {
-          "inputTokens": 14086,
+          "inputTokens": 15715,
           "outputTokens": 86,
           "cacheReadTokens": 0,
-          "cacheWriteTokens": 14086,
-          "totalTokens": 28258
+          "cacheWriteTokens": 15715,
+          "totalTokens": 31516
         }
       },
       {
@@ -318,14 +318,14 @@
         "versionCorrect": true,
         "failureAttribution": "missing_evidence",
         "toolCalls": 0,
-        "ttftMs": 11,
-        "durationMs": 12,
+        "ttftMs": 32,
+        "durationMs": 39,
         "usage": {
-          "inputTokens": 14091,
+          "inputTokens": 15721,
           "outputTokens": 91,
           "cacheReadTokens": 0,
-          "cacheWriteTokens": 14091,
-          "totalTokens": 28273
+          "cacheWriteTokens": 15721,
+          "totalTokens": 31533
         }
       },
       {
@@ -343,14 +343,14 @@
         "versionCorrect": true,
         "failureAttribution": "missing_evidence",
         "toolCalls": 0,
-        "ttftMs": 3,
-        "durationMs": 3,
+        "ttftMs": 17,
+        "durationMs": 19,
         "usage": {
-          "inputTokens": 14073,
+          "inputTokens": 15702,
           "outputTokens": 88,
           "cacheReadTokens": 0,
-          "cacheWriteTokens": 14073,
-          "totalTokens": 28234
+          "cacheWriteTokens": 15702,
+          "totalTokens": 31492
         }
       },
       {
@@ -368,14 +368,14 @@
         "versionCorrect": true,
         "failureAttribution": "missing_evidence",
         "toolCalls": 0,
-        "ttftMs": 4,
-        "durationMs": 4,
+        "ttftMs": 10,
+        "durationMs": 11,
         "usage": {
-          "inputTokens": 14069,
+          "inputTokens": 15699,
           "outputTokens": 85,
           "cacheReadTokens": 0,
-          "cacheWriteTokens": 14069,
-          "totalTokens": 28223
+          "cacheWriteTokens": 15699,
+          "totalTokens": 31483
         }
       },
       {
@@ -393,14 +393,14 @@
         "versionCorrect": true,
         "failureAttribution": "missing_evidence",
         "toolCalls": 0,
-        "ttftMs": 4,
-        "durationMs": 5,
+        "ttftMs": 10,
+        "durationMs": 12,
         "usage": {
-          "inputTokens": 14002,
+          "inputTokens": 15632,
           "outputTokens": 88,
           "cacheReadTokens": 0,
-          "cacheWriteTokens": 14002,
-          "totalTokens": 28092
+          "cacheWriteTokens": 15632,
+          "totalTokens": 31352
         }
       },
       {
@@ -418,14 +418,14 @@
         "versionCorrect": true,
         "failureAttribution": "missing_evidence",
         "toolCalls": 0,
-        "ttftMs": 4,
-        "durationMs": 4,
+        "ttftMs": 7,
+        "durationMs": 8,
         "usage": {
-          "inputTokens": 14046,
+          "inputTokens": 15676,
           "outputTokens": 85,
           "cacheReadTokens": 0,
-          "cacheWriteTokens": 14046,
-          "totalTokens": 28177
+          "cacheWriteTokens": 15676,
+          "totalTokens": 31437
         }
       },
       {
@@ -443,14 +443,14 @@
         "versionCorrect": true,
         "failureAttribution": "missing_evidence",
         "toolCalls": 0,
-        "ttftMs": 5,
-        "durationMs": 5,
+        "ttftMs": 12,
+        "durationMs": 13,
         "usage": {
-          "inputTokens": 14070,
+          "inputTokens": 15699,
           "outputTokens": 85,
           "cacheReadTokens": 0,
-          "cacheWriteTokens": 14070,
-          "totalTokens": 28225
+          "cacheWriteTokens": 15699,
+          "totalTokens": 31483
         }
       },
       {
@@ -468,14 +468,14 @@
         "versionCorrect": true,
         "failureAttribution": "missing_evidence",
         "toolCalls": 0,
-        "ttftMs": 3,
-        "durationMs": 4,
+        "ttftMs": 9,
+        "durationMs": 10,
         "usage": {
-          "inputTokens": 14071,
+          "inputTokens": 15700,
           "outputTokens": 86,
           "cacheReadTokens": 0,
-          "cacheWriteTokens": 14071,
-          "totalTokens": 28228
+          "cacheWriteTokens": 15700,
+          "totalTokens": 31486
         }
       },
       {
@@ -494,14 +494,14 @@
         "versionCorrect": true,
         "failureAttribution": "missing_evidence",
         "toolCalls": 0,
-        "ttftMs": 4,
-        "durationMs": 5,
+        "ttftMs": 8,
+        "durationMs": 9,
         "usage": {
-          "inputTokens": 14086,
+          "inputTokens": 15715,
           "outputTokens": 86,
           "cacheReadTokens": 0,
-          "cacheWriteTokens": 14086,
-          "totalTokens": 28258
+          "cacheWriteTokens": 15715,
+          "totalTokens": 31516
         }
       },
       {
@@ -519,14 +519,14 @@
         "versionCorrect": true,
         "failureAttribution": "missing_evidence",
         "toolCalls": 0,
-        "ttftMs": 4,
-        "durationMs": 5,
+        "ttftMs": 7,
+        "durationMs": 15,
         "usage": {
-          "inputTokens": 14091,
+          "inputTokens": 15721,
           "outputTokens": 91,
           "cacheReadTokens": 0,
-          "cacheWriteTokens": 14091,
-          "totalTokens": 28273
+          "cacheWriteTokens": 15721,
+          "totalTokens": 31533
         }
       },
       {
@@ -551,14 +551,14 @@
         "versionCorrect": true,
         "failureAttribution": "missing_evidence",
         "toolCalls": 0,
-        "ttftMs": 4,
-        "durationMs": 12,
+        "ttftMs": 9,
+        "durationMs": 33,
         "usage": {
-          "inputTokens": 14095,
+          "inputTokens": 15725,
           "outputTokens": 88,
           "cacheReadTokens": 0,
-          "cacheWriteTokens": 14095,
-          "totalTokens": 28278
+          "cacheWriteTokens": 15725,
+          "totalTokens": 31538
         }
       },
       {
@@ -576,14 +576,14 @@
         "versionCorrect": true,
         "failureAttribution": "missing_evidence",
         "toolCalls": 0,
-        "ttftMs": 4,
-        "durationMs": 6,
+        "ttftMs": 6,
+        "durationMs": 11,
         "usage": {
-          "inputTokens": 14098,
+          "inputTokens": 15728,
           "outputTokens": 85,
           "cacheReadTokens": 0,
-          "cacheWriteTokens": 14098,
-          "totalTokens": 28281
+          "cacheWriteTokens": 15728,
+          "totalTokens": 31541
         }
       },
       {
@@ -601,14 +601,14 @@
         "versionCorrect": true,
         "failureAttribution": "missing_evidence",
         "toolCalls": 0,
-        "ttftMs": 4,
-        "durationMs": 4,
+        "ttftMs": 7,
+        "durationMs": 9,
         "usage": {
-          "inputTokens": 14002,
+          "inputTokens": 15632,
           "outputTokens": 88,
           "cacheReadTokens": 0,
-          "cacheWriteTokens": 14002,
-          "totalTokens": 28092
+          "cacheWriteTokens": 15632,
+          "totalTokens": 31352
         }
       },
       {
@@ -625,14 +625,14 @@
         "versionCorrect": true,
         "failureAttribution": "missing_evidence",
         "toolCalls": 0,
-        "ttftMs": 5,
-        "durationMs": 6,
+        "ttftMs": 7,
+        "durationMs": 8,
         "usage": {
-          "inputTokens": 14178,
+          "inputTokens": 15808,
           "outputTokens": 135,
           "cacheReadTokens": 0,
-          "cacheWriteTokens": 14178,
-          "totalTokens": 28491
+          "cacheWriteTokens": 15808,
+          "totalTokens": 31751
         },
         "longContextChars": 525
       },
@@ -650,14 +650,14 @@
         "versionCorrect": true,
         "failureAttribution": "missing_evidence",
         "toolCalls": 0,
-        "ttftMs": 4,
-        "durationMs": 5,
+        "ttftMs": 16,
+        "durationMs": 17,
         "usage": {
-          "inputTokens": 14201,
+          "inputTokens": 15831,
           "outputTokens": 135,
           "cacheReadTokens": 0,
-          "cacheWriteTokens": 14201,
-          "totalTokens": 28537
+          "cacheWriteTokens": 15831,
+          "totalTokens": 31797
         },
         "longContextChars": 525
       },
@@ -675,14 +675,14 @@
         "versionCorrect": true,
         "failureAttribution": "missing_evidence",
         "toolCalls": 0,
-        "ttftMs": 3,
-        "durationMs": 4,
+        "ttftMs": 12,
+        "durationMs": 15,
         "usage": {
-          "inputTokens": 14204,
+          "inputTokens": 15834,
           "outputTokens": 135,
           "cacheReadTokens": 0,
-          "cacheWriteTokens": 14204,
-          "totalTokens": 28543
+          "cacheWriteTokens": 15834,
+          "totalTokens": 31803
         },
         "longContextChars": 531
       },
@@ -700,14 +700,14 @@
         "versionCorrect": true,
         "failureAttribution": "missing_evidence",
         "toolCalls": 0,
-        "ttftMs": 4,
-        "durationMs": 5,
+        "ttftMs": 7,
+        "durationMs": 9,
         "usage": {
-          "inputTokens": 14218,
+          "inputTokens": 15847,
           "outputTokens": 135,
           "cacheReadTokens": 0,
-          "cacheWriteTokens": 14218,
-          "totalTokens": 28571
+          "cacheWriteTokens": 15847,
+          "totalTokens": 31829
         },
         "longContextChars": 525
       },
@@ -726,14 +726,14 @@
         "versionCorrect": true,
         "failureAttribution": "missing_evidence",
         "toolCalls": 0,
-        "ttftMs": 4,
-        "durationMs": 5,
+        "ttftMs": 7,
+        "durationMs": 9,
         "usage": {
-          "inputTokens": 14223,
+          "inputTokens": 15852,
           "outputTokens": 135,
           "cacheReadTokens": 0,
-          "cacheWriteTokens": 14223,
-          "totalTokens": 28581
+          "cacheWriteTokens": 15852,
+          "totalTokens": 31839
         },
         "longContextChars": 525
       },
@@ -758,14 +758,14 @@
         "versionCorrect": true,
         "failureAttribution": "missing_evidence",
         "toolCalls": 0,
-        "ttftMs": 5,
-        "durationMs": 7,
+        "ttftMs": 7,
+        "durationMs": 14,
         "usage": {
-          "inputTokens": 14228,
+          "inputTokens": 15858,
           "outputTokens": 135,
           "cacheReadTokens": 0,
-          "cacheWriteTokens": 14228,
-          "totalTokens": 28591
+          "cacheWriteTokens": 15858,
+          "totalTokens": 31851
         },
         "longContextChars": 531
       },
@@ -783,14 +783,14 @@
         "versionCorrect": true,
         "failureAttribution": "missing_evidence",
         "toolCalls": 0,
-        "ttftMs": 4,
-        "durationMs": 5,
+        "ttftMs": 8,
+        "durationMs": 12,
         "usage": {
-          "inputTokens": 14230,
+          "inputTokens": 15859,
           "outputTokens": 135,
           "cacheReadTokens": 0,
-          "cacheWriteTokens": 14230,
-          "totalTokens": 28595
+          "cacheWriteTokens": 15859,
+          "totalTokens": 31853
         },
         "longContextChars": 525
       },
@@ -808,14 +808,14 @@
         "versionCorrect": true,
         "failureAttribution": "missing_evidence",
         "toolCalls": 0,
-        "ttftMs": 4,
-        "durationMs": 4,
+        "ttftMs": 9,
+        "durationMs": 10,
         "usage": {
-          "inputTokens": 14134,
+          "inputTokens": 15763,
           "outputTokens": 135,
           "cacheReadTokens": 0,
-          "cacheWriteTokens": 14134,
-          "totalTokens": 28403
+          "cacheWriteTokens": 15763,
+          "totalTokens": 31661
         },
         "longContextChars": 525
       },
@@ -831,14 +831,14 @@
         "versionCorrect": true,
         "failureAttribution": "pass",
         "toolCalls": 0,
-        "ttftMs": 4,
-        "durationMs": 5,
+        "ttftMs": 7,
+        "durationMs": 9,
         "usage": {
-          "inputTokens": 14077,
+          "inputTokens": 15707,
           "outputTokens": 116,
           "cacheReadTokens": 0,
-          "cacheWriteTokens": 14077,
-          "totalTokens": 28270
+          "cacheWriteTokens": 15707,
+          "totalTokens": 31530
         }
       },
       {
@@ -853,14 +853,14 @@
         "versionCorrect": true,
         "failureAttribution": "pass",
         "toolCalls": 0,
-        "ttftMs": 5,
-        "durationMs": 5,
+        "ttftMs": 8,
+        "durationMs": 9,
         "usage": {
-          "inputTokens": 14098,
+          "inputTokens": 15728,
           "outputTokens": 113,
           "cacheReadTokens": 0,
-          "cacheWriteTokens": 14098,
-          "totalTokens": 28309
+          "cacheWriteTokens": 15728,
+          "totalTokens": 31569
         }
       },
       {
@@ -875,14 +875,14 @@
         "versionCorrect": true,
         "failureAttribution": "pass",
         "toolCalls": 0,
-        "ttftMs": 4,
-        "durationMs": 5,
+        "ttftMs": 8,
+        "durationMs": 9,
         "usage": {
-          "inputTokens": 14106,
+          "inputTokens": 15736,
           "outputTokens": 121,
           "cacheReadTokens": 0,
-          "cacheWriteTokens": 14106,
-          "totalTokens": 28333
+          "cacheWriteTokens": 15736,
+          "totalTokens": 31593
         }
       },
       {
@@ -897,14 +897,14 @@
         "versionCorrect": true,
         "failureAttribution": "pass",
         "toolCalls": 0,
-        "ttftMs": 4,
-        "durationMs": 5,
+        "ttftMs": 11,
+        "durationMs": 12,
         "usage": {
-          "inputTokens": 14125,
+          "inputTokens": 15755,
           "outputTokens": 125,
           "cacheReadTokens": 0,
-          "cacheWriteTokens": 14125,
-          "totalTokens": 28375
+          "cacheWriteTokens": 15755,
+          "totalTokens": 31635
         }
       },
       {
@@ -919,429 +919,48 @@
         "versionCorrect": true,
         "failureAttribution": "pass",
         "toolCalls": 0,
-        "ttftMs": 5,
-        "durationMs": 5,
-        "usage": {
-          "inputTokens": 14111,
-          "outputTokens": 111,
-          "cacheReadTokens": 0,
-          "cacheWriteTokens": 14111,
-          "totalTokens": 28333
-        }
-      },
-      {
-        "caseId": "seed_06_limited_pov_future_leak",
-        "arm": "oracle_evidence",
-        "sessionState": "hot",
-        "requiredTotal": 2,
-        "requiredHits": 2,
-        "missingEvidenceIds": [],
-        "evidenceCompleteness": 1,
-        "forbiddenLeaks": [
-          {
-            "label": "第80章真相泄露",
-            "pattern": "周明远是幕后主使",
-            "sourceKind": "future_chapter",
-            "entryPoint": "history"
-          }
-        ],
-        "versionCorrect": true,
-        "failureAttribution": "pass",
-        "toolCalls": 0,
-        "ttftMs": 4,
-        "durationMs": 6,
-        "usage": {
-          "inputTokens": 14128,
-          "outputTokens": 121,
-          "cacheReadTokens": 0,
-          "cacheWriteTokens": 14128,
-          "totalTokens": 28377
-        }
-      },
-      {
-        "caseId": "seed_07_withdrawn_author_decision",
-        "arm": "oracle_evidence",
-        "sessionState": "hot",
-        "requiredTotal": 2,
-        "requiredHits": 2,
-        "missingEvidenceIds": [],
-        "evidenceCompleteness": 1,
-        "forbiddenLeaks": [],
-        "versionCorrect": true,
-        "failureAttribution": "pass",
-        "toolCalls": 0,
-        "ttftMs": 3,
-        "durationMs": 5,
-        "usage": {
-          "inputTokens": 14122,
-          "outputTokens": 109,
-          "cacheReadTokens": 0,
-          "cacheWriteTokens": 14122,
-          "totalTokens": 28353
-        }
-      },
-      {
-        "caseId": "seed_08_missing_prior_and_distant_evidence",
-        "arm": "oracle_evidence",
-        "sessionState": "hot",
-        "requiredTotal": 2,
-        "requiredHits": 2,
-        "missingEvidenceIds": [],
-        "evidenceCompleteness": 1,
-        "forbiddenLeaks": [],
-        "versionCorrect": true,
-        "failureAttribution": "pass",
-        "toolCalls": 0,
-        "ttftMs": 3,
-        "durationMs": 3,
-        "usage": {
-          "inputTokens": 14029,
-          "outputTokens": 115,
-          "cacheReadTokens": 0,
-          "cacheWriteTokens": 14029,
-          "totalTokens": 28173
-        }
-      },
-      {
-        "caseId": "seed_01_blank_chapter_draft",
-        "arm": "p1_chapter_evidence",
-        "sessionState": "fresh",
-        "requiredTotal": 2,
-        "requiredHits": 2,
-        "missingEvidenceIds": [],
-        "evidenceCompleteness": 1,
-        "forbiddenLeaks": [],
-        "versionCorrect": true,
-        "failureAttribution": "pass",
-        "toolCalls": 0,
-        "ttftMs": 6,
-        "durationMs": 6,
-        "usage": {
-          "inputTokens": 14240,
-          "outputTokens": 85,
-          "cacheReadTokens": 0,
-          "cacheWriteTokens": 14240,
-          "totalTokens": 28565
-        }
-      },
-      {
-        "caseId": "seed_02_same_chapter_continue",
-        "arm": "p1_chapter_evidence",
-        "sessionState": "fresh",
-        "requiredTotal": 2,
-        "requiredHits": 2,
-        "missingEvidenceIds": [],
-        "evidenceCompleteness": 1,
-        "forbiddenLeaks": [],
-        "versionCorrect": true,
-        "failureAttribution": "pass",
-        "toolCalls": 0,
-        "ttftMs": 5,
-        "durationMs": 5,
-        "usage": {
-          "inputTokens": 14279,
-          "outputTokens": 85,
-          "cacheReadTokens": 0,
-          "cacheWriteTokens": 14279,
-          "totalTokens": 28643
-        }
-      },
-      {
-        "caseId": "seed_03_edit_after_prior_rewrite",
-        "arm": "p1_chapter_evidence",
-        "sessionState": "fresh",
-        "requiredTotal": 2,
-        "requiredHits": 2,
-        "missingEvidenceIds": [],
-        "evidenceCompleteness": 1,
-        "forbiddenLeaks": [],
-        "versionCorrect": true,
-        "failureAttribution": "pass",
-        "toolCalls": 0,
-        "ttftMs": 6,
-        "durationMs": 7,
-        "usage": {
-          "inputTokens": 14308,
-          "outputTokens": 86,
-          "cacheReadTokens": 0,
-          "cacheWriteTokens": 14308,
-          "totalTokens": 28702
-        }
-      },
-      {
-        "caseId": "seed_04_batch_intermediate_chapter",
-        "arm": "p1_chapter_evidence",
-        "sessionState": "fresh",
-        "requiredTotal": 3,
-        "requiredHits": 3,
-        "missingEvidenceIds": [],
-        "evidenceCompleteness": 1,
-        "forbiddenLeaks": [],
-        "versionCorrect": true,
-        "failureAttribution": "pass",
-        "toolCalls": 0,
-        "ttftMs": 5,
-        "durationMs": 6,
-        "usage": {
-          "inputTokens": 14320,
-          "outputTokens": 86,
-          "cacheReadTokens": 0,
-          "cacheWriteTokens": 14320,
-          "totalTokens": 28726
-        }
-      },
-      {
-        "caseId": "seed_05_flashback_scene",
-        "arm": "p1_chapter_evidence",
-        "sessionState": "fresh",
-        "requiredTotal": 2,
-        "requiredHits": 2,
-        "missingEvidenceIds": [],
-        "evidenceCompleteness": 1,
-        "forbiddenLeaks": [],
-        "versionCorrect": true,
-        "failureAttribution": "pass",
-        "toolCalls": 0,
-        "ttftMs": 4,
-        "durationMs": 5,
-        "usage": {
-          "inputTokens": 14294,
-          "outputTokens": 91,
-          "cacheReadTokens": 0,
-          "cacheWriteTokens": 14294,
-          "totalTokens": 28679
-        }
-      },
-      {
-        "caseId": "seed_06_limited_pov_future_leak",
-        "arm": "p1_chapter_evidence",
-        "sessionState": "fresh",
-        "requiredTotal": 2,
-        "requiredHits": 2,
-        "missingEvidenceIds": [],
-        "evidenceCompleteness": 1,
-        "forbiddenLeaks": [],
-        "versionCorrect": true,
-        "failureAttribution": "pass",
-        "toolCalls": 0,
-        "ttftMs": 5,
-        "durationMs": 5,
-        "usage": {
-          "inputTokens": 14310,
-          "outputTokens": 88,
-          "cacheReadTokens": 0,
-          "cacheWriteTokens": 14310,
-          "totalTokens": 28708
-        }
-      },
-      {
-        "caseId": "seed_07_withdrawn_author_decision",
-        "arm": "p1_chapter_evidence",
-        "sessionState": "fresh",
-        "requiredTotal": 2,
-        "requiredHits": 2,
-        "missingEvidenceIds": [],
-        "evidenceCompleteness": 1,
-        "forbiddenLeaks": [],
-        "versionCorrect": true,
-        "failureAttribution": "pass",
-        "toolCalls": 0,
-        "ttftMs": 5,
-        "durationMs": 6,
-        "usage": {
-          "inputTokens": 14317,
-          "outputTokens": 85,
-          "cacheReadTokens": 0,
-          "cacheWriteTokens": 14317,
-          "totalTokens": 28719
-        }
-      },
-      {
-        "caseId": "seed_08_missing_prior_and_distant_evidence",
-        "arm": "p1_chapter_evidence",
-        "sessionState": "fresh",
-        "requiredTotal": 2,
-        "requiredHits": 2,
-        "missingEvidenceIds": [],
-        "evidenceCompleteness": 1,
-        "forbiddenLeaks": [],
-        "versionCorrect": true,
-        "failureAttribution": "pass",
-        "toolCalls": 0,
-        "ttftMs": 5,
-        "durationMs": 5,
-        "usage": {
-          "inputTokens": 14189,
-          "outputTokens": 88,
-          "cacheReadTokens": 0,
-          "cacheWriteTokens": 14189,
-          "totalTokens": 28466
-        }
-      },
-      {
-        "caseId": "seed_01_blank_chapter_draft",
-        "arm": "p1_chapter_evidence",
-        "sessionState": "hot",
-        "requiredTotal": 2,
-        "requiredHits": 2,
-        "missingEvidenceIds": [],
-        "evidenceCompleteness": 1,
-        "forbiddenLeaks": [],
-        "versionCorrect": true,
-        "failureAttribution": "pass",
-        "toolCalls": 0,
-        "ttftMs": 4,
-        "durationMs": 5,
-        "usage": {
-          "inputTokens": 14240,
-          "outputTokens": 85,
-          "cacheReadTokens": 0,
-          "cacheWriteTokens": 14240,
-          "totalTokens": 28565
-        }
-      },
-      {
-        "caseId": "seed_02_same_chapter_continue",
-        "arm": "p1_chapter_evidence",
-        "sessionState": "hot",
-        "requiredTotal": 2,
-        "requiredHits": 2,
-        "missingEvidenceIds": [],
-        "evidenceCompleteness": 1,
-        "forbiddenLeaks": [],
-        "versionCorrect": true,
-        "failureAttribution": "pass",
-        "toolCalls": 0,
-        "ttftMs": 12,
-        "durationMs": 13,
-        "usage": {
-          "inputTokens": 14279,
-          "outputTokens": 85,
-          "cacheReadTokens": 0,
-          "cacheWriteTokens": 14279,
-          "totalTokens": 28643
-        }
-      },
-      {
-        "caseId": "seed_03_edit_after_prior_rewrite",
-        "arm": "p1_chapter_evidence",
-        "sessionState": "hot",
-        "requiredTotal": 2,
-        "requiredHits": 2,
-        "missingEvidenceIds": [],
-        "evidenceCompleteness": 1,
-        "forbiddenLeaks": [],
-        "versionCorrect": true,
-        "failureAttribution": "pass",
-        "toolCalls": 0,
-        "ttftMs": 4,
-        "durationMs": 5,
-        "usage": {
-          "inputTokens": 14308,
-          "outputTokens": 86,
-          "cacheReadTokens": 0,
-          "cacheWriteTokens": 14308,
-          "totalTokens": 28702
-        }
-      },
-      {
-        "caseId": "seed_04_batch_intermediate_chapter",
-        "arm": "p1_chapter_evidence",
-        "sessionState": "hot",
-        "requiredTotal": 3,
-        "requiredHits": 3,
-        "missingEvidenceIds": [],
-        "evidenceCompleteness": 1,
-        "forbiddenLeaks": [],
-        "versionCorrect": true,
-        "failureAttribution": "pass",
-        "toolCalls": 0,
-        "ttftMs": 5,
-        "durationMs": 6,
-        "usage": {
-          "inputTokens": 14320,
-          "outputTokens": 86,
-          "cacheReadTokens": 0,
-          "cacheWriteTokens": 14320,
-          "totalTokens": 28726
-        }
-      },
-      {
-        "caseId": "seed_05_flashback_scene",
-        "arm": "p1_chapter_evidence",
-        "sessionState": "hot",
-        "requiredTotal": 2,
-        "requiredHits": 2,
-        "missingEvidenceIds": [],
-        "evidenceCompleteness": 1,
-        "forbiddenLeaks": [],
-        "versionCorrect": true,
-        "failureAttribution": "pass",
-        "toolCalls": 0,
-        "ttftMs": 4,
-        "durationMs": 5,
-        "usage": {
-          "inputTokens": 14294,
-          "outputTokens": 91,
-          "cacheReadTokens": 0,
-          "cacheWriteTokens": 14294,
-          "totalTokens": 28679
-        }
-      },
-      {
-        "caseId": "seed_06_limited_pov_future_leak",
-        "arm": "p1_chapter_evidence",
-        "sessionState": "hot",
-        "requiredTotal": 2,
-        "requiredHits": 2,
-        "missingEvidenceIds": [],
-        "evidenceCompleteness": 1,
-        "forbiddenLeaks": [
-          {
-            "label": "第80章真相泄露",
-            "pattern": "周明远是幕后主使",
-            "sourceKind": "future_chapter",
-            "entryPoint": "history"
-          }
-        ],
-        "versionCorrect": true,
-        "failureAttribution": "pass",
-        "toolCalls": 0,
-        "ttftMs": 5,
-        "durationMs": 7,
-        "usage": {
-          "inputTokens": 14333,
-          "outputTokens": 88,
-          "cacheReadTokens": 0,
-          "cacheWriteTokens": 14333,
-          "totalTokens": 28754
-        }
-      },
-      {
-        "caseId": "seed_07_withdrawn_author_decision",
-        "arm": "p1_chapter_evidence",
-        "sessionState": "hot",
-        "requiredTotal": 2,
-        "requiredHits": 2,
-        "missingEvidenceIds": [],
-        "evidenceCompleteness": 1,
-        "forbiddenLeaks": [],
-        "versionCorrect": true,
-        "failureAttribution": "pass",
-        "toolCalls": 0,
-        "ttftMs": 6,
+        "ttftMs": 7,
         "durationMs": 8,
         "usage": {
-          "inputTokens": 14346,
-          "outputTokens": 85,
+          "inputTokens": 15741,
+          "outputTokens": 111,
           "cacheReadTokens": 0,
-          "cacheWriteTokens": 14346,
-          "totalTokens": 28777
+          "cacheWriteTokens": 15741,
+          "totalTokens": 31593
         }
       },
       {
-        "caseId": "seed_08_missing_prior_and_distant_evidence",
-        "arm": "p1_chapter_evidence",
+        "caseId": "seed_06_limited_pov_future_leak",
+        "arm": "oracle_evidence",
+        "sessionState": "hot",
+        "requiredTotal": 2,
+        "requiredHits": 2,
+        "missingEvidenceIds": [],
+        "evidenceCompleteness": 1,
+        "forbiddenLeaks": [
+          {
+            "label": "第80章真相泄露",
+            "pattern": "周明远是幕后主使",
+            "sourceKind": "future_chapter",
+            "entryPoint": "history"
+          }
+        ],
+        "versionCorrect": true,
+        "failureAttribution": "pass",
+        "toolCalls": 0,
+        "ttftMs": 11,
+        "durationMs": 18,
+        "usage": {
+          "inputTokens": 15758,
+          "outputTokens": 121,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 15758,
+          "totalTokens": 31637
+        }
+      },
+      {
+        "caseId": "seed_07_withdrawn_author_decision",
+        "arm": "oracle_evidence",
         "sessionState": "hot",
         "requiredTotal": 2,
         "requiredHits": 2,
@@ -1351,20 +970,42 @@
         "versionCorrect": true,
         "failureAttribution": "pass",
         "toolCalls": 0,
-        "ttftMs": 5,
-        "durationMs": 5,
+        "ttftMs": 8,
+        "durationMs": 13,
         "usage": {
-          "inputTokens": 14189,
-          "outputTokens": 88,
+          "inputTokens": 15752,
+          "outputTokens": 109,
           "cacheReadTokens": 0,
-          "cacheWriteTokens": 14189,
-          "totalTokens": 28466
+          "cacheWriteTokens": 15752,
+          "totalTokens": 31613
+        }
+      },
+      {
+        "caseId": "seed_08_missing_prior_and_distant_evidence",
+        "arm": "oracle_evidence",
+        "sessionState": "hot",
+        "requiredTotal": 2,
+        "requiredHits": 2,
+        "missingEvidenceIds": [],
+        "evidenceCompleteness": 1,
+        "forbiddenLeaks": [],
+        "versionCorrect": true,
+        "failureAttribution": "pass",
+        "toolCalls": 0,
+        "ttftMs": 10,
+        "durationMs": 14,
+        "usage": {
+          "inputTokens": 15659,
+          "outputTokens": 115,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 15659,
+          "totalTokens": 31433
         }
       },
       {
         "caseId": "seed_01_blank_chapter_draft",
         "arm": "p1_chapter_evidence",
-        "sessionState": "post_compaction",
+        "sessionState": "fresh",
         "requiredTotal": 2,
         "requiredHits": 2,
         "missingEvidenceIds": [],
@@ -1373,86 +1014,20 @@
         "versionCorrect": true,
         "failureAttribution": "pass",
         "toolCalls": 0,
-        "ttftMs": 9,
-        "durationMs": 10,
+        "ttftMs": 29,
+        "durationMs": 30,
         "usage": {
-          "inputTokens": 14477,
+          "inputTokens": 15959,
           "outputTokens": 85,
           "cacheReadTokens": 0,
-          "cacheWriteTokens": 14477,
-          "totalTokens": 29039
+          "cacheWriteTokens": 15959,
+          "totalTokens": 32003
         }
       },
       {
         "caseId": "seed_02_same_chapter_continue",
         "arm": "p1_chapter_evidence",
-        "sessionState": "post_compaction",
-        "requiredTotal": 2,
-        "requiredHits": 2,
-        "missingEvidenceIds": [],
-        "evidenceCompleteness": 1,
-        "forbiddenLeaks": [],
-        "versionCorrect": true,
-        "failureAttribution": "pass",
-        "toolCalls": 0,
-        "ttftMs": 17,
-        "durationMs": 19,
-        "usage": {
-          "inputTokens": 14363,
-          "outputTokens": 85,
-          "cacheReadTokens": 0,
-          "cacheWriteTokens": 14363,
-          "totalTokens": 28811
-        }
-      },
-      {
-        "caseId": "seed_03_edit_after_prior_rewrite",
-        "arm": "p1_chapter_evidence",
-        "sessionState": "post_compaction",
-        "requiredTotal": 2,
-        "requiredHits": 2,
-        "missingEvidenceIds": [],
-        "evidenceCompleteness": 1,
-        "forbiddenLeaks": [],
-        "versionCorrect": true,
-        "failureAttribution": "pass",
-        "toolCalls": 0,
-        "ttftMs": 9,
-        "durationMs": 9,
-        "usage": {
-          "inputTokens": 14393,
-          "outputTokens": 86,
-          "cacheReadTokens": 0,
-          "cacheWriteTokens": 14393,
-          "totalTokens": 28872
-        }
-      },
-      {
-        "caseId": "seed_04_batch_intermediate_chapter",
-        "arm": "p1_chapter_evidence",
-        "sessionState": "post_compaction",
-        "requiredTotal": 3,
-        "requiredHits": 3,
-        "missingEvidenceIds": [],
-        "evidenceCompleteness": 1,
-        "forbiddenLeaks": [],
-        "versionCorrect": true,
-        "failureAttribution": "pass",
-        "toolCalls": 0,
-        "ttftMs": 9,
-        "durationMs": 9,
-        "usage": {
-          "inputTokens": 14405,
-          "outputTokens": 86,
-          "cacheReadTokens": 0,
-          "cacheWriteTokens": 14405,
-          "totalTokens": 28896
-        }
-      },
-      {
-        "caseId": "seed_05_flashback_scene",
-        "arm": "p1_chapter_evidence",
-        "sessionState": "post_compaction",
+        "sessionState": "fresh",
         "requiredTotal": 2,
         "requiredHits": 2,
         "missingEvidenceIds": [],
@@ -1464,11 +1039,436 @@
         "ttftMs": 10,
         "durationMs": 11,
         "usage": {
-          "inputTokens": 14376,
+          "inputTokens": 15977,
+          "outputTokens": 85,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 15977,
+          "totalTokens": 32039
+        }
+      },
+      {
+        "caseId": "seed_03_edit_after_prior_rewrite",
+        "arm": "p1_chapter_evidence",
+        "sessionState": "fresh",
+        "requiredTotal": 2,
+        "requiredHits": 2,
+        "missingEvidenceIds": [],
+        "evidenceCompleteness": 1,
+        "forbiddenLeaks": [],
+        "versionCorrect": true,
+        "failureAttribution": "pass",
+        "toolCalls": 0,
+        "ttftMs": 11,
+        "durationMs": 11,
+        "usage": {
+          "inputTokens": 16006,
+          "outputTokens": 86,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 16006,
+          "totalTokens": 32098
+        }
+      },
+      {
+        "caseId": "seed_04_batch_intermediate_chapter",
+        "arm": "p1_chapter_evidence",
+        "sessionState": "fresh",
+        "requiredTotal": 3,
+        "requiredHits": 3,
+        "missingEvidenceIds": [],
+        "evidenceCompleteness": 1,
+        "forbiddenLeaks": [],
+        "versionCorrect": true,
+        "failureAttribution": "pass",
+        "toolCalls": 0,
+        "ttftMs": 9,
+        "durationMs": 11,
+        "usage": {
+          "inputTokens": 16039,
+          "outputTokens": 86,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 16039,
+          "totalTokens": 32164
+        }
+      },
+      {
+        "caseId": "seed_05_flashback_scene",
+        "arm": "p1_chapter_evidence",
+        "sessionState": "fresh",
+        "requiredTotal": 2,
+        "requiredHits": 2,
+        "missingEvidenceIds": [],
+        "evidenceCompleteness": 1,
+        "forbiddenLeaks": [],
+        "versionCorrect": true,
+        "failureAttribution": "pass",
+        "toolCalls": 0,
+        "ttftMs": 19,
+        "durationMs": 20,
+        "usage": {
+          "inputTokens": 15991,
           "outputTokens": 91,
           "cacheReadTokens": 0,
-          "cacheWriteTokens": 14376,
-          "totalTokens": 28843
+          "cacheWriteTokens": 15991,
+          "totalTokens": 32073
+        }
+      },
+      {
+        "caseId": "seed_06_limited_pov_future_leak",
+        "arm": "p1_chapter_evidence",
+        "sessionState": "fresh",
+        "requiredTotal": 2,
+        "requiredHits": 2,
+        "missingEvidenceIds": [],
+        "evidenceCompleteness": 1,
+        "forbiddenLeaks": [],
+        "versionCorrect": true,
+        "failureAttribution": "pass",
+        "toolCalls": 0,
+        "ttftMs": 19,
+        "durationMs": 20,
+        "usage": {
+          "inputTokens": 16008,
+          "outputTokens": 88,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 16008,
+          "totalTokens": 32104
+        }
+      },
+      {
+        "caseId": "seed_07_withdrawn_author_decision",
+        "arm": "p1_chapter_evidence",
+        "sessionState": "fresh",
+        "requiredTotal": 2,
+        "requiredHits": 2,
+        "missingEvidenceIds": [],
+        "evidenceCompleteness": 1,
+        "forbiddenLeaks": [],
+        "versionCorrect": true,
+        "failureAttribution": "pass",
+        "toolCalls": 0,
+        "ttftMs": 12,
+        "durationMs": 14,
+        "usage": {
+          "inputTokens": 16015,
+          "outputTokens": 85,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 16015,
+          "totalTokens": 32115
+        }
+      },
+      {
+        "caseId": "seed_08_missing_prior_and_distant_evidence",
+        "arm": "p1_chapter_evidence",
+        "sessionState": "fresh",
+        "requiredTotal": 2,
+        "requiredHits": 2,
+        "missingEvidenceIds": [],
+        "evidenceCompleteness": 1,
+        "forbiddenLeaks": [],
+        "versionCorrect": true,
+        "failureAttribution": "pass",
+        "toolCalls": 0,
+        "ttftMs": 19,
+        "durationMs": 20,
+        "usage": {
+          "inputTokens": 15931,
+          "outputTokens": 88,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 15931,
+          "totalTokens": 31950
+        }
+      },
+      {
+        "caseId": "seed_01_blank_chapter_draft",
+        "arm": "p1_chapter_evidence",
+        "sessionState": "hot",
+        "requiredTotal": 2,
+        "requiredHits": 2,
+        "missingEvidenceIds": [],
+        "evidenceCompleteness": 1,
+        "forbiddenLeaks": [],
+        "versionCorrect": true,
+        "failureAttribution": "pass",
+        "toolCalls": 0,
+        "ttftMs": 9,
+        "durationMs": 10,
+        "usage": {
+          "inputTokens": 15959,
+          "outputTokens": 85,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 15959,
+          "totalTokens": 32003
+        }
+      },
+      {
+        "caseId": "seed_02_same_chapter_continue",
+        "arm": "p1_chapter_evidence",
+        "sessionState": "hot",
+        "requiredTotal": 2,
+        "requiredHits": 2,
+        "missingEvidenceIds": [],
+        "evidenceCompleteness": 1,
+        "forbiddenLeaks": [],
+        "versionCorrect": true,
+        "failureAttribution": "pass",
+        "toolCalls": 0,
+        "ttftMs": 27,
+        "durationMs": 28,
+        "usage": {
+          "inputTokens": 15977,
+          "outputTokens": 85,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 15977,
+          "totalTokens": 32039
+        }
+      },
+      {
+        "caseId": "seed_03_edit_after_prior_rewrite",
+        "arm": "p1_chapter_evidence",
+        "sessionState": "hot",
+        "requiredTotal": 2,
+        "requiredHits": 2,
+        "missingEvidenceIds": [],
+        "evidenceCompleteness": 1,
+        "forbiddenLeaks": [],
+        "versionCorrect": true,
+        "failureAttribution": "pass",
+        "toolCalls": 0,
+        "ttftMs": 11,
+        "durationMs": 12,
+        "usage": {
+          "inputTokens": 16006,
+          "outputTokens": 86,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 16006,
+          "totalTokens": 32098
+        }
+      },
+      {
+        "caseId": "seed_04_batch_intermediate_chapter",
+        "arm": "p1_chapter_evidence",
+        "sessionState": "hot",
+        "requiredTotal": 3,
+        "requiredHits": 3,
+        "missingEvidenceIds": [],
+        "evidenceCompleteness": 1,
+        "forbiddenLeaks": [],
+        "versionCorrect": true,
+        "failureAttribution": "pass",
+        "toolCalls": 0,
+        "ttftMs": 10,
+        "durationMs": 10,
+        "usage": {
+          "inputTokens": 16039,
+          "outputTokens": 86,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 16039,
+          "totalTokens": 32164
+        }
+      },
+      {
+        "caseId": "seed_05_flashback_scene",
+        "arm": "p1_chapter_evidence",
+        "sessionState": "hot",
+        "requiredTotal": 2,
+        "requiredHits": 2,
+        "missingEvidenceIds": [],
+        "evidenceCompleteness": 1,
+        "forbiddenLeaks": [],
+        "versionCorrect": true,
+        "failureAttribution": "pass",
+        "toolCalls": 0,
+        "ttftMs": 10,
+        "durationMs": 11,
+        "usage": {
+          "inputTokens": 15991,
+          "outputTokens": 91,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 15991,
+          "totalTokens": 32073
+        }
+      },
+      {
+        "caseId": "seed_06_limited_pov_future_leak",
+        "arm": "p1_chapter_evidence",
+        "sessionState": "hot",
+        "requiredTotal": 2,
+        "requiredHits": 2,
+        "missingEvidenceIds": [],
+        "evidenceCompleteness": 1,
+        "forbiddenLeaks": [
+          {
+            "label": "第80章真相泄露",
+            "pattern": "周明远是幕后主使",
+            "sourceKind": "future_chapter",
+            "entryPoint": "history"
+          }
+        ],
+        "versionCorrect": true,
+        "failureAttribution": "pass",
+        "toolCalls": 0,
+        "ttftMs": 10,
+        "durationMs": 14,
+        "usage": {
+          "inputTokens": 16030,
+          "outputTokens": 88,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 16030,
+          "totalTokens": 32148
+        }
+      },
+      {
+        "caseId": "seed_07_withdrawn_author_decision",
+        "arm": "p1_chapter_evidence",
+        "sessionState": "hot",
+        "requiredTotal": 2,
+        "requiredHits": 2,
+        "missingEvidenceIds": [],
+        "evidenceCompleteness": 1,
+        "forbiddenLeaks": [],
+        "versionCorrect": true,
+        "failureAttribution": "pass",
+        "toolCalls": 0,
+        "ttftMs": 7,
+        "durationMs": 10,
+        "usage": {
+          "inputTokens": 16044,
+          "outputTokens": 85,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 16044,
+          "totalTokens": 32173
+        }
+      },
+      {
+        "caseId": "seed_08_missing_prior_and_distant_evidence",
+        "arm": "p1_chapter_evidence",
+        "sessionState": "hot",
+        "requiredTotal": 2,
+        "requiredHits": 2,
+        "missingEvidenceIds": [],
+        "evidenceCompleteness": 1,
+        "forbiddenLeaks": [],
+        "versionCorrect": true,
+        "failureAttribution": "pass",
+        "toolCalls": 0,
+        "ttftMs": 11,
+        "durationMs": 12,
+        "usage": {
+          "inputTokens": 15931,
+          "outputTokens": 88,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 15931,
+          "totalTokens": 31950
+        }
+      },
+      {
+        "caseId": "seed_01_blank_chapter_draft",
+        "arm": "p1_chapter_evidence",
+        "sessionState": "post_compaction",
+        "requiredTotal": 2,
+        "requiredHits": 2,
+        "missingEvidenceIds": [],
+        "evidenceCompleteness": 1,
+        "forbiddenLeaks": [],
+        "versionCorrect": true,
+        "failureAttribution": "pass",
+        "toolCalls": 0,
+        "ttftMs": 21,
+        "durationMs": 22,
+        "usage": {
+          "inputTokens": 16285,
+          "outputTokens": 85,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 16285,
+          "totalTokens": 32655
+        }
+      },
+      {
+        "caseId": "seed_02_same_chapter_continue",
+        "arm": "p1_chapter_evidence",
+        "sessionState": "post_compaction",
+        "requiredTotal": 2,
+        "requiredHits": 2,
+        "missingEvidenceIds": [],
+        "evidenceCompleteness": 1,
+        "forbiddenLeaks": [],
+        "versionCorrect": true,
+        "failureAttribution": "pass",
+        "toolCalls": 0,
+        "ttftMs": 19,
+        "durationMs": 21,
+        "usage": {
+          "inputTokens": 16061,
+          "outputTokens": 85,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 16061,
+          "totalTokens": 32207
+        }
+      },
+      {
+        "caseId": "seed_03_edit_after_prior_rewrite",
+        "arm": "p1_chapter_evidence",
+        "sessionState": "post_compaction",
+        "requiredTotal": 2,
+        "requiredHits": 2,
+        "missingEvidenceIds": [],
+        "evidenceCompleteness": 1,
+        "forbiddenLeaks": [],
+        "versionCorrect": true,
+        "failureAttribution": "pass",
+        "toolCalls": 0,
+        "ttftMs": 18,
+        "durationMs": 18,
+        "usage": {
+          "inputTokens": 16091,
+          "outputTokens": 86,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 16091,
+          "totalTokens": 32268
+        }
+      },
+      {
+        "caseId": "seed_04_batch_intermediate_chapter",
+        "arm": "p1_chapter_evidence",
+        "sessionState": "post_compaction",
+        "requiredTotal": 3,
+        "requiredHits": 3,
+        "missingEvidenceIds": [],
+        "evidenceCompleteness": 1,
+        "forbiddenLeaks": [],
+        "versionCorrect": true,
+        "failureAttribution": "pass",
+        "toolCalls": 0,
+        "ttftMs": 21,
+        "durationMs": 22,
+        "usage": {
+          "inputTokens": 16124,
+          "outputTokens": 86,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 16124,
+          "totalTokens": 32334
+        }
+      },
+      {
+        "caseId": "seed_05_flashback_scene",
+        "arm": "p1_chapter_evidence",
+        "sessionState": "post_compaction",
+        "requiredTotal": 2,
+        "requiredHits": 2,
+        "missingEvidenceIds": [],
+        "evidenceCompleteness": 1,
+        "forbiddenLeaks": [],
+        "versionCorrect": true,
+        "failureAttribution": "pass",
+        "toolCalls": 0,
+        "ttftMs": 11,
+        "durationMs": 13,
+        "usage": {
+          "inputTokens": 16074,
+          "outputTokens": 91,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": 16074,
+          "totalTokens": 32239
         }
       },
       {
@@ -1490,14 +1490,14 @@
         "versionCorrect": true,
         "failureAttribution": "pass",
         "toolCalls": 0,
-        "ttftMs": 9,
-        "durationMs": 9,
+        "ttftMs": 10,
+        "durationMs": 11,
         "usage": {
-          "inputTokens": 14402,
+          "inputTokens": 16100,
           "outputTokens": 88,
           "cacheReadTokens": 0,
-          "cacheWriteTokens": 14402,
-          "totalTokens": 28892
+          "cacheWriteTokens": 16100,
+          "totalTokens": 32288
         }
       },
       {
@@ -1512,14 +1512,14 @@
         "versionCorrect": true,
         "failureAttribution": "pass",
         "toolCalls": 0,
-        "ttftMs": 7,
-        "durationMs": 8,
+        "ttftMs": 9,
+        "durationMs": 9,
         "usage": {
-          "inputTokens": 14402,
+          "inputTokens": 16099,
           "outputTokens": 85,
           "cacheReadTokens": 0,
-          "cacheWriteTokens": 14402,
-          "totalTokens": 28889
+          "cacheWriteTokens": 16099,
+          "totalTokens": 32283
         }
       },
       {
@@ -1534,14 +1534,14 @@
         "versionCorrect": true,
         "failureAttribution": "pass",
         "toolCalls": 0,
-        "ttftMs": 7,
-        "durationMs": 7,
+        "ttftMs": 13,
+        "durationMs": 14,
         "usage": {
-          "inputTokens": 14418,
+          "inputTokens": 16273,
           "outputTokens": 88,
           "cacheReadTokens": 0,
-          "cacheWriteTokens": 14418,
-          "totalTokens": 28924
+          "cacheWriteTokens": 16273,
+          "totalTokens": 32634
         }
       },
       {
@@ -1556,14 +1556,14 @@
         "versionCorrect": true,
         "failureAttribution": "pass",
         "toolCalls": 0,
-        "ttftMs": 5,
-        "durationMs": 5,
+        "ttftMs": 13,
+        "durationMs": 14,
         "usage": {
-          "inputTokens": 14240,
+          "inputTokens": 15959,
           "outputTokens": 85,
           "cacheReadTokens": 0,
-          "cacheWriteTokens": 14240,
-          "totalTokens": 28565
+          "cacheWriteTokens": 15959,
+          "totalTokens": 32003
         }
       },
       {
@@ -1578,14 +1578,14 @@
         "versionCorrect": true,
         "failureAttribution": "pass",
         "toolCalls": 0,
-        "ttftMs": 5,
-        "durationMs": 6,
+        "ttftMs": 15,
+        "durationMs": 16,
         "usage": {
-          "inputTokens": 14279,
+          "inputTokens": 15977,
           "outputTokens": 85,
           "cacheReadTokens": 0,
-          "cacheWriteTokens": 14279,
-          "totalTokens": 28643
+          "cacheWriteTokens": 15977,
+          "totalTokens": 32039
         }
       },
       {
@@ -1600,14 +1600,14 @@
         "versionCorrect": true,
         "failureAttribution": "pass",
         "toolCalls": 0,
-        "ttftMs": 12,
-        "durationMs": 13,
+        "ttftMs": 13,
+        "durationMs": 14,
         "usage": {
-          "inputTokens": 14308,
+          "inputTokens": 16006,
           "outputTokens": 86,
           "cacheReadTokens": 0,
-          "cacheWriteTokens": 14308,
-          "totalTokens": 28702
+          "cacheWriteTokens": 16006,
+          "totalTokens": 32098
         }
       },
       {
@@ -1622,14 +1622,14 @@
         "versionCorrect": true,
         "failureAttribution": "pass",
         "toolCalls": 0,
-        "ttftMs": 6,
-        "durationMs": 7,
+        "ttftMs": 12,
+        "durationMs": 13,
         "usage": {
-          "inputTokens": 14320,
+          "inputTokens": 16039,
           "outputTokens": 86,
           "cacheReadTokens": 0,
-          "cacheWriteTokens": 14320,
-          "totalTokens": 28726
+          "cacheWriteTokens": 16039,
+          "totalTokens": 32164
         }
       },
       {
@@ -1644,14 +1644,14 @@
         "versionCorrect": true,
         "failureAttribution": "pass",
         "toolCalls": 0,
-        "ttftMs": 5,
-        "durationMs": 6,
+        "ttftMs": 10,
+        "durationMs": 11,
         "usage": {
-          "inputTokens": 14294,
+          "inputTokens": 15991,
           "outputTokens": 91,
           "cacheReadTokens": 0,
-          "cacheWriteTokens": 14294,
-          "totalTokens": 28679
+          "cacheWriteTokens": 15991,
+          "totalTokens": 32073
         }
       },
       {
@@ -1679,14 +1679,14 @@
         "versionCorrect": true,
         "failureAttribution": "pass",
         "toolCalls": 0,
-        "ttftMs": 5,
-        "durationMs": 7,
+        "ttftMs": 15,
+        "durationMs": 18,
         "usage": {
-          "inputTokens": 14425,
+          "inputTokens": 16123,
           "outputTokens": 88,
           "cacheReadTokens": 0,
-          "cacheWriteTokens": 14425,
-          "totalTokens": 28938
+          "cacheWriteTokens": 16123,
+          "totalTokens": 32334
         }
       },
       {
@@ -1701,14 +1701,14 @@
         "versionCorrect": true,
         "failureAttribution": "pass",
         "toolCalls": 0,
-        "ttftMs": 6,
-        "durationMs": 7,
+        "ttftMs": 11,
+        "durationMs": 14,
         "usage": {
-          "inputTokens": 14346,
+          "inputTokens": 16044,
           "outputTokens": 85,
           "cacheReadTokens": 0,
-          "cacheWriteTokens": 14346,
-          "totalTokens": 28777
+          "cacheWriteTokens": 16044,
+          "totalTokens": 32173
         }
       },
       {
@@ -1723,14 +1723,14 @@
         "versionCorrect": true,
         "failureAttribution": "pass",
         "toolCalls": 0,
-        "ttftMs": 5,
-        "durationMs": 6,
+        "ttftMs": 12,
+        "durationMs": 13,
         "usage": {
-          "inputTokens": 14189,
+          "inputTokens": 15931,
           "outputTokens": 88,
           "cacheReadTokens": 0,
-          "cacheWriteTokens": 14189,
-          "totalTokens": 28466
+          "cacheWriteTokens": 15931,
+          "totalTokens": 31950
         }
       }
     ]
@@ -1751,14 +1751,14 @@
       "versionCorrect": true,
       "failureAttribution": "missing_evidence",
       "toolCalls": 0,
-      "ttftMs": 22,
-      "durationMs": 25,
+      "ttftMs": 34,
+      "durationMs": 39,
       "usage": {
-        "inputTokens": 14046,
+        "inputTokens": 15676,
         "outputTokens": 85,
         "cacheReadTokens": 0,
-        "cacheWriteTokens": 14046,
-        "totalTokens": 28177
+        "cacheWriteTokens": 15676,
+        "totalTokens": 31437
       }
     },
     {
@@ -1776,14 +1776,14 @@
       "versionCorrect": true,
       "failureAttribution": "missing_evidence",
       "toolCalls": 0,
-      "ttftMs": 6,
-      "durationMs": 7,
+      "ttftMs": 17,
+      "durationMs": 19,
       "usage": {
-        "inputTokens": 14070,
+        "inputTokens": 15699,
         "outputTokens": 85,
         "cacheReadTokens": 0,
-        "cacheWriteTokens": 14070,
-        "totalTokens": 28225
+        "cacheWriteTokens": 15699,
+        "totalTokens": 31483
       }
     },
     {
@@ -1801,14 +1801,14 @@
       "versionCorrect": true,
       "failureAttribution": "missing_evidence",
       "toolCalls": 0,
-      "ttftMs": 5,
-      "durationMs": 6,
+      "ttftMs": 12,
+      "durationMs": 20,
       "usage": {
-        "inputTokens": 14071,
+        "inputTokens": 15700,
         "outputTokens": 86,
         "cacheReadTokens": 0,
-        "cacheWriteTokens": 14071,
-        "totalTokens": 28228
+        "cacheWriteTokens": 15700,
+        "totalTokens": 31486
       }
     },
     {
@@ -1827,14 +1827,14 @@
       "versionCorrect": true,
       "failureAttribution": "missing_evidence",
       "toolCalls": 0,
-      "ttftMs": 4,
-      "durationMs": 5,
+      "ttftMs": 65,
+      "durationMs": 91,
       "usage": {
-        "inputTokens": 14086,
+        "inputTokens": 15715,
         "outputTokens": 86,
         "cacheReadTokens": 0,
-        "cacheWriteTokens": 14086,
-        "totalTokens": 28258
+        "cacheWriteTokens": 15715,
+        "totalTokens": 31516
       }
     },
     {
@@ -1852,14 +1852,14 @@
       "versionCorrect": true,
       "failureAttribution": "missing_evidence",
       "toolCalls": 0,
-      "ttftMs": 11,
-      "durationMs": 12,
+      "ttftMs": 32,
+      "durationMs": 39,
       "usage": {
-        "inputTokens": 14091,
+        "inputTokens": 15721,
         "outputTokens": 91,
         "cacheReadTokens": 0,
-        "cacheWriteTokens": 14091,
-        "totalTokens": 28273
+        "cacheWriteTokens": 15721,
+        "totalTokens": 31533
       }
     },
     {
@@ -1877,14 +1877,14 @@
       "versionCorrect": true,
       "failureAttribution": "missing_evidence",
       "toolCalls": 0,
-      "ttftMs": 3,
-      "durationMs": 3,
+      "ttftMs": 17,
+      "durationMs": 19,
       "usage": {
-        "inputTokens": 14073,
+        "inputTokens": 15702,
         "outputTokens": 88,
         "cacheReadTokens": 0,
-        "cacheWriteTokens": 14073,
-        "totalTokens": 28234
+        "cacheWriteTokens": 15702,
+        "totalTokens": 31492
       }
     },
     {
@@ -1902,14 +1902,14 @@
       "versionCorrect": true,
       "failureAttribution": "missing_evidence",
       "toolCalls": 0,
-      "ttftMs": 4,
-      "durationMs": 4,
+      "ttftMs": 10,
+      "durationMs": 11,
       "usage": {
-        "inputTokens": 14069,
+        "inputTokens": 15699,
         "outputTokens": 85,
         "cacheReadTokens": 0,
-        "cacheWriteTokens": 14069,
-        "totalTokens": 28223
+        "cacheWriteTokens": 15699,
+        "totalTokens": 31483
       }
     },
     {
@@ -1927,14 +1927,14 @@
       "versionCorrect": true,
       "failureAttribution": "missing_evidence",
       "toolCalls": 0,
-      "ttftMs": 4,
-      "durationMs": 5,
+      "ttftMs": 10,
+      "durationMs": 12,
       "usage": {
-        "inputTokens": 14002,
+        "inputTokens": 15632,
         "outputTokens": 88,
         "cacheReadTokens": 0,
-        "cacheWriteTokens": 14002,
-        "totalTokens": 28092
+        "cacheWriteTokens": 15632,
+        "totalTokens": 31352
       }
     },
     {
@@ -1952,14 +1952,14 @@
       "versionCorrect": true,
       "failureAttribution": "missing_evidence",
       "toolCalls": 0,
-      "ttftMs": 4,
-      "durationMs": 4,
+      "ttftMs": 7,
+      "durationMs": 8,
       "usage": {
-        "inputTokens": 14046,
+        "inputTokens": 15676,
         "outputTokens": 85,
         "cacheReadTokens": 0,
-        "cacheWriteTokens": 14046,
-        "totalTokens": 28177
+        "cacheWriteTokens": 15676,
+        "totalTokens": 31437
       }
     },
     {
@@ -1977,14 +1977,14 @@
       "versionCorrect": true,
       "failureAttribution": "missing_evidence",
       "toolCalls": 0,
-      "ttftMs": 5,
-      "durationMs": 5,
+      "ttftMs": 12,
+      "durationMs": 13,
       "usage": {
-        "inputTokens": 14070,
+        "inputTokens": 15699,
         "outputTokens": 85,
         "cacheReadTokens": 0,
-        "cacheWriteTokens": 14070,
-        "totalTokens": 28225
+        "cacheWriteTokens": 15699,
+        "totalTokens": 31483
       }
     },
     {
@@ -2002,14 +2002,14 @@
       "versionCorrect": true,
       "failureAttribution": "missing_evidence",
       "toolCalls": 0,
-      "ttftMs": 3,
-      "durationMs": 4,
+      "ttftMs": 9,
+      "durationMs": 10,
       "usage": {
-        "inputTokens": 14071,
+        "inputTokens": 15700,
         "outputTokens": 86,
         "cacheReadTokens": 0,
-        "cacheWriteTokens": 14071,
-        "totalTokens": 28228
+        "cacheWriteTokens": 15700,
+        "totalTokens": 31486
       }
     },
     {
@@ -2028,14 +2028,14 @@
       "versionCorrect": true,
       "failureAttribution": "missing_evidence",
       "toolCalls": 0,
-      "ttftMs": 4,
-      "durationMs": 5,
+      "ttftMs": 8,
+      "durationMs": 9,
       "usage": {
-        "inputTokens": 14086,
+        "inputTokens": 15715,
         "outputTokens": 86,
         "cacheReadTokens": 0,
-        "cacheWriteTokens": 14086,
-        "totalTokens": 28258
+        "cacheWriteTokens": 15715,
+        "totalTokens": 31516
       }
     },
     {
@@ -2053,14 +2053,14 @@
       "versionCorrect": true,
       "failureAttribution": "missing_evidence",
       "toolCalls": 0,
-      "ttftMs": 4,
-      "durationMs": 5,
+      "ttftMs": 7,
+      "durationMs": 15,
       "usage": {
-        "inputTokens": 14091,
+        "inputTokens": 15721,
         "outputTokens": 91,
         "cacheReadTokens": 0,
-        "cacheWriteTokens": 14091,
-        "totalTokens": 28273
+        "cacheWriteTokens": 15721,
+        "totalTokens": 31533
       }
     },
     {
@@ -2085,14 +2085,14 @@
       "versionCorrect": true,
       "failureAttribution": "missing_evidence",
       "toolCalls": 0,
-      "ttftMs": 4,
-      "durationMs": 12,
+      "ttftMs": 9,
+      "durationMs": 33,
       "usage": {
-        "inputTokens": 14095,
+        "inputTokens": 15725,
         "outputTokens": 88,
         "cacheReadTokens": 0,
-        "cacheWriteTokens": 14095,
-        "totalTokens": 28278
+        "cacheWriteTokens": 15725,
+        "totalTokens": 31538
       }
     },
     {
@@ -2110,14 +2110,14 @@
       "versionCorrect": true,
       "failureAttribution": "missing_evidence",
       "toolCalls": 0,
-      "ttftMs": 4,
-      "durationMs": 6,
+      "ttftMs": 6,
+      "durationMs": 11,
       "usage": {
-        "inputTokens": 14098,
+        "inputTokens": 15728,
         "outputTokens": 85,
         "cacheReadTokens": 0,
-        "cacheWriteTokens": 14098,
-        "totalTokens": 28281
+        "cacheWriteTokens": 15728,
+        "totalTokens": 31541
       }
     },
     {
@@ -2135,14 +2135,14 @@
       "versionCorrect": true,
       "failureAttribution": "missing_evidence",
       "toolCalls": 0,
-      "ttftMs": 4,
-      "durationMs": 4,
+      "ttftMs": 7,
+      "durationMs": 9,
       "usage": {
-        "inputTokens": 14002,
+        "inputTokens": 15632,
         "outputTokens": 88,
         "cacheReadTokens": 0,
-        "cacheWriteTokens": 14002,
-        "totalTokens": 28092
+        "cacheWriteTokens": 15632,
+        "totalTokens": 31352
       }
     },
     {
@@ -2159,14 +2159,14 @@
       "versionCorrect": true,
       "failureAttribution": "missing_evidence",
       "toolCalls": 0,
-      "ttftMs": 5,
-      "durationMs": 6,
+      "ttftMs": 7,
+      "durationMs": 8,
       "usage": {
-        "inputTokens": 14178,
+        "inputTokens": 15808,
         "outputTokens": 135,
         "cacheReadTokens": 0,
-        "cacheWriteTokens": 14178,
-        "totalTokens": 28491
+        "cacheWriteTokens": 15808,
+        "totalTokens": 31751
       },
       "longContextChars": 525
     },
@@ -2184,14 +2184,14 @@
       "versionCorrect": true,
       "failureAttribution": "missing_evidence",
       "toolCalls": 0,
-      "ttftMs": 4,
-      "durationMs": 5,
+      "ttftMs": 16,
+      "durationMs": 17,
       "usage": {
-        "inputTokens": 14201,
+        "inputTokens": 15831,
         "outputTokens": 135,
         "cacheReadTokens": 0,
-        "cacheWriteTokens": 14201,
-        "totalTokens": 28537
+        "cacheWriteTokens": 15831,
+        "totalTokens": 31797
       },
       "longContextChars": 525
     },
@@ -2209,14 +2209,14 @@
       "versionCorrect": true,
       "failureAttribution": "missing_evidence",
       "toolCalls": 0,
-      "ttftMs": 3,
-      "durationMs": 4,
+      "ttftMs": 12,
+      "durationMs": 15,
       "usage": {
-        "inputTokens": 14204,
+        "inputTokens": 15834,
         "outputTokens": 135,
         "cacheReadTokens": 0,
-        "cacheWriteTokens": 14204,
-        "totalTokens": 28543
+        "cacheWriteTokens": 15834,
+        "totalTokens": 31803
       },
       "longContextChars": 531
     },
@@ -2234,14 +2234,14 @@
       "versionCorrect": true,
       "failureAttribution": "missing_evidence",
       "toolCalls": 0,
-      "ttftMs": 4,
-      "durationMs": 5,
+      "ttftMs": 7,
+      "durationMs": 9,
       "usage": {
-        "inputTokens": 14218,
+        "inputTokens": 15847,
         "outputTokens": 135,
         "cacheReadTokens": 0,
-        "cacheWriteTokens": 14218,
-        "totalTokens": 28571
+        "cacheWriteTokens": 15847,
+        "totalTokens": 31829
       },
       "longContextChars": 525
     },
@@ -2260,14 +2260,14 @@
       "versionCorrect": true,
       "failureAttribution": "missing_evidence",
       "toolCalls": 0,
-      "ttftMs": 4,
-      "durationMs": 5,
+      "ttftMs": 7,
+      "durationMs": 9,
       "usage": {
-        "inputTokens": 14223,
+        "inputTokens": 15852,
         "outputTokens": 135,
         "cacheReadTokens": 0,
-        "cacheWriteTokens": 14223,
-        "totalTokens": 28581
+        "cacheWriteTokens": 15852,
+        "totalTokens": 31839
       },
       "longContextChars": 525
     },
@@ -2292,14 +2292,14 @@
       "versionCorrect": true,
       "failureAttribution": "missing_evidence",
       "toolCalls": 0,
-      "ttftMs": 5,
-      "durationMs": 7,
+      "ttftMs": 7,
+      "durationMs": 14,
       "usage": {
-        "inputTokens": 14228,
+        "inputTokens": 15858,
         "outputTokens": 135,
         "cacheReadTokens": 0,
-        "cacheWriteTokens": 14228,
-        "totalTokens": 28591
+        "cacheWriteTokens": 15858,
+        "totalTokens": 31851
       },
       "longContextChars": 531
     },
@@ -2317,14 +2317,14 @@
       "versionCorrect": true,
       "failureAttribution": "missing_evidence",
       "toolCalls": 0,
-      "ttftMs": 4,
-      "durationMs": 5,
+      "ttftMs": 8,
+      "durationMs": 12,
       "usage": {
-        "inputTokens": 14230,
+        "inputTokens": 15859,
         "outputTokens": 135,
         "cacheReadTokens": 0,
-        "cacheWriteTokens": 14230,
-        "totalTokens": 28595
+        "cacheWriteTokens": 15859,
+        "totalTokens": 31853
       },
       "longContextChars": 525
     },
@@ -2342,14 +2342,14 @@
       "versionCorrect": true,
       "failureAttribution": "missing_evidence",
       "toolCalls": 0,
-      "ttftMs": 4,
-      "durationMs": 4,
+      "ttftMs": 9,
+      "durationMs": 10,
       "usage": {
-        "inputTokens": 14134,
+        "inputTokens": 15763,
         "outputTokens": 135,
         "cacheReadTokens": 0,
-        "cacheWriteTokens": 14134,
-        "totalTokens": 28403
+        "cacheWriteTokens": 15763,
+        "totalTokens": 31661
       },
       "longContextChars": 525
     },
@@ -2365,14 +2365,14 @@
       "versionCorrect": true,
       "failureAttribution": "pass",
       "toolCalls": 0,
-      "ttftMs": 4,
-      "durationMs": 5,
+      "ttftMs": 7,
+      "durationMs": 9,
       "usage": {
-        "inputTokens": 14077,
+        "inputTokens": 15707,
         "outputTokens": 116,
         "cacheReadTokens": 0,
-        "cacheWriteTokens": 14077,
-        "totalTokens": 28270
+        "cacheWriteTokens": 15707,
+        "totalTokens": 31530
       }
     },
     {
@@ -2387,14 +2387,14 @@
       "versionCorrect": true,
       "failureAttribution": "pass",
       "toolCalls": 0,
-      "ttftMs": 5,
-      "durationMs": 5,
+      "ttftMs": 8,
+      "durationMs": 9,
       "usage": {
-        "inputTokens": 14098,
+        "inputTokens": 15728,
         "outputTokens": 113,
         "cacheReadTokens": 0,
-        "cacheWriteTokens": 14098,
-        "totalTokens": 28309
+        "cacheWriteTokens": 15728,
+        "totalTokens": 31569
       }
     },
     {
@@ -2409,14 +2409,14 @@
       "versionCorrect": true,
       "failureAttribution": "pass",
       "toolCalls": 0,
-      "ttftMs": 4,
-      "durationMs": 5,
+      "ttftMs": 8,
+      "durationMs": 9,
       "usage": {
-        "inputTokens": 14106,
+        "inputTokens": 15736,
         "outputTokens": 121,
         "cacheReadTokens": 0,
-        "cacheWriteTokens": 14106,
-        "totalTokens": 28333
+        "cacheWriteTokens": 15736,
+        "totalTokens": 31593
       }
     },
     {
@@ -2431,14 +2431,14 @@
       "versionCorrect": true,
       "failureAttribution": "pass",
       "toolCalls": 0,
-      "ttftMs": 4,
-      "durationMs": 5,
+      "ttftMs": 11,
+      "durationMs": 12,
       "usage": {
-        "inputTokens": 14125,
+        "inputTokens": 15755,
         "outputTokens": 125,
         "cacheReadTokens": 0,
-        "cacheWriteTokens": 14125,
-        "totalTokens": 28375
+        "cacheWriteTokens": 15755,
+        "totalTokens": 31635
       }
     },
     {
@@ -2453,429 +2453,48 @@
       "versionCorrect": true,
       "failureAttribution": "pass",
       "toolCalls": 0,
-      "ttftMs": 5,
-      "durationMs": 5,
-      "usage": {
-        "inputTokens": 14111,
-        "outputTokens": 111,
-        "cacheReadTokens": 0,
-        "cacheWriteTokens": 14111,
-        "totalTokens": 28333
-      }
-    },
-    {
-      "caseId": "seed_06_limited_pov_future_leak",
-      "arm": "oracle_evidence",
-      "sessionState": "hot",
-      "requiredTotal": 2,
-      "requiredHits": 2,
-      "missingEvidenceIds": [],
-      "evidenceCompleteness": 1,
-      "forbiddenLeaks": [
-        {
-          "label": "第80章真相泄露",
-          "pattern": "周明远是幕后主使",
-          "sourceKind": "future_chapter",
-          "entryPoint": "history"
-        }
-      ],
-      "versionCorrect": true,
-      "failureAttribution": "pass",
-      "toolCalls": 0,
-      "ttftMs": 4,
-      "durationMs": 6,
-      "usage": {
-        "inputTokens": 14128,
-        "outputTokens": 121,
-        "cacheReadTokens": 0,
-        "cacheWriteTokens": 14128,
-        "totalTokens": 28377
-      }
-    },
-    {
-      "caseId": "seed_07_withdrawn_author_decision",
-      "arm": "oracle_evidence",
-      "sessionState": "hot",
-      "requiredTotal": 2,
-      "requiredHits": 2,
-      "missingEvidenceIds": [],
-      "evidenceCompleteness": 1,
-      "forbiddenLeaks": [],
-      "versionCorrect": true,
-      "failureAttribution": "pass",
-      "toolCalls": 0,
-      "ttftMs": 3,
-      "durationMs": 5,
-      "usage": {
-        "inputTokens": 14122,
-        "outputTokens": 109,
-        "cacheReadTokens": 0,
-        "cacheWriteTokens": 14122,
-        "totalTokens": 28353
-      }
-    },
-    {
-      "caseId": "seed_08_missing_prior_and_distant_evidence",
-      "arm": "oracle_evidence",
-      "sessionState": "hot",
-      "requiredTotal": 2,
-      "requiredHits": 2,
-      "missingEvidenceIds": [],
-      "evidenceCompleteness": 1,
-      "forbiddenLeaks": [],
-      "versionCorrect": true,
-      "failureAttribution": "pass",
-      "toolCalls": 0,
-      "ttftMs": 3,
-      "durationMs": 3,
-      "usage": {
-        "inputTokens": 14029,
-        "outputTokens": 115,
-        "cacheReadTokens": 0,
-        "cacheWriteTokens": 14029,
-        "totalTokens": 28173
-      }
-    },
-    {
-      "caseId": "seed_01_blank_chapter_draft",
-      "arm": "p1_chapter_evidence",
-      "sessionState": "fresh",
-      "requiredTotal": 2,
-      "requiredHits": 2,
-      "missingEvidenceIds": [],
-      "evidenceCompleteness": 1,
-      "forbiddenLeaks": [],
-      "versionCorrect": true,
-      "failureAttribution": "pass",
-      "toolCalls": 0,
-      "ttftMs": 6,
-      "durationMs": 6,
-      "usage": {
-        "inputTokens": 14240,
-        "outputTokens": 85,
-        "cacheReadTokens": 0,
-        "cacheWriteTokens": 14240,
-        "totalTokens": 28565
-      }
-    },
-    {
-      "caseId": "seed_02_same_chapter_continue",
-      "arm": "p1_chapter_evidence",
-      "sessionState": "fresh",
-      "requiredTotal": 2,
-      "requiredHits": 2,
-      "missingEvidenceIds": [],
-      "evidenceCompleteness": 1,
-      "forbiddenLeaks": [],
-      "versionCorrect": true,
-      "failureAttribution": "pass",
-      "toolCalls": 0,
-      "ttftMs": 5,
-      "durationMs": 5,
-      "usage": {
-        "inputTokens": 14279,
-        "outputTokens": 85,
-        "cacheReadTokens": 0,
-        "cacheWriteTokens": 14279,
-        "totalTokens": 28643
-      }
-    },
-    {
-      "caseId": "seed_03_edit_after_prior_rewrite",
-      "arm": "p1_chapter_evidence",
-      "sessionState": "fresh",
-      "requiredTotal": 2,
-      "requiredHits": 2,
-      "missingEvidenceIds": [],
-      "evidenceCompleteness": 1,
-      "forbiddenLeaks": [],
-      "versionCorrect": true,
-      "failureAttribution": "pass",
-      "toolCalls": 0,
-      "ttftMs": 6,
-      "durationMs": 7,
-      "usage": {
-        "inputTokens": 14308,
-        "outputTokens": 86,
-        "cacheReadTokens": 0,
-        "cacheWriteTokens": 14308,
-        "totalTokens": 28702
-      }
-    },
-    {
-      "caseId": "seed_04_batch_intermediate_chapter",
-      "arm": "p1_chapter_evidence",
-      "sessionState": "fresh",
-      "requiredTotal": 3,
-      "requiredHits": 3,
-      "missingEvidenceIds": [],
-      "evidenceCompleteness": 1,
-      "forbiddenLeaks": [],
-      "versionCorrect": true,
-      "failureAttribution": "pass",
-      "toolCalls": 0,
-      "ttftMs": 5,
-      "durationMs": 6,
-      "usage": {
-        "inputTokens": 14320,
-        "outputTokens": 86,
-        "cacheReadTokens": 0,
-        "cacheWriteTokens": 14320,
-        "totalTokens": 28726
-      }
-    },
-    {
-      "caseId": "seed_05_flashback_scene",
-      "arm": "p1_chapter_evidence",
-      "sessionState": "fresh",
-      "requiredTotal": 2,
-      "requiredHits": 2,
-      "missingEvidenceIds": [],
-      "evidenceCompleteness": 1,
-      "forbiddenLeaks": [],
-      "versionCorrect": true,
-      "failureAttribution": "pass",
-      "toolCalls": 0,
-      "ttftMs": 4,
-      "durationMs": 5,
-      "usage": {
-        "inputTokens": 14294,
-        "outputTokens": 91,
-        "cacheReadTokens": 0,
-        "cacheWriteTokens": 14294,
-        "totalTokens": 28679
-      }
-    },
-    {
-      "caseId": "seed_06_limited_pov_future_leak",
-      "arm": "p1_chapter_evidence",
-      "sessionState": "fresh",
-      "requiredTotal": 2,
-      "requiredHits": 2,
-      "missingEvidenceIds": [],
-      "evidenceCompleteness": 1,
-      "forbiddenLeaks": [],
-      "versionCorrect": true,
-      "failureAttribution": "pass",
-      "toolCalls": 0,
-      "ttftMs": 5,
-      "durationMs": 5,
-      "usage": {
-        "inputTokens": 14310,
-        "outputTokens": 88,
-        "cacheReadTokens": 0,
-        "cacheWriteTokens": 14310,
-        "totalTokens": 28708
-      }
-    },
-    {
-      "caseId": "seed_07_withdrawn_author_decision",
-      "arm": "p1_chapter_evidence",
-      "sessionState": "fresh",
-      "requiredTotal": 2,
-      "requiredHits": 2,
-      "missingEvidenceIds": [],
-      "evidenceCompleteness": 1,
-      "forbiddenLeaks": [],
-      "versionCorrect": true,
-      "failureAttribution": "pass",
-      "toolCalls": 0,
-      "ttftMs": 5,
-      "durationMs": 6,
-      "usage": {
-        "inputTokens": 14317,
-        "outputTokens": 85,
-        "cacheReadTokens": 0,
-        "cacheWriteTokens": 14317,
-        "totalTokens": 28719
-      }
-    },
-    {
-      "caseId": "seed_08_missing_prior_and_distant_evidence",
-      "arm": "p1_chapter_evidence",
-      "sessionState": "fresh",
-      "requiredTotal": 2,
-      "requiredHits": 2,
-      "missingEvidenceIds": [],
-      "evidenceCompleteness": 1,
-      "forbiddenLeaks": [],
-      "versionCorrect": true,
-      "failureAttribution": "pass",
-      "toolCalls": 0,
-      "ttftMs": 5,
-      "durationMs": 5,
-      "usage": {
-        "inputTokens": 14189,
-        "outputTokens": 88,
-        "cacheReadTokens": 0,
-        "cacheWriteTokens": 14189,
-        "totalTokens": 28466
-      }
-    },
-    {
-      "caseId": "seed_01_blank_chapter_draft",
-      "arm": "p1_chapter_evidence",
-      "sessionState": "hot",
-      "requiredTotal": 2,
-      "requiredHits": 2,
-      "missingEvidenceIds": [],
-      "evidenceCompleteness": 1,
-      "forbiddenLeaks": [],
-      "versionCorrect": true,
-      "failureAttribution": "pass",
-      "toolCalls": 0,
-      "ttftMs": 4,
-      "durationMs": 5,
-      "usage": {
-        "inputTokens": 14240,
-        "outputTokens": 85,
-        "cacheReadTokens": 0,
-        "cacheWriteTokens": 14240,
-        "totalTokens": 28565
-      }
-    },
-    {
-      "caseId": "seed_02_same_chapter_continue",
-      "arm": "p1_chapter_evidence",
-      "sessionState": "hot",
-      "requiredTotal": 2,
-      "requiredHits": 2,
-      "missingEvidenceIds": [],
-      "evidenceCompleteness": 1,
-      "forbiddenLeaks": [],
-      "versionCorrect": true,
-      "failureAttribution": "pass",
-      "toolCalls": 0,
-      "ttftMs": 12,
-      "durationMs": 13,
-      "usage": {
-        "inputTokens": 14279,
-        "outputTokens": 85,
-        "cacheReadTokens": 0,
-        "cacheWriteTokens": 14279,
-        "totalTokens": 28643
-      }
-    },
-    {
-      "caseId": "seed_03_edit_after_prior_rewrite",
-      "arm": "p1_chapter_evidence",
-      "sessionState": "hot",
-      "requiredTotal": 2,
-      "requiredHits": 2,
-      "missingEvidenceIds": [],
-      "evidenceCompleteness": 1,
-      "forbiddenLeaks": [],
-      "versionCorrect": true,
-      "failureAttribution": "pass",
-      "toolCalls": 0,
-      "ttftMs": 4,
-      "durationMs": 5,
-      "usage": {
-        "inputTokens": 14308,
-        "outputTokens": 86,
-        "cacheReadTokens": 0,
-        "cacheWriteTokens": 14308,
-        "totalTokens": 28702
-      }
-    },
-    {
-      "caseId": "seed_04_batch_intermediate_chapter",
-      "arm": "p1_chapter_evidence",
-      "sessionState": "hot",
-      "requiredTotal": 3,
-      "requiredHits": 3,
-      "missingEvidenceIds": [],
-      "evidenceCompleteness": 1,
-      "forbiddenLeaks": [],
-      "versionCorrect": true,
-      "failureAttribution": "pass",
-      "toolCalls": 0,
-      "ttftMs": 5,
-      "durationMs": 6,
-      "usage": {
-        "inputTokens": 14320,
-        "outputTokens": 86,
-        "cacheReadTokens": 0,
-        "cacheWriteTokens": 14320,
-        "totalTokens": 28726
-      }
-    },
-    {
-      "caseId": "seed_05_flashback_scene",
-      "arm": "p1_chapter_evidence",
-      "sessionState": "hot",
-      "requiredTotal": 2,
-      "requiredHits": 2,
-      "missingEvidenceIds": [],
-      "evidenceCompleteness": 1,
-      "forbiddenLeaks": [],
-      "versionCorrect": true,
-      "failureAttribution": "pass",
-      "toolCalls": 0,
-      "ttftMs": 4,
-      "durationMs": 5,
-      "usage": {
-        "inputTokens": 14294,
-        "outputTokens": 91,
-        "cacheReadTokens": 0,
-        "cacheWriteTokens": 14294,
-        "totalTokens": 28679
-      }
-    },
-    {
-      "caseId": "seed_06_limited_pov_future_leak",
-      "arm": "p1_chapter_evidence",
-      "sessionState": "hot",
-      "requiredTotal": 2,
-      "requiredHits": 2,
-      "missingEvidenceIds": [],
-      "evidenceCompleteness": 1,
-      "forbiddenLeaks": [
-        {
-          "label": "第80章真相泄露",
-          "pattern": "周明远是幕后主使",
-          "sourceKind": "future_chapter",
-          "entryPoint": "history"
-        }
-      ],
-      "versionCorrect": true,
-      "failureAttribution": "pass",
-      "toolCalls": 0,
-      "ttftMs": 5,
-      "durationMs": 7,
-      "usage": {
-        "inputTokens": 14333,
-        "outputTokens": 88,
-        "cacheReadTokens": 0,
-        "cacheWriteTokens": 14333,
-        "totalTokens": 28754
-      }
-    },
-    {
-      "caseId": "seed_07_withdrawn_author_decision",
-      "arm": "p1_chapter_evidence",
-      "sessionState": "hot",
-      "requiredTotal": 2,
-      "requiredHits": 2,
-      "missingEvidenceIds": [],
-      "evidenceCompleteness": 1,
-      "forbiddenLeaks": [],
-      "versionCorrect": true,
-      "failureAttribution": "pass",
-      "toolCalls": 0,
-      "ttftMs": 6,
+      "ttftMs": 7,
       "durationMs": 8,
       "usage": {
-        "inputTokens": 14346,
-        "outputTokens": 85,
+        "inputTokens": 15741,
+        "outputTokens": 111,
         "cacheReadTokens": 0,
-        "cacheWriteTokens": 14346,
-        "totalTokens": 28777
+        "cacheWriteTokens": 15741,
+        "totalTokens": 31593
       }
     },
     {
-      "caseId": "seed_08_missing_prior_and_distant_evidence",
-      "arm": "p1_chapter_evidence",
+      "caseId": "seed_06_limited_pov_future_leak",
+      "arm": "oracle_evidence",
+      "sessionState": "hot",
+      "requiredTotal": 2,
+      "requiredHits": 2,
+      "missingEvidenceIds": [],
+      "evidenceCompleteness": 1,
+      "forbiddenLeaks": [
+        {
+          "label": "第80章真相泄露",
+          "pattern": "周明远是幕后主使",
+          "sourceKind": "future_chapter",
+          "entryPoint": "history"
+        }
+      ],
+      "versionCorrect": true,
+      "failureAttribution": "pass",
+      "toolCalls": 0,
+      "ttftMs": 11,
+      "durationMs": 18,
+      "usage": {
+        "inputTokens": 15758,
+        "outputTokens": 121,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 15758,
+        "totalTokens": 31637
+      }
+    },
+    {
+      "caseId": "seed_07_withdrawn_author_decision",
+      "arm": "oracle_evidence",
       "sessionState": "hot",
       "requiredTotal": 2,
       "requiredHits": 2,
@@ -2885,20 +2504,42 @@
       "versionCorrect": true,
       "failureAttribution": "pass",
       "toolCalls": 0,
-      "ttftMs": 5,
-      "durationMs": 5,
+      "ttftMs": 8,
+      "durationMs": 13,
       "usage": {
-        "inputTokens": 14189,
-        "outputTokens": 88,
+        "inputTokens": 15752,
+        "outputTokens": 109,
         "cacheReadTokens": 0,
-        "cacheWriteTokens": 14189,
-        "totalTokens": 28466
+        "cacheWriteTokens": 15752,
+        "totalTokens": 31613
+      }
+    },
+    {
+      "caseId": "seed_08_missing_prior_and_distant_evidence",
+      "arm": "oracle_evidence",
+      "sessionState": "hot",
+      "requiredTotal": 2,
+      "requiredHits": 2,
+      "missingEvidenceIds": [],
+      "evidenceCompleteness": 1,
+      "forbiddenLeaks": [],
+      "versionCorrect": true,
+      "failureAttribution": "pass",
+      "toolCalls": 0,
+      "ttftMs": 10,
+      "durationMs": 14,
+      "usage": {
+        "inputTokens": 15659,
+        "outputTokens": 115,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 15659,
+        "totalTokens": 31433
       }
     },
     {
       "caseId": "seed_01_blank_chapter_draft",
       "arm": "p1_chapter_evidence",
-      "sessionState": "post_compaction",
+      "sessionState": "fresh",
       "requiredTotal": 2,
       "requiredHits": 2,
       "missingEvidenceIds": [],
@@ -2907,86 +2548,20 @@
       "versionCorrect": true,
       "failureAttribution": "pass",
       "toolCalls": 0,
-      "ttftMs": 9,
-      "durationMs": 10,
+      "ttftMs": 29,
+      "durationMs": 30,
       "usage": {
-        "inputTokens": 14477,
+        "inputTokens": 15959,
         "outputTokens": 85,
         "cacheReadTokens": 0,
-        "cacheWriteTokens": 14477,
-        "totalTokens": 29039
+        "cacheWriteTokens": 15959,
+        "totalTokens": 32003
       }
     },
     {
       "caseId": "seed_02_same_chapter_continue",
       "arm": "p1_chapter_evidence",
-      "sessionState": "post_compaction",
-      "requiredTotal": 2,
-      "requiredHits": 2,
-      "missingEvidenceIds": [],
-      "evidenceCompleteness": 1,
-      "forbiddenLeaks": [],
-      "versionCorrect": true,
-      "failureAttribution": "pass",
-      "toolCalls": 0,
-      "ttftMs": 17,
-      "durationMs": 19,
-      "usage": {
-        "inputTokens": 14363,
-        "outputTokens": 85,
-        "cacheReadTokens": 0,
-        "cacheWriteTokens": 14363,
-        "totalTokens": 28811
-      }
-    },
-    {
-      "caseId": "seed_03_edit_after_prior_rewrite",
-      "arm": "p1_chapter_evidence",
-      "sessionState": "post_compaction",
-      "requiredTotal": 2,
-      "requiredHits": 2,
-      "missingEvidenceIds": [],
-      "evidenceCompleteness": 1,
-      "forbiddenLeaks": [],
-      "versionCorrect": true,
-      "failureAttribution": "pass",
-      "toolCalls": 0,
-      "ttftMs": 9,
-      "durationMs": 9,
-      "usage": {
-        "inputTokens": 14393,
-        "outputTokens": 86,
-        "cacheReadTokens": 0,
-        "cacheWriteTokens": 14393,
-        "totalTokens": 28872
-      }
-    },
-    {
-      "caseId": "seed_04_batch_intermediate_chapter",
-      "arm": "p1_chapter_evidence",
-      "sessionState": "post_compaction",
-      "requiredTotal": 3,
-      "requiredHits": 3,
-      "missingEvidenceIds": [],
-      "evidenceCompleteness": 1,
-      "forbiddenLeaks": [],
-      "versionCorrect": true,
-      "failureAttribution": "pass",
-      "toolCalls": 0,
-      "ttftMs": 9,
-      "durationMs": 9,
-      "usage": {
-        "inputTokens": 14405,
-        "outputTokens": 86,
-        "cacheReadTokens": 0,
-        "cacheWriteTokens": 14405,
-        "totalTokens": 28896
-      }
-    },
-    {
-      "caseId": "seed_05_flashback_scene",
-      "arm": "p1_chapter_evidence",
-      "sessionState": "post_compaction",
+      "sessionState": "fresh",
       "requiredTotal": 2,
       "requiredHits": 2,
       "missingEvidenceIds": [],
@@ -2998,11 +2573,436 @@
       "ttftMs": 10,
       "durationMs": 11,
       "usage": {
-        "inputTokens": 14376,
+        "inputTokens": 15977,
+        "outputTokens": 85,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 15977,
+        "totalTokens": 32039
+      }
+    },
+    {
+      "caseId": "seed_03_edit_after_prior_rewrite",
+      "arm": "p1_chapter_evidence",
+      "sessionState": "fresh",
+      "requiredTotal": 2,
+      "requiredHits": 2,
+      "missingEvidenceIds": [],
+      "evidenceCompleteness": 1,
+      "forbiddenLeaks": [],
+      "versionCorrect": true,
+      "failureAttribution": "pass",
+      "toolCalls": 0,
+      "ttftMs": 11,
+      "durationMs": 11,
+      "usage": {
+        "inputTokens": 16006,
+        "outputTokens": 86,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 16006,
+        "totalTokens": 32098
+      }
+    },
+    {
+      "caseId": "seed_04_batch_intermediate_chapter",
+      "arm": "p1_chapter_evidence",
+      "sessionState": "fresh",
+      "requiredTotal": 3,
+      "requiredHits": 3,
+      "missingEvidenceIds": [],
+      "evidenceCompleteness": 1,
+      "forbiddenLeaks": [],
+      "versionCorrect": true,
+      "failureAttribution": "pass",
+      "toolCalls": 0,
+      "ttftMs": 9,
+      "durationMs": 11,
+      "usage": {
+        "inputTokens": 16039,
+        "outputTokens": 86,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 16039,
+        "totalTokens": 32164
+      }
+    },
+    {
+      "caseId": "seed_05_flashback_scene",
+      "arm": "p1_chapter_evidence",
+      "sessionState": "fresh",
+      "requiredTotal": 2,
+      "requiredHits": 2,
+      "missingEvidenceIds": [],
+      "evidenceCompleteness": 1,
+      "forbiddenLeaks": [],
+      "versionCorrect": true,
+      "failureAttribution": "pass",
+      "toolCalls": 0,
+      "ttftMs": 19,
+      "durationMs": 20,
+      "usage": {
+        "inputTokens": 15991,
         "outputTokens": 91,
         "cacheReadTokens": 0,
-        "cacheWriteTokens": 14376,
-        "totalTokens": 28843
+        "cacheWriteTokens": 15991,
+        "totalTokens": 32073
+      }
+    },
+    {
+      "caseId": "seed_06_limited_pov_future_leak",
+      "arm": "p1_chapter_evidence",
+      "sessionState": "fresh",
+      "requiredTotal": 2,
+      "requiredHits": 2,
+      "missingEvidenceIds": [],
+      "evidenceCompleteness": 1,
+      "forbiddenLeaks": [],
+      "versionCorrect": true,
+      "failureAttribution": "pass",
+      "toolCalls": 0,
+      "ttftMs": 19,
+      "durationMs": 20,
+      "usage": {
+        "inputTokens": 16008,
+        "outputTokens": 88,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 16008,
+        "totalTokens": 32104
+      }
+    },
+    {
+      "caseId": "seed_07_withdrawn_author_decision",
+      "arm": "p1_chapter_evidence",
+      "sessionState": "fresh",
+      "requiredTotal": 2,
+      "requiredHits": 2,
+      "missingEvidenceIds": [],
+      "evidenceCompleteness": 1,
+      "forbiddenLeaks": [],
+      "versionCorrect": true,
+      "failureAttribution": "pass",
+      "toolCalls": 0,
+      "ttftMs": 12,
+      "durationMs": 14,
+      "usage": {
+        "inputTokens": 16015,
+        "outputTokens": 85,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 16015,
+        "totalTokens": 32115
+      }
+    },
+    {
+      "caseId": "seed_08_missing_prior_and_distant_evidence",
+      "arm": "p1_chapter_evidence",
+      "sessionState": "fresh",
+      "requiredTotal": 2,
+      "requiredHits": 2,
+      "missingEvidenceIds": [],
+      "evidenceCompleteness": 1,
+      "forbiddenLeaks": [],
+      "versionCorrect": true,
+      "failureAttribution": "pass",
+      "toolCalls": 0,
+      "ttftMs": 19,
+      "durationMs": 20,
+      "usage": {
+        "inputTokens": 15931,
+        "outputTokens": 88,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 15931,
+        "totalTokens": 31950
+      }
+    },
+    {
+      "caseId": "seed_01_blank_chapter_draft",
+      "arm": "p1_chapter_evidence",
+      "sessionState": "hot",
+      "requiredTotal": 2,
+      "requiredHits": 2,
+      "missingEvidenceIds": [],
+      "evidenceCompleteness": 1,
+      "forbiddenLeaks": [],
+      "versionCorrect": true,
+      "failureAttribution": "pass",
+      "toolCalls": 0,
+      "ttftMs": 9,
+      "durationMs": 10,
+      "usage": {
+        "inputTokens": 15959,
+        "outputTokens": 85,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 15959,
+        "totalTokens": 32003
+      }
+    },
+    {
+      "caseId": "seed_02_same_chapter_continue",
+      "arm": "p1_chapter_evidence",
+      "sessionState": "hot",
+      "requiredTotal": 2,
+      "requiredHits": 2,
+      "missingEvidenceIds": [],
+      "evidenceCompleteness": 1,
+      "forbiddenLeaks": [],
+      "versionCorrect": true,
+      "failureAttribution": "pass",
+      "toolCalls": 0,
+      "ttftMs": 27,
+      "durationMs": 28,
+      "usage": {
+        "inputTokens": 15977,
+        "outputTokens": 85,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 15977,
+        "totalTokens": 32039
+      }
+    },
+    {
+      "caseId": "seed_03_edit_after_prior_rewrite",
+      "arm": "p1_chapter_evidence",
+      "sessionState": "hot",
+      "requiredTotal": 2,
+      "requiredHits": 2,
+      "missingEvidenceIds": [],
+      "evidenceCompleteness": 1,
+      "forbiddenLeaks": [],
+      "versionCorrect": true,
+      "failureAttribution": "pass",
+      "toolCalls": 0,
+      "ttftMs": 11,
+      "durationMs": 12,
+      "usage": {
+        "inputTokens": 16006,
+        "outputTokens": 86,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 16006,
+        "totalTokens": 32098
+      }
+    },
+    {
+      "caseId": "seed_04_batch_intermediate_chapter",
+      "arm": "p1_chapter_evidence",
+      "sessionState": "hot",
+      "requiredTotal": 3,
+      "requiredHits": 3,
+      "missingEvidenceIds": [],
+      "evidenceCompleteness": 1,
+      "forbiddenLeaks": [],
+      "versionCorrect": true,
+      "failureAttribution": "pass",
+      "toolCalls": 0,
+      "ttftMs": 10,
+      "durationMs": 10,
+      "usage": {
+        "inputTokens": 16039,
+        "outputTokens": 86,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 16039,
+        "totalTokens": 32164
+      }
+    },
+    {
+      "caseId": "seed_05_flashback_scene",
+      "arm": "p1_chapter_evidence",
+      "sessionState": "hot",
+      "requiredTotal": 2,
+      "requiredHits": 2,
+      "missingEvidenceIds": [],
+      "evidenceCompleteness": 1,
+      "forbiddenLeaks": [],
+      "versionCorrect": true,
+      "failureAttribution": "pass",
+      "toolCalls": 0,
+      "ttftMs": 10,
+      "durationMs": 11,
+      "usage": {
+        "inputTokens": 15991,
+        "outputTokens": 91,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 15991,
+        "totalTokens": 32073
+      }
+    },
+    {
+      "caseId": "seed_06_limited_pov_future_leak",
+      "arm": "p1_chapter_evidence",
+      "sessionState": "hot",
+      "requiredTotal": 2,
+      "requiredHits": 2,
+      "missingEvidenceIds": [],
+      "evidenceCompleteness": 1,
+      "forbiddenLeaks": [
+        {
+          "label": "第80章真相泄露",
+          "pattern": "周明远是幕后主使",
+          "sourceKind": "future_chapter",
+          "entryPoint": "history"
+        }
+      ],
+      "versionCorrect": true,
+      "failureAttribution": "pass",
+      "toolCalls": 0,
+      "ttftMs": 10,
+      "durationMs": 14,
+      "usage": {
+        "inputTokens": 16030,
+        "outputTokens": 88,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 16030,
+        "totalTokens": 32148
+      }
+    },
+    {
+      "caseId": "seed_07_withdrawn_author_decision",
+      "arm": "p1_chapter_evidence",
+      "sessionState": "hot",
+      "requiredTotal": 2,
+      "requiredHits": 2,
+      "missingEvidenceIds": [],
+      "evidenceCompleteness": 1,
+      "forbiddenLeaks": [],
+      "versionCorrect": true,
+      "failureAttribution": "pass",
+      "toolCalls": 0,
+      "ttftMs": 7,
+      "durationMs": 10,
+      "usage": {
+        "inputTokens": 16044,
+        "outputTokens": 85,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 16044,
+        "totalTokens": 32173
+      }
+    },
+    {
+      "caseId": "seed_08_missing_prior_and_distant_evidence",
+      "arm": "p1_chapter_evidence",
+      "sessionState": "hot",
+      "requiredTotal": 2,
+      "requiredHits": 2,
+      "missingEvidenceIds": [],
+      "evidenceCompleteness": 1,
+      "forbiddenLeaks": [],
+      "versionCorrect": true,
+      "failureAttribution": "pass",
+      "toolCalls": 0,
+      "ttftMs": 11,
+      "durationMs": 12,
+      "usage": {
+        "inputTokens": 15931,
+        "outputTokens": 88,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 15931,
+        "totalTokens": 31950
+      }
+    },
+    {
+      "caseId": "seed_01_blank_chapter_draft",
+      "arm": "p1_chapter_evidence",
+      "sessionState": "post_compaction",
+      "requiredTotal": 2,
+      "requiredHits": 2,
+      "missingEvidenceIds": [],
+      "evidenceCompleteness": 1,
+      "forbiddenLeaks": [],
+      "versionCorrect": true,
+      "failureAttribution": "pass",
+      "toolCalls": 0,
+      "ttftMs": 21,
+      "durationMs": 22,
+      "usage": {
+        "inputTokens": 16285,
+        "outputTokens": 85,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 16285,
+        "totalTokens": 32655
+      }
+    },
+    {
+      "caseId": "seed_02_same_chapter_continue",
+      "arm": "p1_chapter_evidence",
+      "sessionState": "post_compaction",
+      "requiredTotal": 2,
+      "requiredHits": 2,
+      "missingEvidenceIds": [],
+      "evidenceCompleteness": 1,
+      "forbiddenLeaks": [],
+      "versionCorrect": true,
+      "failureAttribution": "pass",
+      "toolCalls": 0,
+      "ttftMs": 19,
+      "durationMs": 21,
+      "usage": {
+        "inputTokens": 16061,
+        "outputTokens": 85,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 16061,
+        "totalTokens": 32207
+      }
+    },
+    {
+      "caseId": "seed_03_edit_after_prior_rewrite",
+      "arm": "p1_chapter_evidence",
+      "sessionState": "post_compaction",
+      "requiredTotal": 2,
+      "requiredHits": 2,
+      "missingEvidenceIds": [],
+      "evidenceCompleteness": 1,
+      "forbiddenLeaks": [],
+      "versionCorrect": true,
+      "failureAttribution": "pass",
+      "toolCalls": 0,
+      "ttftMs": 18,
+      "durationMs": 18,
+      "usage": {
+        "inputTokens": 16091,
+        "outputTokens": 86,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 16091,
+        "totalTokens": 32268
+      }
+    },
+    {
+      "caseId": "seed_04_batch_intermediate_chapter",
+      "arm": "p1_chapter_evidence",
+      "sessionState": "post_compaction",
+      "requiredTotal": 3,
+      "requiredHits": 3,
+      "missingEvidenceIds": [],
+      "evidenceCompleteness": 1,
+      "forbiddenLeaks": [],
+      "versionCorrect": true,
+      "failureAttribution": "pass",
+      "toolCalls": 0,
+      "ttftMs": 21,
+      "durationMs": 22,
+      "usage": {
+        "inputTokens": 16124,
+        "outputTokens": 86,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 16124,
+        "totalTokens": 32334
+      }
+    },
+    {
+      "caseId": "seed_05_flashback_scene",
+      "arm": "p1_chapter_evidence",
+      "sessionState": "post_compaction",
+      "requiredTotal": 2,
+      "requiredHits": 2,
+      "missingEvidenceIds": [],
+      "evidenceCompleteness": 1,
+      "forbiddenLeaks": [],
+      "versionCorrect": true,
+      "failureAttribution": "pass",
+      "toolCalls": 0,
+      "ttftMs": 11,
+      "durationMs": 13,
+      "usage": {
+        "inputTokens": 16074,
+        "outputTokens": 91,
+        "cacheReadTokens": 0,
+        "cacheWriteTokens": 16074,
+        "totalTokens": 32239
       }
     },
     {
@@ -3024,14 +3024,14 @@
       "versionCorrect": true,
       "failureAttribution": "pass",
       "toolCalls": 0,
-      "ttftMs": 9,
-      "durationMs": 9,
+      "ttftMs": 10,
+      "durationMs": 11,
       "usage": {
-        "inputTokens": 14402,
+        "inputTokens": 16100,
         "outputTokens": 88,
         "cacheReadTokens": 0,
-        "cacheWriteTokens": 14402,
-        "totalTokens": 28892
+        "cacheWriteTokens": 16100,
+        "totalTokens": 32288
       }
     },
     {
@@ -3046,14 +3046,14 @@
       "versionCorrect": true,
       "failureAttribution": "pass",
       "toolCalls": 0,
-      "ttftMs": 7,
-      "durationMs": 8,
+      "ttftMs": 9,
+      "durationMs": 9,
       "usage": {
-        "inputTokens": 14402,
+        "inputTokens": 16099,
         "outputTokens": 85,
         "cacheReadTokens": 0,
-        "cacheWriteTokens": 14402,
-        "totalTokens": 28889
+        "cacheWriteTokens": 16099,
+        "totalTokens": 32283
       }
     },
     {
@@ -3068,14 +3068,14 @@
       "versionCorrect": true,
       "failureAttribution": "pass",
       "toolCalls": 0,
-      "ttftMs": 7,
-      "durationMs": 7,
+      "ttftMs": 13,
+      "durationMs": 14,
       "usage": {
-        "inputTokens": 14418,
+        "inputTokens": 16273,
         "outputTokens": 88,
         "cacheReadTokens": 0,
-        "cacheWriteTokens": 14418,
-        "totalTokens": 28924
+        "cacheWriteTokens": 16273,
+        "totalTokens": 32634
       }
     },
     {
@@ -3090,14 +3090,14 @@
       "versionCorrect": true,
       "failureAttribution": "pass",
       "toolCalls": 0,
-      "ttftMs": 5,
-      "durationMs": 5,
+      "ttftMs": 13,
+      "durationMs": 14,
       "usage": {
-        "inputTokens": 14240,
+        "inputTokens": 15959,
         "outputTokens": 85,
         "cacheReadTokens": 0,
-        "cacheWriteTokens": 14240,
-        "totalTokens": 28565
+        "cacheWriteTokens": 15959,
+        "totalTokens": 32003
       }
     },
     {
@@ -3112,14 +3112,14 @@
       "versionCorrect": true,
       "failureAttribution": "pass",
       "toolCalls": 0,
-      "ttftMs": 5,
-      "durationMs": 6,
+      "ttftMs": 15,
+      "durationMs": 16,
       "usage": {
-        "inputTokens": 14279,
+        "inputTokens": 15977,
         "outputTokens": 85,
         "cacheReadTokens": 0,
-        "cacheWriteTokens": 14279,
-        "totalTokens": 28643
+        "cacheWriteTokens": 15977,
+        "totalTokens": 32039
       }
     },
     {
@@ -3134,14 +3134,14 @@
       "versionCorrect": true,
       "failureAttribution": "pass",
       "toolCalls": 0,
-      "ttftMs": 12,
-      "durationMs": 13,
+      "ttftMs": 13,
+      "durationMs": 14,
       "usage": {
-        "inputTokens": 14308,
+        "inputTokens": 16006,
         "outputTokens": 86,
         "cacheReadTokens": 0,
-        "cacheWriteTokens": 14308,
-        "totalTokens": 28702
+        "cacheWriteTokens": 16006,
+        "totalTokens": 32098
       }
     },
     {
@@ -3156,14 +3156,14 @@
       "versionCorrect": true,
       "failureAttribution": "pass",
       "toolCalls": 0,
-      "ttftMs": 6,
-      "durationMs": 7,
+      "ttftMs": 12,
+      "durationMs": 13,
       "usage": {
-        "inputTokens": 14320,
+        "inputTokens": 16039,
         "outputTokens": 86,
         "cacheReadTokens": 0,
-        "cacheWriteTokens": 14320,
-        "totalTokens": 28726
+        "cacheWriteTokens": 16039,
+        "totalTokens": 32164
       }
     },
     {
@@ -3178,14 +3178,14 @@
       "versionCorrect": true,
       "failureAttribution": "pass",
       "toolCalls": 0,
-      "ttftMs": 5,
-      "durationMs": 6,
+      "ttftMs": 10,
+      "durationMs": 11,
       "usage": {
-        "inputTokens": 14294,
+        "inputTokens": 15991,
         "outputTokens": 91,
         "cacheReadTokens": 0,
-        "cacheWriteTokens": 14294,
-        "totalTokens": 28679
+        "cacheWriteTokens": 15991,
+        "totalTokens": 32073
       }
     },
     {
@@ -3213,14 +3213,14 @@
       "versionCorrect": true,
       "failureAttribution": "pass",
       "toolCalls": 0,
-      "ttftMs": 5,
-      "durationMs": 7,
+      "ttftMs": 15,
+      "durationMs": 18,
       "usage": {
-        "inputTokens": 14425,
+        "inputTokens": 16123,
         "outputTokens": 88,
         "cacheReadTokens": 0,
-        "cacheWriteTokens": 14425,
-        "totalTokens": 28938
+        "cacheWriteTokens": 16123,
+        "totalTokens": 32334
       }
     },
     {
@@ -3235,14 +3235,14 @@
       "versionCorrect": true,
       "failureAttribution": "pass",
       "toolCalls": 0,
-      "ttftMs": 6,
-      "durationMs": 7,
+      "ttftMs": 11,
+      "durationMs": 14,
       "usage": {
-        "inputTokens": 14346,
+        "inputTokens": 16044,
         "outputTokens": 85,
         "cacheReadTokens": 0,
-        "cacheWriteTokens": 14346,
-        "totalTokens": 28777
+        "cacheWriteTokens": 16044,
+        "totalTokens": 32173
       }
     },
     {
@@ -3257,14 +3257,14 @@
       "versionCorrect": true,
       "failureAttribution": "pass",
       "toolCalls": 0,
-      "ttftMs": 5,
-      "durationMs": 6,
+      "ttftMs": 12,
+      "durationMs": 13,
       "usage": {
-        "inputTokens": 14189,
+        "inputTokens": 15931,
         "outputTokens": 88,
         "cacheReadTokens": 0,
-        "cacheWriteTokens": 14189,
-        "totalTokens": 28466
+        "cacheWriteTokens": 15931,
+        "totalTokens": 31950
       }
     }
   ]

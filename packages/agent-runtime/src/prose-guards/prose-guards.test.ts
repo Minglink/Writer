@@ -1,9 +1,11 @@
+import { DEFAULT_LONG_AGENTS_MD } from "@writer/contracts";
 import { describe, expect, it } from "vitest";
 import {
   canonicalizeMeasureToken,
   checkBodyWriteHardBlocks,
   checkReplacementConservation,
   compileAndGuardHandoff,
+  extractBodyConstraintContext,
   extractPovGuardLinesFromCard,
   extractProtectedMeasures,
   lintProseBody,
@@ -17,7 +19,11 @@ import {
   longTools,
   resultText
 } from "../long-agent-tools.test-support";
-import { buildShortWorkspaceTools } from "../short-agent-tools";
+import {
+  buildShortWorkspaceTools,
+  createShortWorkspaceToolSharedState
+} from "../short-agent-tools";
+import { writingSubagentContext } from "../writing-subagent-context";
 import {
   expertSection,
   shortProfile,
@@ -379,5 +385,227 @@ describe("long and short edit tool body guard integration", () => {
     expect(
       assembled?.gaps.some((gap) => gap.includes("超过 1200 字自动取证上限"))
     ).toBe(true);
+  });
+
+  it("blocks POV secret leaks, narrator POV person slips, classical anachronisms, and wrapper headers", () => {
+    const constraints = extractBodyConstraintContext({
+      cardContent:
+        "## 写作上下文\n- 视角：第三人称有限视角（沈砚）\n- 禁止透露：掌柜是当年的铁衣卫统领",
+      agentsMd:
+        "- 语域：古典/仙侠语域：严锁现代职场黑话与科技出戏词\n- 禁用词：眸光微冷"
+    });
+
+    expect(constraints.povMode).toBe("third");
+    expect(constraints.strictClassicalRegister).toBe(true);
+    expect(constraints.forbiddenPhrases).toContain("掌柜是当年的铁衣卫统领");
+    expect(constraints.forbiddenPhrases).toContain("眸光微冷");
+
+    const cleanDialogueWithWoAndNi =
+      "沈砚按住刀柄。“我今夜不走，你也不必劝，”他对老掌柜说，“你店里的账还没算清。”";
+    expect(
+      checkBodyWriteHardBlocks("", cleanDialogueWithWoAndNi, false, constraints)
+    ).toEqual([]);
+
+    const secondPersonAndTailLeakDraft = [
+      "（正文开始）",
+      "沈砚站在茶寮门外。你身形一僵，你侧身躲开追兵的长刀，摔在水泥地上。",
+      "（本章正文完）",
+      "[状态记录：]"
+    ].join("\n\n");
+    const secondBlocks = checkBodyWriteHardBlocks(
+      "",
+      secondPersonAndTailLeakDraft,
+      false,
+      constraints
+    );
+    expect(secondBlocks.map((b) => b.kind)).toEqual(
+      expect.arrayContaining([
+        "meta_leak",
+        "pov_person_mismatch",
+        "anachronism_leak"
+      ])
+    );
+
+    const dirtyDraft = [
+      "# 第1章 冷雨当铺",
+      "【精修正文】",
+      "我推开当铺木门。我看见掌柜是当年的铁衣卫统领，肾上腺素飙升，觉得这事不太OK。"
+    ].join("\n\n");
+    const blocks = checkBodyWriteHardBlocks("", dirtyDraft, false, constraints);
+    const kinds = blocks.map((b) => b.kind);
+    expect(kinds).toContain("meta_leak");
+    expect(kinds).toContain("pov_secret_leak");
+    expect(kinds).toContain("pov_person_mismatch");
+    expect(kinds).toContain("anachronism_leak");
+  });
+
+  it("handles Markdown-bold POV/secret keys, negated POV clauses, 3rd-person idioms, figurative cliché deletion, and create() hard gates", async () => {
+    const mdBoldConstraints = extractBodyConstraintContext({
+      cardContent: [
+        "## 写作上下文",
+        "- **视角：** 第三人称有限视角（紧贴沈砚）",
+        "- **禁止透露**：不可点破陆青瓷是“暗桩统领”，严禁提前揭晓铜模印鉴的下落"
+      ].join("\n"),
+      agentsMd: [
+        "- **视角**：第三人称有限视角（严禁出现叙述旁白第一人称“我”）",
+        "- **禁用词：** 眸光微冷"
+      ].join("\n")
+    });
+    expect(mdBoldConstraints.povMode).toBe("third");
+    expect(mdBoldConstraints.forbiddenPhrases).toEqual(
+      expect.arrayContaining(["暗桩统领", "铜模印鉴", "眸光微冷"])
+    );
+
+    const agentsOnlyNegated = extractBodyConstraintContext({
+      agentsMd:
+        "- 视角：第三人称有限视角（紧贴主角沈砚，严禁出现叙述旁白第一人称“我”）"
+    });
+    expect(agentsOnlyNegated.povMode).toBe("third");
+
+    // 3rd-person reciprocal idioms must NOT trigger false-positive 2nd-person narrator blocks
+    const validWuxiaIdioms =
+      "两人刀光交错，你来我往，杀得难解难分；岸边两派弟子更是你死我活，寸步不让。";
+    expect(
+      checkBodyWriteHardBlocks("", validWuxiaIdioms, false, mdBoldConstraints)
+    ).toEqual([]);
+
+    // Post-comma unquoted 1st-person narrator slips MUST be caught
+    const postCommaFirstPersonSlip =
+      "夜风吹过芦苇荡，我握紧了刀柄，慢慢退向渡口。沈砚屏住呼吸，我却听见身后脚步声逼近。";
+    expect(
+      checkBodyWriteHardBlocks(
+        "",
+        postCommaFirstPersonSlip,
+        false,
+        mdBoldConstraints
+      ).map((b) => b.kind)
+    ).toContain("pov_person_mismatch");
+
+    // Figurative AI clichés (一道寒芒 / 死寂一片) must not trip numeric conservation when polished out
+    expect(
+      checkReplacementConservation({
+        original_text:
+          "他眼中闪过一道寒芒，屋内死寂一片，怀里还揣着二枚寒玉丹。",
+        new_text:
+          "他拇指抵开刀镡半寸，屋内只剩炭火噼啪声，怀里还揣着2枚寒玉丹。"
+      })
+    ).toEqual({ ok: true });
+
+    // Short/Script create(kind="draft_section", content=...) must also enforce hard gates
+    const ws = shortWorkspace("draft");
+    ws.agentsMd =
+      "- 视角：第三人称有限视角（紧贴沈砚，严禁第一人称“我”）\n- 禁止透露：暗桩统领";
+    ws.expertDraft.sections = [
+      expertSection(
+        "sec_1",
+        "第1节 茶寮",
+        "冷雨夜沈砚推门入座。",
+        "碎银剩余3两。"
+      )
+    ];
+    const sharedState = createShortWorkspaceToolSharedState(ws);
+    const tools = buildShortWorkspaceTools({
+      workspace: ws,
+      profile: shortProfile(),
+      sharedState
+    });
+    const createTool = tools.find((t) => t.name === "create")!;
+
+    const dirtyCreate = resultText(
+      await createTool.execute("short-create-dirty", {
+        kind: "draft_section",
+        meta: { title: "第2节 暗渠" },
+        content: "【精修正文】\n陆青瓷身为暗桩统领，冷冷看着沈砚。"
+      })
+    );
+    expect(dirtyCreate).toContain("未修改：正文确定性门禁拦截");
+    expect(sharedState.expertSectionOrder).toEqual(["sec_1"]);
+
+    // writingSubagentContext must attach sec_1 preceding continuity when delegating creation of new Episode/Section 2
+    const subCtx = writingSubagentContext(
+      {
+        runId: "run_sub",
+        sessionId: "sess_sub",
+        prompt: "写第2节",
+        agentProfile: shortProfile(),
+        workspaceContext: { shortWorkspace: ws }
+      },
+      sharedState
+    );
+    const augmented = await subCtx.augmentChildTask!(
+      {
+        id: "short_scene_writer",
+        name: "强钩子正文主笔",
+        description: "",
+        systemPrompt: "",
+        enabled: true,
+        modelMode: "inherit"
+      },
+      "请新建并撰写《第2节 暗渠》正文"
+    );
+    expect(augmented).toContain("前序衔接（第1节 茶寮）");
+    expect(augmented).toContain("碎银剩余3两");
+  });
+
+  it("prioritizes author redlines after DEFAULT_LONG_AGENTS_MD and scrubs character profile secrets in chapter evidence", async () => {
+    const book = createSyntheticLongBook();
+    const ch19 = book.index.chapters.find(
+      (c) => c.chapterCardId === "chapter_19"
+    )!;
+    const existingCard = book.files.get(ch19.card.id)!;
+    const charName = book.index.characters[0]!.name;
+    const firstCharFiles = book.index.characterFiles.find(
+      (f) => f.characterId === book.index.characters[0]!.id
+    )!;
+    const existingProfile = book.files.get(firstCharFiles.coreProfile.id);
+    book.files.set(firstCharFiles.coreProfile.id, {
+      ref: existingProfile?.ref ?? firstCharFiles.coreProfile,
+      content: `姓名：${charName}\n隐藏底牌：真实身份是铁衣卫统领。`
+    });
+    book.files.set(ch19.card.id, {
+      ...existingCard,
+      content: [
+        "# 第19章 暗渡",
+        `- 出场：${charName}`,
+        "## 写作上下文",
+        "- **视角**：第三人称有限视角",
+        "- **禁止透露**：铁衣卫统领"
+      ].join("\n")
+    });
+
+    const fullAgentsMd = [
+      DEFAULT_LONG_AGENTS_MD,
+      "",
+      "## 作者硬性红线",
+      "- 禁用词：眸光微冷、瞳孔地震",
+      "- 单章篇幅：每章约 700-1000 字"
+    ].join("\n");
+
+    const profile = createSyntheticLongProfile();
+    const executor = createSyntheticLongCommandExecutor(book);
+    const runtimeCtx = createSyntheticRuntimeContext(book, {
+      activeRoot: "draft",
+      activeChapterCardId: "chapter_19",
+      profile
+    });
+    const assembled = await assembleLongChapterEvidence({
+      runId: "run_redline_scrub",
+      sessionId: "sess_redline_scrub",
+      prompt: "起稿第19章正文",
+      thinkingLevel: "off",
+      longAgentProfile: profile,
+      longCommandExecutor: executor,
+      workspaceContext: {
+        longWorkspace: {
+          ...runtimeCtx,
+          agentsMd: fullAgentsMd
+        }
+      }
+    });
+    expect(assembled?.kind).toBe("evidence");
+    expect(assembled?.text).toContain("眸光微冷、瞳孔地震");
+    expect(assembled?.text).toContain("700-1000 字");
+    expect(assembled?.text).not.toContain("3000-5000字最佳");
+    expect(assembled?.text).toContain("【未知底牌】");
   });
 });

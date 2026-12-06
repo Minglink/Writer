@@ -45,14 +45,36 @@ export function useLongEditorEntrySearch(options: {
             "workspace.longEditorEntrySearch.novelEntrySearchIsNotAvailableInThisEnvironment"
           )
         );
-      const result = await api.search({
-        bookId: options.bookId(),
-        query,
-        scope: options.scope.value,
-        limit: 60,
-        maxSnippetCharacters: 180
-      });
-      return longEntrySearchResults(result.hits);
+      const collected: LongSearchHit[] = [];
+      const seenFiles = new Set<string>();
+      const seenCursors = new Set<string>();
+      let cursor: string | undefined;
+      for (let page = 0; page < 200; page += 1) {
+        const result = await api.search({
+          bookId: options.bookId(),
+          query,
+          scope: options.scope.value,
+          limit: 60,
+          maxSnippetCharacters: 180,
+          ...(cursor ? { cursor } : {})
+        });
+        for (const hit of result.hits) {
+          if (seenFiles.has(hit.fileId)) continue;
+          seenFiles.add(hit.fileId);
+          collected.push(hit);
+          if (collected.length >= 60) break;
+        }
+        if (
+          collected.length >= 60 ||
+          !result.nextCursor ||
+          seenCursors.has(result.nextCursor)
+        ) {
+          break;
+        }
+        seenCursors.add(result.nextCursor);
+        cursor = result.nextCursor;
+      }
+      return longEntrySearchResults(collected);
     },
     navigate: ({ id }) => options.navigate(id)
   });

@@ -14,11 +14,14 @@ export function strictObject<T extends Record<string, TSchema>>(
   });
 }
 
-export function stableIdParameter(prefix: string) {
+export function stableIdParameter(prefix: string, description?: string) {
   return Type.String({
     minLength: 3,
     maxLength: 160,
-    pattern: `^${prefix}_${STABLE_ID_SUFFIX_PATTERN}$`
+    pattern: `^${prefix}_${STABLE_ID_SUFFIX_PATTERN}$`,
+    description:
+      description ??
+      `稳定字符串 ID，必须以 ${prefix}_ 开头（如 ${prefix}_xxx），请直接传字符串 ID，不要传对象或中文标题。`
   });
 }
 
@@ -63,7 +66,7 @@ export const summaryParameter = Type.String({
 export const contentParameter = Type.String({
   maxLength: 10_000_000,
   description:
-    '该对象自身的正文文本；传入空字符串（content=""）表示清空目标正文，保留对象；创建时表示初始正文为空。写小说正文时不得混入章节标题、相邻章节、分析过程或写作说明。'
+    '该对象自身的正文文本；传入空字符串（content=""）表示清空目标正文，保留对象；创建时表示初始正文为空。写小说正文时只写纯文本段落，不得混入章节标题、Markdown **加粗**符号、相邻章节、分析过程或写作说明。'
 });
 
 export const titleParameter = Type.String({ minLength: 1, maxLength: 256 });

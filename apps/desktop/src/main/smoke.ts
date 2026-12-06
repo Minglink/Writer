@@ -17,6 +17,7 @@ import { runExtrasAgentSmoke } from "./smoke-extras-agents";
 import { runExtrasChatSmoke } from "./smoke-extras-chat";
 import { runContextCompactionSmoke } from "./smoke-context-compaction";
 import { runConversationSmoke } from "./smoke-conversation";
+import { runVoiceUiSmoke } from "./smoke-voice-ui";
 import { runVoiceSmoke } from "./smoke-voice";
 import { runI18nSmoke } from "./smoke-i18n";
 import { runLongBookDecompositionSmoke } from "./smoke-long-book-decomposition";
@@ -223,6 +224,7 @@ export async function runApplicationSmoke(
     const extrasChat = await runExtrasChatSmoke(window);
     const contextCompaction = await runContextCompactionSmoke(window);
     const voice = await runVoiceSmoke(window);
+    const voiceUi = await runVoiceUiSmoke(window);
     const localization = await runI18nSmoke(window);
     console.log(
       `WRITER_SMOKE_OK ${JSON.stringify({
@@ -235,6 +237,7 @@ export async function runApplicationSmoke(
         extrasChat,
         contextCompaction,
         voice,
+        voiceUi,
         localization,
         agent: {
           status: "ok",

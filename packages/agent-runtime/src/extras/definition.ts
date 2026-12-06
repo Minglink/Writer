@@ -96,7 +96,10 @@ export interface ExtrasTaskAgentDefinition<
   /** Phase-specific result tool that must successfully submit before completion. */
   requiredOutputTool?(task: ExtrasAgentResolvedTaskOf<A>): string;
   /** Parses the result from the final message for agents without a result tool. */
-  finalOutput?(content: string): ExtrasAgentOutput;
+  finalOutput?(
+    content: string,
+    task: ExtrasAgentResolvedTaskOf<A>
+  ): ExtrasAgentOutput;
   /** Shown when the final message is cut off before the output is complete. */
   truncatedOutputMessage?: string;
   faux(task: ExtrasAgentResolvedTaskOf<A>, runId: string): FauxResponseStep[];
@@ -193,7 +196,10 @@ export function bindExtrasAgent<A extends ExtrasTaskAgentId>(
       ? { toolCompactors: definition.toolCompactors }
       : {}),
     ...(definition.finalOutput
-      ? { finalOutput: definition.finalOutput.bind(definition) }
+      ? {
+          finalOutput: (content: string) =>
+            definition.finalOutput!(content, task)
+        }
       : {}),
     ...(definition.truncatedOutputMessage
       ? { truncatedOutputMessage: definition.truncatedOutputMessage }

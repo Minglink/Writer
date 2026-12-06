@@ -1,0 +1,37 @@
+{
+  "name": "@writer/expert-market",
+  "version": "0.1.0",
+  "description": "Writer Expert Marketplace web platform and confidential skill gateway",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev:server": "node --watch server/index.ts",
+    "dev:web": "vite",
+    "build:web": "vite build",
+    "build:server": "node scripts/build-server.mjs",
+    "build": "pnpm build:web && pnpm build:server",
+    "deploy": "pnpm build && node scripts/deploy-remote.mjs",
+    "start": "node dist/server/index.mjs",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.web.json && tsc --noEmit -p tsconfig.server.json",
+    "test": "vitest run --config vitest.config.ts",
+    "import:skills": "node --input-type=module -e \"import { createServer } from 'vite'; const v = await createServer({ server: { middlewareMode: true, watch: null }, appType: 'custom', optimizeDeps: { noDiscovery: true }, logLevel: 'silent' }); try { const m = await v.ssrLoadModule('./scripts/import-github-skills.ts'); await m.runSkillSyncCli(process.argv.slice(1)); } finally { await v.close(); }\" --"
+  },
+  "dependencies": {
+    "markdown-it": "catalog:",
+    "pinia": "catalog:",
+    "vue": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@writer/agent-runtime": "workspace:*",
+    "@writer/contracts": "workspace:*",
+    "@earendil-works/pi-ai": "catalog:",
+    "@types/markdown-it": "catalog:",
+    "@types/node": "catalog:",
+    "@vitejs/plugin-vue": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:",
+    "vue-tsc": "catalog:"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "01-theater-A-only.png": [
+    1000,
+    680
+  ],
+  "02-theater-B-empty-stage.png": [
+    1000,
+    680
+  ],
+  "03-theater-B-only.png": [
+    1000,
+    680
+  ],
+  "04-theater-B-saved.png": [
+    1000,
+    680
+  ],
+  "05-theater-A-restored.png": [
+    1000,
+    680
+  ],
+  "06-theater-A-saved.png": [
+    1000,
+    680
+  ],
+  "07-theater-A-select-disabled-during-model-request.png": [
+    1000,
+    680
+  ],
+  "08-theater-B-after-A-model-replied.png": [
+    1000,
+    680
+  ]
+}

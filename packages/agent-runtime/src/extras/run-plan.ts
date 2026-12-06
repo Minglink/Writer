@@ -27,6 +27,11 @@ import { longMaterialGuideAgent } from "./agents/long-material-guide";
 import { revisionAnalysisAgent } from "./agents/revision-analysis";
 import { shortBookAnalysisAgent } from "./agents/short-book-analysis";
 import { styleComparisonAgent } from "./agents/style-comparison";
+import { imitationWritingAgent } from "./agents/imitation-writing";
+import { characterTheaterAgent } from "./agents/character-theater";
+import { brainholeStudioAgent } from "./agents/brainhole-studio";
+import { storyGraphBuilderAgent } from "./agents/story-graph-builder";
+import { teamPromptAdapterAgent } from "./agents/team-prompt-adapter";
 import {
   bindExtrasAgent,
   bindExtrasConversationAgent,
@@ -70,6 +75,16 @@ export function resolveExtrasAgent(
       return bindExtrasAgent(longMaterialGuideAgent, task);
     case "style-comparison":
       return bindExtrasAgent(styleComparisonAgent, task);
+    case "imitation-writing":
+      return bindExtrasAgent(imitationWritingAgent, task);
+    case "character-theater":
+      return bindExtrasAgent(characterTheaterAgent, task);
+    case "brainhole-studio":
+      return bindExtrasAgent(brainholeStudioAgent, task);
+    case "story-graph-builder":
+      return bindExtrasAgent(storyGraphBuilderAgent, task);
+    case "team-prompt-adapter":
+      return bindExtrasAgent(teamPromptAdapterAgent, task);
     case "chat-normal":
       return bindExtrasConversationAgent(chatNormalAgent, task);
     case "chat-project":
@@ -165,7 +180,7 @@ export function planExtrasRun(input: ExtrasAgentRunInput): AgentRunPlan {
   };
   const shared = {
     eventSource: identity,
-    portableToolSchemaProfile: "default" as const,
+    portableToolSchemaProfile: "writing-workspace" as const,
     assertModelBudget: (
       model: Parameters<typeof assertExtrasAgentBudget>[1]
     ) => {

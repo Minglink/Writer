@@ -10,6 +10,13 @@ import { LongBookAnalysisPresetSchema } from "../long-book-analysis-presets";
 import { REVISION_METHOD_LIMIT } from "../revision-analysis";
 import { ShortBookAnalysisPresetSchema } from "../short-book-analysis-presets";
 import { STYLE_COMPARISON_METHOD_LIMIT } from "../style-comparison";
+import { IMITATION_METHOD_LIMIT } from "../imitation-writing";
+import { CHARACTER_THEATER_METHOD_LIMIT } from "../character-theater";
+import { BRAINHOLE_METHOD_LIMIT } from "../brainhole-studio";
+import {
+  STORY_GRAPH_METHOD_LIMIT,
+  TEAM_PROMPT_ADAPTER_METHOD_LIMIT
+} from "../story-studio";
 import {
   ChatNormalProfileSchema,
   ChatProjectProfileInputSchema,
@@ -41,6 +48,41 @@ export type StyleComparisonProfile = z.infer<
   typeof StyleComparisonProfileSchema
 >;
 
+export const ImitationWritingProfileSchema = PromptProfileBaseSchema.extend({
+  systemPrompt: z.string().trim().max(IMITATION_METHOD_LIMIT)
+});
+export type ImitationWritingProfile = z.infer<
+  typeof ImitationWritingProfileSchema
+>;
+
+export const CharacterTheaterProfileSchema = PromptProfileBaseSchema.extend({
+  systemPrompt: z.string().trim().max(CHARACTER_THEATER_METHOD_LIMIT)
+});
+export type CharacterTheaterProfile = z.infer<
+  typeof CharacterTheaterProfileSchema
+>;
+
+export const BrainholeStudioProfileSchema = PromptProfileBaseSchema.extend({
+  systemPrompt: z.string().trim().max(BRAINHOLE_METHOD_LIMIT)
+});
+export type BrainholeStudioProfile = z.infer<
+  typeof BrainholeStudioProfileSchema
+>;
+
+export const StoryGraphBuilderProfileSchema = PromptProfileBaseSchema.extend({
+  systemPrompt: z.string().trim().max(STORY_GRAPH_METHOD_LIMIT)
+});
+export type StoryGraphBuilderProfile = z.infer<
+  typeof StoryGraphBuilderProfileSchema
+>;
+
+export const TeamPromptAdapterProfileSchema = PromptProfileBaseSchema.extend({
+  systemPrompt: z.string().trim().max(TEAM_PROMPT_ADAPTER_METHOD_LIMIT)
+});
+export type TeamPromptAdapterProfile = z.infer<
+  typeof TeamPromptAdapterProfileSchema
+>;
+
 export const LONG_MATERIAL_GUIDE_FOCUS_LIMIT = 8_000;
 /** The prompt is the user's focus note; the run boundary stays fixed. */
 export const LongMaterialGuideProfileSchema = PromptProfileBaseSchema.extend({
@@ -65,6 +107,11 @@ export const EXTRAS_AGENT_PROFILE_SCHEMAS = {
   "long-book-decomposition": LongBookDecompositionProfileSchema,
   "long-material-guide": LongMaterialGuideProfileSchema,
   "style-comparison": StyleComparisonProfileSchema,
+  "imitation-writing": ImitationWritingProfileSchema,
+  "character-theater": CharacterTheaterProfileSchema,
+  "brainhole-studio": BrainholeStudioProfileSchema,
+  "story-graph-builder": StoryGraphBuilderProfileSchema,
+  "team-prompt-adapter": TeamPromptAdapterProfileSchema,
   "chat-normal": ChatNormalProfileSchema,
   "chat-project": ChatProjectProfileSchema,
   "chat-roleplay": ChatRoleplayProfileSchema
@@ -82,6 +129,11 @@ export const EXTRAS_AGENT_MAX_PROFILES: Record<ExtrasAgentId, number> = {
   "long-book-decomposition": 20,
   "long-material-guide": 20,
   "style-comparison": 20,
+  "imitation-writing": 20,
+  "character-theater": 20,
+  "brainhole-studio": 20,
+  "story-graph-builder": 20,
+  "team-prompt-adapter": 20,
   "chat-normal": 20,
   "chat-project": 10_000,
   "chat-roleplay": 1000
@@ -136,6 +188,11 @@ export const ExtrasAgentSettingsSchema = z.discriminatedUnion("agentId", [
   ),
   settingsVariant("long-material-guide", LongMaterialGuideProfileSchema),
   settingsVariant("style-comparison", StyleComparisonProfileSchema),
+  settingsVariant("imitation-writing", ImitationWritingProfileSchema),
+  settingsVariant("character-theater", CharacterTheaterProfileSchema),
+  settingsVariant("brainhole-studio", BrainholeStudioProfileSchema),
+  settingsVariant("story-graph-builder", StoryGraphBuilderProfileSchema),
+  settingsVariant("team-prompt-adapter", TeamPromptAdapterProfileSchema),
   settingsVariant("chat-normal", ChatNormalProfileSchema),
   // Projects and roles may share display names; ids keep them apart.
   settingsVariant("chat-project", ChatProjectProfileSchema, {
@@ -211,6 +268,26 @@ export const ExtrasAgentSettingsInputSchema = z.discriminatedUnion("agentId", [
   settingsInputVariant(
     "style-comparison",
     StyleComparisonProfileSchema.omit(withoutBuiltin)
+  ),
+  settingsInputVariant(
+    "imitation-writing",
+    ImitationWritingProfileSchema.omit(withoutBuiltin)
+  ),
+  settingsInputVariant(
+    "character-theater",
+    CharacterTheaterProfileSchema.omit(withoutBuiltin)
+  ),
+  settingsInputVariant(
+    "brainhole-studio",
+    BrainholeStudioProfileSchema.omit(withoutBuiltin)
+  ),
+  settingsInputVariant(
+    "story-graph-builder",
+    StoryGraphBuilderProfileSchema.omit(withoutBuiltin)
+  ),
+  settingsInputVariant(
+    "team-prompt-adapter",
+    TeamPromptAdapterProfileSchema.omit(withoutBuiltin)
   ),
   settingsInputVariant(
     "chat-normal",

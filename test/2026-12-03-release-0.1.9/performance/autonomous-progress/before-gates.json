@@ -1,0 +1,49 @@
+{
+  "tag": "before",
+  "method": "Seed the existing isolated A/B test workspace with a snapshot of A waiting for a future retry, then exercise the normal B-view controls",
+  "appFolder": "writer-019-local-ollama-candidate-261203",
+  "process": 8476,
+  "initial": {
+    "status": "待机",
+    "view": "longbook_9541adaf",
+    "button": {
+      "start": false,
+      "reset": false
+    },
+    "hint": null,
+    "state": {
+      "status": "waiting_quota",
+      "activeJob": "longbook_bdd0716e",
+      "deadline": 1796252823238
+    }
+  },
+  "afterSecond": {
+    "status": "待机",
+    "view": "longbook_9541adaf",
+    "button": {
+      "start": false,
+      "reset": false
+    },
+    "hint": null,
+    "state": {
+      "status": "waiting_quota",
+      "activeJob": "longbook_bdd0716e",
+      "deadline": 1796252823238
+    }
+  },
+  "afterBControls": {
+    "status": "待机",
+    "view": "longbook_9541adaf",
+    "button": {
+      "start": false,
+      "reset": false
+    },
+    "hint": null,
+    "state": {
+      "status": "idle",
+      "deadline": null
+    }
+  },
+  "pass": false,
+  "errors": []
+}

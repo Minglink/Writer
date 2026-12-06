@@ -214,7 +214,10 @@ import {
 import { resolveContextCompactionRun } from "./context-compaction-run";
 import { ModelConfigStore } from "./model-config-store";
 import { electronRemoteFetch } from "./electron-remote-fetch";
-import { applyNetworkProxyPreference } from "./network-proxy-preference";
+import {
+  applyNetworkProxyPreference,
+  waitForNetworkProxyPreference
+} from "./network-proxy-preference";
 import { listRemoteModels } from "./list-remote-models";
 import { ModelUsageStore } from "./model-usage-store";
 import { SoftwareTokenUsageReporter } from "./software-token-usage-reporter";
@@ -273,6 +276,8 @@ import {
   registerAppearanceFontScheme
 } from "./appearance-font-protocol";
 import { registerMarketplaceIpc } from "./ipc/marketplace-ipc";
+import { registerExpertMarketIpc } from "./ipc/expert-market-ipc";
+import type { ExpertMarketService } from "./expert-market/expert-market-service";
 import {
   registerAgentTeamMarketplaceIpc,
   type AgentTeamMarketplaceClient
@@ -408,6 +413,7 @@ let menuBarTray: Tray | undefined;
 let updateService: UpdateService | undefined;
 let appAlertStore: AppAlertStore | undefined;
 let marketplaceClient: MarketplaceClient | undefined;
+let expertMarketService: ExpertMarketService | undefined;
 let agentTeamMarketplaceClient: AgentTeamMarketplaceClient | undefined;
 let cloudBackupService: CloudBackupService | undefined;
 let deviceSyncService: ReturnType<typeof createDesktopDeviceSync> | undefined;
@@ -958,7 +964,11 @@ function syncGeneralSettings(settings: GeneralSettings): void {
   syncMenuBarTray();
   applyNetworkProxyPreference(settings.useNetworkProxy);
   if (shouldRestartAgent) {
-    void supervisor.restartWorker("agent", "network-proxy-preference");
+    void waitForNetworkProxyPreference()
+      .catch(() => undefined)
+      .finally(() => {
+        void supervisor.restartWorker("agent", "network-proxy-preference");
+      });
   }
 }
 
@@ -1222,6 +1232,10 @@ function registerIpc(): void {
   registerMarketplaceIpc({
     getMainWindow: () => mainWindow,
     getMarketplaceClient: () => marketplaceClient
+  });
+  registerExpertMarketIpc({
+    getMainWindow: () => mainWindow,
+    getExpertMarketService: () => expertMarketService
   });
   registerAgentTeamMarketplaceIpc(
     () => agentTeamMarketplaceClient,
@@ -1855,11 +1869,22 @@ function registerIpc(): void {
 
       if (command.type === "long.chooseContinuationImportSource") {
         try {
+          const isFileMode = command.payload.sourceKind === "file";
           const selection = await dialog.showOpenDialog(mainWindow, {
             title: nativeText("chooseContinuation"),
             defaultPath: app.getPath("documents"),
             buttonLabel: nativeText("scanChapters"),
-            properties: ["openDirectory"]
+            ...(isFileMode
+              ? {
+                  filters: [
+                    {
+                      name: "TXT / Markdown",
+                      extensions: ["txt", "md", "markdown"]
+                    }
+                  ],
+                  properties: ["openFile" as const]
+                }
+              : { properties: ["openDirectory" as const] })
           });
           const sourcePath = selection.filePaths[0];
           if (selection.canceled || !sourcePath) {
@@ -2935,7 +2960,8 @@ function registerIpc(): void {
           requireAgentTeamConfigStore,
           requireLibraryAgentConfigStore,
           requireGeneralSettingsStore,
-          resolveWebSearch
+          resolveWebSearch,
+          getExpertMarketService: () => expertMarketService
         },
         command
       );
@@ -3069,6 +3095,7 @@ if (!hasSingleInstanceLock) {
       cloudBackupService,
       deviceSyncService,
       marketplaceClient,
+      expertMarketService,
       agentTeamMarketplaceClient
     } = services);
     storageSettingsService = createStorageSettingsService({
@@ -3118,6 +3145,7 @@ if (!hasSingleInstanceLock) {
       syncGeneralSettings(
         (await services.generalSettingsStore.list()).settings
       );
+      await waitForNetworkProxyPreference().catch(() => undefined);
     });
     refreshDesktopServices(services, desktopStartup.log);
     updateService.subscribe((state) => {

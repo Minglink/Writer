@@ -1,0 +1,29 @@
+{
+  "wideRequested": [
+    1440,
+    900
+  ],
+  "wideMethod": "renderer",
+  "wideActual": {
+    "app": "Writer",
+    "vp": [
+      1440,
+      900
+    ],
+    "outer": [
+      0,
+      0
+    ],
+    "draft": "document-editor transient-scrollbar",
+    "theme": "light",
+    "fonts": "14px",
+    "shell": "desktop-shell is-right-collapsed is-editor-agent-layout",
+    "rails": [
+      [
+        "icon-button editor-pane-toggle",
+        "",
+        "展开智能体栏"
+      ]
+    ]
+  }
+}

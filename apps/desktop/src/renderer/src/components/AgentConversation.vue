@@ -1,8 +1,17 @@
 <script setup lang="ts">
 import type { IconName } from "../types/workspace";
-import { createScopedTranslator } from "../i18n";
-import { computed, inject, ref } from "vue";
+import { createScopedTranslator, locale } from "../i18n";
+import { computed, inject, onMounted, ref } from "vue";
 import {
+  activeCloudExpert,
+  ensureActiveCloudExpertHydrated,
+  expertMarketAllowLocalUpstream,
+  setActiveCloudExpertById
+} from "../stores/activeCloudExpert";
+import {
+  canRouteRuntimeThroughCloudExpert,
+  isCloudExpertCompatibleWithWorkspace,
+  isSubscriptionModel,
   type AcademicAgentId,
   type AgentTeamRunMode,
   type AgentTeamWorkspaceType,
@@ -51,6 +60,7 @@ import { workspaceWebSearchDisabledReason } from "../composables/agent-conversat
 import { academicTreeT } from "./academic/academicTreeLabels";
 
 const t = createScopedTranslator("components.agentConversation");
+onMounted(() => ensureActiveCloudExpertHydrated());
 
 const props = withDefaults(
   defineProps<{
@@ -189,10 +199,17 @@ const waitingForWriteApproval = computed(
   () => props.userInputRequest?.source === "write_approval"
 );
 
+const scrollToLatestLabel = computed(() =>
+  locale.value === "en-US" ? "Scroll to latest message" : "回到最新消息"
+);
+
+const messageList = ref<HTMLElement>();
+
 const {
   scroller,
   followsConversationTail,
   lockConversationTailForCurrentResponse,
+  scrollToConversationTail,
   handleConversationWheel,
   handleConversationScroll
 } = useConversationScrollFollow({
@@ -202,9 +219,9 @@ const {
   longProposalItems: () => props.longProposalItems,
   pendingMessageIds: () =>
     props.followUps?.sentItems.value.map((item) => item.id) ?? [],
+  contentElement: messageList,
   onScroll: () => scheduleActiveConversationTurnUpdate()
 });
-const messageList = ref<HTMLElement>();
 
 function setConversationScroller(element: unknown): void {
   scroller.value = element instanceof HTMLElement ? element : undefined;
@@ -218,7 +235,7 @@ const {
   insertConversationReference,
   clearComposerReferences,
   removeComposerReference,
-  locateComposerReference
+  locateComposerReference: locateComposerReferenceInternal
 } = useConversationTextReferences({
   sessionId: () => props.currentSessionId,
   externalReferences: () => props.editorReferences,
@@ -230,6 +247,13 @@ const {
     emit("locateEditorReference", reference),
   notifications: uiMessage
 });
+
+function locateComposerReference(reference: EditorTextReference): void {
+  if (reference.source === "conversation") {
+    lockConversationTailForCurrentResponse();
+  }
+  locateComposerReferenceInternal(reference);
+}
 const {
   activeTurnId: activeConversationTurnId,
   scheduleActiveTurnUpdate: scheduleActiveConversationTurnUpdate,
@@ -277,6 +301,52 @@ const {
   approvalOptions,
   approvalModeIcon
 } = useConversationModelOptions(props);
+
+const cloudExpertRoutingState = computed<
+  "active" | "workspace-mismatch" | "local-bypass"
+>(() => {
+  const expert = activeCloudExpert.value;
+  if (!expert) return "active";
+  if (
+    !isCloudExpertCompatibleWithWorkspace(
+      expert.workspaceType,
+      props.agentWorkspaceType
+    )
+  ) {
+    return "workspace-mismatch";
+  }
+  const model = selectedModel.value;
+  if (!model) return "active";
+  if (
+    isSubscriptionModel(model) ||
+    !canRouteRuntimeThroughCloudExpert(
+      {
+        provider: model.provider,
+        baseUrl: model.baseUrl,
+        apiKey: model.hasApiKey ? "present" : ""
+      },
+      { allowLocalUpstream: expertMarketAllowLocalUpstream.value }
+    )
+  ) {
+    return "local-bypass";
+  }
+  return "active";
+});
+
+const cloudExpertPillTooltip = computed(() => {
+  const isEn = locale.value.startsWith("en");
+  if (cloudExpertRoutingState.value === "workspace-mismatch") {
+    return isEn
+      ? "Genre mismatch with current workspace; bypassed automatically · Click to unpin"
+      : "专家文体与当前创作空间不匹配，已自动回退本地智能体 · 点击卸下";
+  }
+  if (cloudExpertRoutingState.value === "local-bypass") {
+    return isEn
+      ? "Local or subscription model active; running locally · Click to unpin"
+      : "当前模型为本地直连或免 Key 订阅，已自动走本地通道 · 点击卸下";
+  }
+  return t("unpinCloudExpert");
+});
 </script>
 
 <template>
@@ -333,6 +403,20 @@ const {
         </div>
       </div>
       <div class="conversation-header-actions">
+        <button
+          v-if="!libraryDomain && activeCloudExpert"
+          type="button"
+          class="cloud-expert-active-pill"
+          :class="{ 'is-paused': cloudExpertRoutingState !== 'active' }"
+          :title="cloudExpertPillTooltip"
+          @click="setActiveCloudExpertById(null)"
+        >
+          <span class="cloud-expert-dot" />
+          <span class="cloud-expert-name">{{
+            activeCloudExpert.expertTitle
+          }}</span>
+          <span aria-hidden="true">×</span>
+        </button>
         <ConversationHistoryMenu
           :conversation-history="conversationHistory"
           :current-session-id="currentSessionId"
@@ -429,6 +513,21 @@ const {
           :active-turn-id="activeConversationTurnId"
           @select="scrollToConversationTurn"
         />
+
+        <button
+          v-if="messages.length > 0 && !followsConversationTail"
+          type="button"
+          class="conversation-scroll-to-bottom"
+          :aria-label="scrollToLatestLabel"
+          :title="scrollToLatestLabel"
+          @click="scrollToConversationTail"
+        >
+          <AppIcon
+            class="conversation-scroll-to-bottom-icon"
+            name="chevron"
+            :size="15"
+          />
+        </button>
       </div>
 
       <footer v-if="userInputRequest" class="composer-wrap">
@@ -576,5 +675,46 @@ html[data-platform="darwin"] .conversation-pane {
 
 .conversation-header-actions {
   flex-shrink: 0;
+}
+
+.cloud-expert-active-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 170px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--theme-line));
+  background: var(--accent-soft);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.cloud-expert-active-pill.is-paused {
+  border-style: dashed;
+  border-color: var(--theme-line);
+  background: var(--surface-raised);
+  color: var(--text-secondary);
+}
+
+.cloud-expert-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.cloud-expert-active-pill.is-paused .cloud-expert-dot {
+  background: var(--warning);
+}
+
+.cloud-expert-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 </style>

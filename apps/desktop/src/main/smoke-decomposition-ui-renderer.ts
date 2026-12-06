@@ -240,9 +240,7 @@ export async function decompositionUiStep(
           ...document.querySelectorAll<HTMLElement>(".tree-row.is-selected")
         ].some((node) =>
           Object.values(target.libraryIds).some(
-            (id) =>
-              node.dataset.resourceId ===
-              `catalog:material-overview:${encodeURIComponent(id)}`
+            (id) => node.dataset.resourceId === id
           )
         ),
       "material target overview opened"

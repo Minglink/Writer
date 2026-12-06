@@ -69,4 +69,120 @@ describe("harness tool pipeline", () => {
       await harness.dispose();
     }
   });
+
+  it("strips null on non-nullable optional fields while preserving explicit nullable unions", async () => {
+    const seen: unknown[] = [];
+    const harness = await withHarnessTools([
+      {
+        name: "edit",
+        label: "Edit",
+        description: "Edit object.",
+        parameters: Type.Object(
+          {
+            id: Type.String({ minLength: 1 }),
+            document: Type.Optional(
+              Type.Unsafe<string>({
+                type: "string",
+                enum: ["body", "state"]
+              })
+            ),
+            content: Type.Optional(Type.String()),
+            summary: Type.Optional(Type.String({ maxLength: 1000 })),
+            replacements: Type.Optional(
+              Type.Array(
+                Type.Object(
+                  {
+                    original_text: Type.String(),
+                    new_text: Type.String()
+                  },
+                  { additionalProperties: false }
+                ),
+                { minItems: 1 }
+              )
+            ),
+            meta: Type.Optional(
+              Type.Object(
+                {
+                  title: Type.Optional(Type.String({ minLength: 1 })),
+                  primary_arc_id: Type.Optional(
+                    Type.Union([Type.String({ minLength: 1 }), Type.Null()])
+                  )
+                },
+                { additionalProperties: false, minProperties: 1 }
+              )
+            )
+          },
+          { additionalProperties: false }
+        ),
+        execute: async (_callId, params) => {
+          seen.push(params);
+          return {
+            content: [{ type: "text", text: "ok" }],
+            details: {}
+          };
+        }
+      } as AgentTool
+    ]);
+
+    try {
+      const tool = harness.tools[0]!;
+      const prepped = tool.prepareArguments!({
+        id: "sec_01",
+        content: "正式正文",
+        summary: null,
+        replacements: [],
+        meta: { title: null }
+      });
+      expect(prepped).toEqual({
+        id: "sec_01",
+        content: "正式正文"
+      });
+      await tool.execute("call-3", prepped, undefined);
+
+      const preppedNullable = tool.prepareArguments!(
+        JSON.stringify({
+          id: "ch_01",
+          summary: null,
+          meta: JSON.stringify({ title: null, primary_arc_id: null })
+        })
+      );
+      expect(preppedNullable).toEqual({
+        id: "ch_01",
+        meta: { primary_arc_id: null }
+      });
+      await tool.execute("call-4", preppedNullable, undefined);
+
+      expect(seen).toEqual([
+        { id: "sec_01", content: "正式正文" },
+        { id: "ch_01", meta: { primary_arc_id: null } }
+      ]);
+
+      const preppedAlias = tool.prepareArguments!({
+        id: "sec_01",
+        replacements: [
+          {
+            old_text: "旧句",
+            replace_text: "新句"
+          }
+        ]
+      });
+      expect(preppedAlias).toEqual({
+        id: "sec_01",
+        replacements: [{ original_text: "旧句", new_text: "新句" }]
+      });
+
+      const preppedNestedEnum = tool.prepareArguments!({
+        id: "sec_01",
+        document: { body: "被误嵌的回显" },
+        replacements: [{ original_text: "旧句", new_text: "新句" }]
+      });
+      expect(preppedNestedEnum).toEqual({
+        id: "sec_01",
+        document: "body",
+        replacements: [{ original_text: "旧句", new_text: "新句" }]
+      });
+    } finally {
+      await harness.dispose();
+    }
+  });
 });

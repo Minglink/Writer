@@ -1,0 +1,1346 @@
+{
+  "version": "0.1.9",
+  "evaluationBuildMainSha256": "96d3e3731c3c720ebdebc905f6a6b4cecbc8a51013c2d284fb5b0857c3026212",
+  "isolation": {
+    "independentProfile": true,
+    "realAccountsUsed": false,
+    "publishAction": false
+  },
+  "rows": [
+    {
+      "id": "chat-assistant",
+      "sidebarLabel": "聊天",
+      "openedFrom": "[data-feature-id=\"chat-assistant\"]",
+      "rendered": true,
+      "title": "独立聊天助手",
+      "accessibleLabel": "独立聊天助手",
+      "visibleText": [
+        "新聊天",
+        "普通模式",
+        "开始一段新聊天",
+        "可查询创作空间目录、资料库、技能库、模型配置和用量，不读取正文。",
+        "GitHub 仓库",
+        "AI 技术交流论坛",
+        "选择模型",
+        "· 标准"
+      ],
+      "alerts": [],
+      "visibleButtons": [
+        {
+          "label": "普通模式",
+          "disabled": false
+        },
+        {
+          "label": "历史对话",
+          "disabled": false
+        },
+        {
+          "label": "新建聊天",
+          "disabled": false
+        },
+        {
+          "label": "复制最后一条回复",
+          "disabled": true
+        },
+        {
+          "label": "最小化聊天助手",
+          "disabled": false
+        },
+        {
+          "label": "上传附件",
+          "disabled": false
+        },
+        {
+          "label": "选择模型\n· 标准",
+          "disabled": true
+        },
+        {
+          "label": "语音输入",
+          "disabled": false
+        },
+        {
+          "label": "发送消息",
+          "disabled": true
+        }
+      ],
+      "placeholders": [
+        "给聊天助手发送消息"
+      ],
+      "controlCount": 7,
+      "state": "可用",
+      "evidence": [],
+      "screenshot": "01-chat-assistant.png",
+      "rendererConsoleErrors": [],
+      "dismissingChat": "minimize button"
+    },
+    {
+      "id": "skill-marketplace",
+      "sidebarLabel": "资源广场",
+      "openedFrom": "[data-feature-id=\"skill-marketplace\"]",
+      "rendered": true,
+      "title": "技能广场",
+      "accessibleLabel": "技能广场",
+      "visibleText": [
+        "更多功能",
+        "技能广场",
+        "发现、安装并发布 Writer 写作技能。",
+        "欢迎回来",
+        "登录后使用广场、云备份等在线服务。",
+        "用户名密码",
+        "邮箱密码",
+        "邮箱验证码",
+        "用户名",
+        "密码",
+        "登录",
+        "还没有账号？",
+        "注册"
+      ],
+      "alerts": [],
+      "visibleButtons": [
+        {
+          "label": "用户名密码",
+          "disabled": false
+        },
+        {
+          "label": "邮箱密码",
+          "disabled": false
+        },
+        {
+          "label": "邮箱验证码",
+          "disabled": false
+        },
+        {
+          "label": "登录",
+          "disabled": false
+        },
+        {
+          "label": "注册",
+          "disabled": false
+        }
+      ],
+      "placeholders": [],
+      "controlCount": 7,
+      "state": "未登录状态",
+      "evidence": [
+        "登录后使用广场、云备份等在线服务。"
+      ],
+      "screenshot": "02-skill-marketplace.png",
+      "rendererConsoleErrors": []
+    },
+    {
+      "id": "short-book-analysis",
+      "sidebarLabel": "短篇拆书分析",
+      "openedFrom": "[data-feature-id=\"short-book-analysis\"]",
+      "rendered": true,
+      "title": "短篇拆书分析",
+      "accessibleLabel": "短篇拆书分析",
+      "visibleText": [
+        "更多功能",
+        "短篇拆书分析",
+        "选择完整短篇与预设，提炼剧情、人物与文风。",
+        "暂无已导入短篇",
+        "导入文本",
+        "粘贴文本",
+        "预设管理",
+        "模型设置",
+        "导入或粘贴短篇开始分析",
+        "支持 TXT / Markdown 文件或粘贴文本，每篇保留完整正文；添加后会备份到工作目录，下次可从顶部直接选择。",
+        "TXT",
+        "Markdown",
+        "最多选择 10 本",
+        "分析任务",
+        "选择拆书预设",
+        "书本范围由预设决定",
+        "单本 · 选择 1 本",
+        "拆书预设可多选，最多 6 个",
+        "已选 1 个预设",
+        "剧情结构",
+        "逆向拆解短篇核心梗、情绪曲线与可复用剧情蓝图。",
+        "素材条目 · 剧情设计",
+        "已选 0 本 · 1 个预设",
+        "开始分析"
+      ],
+      "alerts": [],
+      "visibleButtons": [
+        {
+          "label": "暂无已导入短篇",
+          "disabled": true
+        },
+        {
+          "label": "导入文本",
+          "disabled": false
+        },
+        {
+          "label": "粘贴文本",
+          "disabled": false
+        },
+        {
+          "label": "预设管理",
+          "disabled": false
+        },
+        {
+          "label": "模型设置",
+          "disabled": false
+        },
+        {
+          "label": "清空当前分析桌面",
+          "disabled": false
+        },
+        {
+          "label": "已选 1 个预设",
+          "disabled": false
+        },
+        {
+          "label": "开始分析",
+          "disabled": true
+        }
+      ],
+      "placeholders": [],
+      "controlCount": 6,
+      "state": "正常空态或待输入",
+      "evidence": [
+        "暂无已导入短篇"
+      ],
+      "screenshot": "03-short-book-analysis.png",
+      "rendererConsoleErrors": []
+    },
+    {
+      "id": "long-book-analysis",
+      "sidebarLabel": "长篇拆书分析",
+      "openedFrom": "[data-feature-id=\"long-book-analysis\"]",
+      "rendered": true,
+      "title": "长篇拆书分析",
+      "accessibleLabel": "长篇拆书分析",
+      "visibleText": [
+        "更多功能",
+        "长篇拆书分析",
+        "导入长篇，选择章节与预设，提炼可复用的素材和技能。",
+        "暂无已导入长篇",
+        "导入 TXT",
+        "章节文件夹",
+        "预设管理",
+        "模型设置",
+        "导入一本长篇开始分析",
+        "选择上方 TXT、章节文件夹或已导入长篇。导入后可直接分析，也可按需校正章节。",
+        "TXT / Markdown",
+        "单次最多 50 章",
+        "分析任务",
+        "选择范围与预设",
+        "章节范围单次最多 50 章",
+        "至",
+        "拆书预设可多选，最多 6 个",
+        "已选 1 个预设",
+        "剧情结构",
+        "拆解大剧情发展、章节级小剧情节拍与可复用结构模板。",
+        "素材条目 · 剧情设计",
+        "已选 1 章 · 1 个预设",
+        "开始分析"
+      ],
+      "alerts": [],
+      "visibleButtons": [
+        {
+          "label": "暂无已导入长篇",
+          "disabled": true
+        },
+        {
+          "label": "导入 TXT",
+          "disabled": false
+        },
+        {
+          "label": "章节文件夹",
+          "disabled": false
+        },
+        {
+          "label": "预设管理",
+          "disabled": false
+        },
+        {
+          "label": "模型设置",
+          "disabled": false
+        },
+        {
+          "label": "清空当前分析桌面",
+          "disabled": false
+        },
+        {
+          "label": "已选 1 个预设",
+          "disabled": false
+        },
+        {
+          "label": "开始分析",
+          "disabled": true
+        }
+      ],
+      "placeholders": [],
+      "controlCount": 6,
+      "state": "正常空态或待输入",
+      "evidence": [
+        "暂无已导入长篇"
+      ],
+      "screenshot": "04-long-book-analysis.png",
+      "rendererConsoleErrors": []
+    },
+    {
+      "id": "device-sync",
+      "sidebarLabel": "双端同步",
+      "openedFrom": "[data-feature-id=\"device-sync\"]",
+      "rendered": true,
+      "title": "双端同步",
+      "accessibleLabel": "双端同步",
+      "visibleText": [
+        "自己的网盘 · 连续的创作",
+        "双端同步",
+        "在电脑写完一段，拿起手机继续。",
+        "连接自己的网盘",
+        "电脑和手机使用同一空间，每次由你发起同步。",
+        "网盘服务",
+        "坚果云",
+        "账号",
+        "应用密码",
+        "如何获取坚果云应用密码",
+        "高级设置",
+        "连接并继续"
+      ],
+      "alerts": [],
+      "visibleButtons": [
+        {
+          "label": "坚果云",
+          "disabled": false
+        },
+        {
+          "label": "高级设置",
+          "disabled": false
+        },
+        {
+          "label": "连接并继续",
+          "disabled": false
+        }
+      ],
+      "placeholders": [
+        "填写网盘应用密码"
+      ],
+      "controlCount": 5,
+      "state": "待连接网盘",
+      "evidence": [
+        "连接自己的网盘",
+        "坚果云",
+        "连接并继续"
+      ],
+      "screenshot": "05-device-sync.png",
+      "rendererConsoleErrors": []
+    },
+    {
+      "id": "long-book-decomposition",
+      "sidebarLabel": "长篇整书拆解",
+      "openedFrom": "[data-feature-id=\"long-book-decomposition\"]",
+      "rendered": true,
+      "title": "长篇整书拆解",
+      "accessibleLabel": "长篇整书拆解",
+      "visibleText": [
+        "更多功能",
+        "长篇整书拆解",
+        "逐章通读、确认名册，把人物、剧情、世界观等成品写入创作空间的长篇；通读记录、名册与审校记录只保存在任务里。",
+        "暂无已导入长篇",
+        "导入 TXT",
+        "章节文件夹",
+        "方案管理",
+        "拆书须知",
+        "导入一本长篇开始拆解",
+        "选择右上方的 TXT、章节文件夹或已导入长篇；整本书会逐章通读，再确认范围并创建任务。",
+        "TXT / Markdown",
+        "逐章通读整本书",
+        "拆解任务",
+        "设置产出与模型",
+        "拆解方案",
+        "通用",
+        "写入目标",
+        "新建长篇",
+        "长篇名称",
+        "通读模型",
+        "未配置模型 · 思考：关闭",
+        "整合模型",
+        "未配置模型 · 思考：关闭",
+        "并发智能体数",
+        "5",
+        "复用通读和名册"
+      ],
+      "alerts": [],
+      "visibleButtons": [
+        {
+          "label": "暂无已导入长篇",
+          "disabled": true
+        },
+        {
+          "label": "导入 TXT",
+          "disabled": false
+        },
+        {
+          "label": "章节文件夹",
+          "disabled": false
+        },
+        {
+          "label": "方案管理",
+          "disabled": false
+        },
+        {
+          "label": "刷新",
+          "disabled": false
+        },
+        {
+          "label": "拆书须知",
+          "disabled": false
+        },
+        {
+          "label": "通用",
+          "disabled": false
+        },
+        {
+          "label": "新建长篇",
+          "disabled": false
+        },
+        {
+          "label": "未配置模型 · 思考：关闭",
+          "disabled": false
+        },
+        {
+          "label": "未配置模型 · 思考：关闭",
+          "disabled": false
+        },
+        {
+          "label": "5",
+          "disabled": false
+        },
+        {
+          "label": "重新通读",
+          "disabled": true
+        },
+        {
+          "label": "创建拆解任务",
+          "disabled": true
+        }
+      ],
+      "placeholders": [],
+      "controlCount": 11,
+      "state": "正常空态或待输入",
+      "evidence": [
+        "暂无已导入长篇",
+        "选择右上方的 TXT、章节文件夹或已导入长篇；整本书会逐章通读，再确认范围并创建任务。",
+        "未配置模型 · 思考：关闭"
+      ],
+      "screenshot": "06-long-book-decomposition.png",
+      "rendererConsoleErrors": []
+    },
+    {
+      "id": "long-material-pack",
+      "sidebarLabel": "长篇转素材库",
+      "openedFrom": "[data-feature-id=\"long-material-pack\"]",
+      "rendered": true,
+      "title": "长篇转素材库",
+      "accessibleLabel": "长篇转素材库",
+      "visibleText": [
+        "更多功能",
+        "长篇转素材库",
+        "把一本长篇的世界观、人物、剧情、章纲与文风转成素材分组，关联到新作品后供主智能体仿写",
+        "模型设置",
+        "来源长篇",
+        "还没有长篇。先在创作空间新建或导入一本长篇。",
+        "条目预览",
+        "选择长篇和转换内容后，点“预览条目”查看将写入的条目。",
+        "预览条目",
+        "开始转换"
+      ],
+      "alerts": [],
+      "visibleButtons": [
+        {
+          "label": "模型设置",
+          "disabled": false
+        },
+        {
+          "label": "预览条目",
+          "disabled": true
+        },
+        {
+          "label": "开始转换",
+          "disabled": true
+        }
+      ],
+      "placeholders": [],
+      "controlCount": 1,
+      "state": "正常空态或待输入",
+      "evidence": [
+        "还没有长篇。先在创作空间新建或导入一本长篇。"
+      ],
+      "screenshot": "07-long-material-pack.png",
+      "rendererConsoleErrors": []
+    },
+    {
+      "id": "revision-analysis",
+      "sidebarLabel": "修改分析",
+      "openedFrom": "[data-feature-id=\"revision-analysis\"]",
+      "rendered": true,
+      "title": "修改分析",
+      "accessibleLabel": "修改分析",
+      "visibleText": [
+        "更多功能",
+        "修改分析",
+        "放入修改前后正文，一键分析修改方向，沉淀为可复用技能。",
+        "模型设置",
+        "准备材料",
+        "修改前 0 字符 · 修改后 0 字符",
+        "修改前",
+        "0 / 100,000 字符",
+        "修改后",
+        "0 / 100,000 字符",
+        "补充总体修改说明（选填）",
+        "逐段修改说明",
+        "预览差异",
+        "开始分析时将自动更新差异",
+        "开始时自动比较前后差异，修改说明可选填。",
+        "开始分析"
+      ],
+      "alerts": [],
+      "visibleButtons": [
+        {
+          "label": "模型设置",
+          "disabled": false
+        },
+        {
+          "label": "清空当前分析桌面",
+          "disabled": false
+        },
+        {
+          "label": "预览差异",
+          "disabled": true
+        },
+        {
+          "label": "开始分析",
+          "disabled": true
+        }
+      ],
+      "placeholders": [
+        "粘贴修改前的完整正文…",
+        "粘贴修改后的完整正文…",
+        "这次修改整体上希望达到什么效果？留空也可以开始分析。"
+      ],
+      "controlCount": 5,
+      "state": "可用",
+      "evidence": [
+        "准备材料"
+      ],
+      "screenshot": "08-revision-analysis.png",
+      "rendererConsoleErrors": []
+    },
+    {
+      "id": "style-comparison",
+      "sidebarLabel": "文风比对",
+      "openedFrom": "[data-feature-id=\"style-comparison\"]",
+      "rendered": true,
+      "title": "文风比对",
+      "accessibleLabel": "文风比对",
+      "visibleText": [
+        "更多功能",
+        "文风比对",
+        "放入两份文本，比较表达习惯与文字气质。",
+        "模型设置",
+        "准备材料",
+        "参考文本 0 字符 · 待比对文本 0 字符",
+        "参考文本",
+        "待比对文本",
+        "请先在设置的模型配置中添加并启用模型，再开始分析。",
+        "开始分析",
+        "≈",
+        "两段文字，一次细读",
+        "添加两份文本后开始比对。",
+        "这里会呈现关键共性、主要差异和最终评分。",
+        "措辞",
+        "节奏",
+        "叙述",
+        "修辞",
+        "语气"
+      ],
+      "alerts": [],
+      "visibleButtons": [
+        {
+          "label": "模型设置",
+          "disabled": false
+        },
+        {
+          "label": "清空当前分析桌面",
+          "disabled": false
+        },
+        {
+          "label": "开始分析",
+          "disabled": true
+        }
+      ],
+      "placeholders": [
+        "粘贴能够体现作者语言习惯的参考文本…",
+        "粘贴待比对文本，篇幅与体裁相近时更容易看出文风差异…"
+      ],
+      "controlCount": 4,
+      "state": "可用",
+      "evidence": [
+        "准备材料"
+      ],
+      "screenshot": "09-style-comparison.png",
+      "rendererConsoleErrors": []
+    },
+    {
+      "id": "imitation-writing",
+      "sidebarLabel": "仿写工坊",
+      "openedFrom": "[data-feature-id=\"imitation-writing\"]",
+      "rendered": true,
+      "title": "仿写工坊（仿写 3.0）",
+      "accessibleLabel": "仿写工坊（仿写 3.0）",
+      "visibleText": [
+        "更多功能",
+        "仿写工坊（仿写 3.0）",
+        "先深层拆解底层价值观、情绪曲线、爽感机制与文风，再彻底重构世界观、人物与事件；内置 0-Token 连续 7 字查重门禁，支持短篇成稿与长篇仿开篇转原创一键建书。",
+        "模型设置",
+        "短篇全文仿写",
+        "长篇开篇仿写 → 转原创建书",
+        "长篇持久自动连写（每 N 章闭环）",
+        "目标字数",
+        "准备仿写材料参考范文 0 字 · 文风特征 自动从原文提取",
+        "参考范文（必填）",
+        "导入 txt / md",
+        "专属文风文档（可选，留空自动提取）",
+        "导入文风文件",
+        "换皮方向（世界观 / 题材 / 人物重塑）",
+        "红线与叮嘱",
+        "法律安全红线：连续 7 字不重复 · 连续 2 句不雷同 · 底层爽感与文风保留",
+        "开始仿写 3.0（短篇全文）"
+      ],
+      "alerts": [],
+      "visibleButtons": [
+        {
+          "label": "模型设置",
+          "disabled": false
+        },
+        {
+          "label": "清空当前分析桌面",
+          "disabled": false
+        },
+        {
+          "label": "短篇全文仿写",
+          "disabled": false
+        },
+        {
+          "label": "长篇开篇仿写 → 转原创建书",
+          "disabled": false
+        },
+        {
+          "label": "长篇持久自动连写（每 N 章闭环）",
+          "disabled": false
+        },
+        {
+          "label": "开始仿写 3.0（短篇全文）",
+          "disabled": true
+        }
+      ],
+      "placeholders": [
+        "粘贴或导入要拆解换皮的参考小说正文（短篇全文或长篇前几章）…",
+        "可粘贴蒸馏出来的文风特征文档，或直接从技能库载入。留空时将自动从参考范文提炼文风指纹。",
+        "例：把现代都市高武校园彻底改为西幻帝国顶级学府「银月魔导学院」，主角改为平民学徒，女主改为贵族风纪执事…",
+        "例：不要擦边、不要过度血腥、不要水字数，保持短句快节奏与沙雕吐槽感…"
+      ],
+      "controlCount": 10,
+      "state": "可用",
+      "evidence": [
+        "长篇开篇仿写 → 转原创建书",
+        "准备仿写材料参考范文 0 字 · 文风特征 自动从原文提取"
+      ],
+      "screenshot": "10-imitation-writing.png",
+      "rendererConsoleErrors": []
+    },
+    {
+      "id": "character-theater",
+      "sidebarLabel": "人物剧场",
+      "openedFrom": "[data-feature-id=\"character-theater\"]",
+      "rendered": true,
+      "title": "人物剧场",
+      "accessibleLabel": "人物剧场",
+      "visibleText": [
+        "更多功能",
+        "人物剧场",
+        "不再干猜人物怎么想、怎么相处：支持单角色第一人称「独白模式」、多角色同桌「角色扮演模式」与冲突试演「小剧场模式」，可直接载入作品人物卡并一键提取精彩对白。",
+        "模型设置",
+        "独白",
+        "角色扮演",
+        "小剧场",
+        "酒馆圆桌",
+        "同时呈现人物内心潜台词",
+        "参演角色与作品联动当前受访角色：林恩",
+        "选择长篇/短篇作品自动载入人物卡…",
+        "刷新作品",
+        "+ 新增临时角色",
+        "移除",
+        "移除",
+        "当前世界观 / 剧情背景（可选，载入作品时自动带入）",
+        "剧场舞台",
+        "独白模式已就绪：选中 1 位角色，在下方直接向 TA 提问（例：“那一刻你真的没想过逃吗？”）。",
+        "发送提问"
+      ],
+      "alerts": [],
+      "visibleButtons": [
+        {
+          "label": "模型设置",
+          "disabled": false
+        },
+        {
+          "label": "清空当前分析桌面",
+          "disabled": false
+        },
+        {
+          "label": "独白",
+          "disabled": false
+        },
+        {
+          "label": "角色扮演",
+          "disabled": false
+        },
+        {
+          "label": "小剧场",
+          "disabled": false
+        },
+        {
+          "label": "酒馆圆桌",
+          "disabled": false
+        },
+        {
+          "label": "刷新作品",
+          "disabled": false
+        },
+        {
+          "label": "+ 新增临时角色",
+          "disabled": false
+        },
+        {
+          "label": "移除",
+          "disabled": false
+        },
+        {
+          "label": "移除",
+          "disabled": false
+        },
+        {
+          "label": "发送提问",
+          "disabled": true
+        }
+      ],
+      "placeholders": [
+        "角色名（如：林恩）",
+        "身份/定位（如：主角 / 宿敌）",
+        "性格、欲望、恐惧、与他人的关系张力或口癖…",
+        "角色名（如：林恩）",
+        "身份/定位（如：主角 / 宿敌）",
+        "性格、欲望、恐惧、与他人的关系张力或口癖…"
+      ],
+      "controlCount": 22,
+      "state": "可用",
+      "evidence": [],
+      "screenshot": "11-character-theater.png",
+      "rendererConsoleErrors": []
+    },
+    {
+      "id": "brainhole-studio",
+      "sidebarLabel": "脑洞工坊",
+      "openedFrom": "[data-feature-id=\"brainhole-studio\"]",
+      "rendered": true,
+      "title": "脑洞工坊",
+      "accessibleLabel": "脑洞工坊",
+      "visibleText": [
+        "更多功能",
+        "脑洞工坊",
+        "专治 AI 脑洞死板套路：支持输入爆款导语批量生成同类型灵动新导语、反套路破局开篇，或对已有想法一键加码反转。",
+        "模型设置",
+        "导语仿生 · 同类型爆款脑洞",
+        "反套路破局 · 新金手指/世界观",
+        "已有脑洞加码反转",
+        "生成数量",
+        "+ 身份错位·降维打脸",
+        "+ 迪化喜剧·误解升维",
+        "+ 规则怪谈·反向卡Bug",
+        "+ 信息差·冷静反杀",
+        "输入参考导语 / 题材方向 / 已有雏形（必填）",
+        "目标赛道 / 风格偏好（可选）",
+        "规避的陈旧套路",
+        "批量生成灵动脑洞"
+      ],
+      "alerts": [],
+      "visibleButtons": [
+        {
+          "label": "模型设置",
+          "disabled": false
+        },
+        {
+          "label": "清空当前分析桌面",
+          "disabled": false
+        },
+        {
+          "label": "导语仿生 · 同类型爆款脑洞",
+          "disabled": false
+        },
+        {
+          "label": "反套路破局 · 新金手指/世界观",
+          "disabled": false
+        },
+        {
+          "label": "已有脑洞加码反转",
+          "disabled": false
+        },
+        {
+          "label": "+ 身份错位·降维打脸",
+          "disabled": false
+        },
+        {
+          "label": "+ 迪化喜剧·误解升维",
+          "disabled": false
+        },
+        {
+          "label": "+ 规则怪谈·反向卡Bug",
+          "disabled": false
+        },
+        {
+          "label": "+ 信息差·冷静反杀",
+          "disabled": false
+        },
+        {
+          "label": "批量生成灵动脑洞",
+          "disabled": true
+        }
+      ],
+      "placeholders": [
+        "例：结婚三年，老公为了白月光让我顶罪入狱，出狱那天他递给我一张支票说别再纠缠……（或输入你的题材/初步想法）",
+        "例：短篇追妻反转 / 西幻沙雕脑洞 / 都市异能"
+      ],
+      "controlCount": 13,
+      "state": "可用",
+      "evidence": [],
+      "screenshot": "12-brainhole-studio.png",
+      "rendererConsoleErrors": []
+    },
+    {
+      "id": "story-studio",
+      "sidebarLabel": "图谱与提示词台",
+      "openedFrom": "[data-feature-id=\"story-studio\"]",
+      "rendered": true,
+      "title": "图谱与提示词台",
+      "accessibleLabel": "图谱与提示词台",
+      "visibleText": [
+        "更多功能",
+        "图谱与提示词台",
+        "类 Obsidian 交互式人物/伏笔数据图谱、5 层雪花写作法可视化展开台，以及 0-Token 角色提示词体检优化工作台。",
+        "类 Obsidian 故事图谱",
+        "雪花写作法树状台",
+        "角色提示词体检台",
+        "示例图谱（可切换已有长篇作品）…",
+        "刷新长篇",
+        "全部节点",
+        "人物",
+        "伏笔",
+        "卷纲",
+        "支持直接拖拽任意节点调整布局 · 点击节点查看右侧详情",
+        "执事怀疑/迪化脑补",
+        "特招入核心班",
+        "共同脑补",
+        "核心悬念",
+        "关联线索",
+        "主线推进",
+        "林恩（主角）",
+        "芙蕾雅（执事）",
+        "院长巴尔德",
+        "伏笔：破碎测魔水晶",
+        "伏笔：禁地掌印",
+        "第一卷：银月学院篇",
+        "节点详情"
+      ],
+      "alerts": [],
+      "visibleButtons": [
+        {
+          "label": "类 Obsidian 故事图谱",
+          "disabled": false
+        },
+        {
+          "label": "雪花写作法树状台",
+          "disabled": false
+        },
+        {
+          "label": "角色提示词体检台",
+          "disabled": false
+        },
+        {
+          "label": "刷新长篇",
+          "disabled": false
+        },
+        {
+          "label": "全部节点",
+          "disabled": false
+        },
+        {
+          "label": "人物",
+          "disabled": false
+        },
+        {
+          "label": "伏笔",
+          "disabled": false
+        },
+        {
+          "label": "卷纲",
+          "disabled": false
+        }
+      ],
+      "placeholders": [],
+      "controlCount": 9,
+      "state": "可用",
+      "evidence": [],
+      "screenshot": "13-story-studio.png",
+      "rendererConsoleErrors": []
+    },
+    {
+      "id": "book-identity",
+      "sidebarLabel": "书名·简介·封面",
+      "openedFrom": "[data-feature-id=\"book-identity\"]",
+      "rendered": true,
+      "title": "书名·简介·封面",
+      "accessibleLabel": "书名·简介·封面",
+      "visibleText": [
+        "更多功能",
+        "书名·简介·封面",
+        "读取作品内容，批量设计书名、简介与封面",
+        "管理档案",
+        "生成设置",
+        "模型设置",
+        "配置图片模型",
+        "全部",
+        "短篇",
+        "剧本",
+        "长篇",
+        "还没有作品，去创作空间新建",
+        "去创作空间"
+      ],
+      "alerts": [],
+      "visibleButtons": [
+        {
+          "label": "管理档案",
+          "disabled": false
+        },
+        {
+          "label": "生成设置",
+          "disabled": true
+        },
+        {
+          "label": "模型设置",
+          "disabled": false
+        },
+        {
+          "label": "配置图片模型",
+          "disabled": false
+        },
+        {
+          "label": "全部",
+          "disabled": false
+        },
+        {
+          "label": "短篇",
+          "disabled": false
+        },
+        {
+          "label": "剧本",
+          "disabled": false
+        },
+        {
+          "label": "长篇",
+          "disabled": false
+        },
+        {
+          "label": "去创作空间",
+          "disabled": false
+        }
+      ],
+      "placeholders": [],
+      "controlCount": 8,
+      "state": "正常空态或待输入",
+      "evidence": [
+        "还没有作品，去创作空间新建"
+      ],
+      "screenshot": "14-book-identity.png",
+      "rendererConsoleErrors": []
+    },
+    {
+      "id": "agent-teams",
+      "sidebarLabel": "智能体团队",
+      "openedFrom": "[data-nav-id=\"agent-teams\"]",
+      "rendered": true,
+      "state": "可用",
+      "rendererConsoleErrors": [],
+      "title": "智能体团队",
+      "bodyClass": "agent-team-main-view",
+      "visibleText": [
+        "智能体团队",
+        "导入团队",
+        "新建团队",
+        "当前生效",
+        "短篇",
+        "未启用",
+        "剧本",
+        "未启用",
+        "长篇",
+        "未启用",
+        "学术写作",
+        "未启用",
+        "剧本杀",
+        "未启用",
+        "团队如何生效",
+        "展开",
+        "创作团队",
+        "5",
+        "全部",
+        "短篇",
+        "剧本",
+        "长篇",
+        "学术写作",
+        "剧本杀",
+        "默认短篇团队",
+        "短篇",
+        "0 个子智能体",
+        "并行已关闭",
+        "未启用",
+        "默认剧本团队"
+      ],
+      "tabs": [
+        "导入团队",
+        "新建团队",
+        "展开",
+        "全部",
+        "短篇",
+        "剧本",
+        "长篇",
+        "学术写作",
+        "剧本杀",
+        "默认短篇团队\n短篇\n0 个子智能体\n并行已关闭",
+        "默认剧本团队\n剧本\n0 个子智能体\n并行已关闭",
+        "默认长篇团队\n长篇\n6 个子智能体\n并行已关闭",
+        "默认学术团队\n学术写作\n5 个子智能体\n并行已关闭",
+        "默认剧本杀团队\n剧本杀\n4 个子智能体\n并行已关闭"
+      ],
+      "selected": true,
+      "defaultTeamsVisible": true,
+      "evidence": [
+        "显示内置团队及子智能体数量"
+      ],
+      "screenshot": "15-agent-teams.png"
+    }
+  ],
+  "mode": "专家模式 · 切回新手开箱",
+  "settings": {
+    "configuration": [
+      {
+        "id": "chat-assistant",
+        "label": "聊天",
+        "enabled": true
+      },
+      {
+        "id": "skill-marketplace",
+        "label": "资源广场",
+        "enabled": true
+      },
+      {
+        "id": "short-book-analysis",
+        "label": "短篇拆书分析",
+        "enabled": true
+      },
+      {
+        "id": "long-book-analysis",
+        "label": "长篇拆书分析",
+        "enabled": true
+      },
+      {
+        "id": "device-sync",
+        "label": "双端同步",
+        "enabled": true
+      },
+      {
+        "id": "long-book-decomposition",
+        "label": "长篇整书拆解",
+        "enabled": false
+      },
+      {
+        "id": "long-material-pack",
+        "label": "长篇转素材库",
+        "enabled": false
+      },
+      {
+        "id": "revision-analysis",
+        "label": "修改分析",
+        "enabled": false
+      },
+      {
+        "id": "style-comparison",
+        "label": "文风比对",
+        "enabled": false
+      },
+      {
+        "id": "imitation-writing",
+        "label": "仿写工坊",
+        "enabled": true
+      },
+      {
+        "id": "character-theater",
+        "label": "人物剧场",
+        "enabled": true
+      },
+      {
+        "id": "brainhole-studio",
+        "label": "脑洞工坊",
+        "enabled": true
+      },
+      {
+        "id": "story-studio",
+        "label": "图谱与提示词台",
+        "enabled": true
+      },
+      {
+        "id": "book-identity",
+        "label": "书名·简介·封面",
+        "enabled": false
+      }
+    ],
+    "flipped": [
+      "long-book-decomposition",
+      "long-material-pack",
+      "revision-analysis",
+      "style-comparison",
+      "book-identity"
+    ],
+    "after": [
+      {
+        "id": "chat-assistant",
+        "enabled": true
+      },
+      {
+        "id": "skill-marketplace",
+        "enabled": true
+      },
+      {
+        "id": "short-book-analysis",
+        "enabled": true
+      },
+      {
+        "id": "long-book-analysis",
+        "enabled": true
+      },
+      {
+        "id": "device-sync",
+        "enabled": true
+      },
+      {
+        "id": "long-book-decomposition",
+        "enabled": true
+      },
+      {
+        "id": "long-material-pack",
+        "enabled": true
+      },
+      {
+        "id": "revision-analysis",
+        "enabled": true
+      },
+      {
+        "id": "style-comparison",
+        "enabled": true
+      },
+      {
+        "id": "imitation-writing",
+        "enabled": true
+      },
+      {
+        "id": "character-theater",
+        "enabled": true
+      },
+      {
+        "id": "brainhole-studio",
+        "enabled": true
+      },
+      {
+        "id": "story-studio",
+        "enabled": true
+      },
+      {
+        "id": "book-identity",
+        "enabled": true
+      }
+    ],
+    "settingsScreenshot": "00-all-enabled.png"
+  },
+  "visible": [
+    {
+      "id": "chat-assistant",
+      "label": "聊天"
+    },
+    {
+      "id": "skill-marketplace",
+      "label": "资源广场"
+    },
+    {
+      "id": "short-book-analysis",
+      "label": "短篇拆书分析"
+    },
+    {
+      "id": "long-book-analysis",
+      "label": "长篇拆书分析"
+    },
+    {
+      "id": "device-sync",
+      "label": "双端同步"
+    },
+    {
+      "id": "long-book-decomposition",
+      "label": "长篇整书拆解"
+    },
+    {
+      "id": "long-material-pack",
+      "label": "长篇转素材库"
+    },
+    {
+      "id": "revision-analysis",
+      "label": "修改分析"
+    },
+    {
+      "id": "style-comparison",
+      "label": "文风比对"
+    },
+    {
+      "id": "imitation-writing",
+      "label": "仿写工坊"
+    },
+    {
+      "id": "character-theater",
+      "label": "人物剧场"
+    },
+    {
+      "id": "brainhole-studio",
+      "label": "脑洞工坊"
+    },
+    {
+      "id": "story-studio",
+      "label": "图谱与提示词台"
+    },
+    {
+      "id": "book-identity",
+      "label": "书名·简介·封面"
+    }
+  ],
+  "window": {
+    "app": "Writer",
+    "vp": [
+      1200,
+      780
+    ],
+    "outer": [
+      1216,
+      808
+    ],
+    "draft": "document-editor transient-scrollbar",
+    "theme": "light",
+    "fonts": "14px",
+    "shell": "desktop-shell is-right-collapsed is-editor-agent-layout",
+    "rails": [
+      [
+        "icon-button editor-pane-toggle",
+        "",
+        "展开智能体栏"
+      ]
+    ]
+  },
+  "coverage": {
+    "expected": 14,
+    "actual": 14,
+    "allSettingsOn": true,
+    "opened": 15,
+    "expertRowOpened": true,
+    "screenshots": [
+      {
+        "name": "00-all-enabled.png",
+        "width": 1200,
+        "height": 780
+      },
+      {
+        "name": "01-chat-assistant.png",
+        "width": 1200,
+        "height": 780
+      },
+      {
+        "name": "02-skill-marketplace.png",
+        "width": 1200,
+        "height": 780
+      },
+      {
+        "name": "03-short-book-analysis.png",
+        "width": 1200,
+        "height": 780
+      },
+      {
+        "name": "04-long-book-analysis.png",
+        "width": 1200,
+        "height": 780
+      },
+      {
+        "name": "05-device-sync.png",
+        "width": 1200,
+        "height": 780
+      },
+      {
+        "name": "06-long-book-decomposition.png",
+        "width": 1200,
+        "height": 780
+      },
+      {
+        "name": "07-long-material-pack.png",
+        "width": 1200,
+        "height": 780
+      },
+      {
+        "name": "08-revision-analysis.png",
+        "width": 1200,
+        "height": 780
+      },
+      {
+        "name": "09-style-comparison.png",
+        "width": 1200,
+        "height": 780
+      },
+      {
+        "name": "10-imitation-writing.png",
+        "width": 1200,
+        "height": 780
+      },
+      {
+        "name": "11-character-theater.png",
+        "width": 1200,
+        "height": 780
+      },
+      {
+        "name": "12-brainhole-studio.png",
+        "width": 1200,
+        "height": 780
+      },
+      {
+        "name": "13-story-studio.png",
+        "width": 1200,
+        "height": 780
+      },
+      {
+        "name": "14-book-identity.png",
+        "width": 1200,
+        "height": 780
+      },
+      {
+        "name": "15-agent-teams.png",
+        "width": 1200,
+        "height": 780
+      }
+    ]
+  },
+  "consoleErrors": []
+}

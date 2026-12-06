@@ -97,6 +97,7 @@ const diskIntegrationTests = [
   "apps/desktop/src/main/subscriptions/manager-and-ipc.test.ts",
   "apps/desktop/src/main/subscriptions/internal-bridge.test.ts",
   "apps/desktop/src/main/subscriptions/providers/providers.test.ts",
+  "apps/desktop/src/main/expert-market/*.test.ts",
   "apps/desktop/src/main/workspace-directory-store.test.ts",
   "apps/desktop/src/utilities/book-identity/commands.test.ts",
   "apps/desktop/src/utilities/book-identity/store.test.ts",

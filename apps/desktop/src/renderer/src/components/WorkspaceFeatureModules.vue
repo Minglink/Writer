@@ -35,6 +35,10 @@ import {
   ShortBookAnalysisPage,
   RevisionAnalysisPage,
   StyleComparisonPage,
+  ImitationWritingPage,
+  CharacterTheaterPage,
+  BrainholeStudioPage,
+  StoryStudioPage,
   SettingsPage,
   MarketplacePage,
   MysteryWorkspaceModule,
@@ -370,6 +374,68 @@ const emit = defineEmits<{
     <StyleComparisonPage
       :models="module.models"
       :preferred-model-id="module.preferredModelId"
+    />
+  </WorkspaceFeatureFrame>
+
+  <WorkspaceFeatureFrame
+    v-else-if="module.kind === 'imitation-writing'"
+    class="style-comparison-main-view"
+    :left-collapsed="leftCollapsed"
+    expand-button-class="marketplace-expand-sidebar"
+    :label="t('styleComparison')"
+    @expand-left="emit('expandLeft')"
+  >
+    <ImitationWritingPage
+      :models="module.models"
+      :preferred-model-id="module.preferredModelId"
+      @refresh-catalog="emit('refreshCatalog')"
+      @open-long-book="emit('openLongBook', $event)"
+      @open-book="emit('openIdentityBook', $event)"
+    />
+  </WorkspaceFeatureFrame>
+
+  <WorkspaceFeatureFrame
+    v-else-if="module.kind === 'character-theater'"
+    class="style-comparison-main-view"
+    :left-collapsed="leftCollapsed"
+    expand-button-class="marketplace-expand-sidebar"
+    :label="t('styleComparison')"
+    @expand-left="emit('expandLeft')"
+  >
+    <CharacterTheaterPage
+      :models="module.models"
+      :preferred-model-id="module.preferredModelId"
+    />
+  </WorkspaceFeatureFrame>
+
+  <WorkspaceFeatureFrame
+    v-else-if="module.kind === 'brainhole-studio'"
+    class="style-comparison-main-view"
+    :left-collapsed="leftCollapsed"
+    expand-button-class="marketplace-expand-sidebar"
+    :label="t('styleComparison')"
+    @expand-left="emit('expandLeft')"
+  >
+    <BrainholeStudioPage
+      :models="module.models"
+      :preferred-model-id="module.preferredModelId"
+      @refresh-catalog="emit('refreshCatalog')"
+      @open-book="emit('openIdentityBook', $event)"
+    />
+  </WorkspaceFeatureFrame>
+
+  <WorkspaceFeatureFrame
+    v-else-if="module.kind === 'story-studio'"
+    class="style-comparison-main-view"
+    :left-collapsed="leftCollapsed"
+    expand-button-class="marketplace-expand-sidebar"
+    :label="t('styleComparison')"
+    @expand-left="emit('expandLeft')"
+  >
+    <StoryStudioPage
+      :models="module.models"
+      :preferred-model-id="module.preferredModelId"
+      @open-book="emit('openIdentityBook', $event)"
     />
   </WorkspaceFeatureFrame>
 

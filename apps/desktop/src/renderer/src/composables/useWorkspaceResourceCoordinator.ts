@@ -35,6 +35,8 @@ import { buildLibraryAgentWorkspaceContext } from "../utils/libraryAgentContext"
 import { activeAgentDocumentForSelection } from "../utils/agentRunPreferences";
 import { useBookPanePreferenceKey } from "./useBookPanePreferenceKey";
 import type { ResourceTreeLookup } from "../utils/resourceTreeLookup";
+import { prefetchLongWorkspaceModule } from "../components/lazyFeatureImports";
+import { beginTtfeOpen } from "../utils/ttfeMarks";
 
 const t = createScopedTranslator("workspace");
 
@@ -780,6 +782,8 @@ export function useWorkspaceResourceCoordinator(
       return;
     }
     if (node.longBookId) {
+      beginTtfeOpen(node.longBookId);
+      void prefetchLongWorkspaceModule().catch(() => undefined);
       if (
         !(await longNavigation.saveActiveEditorBeforeLeaving(
           node.longBookId

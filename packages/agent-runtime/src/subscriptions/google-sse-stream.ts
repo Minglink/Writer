@@ -249,8 +249,31 @@ export interface StreamGoogleSubscriptionParams {
   options?: SimpleStreamOptions;
   mode: GoogleSubscriptionMode;
   defaultBaseUrl: string;
+  fallbackBaseUrls?: readonly string[];
   defaultHeaders: Record<string, string>;
   fetcher?: GoogleSubscriptionFetcher;
+}
+
+const ENDPOINT_FAILOVER_STATUSES = new Set([429, 500, 502, 503, 504]);
+
+function resolveCandidateEndpoints(
+  modelBaseUrl: string | undefined,
+  defaultBaseUrl: string,
+  fallbackBaseUrls?: readonly string[]
+): string[] {
+  const primaryBase = (modelBaseUrl || defaultBaseUrl).replace(/\/+$/u, "");
+  const bases = [primaryBase];
+  if (fallbackBaseUrls && fallbackBaseUrls.length > 0) {
+    const normalizedFallbacks = fallbackBaseUrls.map((item) =>
+      item.replace(/\/+$/u, "")
+    );
+    if (normalizedFallbacks.includes(primaryBase)) {
+      for (const candidate of normalizedFallbacks) {
+        if (!bases.includes(candidate)) bases.push(candidate);
+      }
+    }
+  }
+  return bases.map((base) => resolveEndpointUrl(base, defaultBaseUrl));
 }
 
 export function streamGoogleSubscription({
@@ -259,6 +282,7 @@ export function streamGoogleSubscription({
   options,
   mode,
   defaultBaseUrl,
+  fallbackBaseUrls,
   defaultHeaders,
   fetcher = fetch
 }: StreamGoogleSubscriptionParams) {
@@ -316,18 +340,51 @@ export function streamGoogleSubscription({
         }
       }
 
-      const url = resolveEndpointUrl(model.baseUrl, defaultBaseUrl);
-      const response = await fetcher(url, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "text/event-stream",
-          Authorization: `Bearer ${apiKey}`,
-          ...combinedHeaders
-        },
-        body: JSON.stringify(payload),
-        ...(options?.signal ? { signal: options.signal } : {})
-      });
+      const candidateUrls = resolveCandidateEndpoints(
+        model.baseUrl,
+        defaultBaseUrl,
+        fallbackBaseUrls
+      );
+      let response: Response | undefined;
+      let lastNetworkError: unknown;
+      for (let idx = 0; idx < candidateUrls.length; idx += 1) {
+        const url = candidateUrls[idx]!;
+        const hasFallback = idx + 1 < candidateUrls.length;
+        try {
+          const attempt = await fetcher(url, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "text/event-stream",
+              Authorization: `Bearer ${apiKey}`,
+              ...combinedHeaders
+            },
+            body: JSON.stringify(payload),
+            ...(options?.signal ? { signal: options.signal } : {})
+          });
+          if (
+            !attempt.ok &&
+            hasFallback &&
+            ENDPOINT_FAILOVER_STATUSES.has(attempt.status) &&
+            !options?.signal?.aborted
+          ) {
+            await attempt.text().catch(() => "");
+            continue;
+          }
+          response = attempt;
+          break;
+        } catch (error: unknown) {
+          lastNetworkError = error;
+          if (!hasFallback || options?.signal?.aborted) {
+            throw error;
+          }
+        }
+      }
+      if (!response) {
+        throw lastNetworkError instanceof Error
+          ? lastNetworkError
+          : new Error("Google 订阅接口请求失败。");
+      }
 
       if (!response.ok) {
         const errorText = await response.text().catch(() => "");

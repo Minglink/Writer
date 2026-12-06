@@ -89,9 +89,11 @@ describe("long-form renderer vertical slice: bindings-and-structure", () => {
     );
     expect(workspaceDialogLayerSource).toContain("<LongLegacySyncDialog");
     expect(workspaceDialogLayerSource).toContain("<LongBookRemovalDialog");
-    expect(appSource).toContain('@confirm-legacy-sync="confirmLegacySync"');
     expect(appSource).toContain(
-      '@confirm-long-removal="confirmLongBookRemoval"'
+      '@confirm-legacy-sync="longBookLifecycle.confirmLegacySync"'
+    );
+    expect(appSource).toContain(
+      '@confirm-long-removal="longBookLifecycle.confirmLongBookRemoval"'
     );
     expect(legacySyncSource).toContain(
       "chooseContentToAppendToThisNovelExistingContent"
@@ -159,7 +161,7 @@ describe("long-form renderer vertical slice: bindings-and-structure", () => {
       "emit('syncLongWorldbuilding', payload, completion)"
     );
     expect(appSource).toContain(
-      '@sync-long-worldbuilding="handleLongWorldbuildingSync"'
+      '@sync-long-worldbuilding="longStructure.handleLongWorldbuildingSync"'
     );
     expect(longStructureTransactionsSource).toContain(
       "const impact = previewLongWorkspaceOperations("

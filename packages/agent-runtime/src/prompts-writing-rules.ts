@@ -1,4 +1,4 @@
-import type { PromptLocale } from "@writer/contracts";
+import type { CloudExpertRef, PromptLocale } from "@writer/contracts";
 
 import {
   WRITING_DRAFT_SECTION_RENAME_GUIDANCE,
@@ -9,6 +9,7 @@ export interface WritingRulesOptions {
   workspaceType: "short" | "script";
   characterFormat: "text" | "list";
   toolNames?: readonly string[];
+  activeCloudExpert?: CloudExpertRef;
 }
 
 /**
@@ -38,6 +39,13 @@ function renderChineseRules(options: WritingRulesOptions): string {
     ...(options.toolNames?.includes("ask_user_question")
       ? ["只在缺少关键信息时使用 ask_user_question，不重复写入审批。"]
       : []),
+    ...(options.toolNames?.includes("spawn_subagent")
+      ? [
+          options.activeCloudExpert
+            ? `spawn_subagent 已开放，且你当前挂载了云端伴写专家「${options.activeCloudExpert.expertTitle}」（stage=${options.activeCloudExpert.stageTag ?? "general"}）：属于该伴写专家专攻环节的工作由你亲自执笔完成，其余环节（或 #成员名 点名工作）优先通过 spawn_subagent 调度对应团队成员协同。`
+            : `spawn_subagent 已开放（当前已启用团队模式，必须调度优先）：凡是已启用子智能体职责覆盖的${kind}规划、人设、起稿、润色或连贯审校任务，优先通过 spawn_subagent 委派给对应成员完成（用户以 #成员名 点名的工作原样转交；向具备写入工具的成员派发写稿/改稿任务时必须要求其直接调用 create / edit 写入目标对象 ID，若子智能体只返回纯文本未调写入工具，由你调用 edit / create 补齐落盘后再向作者确认）；仅在无成员匹配、仅需轻量目录核对，或用户明确指定主智能体亲自执行时直接动笔。`
+        ]
+      : []),
     "",
     "【作品对象定位】",
     "- 所有对象都用稳定 id 定位。id 只能来自作品目录或工具返回值；不要把人名、标题或文件路径当作 id，也不要猜测不存在的剧情阶段。",
@@ -64,7 +72,7 @@ function renderChineseRules(options: WritingRulesOptions): string {
     `- meta 只修改工具支持的结构字段（人物名称或上移、下移、剧情阶段标题或说明、${unit}标题、篇幅要求或目录位置），每次只改一项小节属性，不要用正文伪造结构变化。剧情阶段的标题和说明同样是短篇与剧本共享的全局结构定义，修改会影响所有作品并需要用户确认；除非用户明确要求，不要修改。`,
     "- 工具返回“未修改”时没有生成提案：目标已一致时无需重试；其余情况按返回说明处理。",
     `- delete 只做真正的删除：kind=character 删除人物卡及其文件；kind=draft_section 删除整个${unit}及其 body、state 两份文件，不接受 document，正文至少保留一个${unit}。清空${kind}上下文（AGENTS.md）、人物总稿或剧情阶段的内容不是删除，用 edit 传 content="" 和 overwrite_mode=replace_all。`,
-    `- 写回的内容只能是正式的作品上下文、人物设定、剧情成果、${prose}或状态，不混入标题、相邻${unit}、分析过程、操作说明或聊天回复。`,
+    `- 写回的内容只能是正式的作品上下文、人物设定、剧情成果、${prose}或状态，不混入标题、相邻${unit}、分析过程、操作说明或聊天回复。起稿或修改时直接调用 create / edit 并将完整文本传入 content 参数（或局部修改传入 replacements），切勿先在聊天回复中输出整篇正文再调工具。`,
     "- 阶段切换、剧情阶段排序和剧情结构删除由用户在界面完成；没有对应工具时，说明应在哪里操作，不得声称已经执行。",
     `- read、create、edit、delete 不受界面当前阶段限制，可以直接操作${kind}上下文（AGENTS.md）及人物、剧情、正文任一阶段的对象。`,
     "",
@@ -88,6 +96,13 @@ function renderEnglishRules(options: WritingRulesOptions): string {
     ...(options.toolNames?.includes("ask_user_question")
       ? [
           "Use ask_user_question only for missing information. Do not repeat write approval."
+        ]
+      : []),
+    ...(options.toolNames?.includes("spawn_subagent")
+      ? [
+          options.activeCloudExpert
+            ? `spawn_subagent is available alongside Active Cloud Co-Writer "${options.activeCloudExpert.expertTitle}" (stage=${options.activeCloudExpert.stageTag ?? "general"}): execute tasks matching your active cloud specialty directly yourself, and delegate other stages (or #member requests) via spawn_subagent.`
+            : `spawn_subagent is available (Team mode active — coordinator first): whenever a ${kind} planning, character, drafting, polishing or continuity task matches an enabled subagent in spawn_subagent, delegate it first (forwarding #member tasks verbatim and instructing non-read-only members to call create/edit on the target ID directly; if a subagent returns text without calling a write tool, call edit/create yourself to save it before reporting it written); act directly only when no enabled member fits, for light directory checks, or when the user explicitly asks you to handle it yourself.`
         ]
       : []),
     "",
@@ -116,7 +131,7 @@ function renderEnglishRules(options: WritingRulesOptions): string {
     `- meta changes only the structural fields the tool supports (character name or position (up/down), plot stage title or description, ${unit} title, length target or directory position). Change one section property per call. Never fake a structural change through body text. A plot stage's title and description are also part of the global structure shared by short fiction and screenplays: changing them affects every work and needs the user's confirmation, so do not change them unless the user explicitly asks.`,
     '- When a tool returns "Not changed", no proposal was created: if the target already matches, no retry is needed. Otherwise follow the recovery instructions.',
     `- delete only performs real deletions: kind=character removes a character card and its file; kind=draft_section removes the whole ${unit} with both its body and state files, takes no document, and the manuscript must keep at least one ${unit}. Clearing the work context (AGENTS.md), the character overview or a plot stage's text is not a deletion: use edit with content="" and overwrite_mode=replace_all.`,
-    `- Write back only final work context, character design, plot results, ${prose} or state. Never mix in titles, neighboring ${unit}s, analysis, operating notes or chat replies.`,
+    `- Write back only final work context, character design, plot results, ${prose} or state. Never mix in titles, neighboring ${unit}s, analysis, operating notes or chat replies. Call create / edit directly with the full text in content (or local changes in replacements) instead of printing the full manuscript in chat before calling the tool.`,
     "- Switching stages, reordering plot stages and deleting plot structure are done by the user in the interface. Without a matching tool, tell the user where to do it; never claim it is done.",
     "- read, create, edit and delete are not limited by the stage open in the interface: they can work on the work context (AGENTS.md) and objects of the character, plot and manuscript stages directly.",
     "",

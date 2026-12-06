@@ -25,6 +25,7 @@ import type { MysteryAgentConfigStore } from "../mystery-agent-config-store";
 import type { exportLongManuscript } from "../long-manuscript-export";
 import type { ModelConfigStore } from "../model-config-store";
 import type { SubscriptionAccountManager } from "../subscriptions";
+import type { ExpertMarketService } from "../expert-market/expert-market-service";
 import type { ModelUsageStore } from "../model-usage-store";
 import type { exportShortManuscript } from "../short-manuscript-export";
 import type { UtilitySupervisor } from "../supervisor";
@@ -71,6 +72,7 @@ export interface IpcCommandContext {
   requireGeneralSettingsStore: () => GeneralSettingsStore;
   /** Search settings for one run; absent or undefined means no search tool. */
   resolveWebSearch?: () => Promise<WebSearchRuntimeConfig | undefined>;
+  getExpertMarketService?: () => ExpertMarketService | undefined;
   exportAcademicManuscript: typeof exportAcademicManuscript;
   exportShortManuscript: typeof exportShortManuscript;
   exportLongManuscript: typeof exportLongManuscript;

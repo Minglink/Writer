@@ -261,4 +261,37 @@ describe("portable tool schema compatibility", () => {
       }
     });
   });
+
+  it("applies portable grammar and keyless OpenAI-completions compat for LM Studio and localhost endpoints", async () => {
+    const lmStudioConfig: AgentProviderRuntimeConfig = {
+      id: "local-lmstudio",
+      label: "Local LM Studio",
+      provider: "custom",
+      modelId: "local-test-model",
+      api: "openai-completions",
+      baseUrl: "http://localhost:1234/v1",
+      reasoning: true,
+      defaultThinkingLevel: "off",
+      thinkingLevelOptions: ["low", "medium", "high"],
+      temperatureOptions: [0.2, 0.7, 1.0],
+      apiKey: ""
+    };
+
+    const { model } = buildProviderRuntime(lmStudioConfig, 0.7, "off", {
+      portableToolSchemaProfile: "writing-workspace"
+    });
+    expect(model.compat).toMatchObject({
+      supportsStore: false,
+      supportsDeveloperRole: false,
+      maxTokensField: "max_tokens"
+    });
+
+    const writingParams = await captureToolParameters(
+      lmStudioConfig,
+      "writing-workspace"
+    );
+    const serialized = JSON.stringify(writingParams);
+    expect(serialized).not.toContain('"maxLength"');
+    expect(serialized).not.toContain('"maxItems"');
+  });
 });

@@ -207,6 +207,9 @@ onBeforeUnmount(() => {
             :options="modelOptions"
             :accessible-label="t('longBookAnalysis.analysisModel')"
             :placeholder="t('longBookAnalysis.modelNotConfigured')"
+            :menu-min-width="320"
+            :menu-max-height="340"
+            :menu-z-index="1100"
             :disabled="disabled || !modelOptions.length"
             @update:model-value="selectModel"
           />
@@ -218,6 +221,9 @@ onBeforeUnmount(() => {
             :model-value="thinkingLevel"
             :options="thinkingOptions"
             :accessible-label="t('longBookAnalysis.thinkingLevel')"
+            :menu-min-width="220"
+            :menu-max-height="260"
+            :menu-z-index="1100"
             :disabled="disabled || !selectedModel"
             @update:model-value="selectThinking"
           />

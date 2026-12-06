@@ -1,0 +1,64 @@
+{
+  "tag": "pack-0717",
+  "method": "Seed the existing isolated A/B test workspace with a snapshot of A waiting for a future retry, then exercise the normal B-view controls",
+  "appFolder": "writer-019-autonomous-pack-final-snapshot",
+  "package": {
+    "source": "C:/Users/Administrator/Desktop/Writer/apps/desktop/release/win-unpacked",
+    "asar": {
+      "modifiedUtc": "2026-12-02T23:17:25.612Z",
+      "bytes": 31875651,
+      "sha256": "075b86d489c75fe1508f36b957394bc18aa288fb5925230d774bc19ebfa047c3"
+    },
+    "writerExe": {
+      "modifiedUtc": "2026-12-02T23:17:26.165Z",
+      "bytes": 232351744,
+      "sha256": "8558be700bbb754e48c16c23f649f698adb50f514e8823570b9eef5a024634a0"
+    },
+    "snapshotVerified": true
+  },
+  "process": 47236,
+  "initial": {
+    "status": "待机",
+    "view": "longbook_9541adaf",
+    "button": {
+      "start": true,
+      "reset": true
+    },
+    "hint": "《QA 019 限流 A 原任务》有后台连写任务。运行结束或回到该书后可继续操作。 (60s)",
+    "state": {
+      "status": "waiting_quota",
+      "activeJob": "longbook_bdd0716e",
+      "deadline": 1796253588291
+    }
+  },
+  "afterSecond": {
+    "status": "待机",
+    "view": "longbook_9541adaf",
+    "button": {
+      "start": true,
+      "reset": true
+    },
+    "hint": "《QA 019 限流 A 原任务》有后台连写任务。运行结束或回到该书后可继续操作。 (59s)",
+    "state": {
+      "status": "waiting_quota",
+      "activeJob": "longbook_bdd0716e",
+      "deadline": 1796253588291
+    }
+  },
+  "afterBControls": {
+    "status": "待机",
+    "view": "longbook_9541adaf",
+    "button": {
+      "start": true,
+      "reset": true
+    },
+    "hint": "《QA 019 限流 A 原任务》有后台连写任务。运行结束或回到该书后可继续操作。 (59s)",
+    "state": {
+      "status": "waiting_quota",
+      "activeJob": "longbook_bdd0716e",
+      "deadline": 1796253588291
+    }
+  },
+  "pass": true,
+  "errors": []
+}

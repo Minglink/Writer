@@ -76,17 +76,21 @@ export function usePopupSelect(
     const dialog = trigger.value.closest('[role="dialog"]');
     if (dialog) {
       const dialogRect = dialog.getBoundingClientRect();
-      topBoundary = Math.max(topBoundary, dialogRect.top + viewportMargin);
-      bottomBoundary = Math.min(
-        bottomBoundary,
-        dialogRect.bottom - viewportMargin
-      );
-      const actions = dialog.querySelector<HTMLElement>(".dialog-actions");
-      if (actions && !actions.contains(trigger.value)) {
+      // Only clamp inside full-size modal dialogs; compact floating popovers
+      // (such as AnalysisModelSettings) must allow menus to use viewport space.
+      if (dialogRect.bottom - dialogRect.top >= props.menuMaxHeight + 40) {
+        topBoundary = Math.max(topBoundary, dialogRect.top + viewportMargin);
         bottomBoundary = Math.min(
           bottomBoundary,
-          actions.getBoundingClientRect().top - viewportMargin
+          dialogRect.bottom - viewportMargin
         );
+        const actions = dialog.querySelector<HTMLElement>(".dialog-actions");
+        if (actions && !actions.contains(trigger.value)) {
+          bottomBoundary = Math.min(
+            bottomBoundary,
+            actions.getBoundingClientRect().top - viewportMargin
+          );
+        }
       }
     }
     for (
@@ -157,7 +161,10 @@ export function usePopupSelect(
   function revealSelectedOption(): void {
     scrollSelectedIntoView(
       menu.value,
-      optionElements.value[selectedEnabledIndex()]
+      optionElements.value[selectedEnabledIndex()],
+      menu.value && menu.value.clientHeight < 180
+        ? { block: "nearest" }
+        : undefined
     );
   }
 
@@ -349,15 +356,35 @@ export function usePopupSelect(
   );
 
   onMounted(() => {
-    document.addEventListener("pointerdown", handleDocumentPointerdown);
-    window.addEventListener("resize", handleViewportChange);
-    document.addEventListener("scroll", handleViewportChange, true);
+    if (
+      typeof document !== "undefined" &&
+      typeof document.addEventListener === "function"
+    ) {
+      document.addEventListener("pointerdown", handleDocumentPointerdown);
+      document.addEventListener("scroll", handleViewportChange, true);
+    }
+    if (
+      typeof window !== "undefined" &&
+      typeof window.addEventListener === "function"
+    ) {
+      window.addEventListener("resize", handleViewportChange);
+    }
   });
 
   onBeforeUnmount(() => {
-    document.removeEventListener("pointerdown", handleDocumentPointerdown);
-    window.removeEventListener("resize", handleViewportChange);
-    document.removeEventListener("scroll", handleViewportChange, true);
+    if (
+      typeof document !== "undefined" &&
+      typeof document.removeEventListener === "function"
+    ) {
+      document.removeEventListener("pointerdown", handleDocumentPointerdown);
+      document.removeEventListener("scroll", handleViewportChange, true);
+    }
+    if (
+      typeof window !== "undefined" &&
+      typeof window.removeEventListener === "function"
+    ) {
+      window.removeEventListener("resize", handleViewportChange);
+    }
   });
 
   return {

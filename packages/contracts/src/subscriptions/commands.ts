@@ -55,6 +55,20 @@ export type SubscriptionCancelAuthInput = z.infer<
   typeof SubscriptionCancelAuthInputSchema
 >;
 
+export const SubscriptionSubmitAuthCallbackInputSchema = z
+  .object({
+    authSessionId: z
+      .string()
+      .trim()
+      .min(1)
+      .max(SUBSCRIPTION_AUTH_SESSION_ID_MAX_LENGTH),
+    callbackInput: z.string().trim().min(1).max(8_192)
+  })
+  .strict();
+export type SubscriptionSubmitAuthCallbackInput = z.infer<
+  typeof SubscriptionSubmitAuthCallbackInputSchema
+>;
+
 export const SubscriptionScanLocalInputSchema = z
   .object({
     provider: SubscriptionProviderIdSchema.optional()
@@ -176,6 +190,11 @@ export const SubscriptionCommandSchemas = [
   envelope("subscriptions.getState", z.object({}).strict()),
   envelope("subscriptions.startAuth", SubscriptionStartAuthInputSchema),
   envelope("subscriptions.cancelAuth", SubscriptionCancelAuthInputSchema),
+  envelope(
+    "subscriptions.submitAuthCallback",
+    SubscriptionSubmitAuthCallbackInputSchema
+  ),
+  envelope("subscriptions.diagnoseNetwork", z.object({}).strict()),
   envelope("subscriptions.scanLocal", SubscriptionScanLocalInputSchema),
   envelope("subscriptions.importLocal", SubscriptionImportLocalInputSchema),
   envelope("subscriptions.importManual", SubscriptionImportManualInputSchema),

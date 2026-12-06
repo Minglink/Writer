@@ -18,11 +18,15 @@ import { AgentRunRegistry } from "./agent-run-registry";
 import { createDecompositionServices } from "./agent-decomposition-services";
 import { bootUtility } from "./runtime";
 
-/** A long project chat reads the book through the Core query bridge. */
+/** A long project chat or studio analysis agent reads the book through the Core query bridge. */
 function readsLongProject({ task }: ExtrasAgentRunSpec): boolean {
   return (
     (task.agentId === "chat-project" &&
       task.input.project.projectType === "long") ||
+    (task.agentId === "story-graph-builder" &&
+      task.input.project.projectType === "long") ||
+    (task.agentId === "character-theater" &&
+      task.input.project?.projectType === "long") ||
     ((task.agentId === "book-title-design" ||
       task.agentId === "book-synopsis-design" ||
       task.agentId === "book-cover-design") &&

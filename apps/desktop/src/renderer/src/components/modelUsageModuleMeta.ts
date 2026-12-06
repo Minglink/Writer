@@ -1,4 +1,4 @@
-import { createScopedTranslator } from "../i18n";
+import { createScopedTranslator, locale } from "../i18n";
 import { academicTreeT } from "./academic/academicTreeLabels";
 import { mysteryLabels } from "../features/mystery/mysterySharedLabels";
 import type { ModelUsageModule } from "@writer/contracts";
@@ -106,6 +106,36 @@ export const MODULE_META: Record<
     },
     get detail() {
       return t("writingStyleSimilarityAnalysisOfTwoTexts");
+    }
+  },
+  "imitation-writing": {
+    get label() {
+      return locale.value.startsWith("en") ? "Imitation Studio" : "仿写工坊";
+    },
+    get detail() {
+      return locale.value.startsWith("en")
+        ? "Reference structure rewrite and original pivot"
+        : "范文拆解换皮重写与长篇原创转向";
+    }
+  },
+  "character-theater": {
+    get label() {
+      return locale.value.startsWith("en") ? "Character Theater" : "人物剧场";
+    },
+    get detail() {
+      return locale.value.startsWith("en")
+        ? "Monologue, multi-character roleplay and mini-theater"
+        : "角色独白访谈、多角色对戏、小剧场与酒馆圆桌";
+    }
+  },
+  "brainhole-studio": {
+    get label() {
+      return locale.value.startsWith("en") ? "Brainhole Studio" : "脑洞工坊";
+    },
+    get detail() {
+      return locale.value.startsWith("en")
+        ? "Viral lead cloning and anti-trope brainholes"
+        : "反套路脑洞与同类型爆款导语生成";
     }
   },
   "revision-analysis": {

@@ -41,6 +41,17 @@ import {
 import { ShortBookAnalysisRuntimeContextSchema } from "../short-book-analysis";
 import { ShortBookAnalysisPresetSchema } from "../short-book-analysis-presets";
 import { StyleComparisonRuntimeContextSchema } from "../style-comparison";
+import { ImitationWritingRuntimeContextSchema } from "../imitation-writing";
+import {
+  CharacterTheaterResolvedInputSchema,
+  CharacterTheaterRuntimeContextSchema
+} from "../character-theater";
+import { BrainholeStudioRuntimeContextSchema } from "../brainhole-studio";
+import {
+  StoryGraphBuilderResolvedInputSchema,
+  StoryGraphBuilderTaskInputSchema,
+  TeamPromptAdapterInputSchema
+} from "../story-studio";
 import { chatAssistantProjectKey } from "../chat-assistant-base";
 import {
   ChatNormalProfileSchema,
@@ -59,16 +70,26 @@ import {
   type ExtrasAgentId
 } from "./ids";
 import {
+  BrainholeStudioProfileSchema,
+  CharacterTheaterProfileSchema,
+  ImitationWritingProfileSchema,
   LongMaterialGuideProfileSchema,
   RevisionAnalysisProfileSchema,
-  StyleComparisonProfileSchema
+  StoryGraphBuilderProfileSchema,
+  StyleComparisonProfileSchema,
+  TeamPromptAdapterProfileSchema
 } from "./profiles";
 
 const EXTRAS_AGENT_INPUT_SCHEMAS = {
   "revision-analysis": RevisionAnalysisRuntimeContextSchema,
   "short-book-analysis": ShortBookAnalysisRuntimeContextSchema,
   "long-book-analysis": LongBookAnalysisRuntimeContextSchema,
-  "style-comparison": StyleComparisonRuntimeContextSchema
+  "style-comparison": StyleComparisonRuntimeContextSchema,
+  "imitation-writing": ImitationWritingRuntimeContextSchema,
+  "character-theater": CharacterTheaterRuntimeContextSchema,
+  "brainhole-studio": BrainholeStudioRuntimeContextSchema,
+  "story-graph-builder": StoryGraphBuilderTaskInputSchema,
+  "team-prompt-adapter": TeamPromptAdapterInputSchema
 } as const;
 
 function taskVariant<A extends ExtrasAgentId, I extends z.ZodType>(
@@ -99,6 +120,26 @@ export const ExtrasAgentTaskSchema = z.discriminatedUnion("agentId", [
   taskVariant(
     "style-comparison",
     EXTRAS_AGENT_INPUT_SCHEMAS["style-comparison"]
+  ),
+  taskVariant(
+    "imitation-writing",
+    EXTRAS_AGENT_INPUT_SCHEMAS["imitation-writing"]
+  ),
+  taskVariant(
+    "character-theater",
+    EXTRAS_AGENT_INPUT_SCHEMAS["character-theater"]
+  ),
+  taskVariant(
+    "brainhole-studio",
+    EXTRAS_AGENT_INPUT_SCHEMAS["brainhole-studio"]
+  ),
+  taskVariant(
+    "story-graph-builder",
+    EXTRAS_AGENT_INPUT_SCHEMAS["story-graph-builder"]
+  ),
+  taskVariant(
+    "team-prompt-adapter",
+    EXTRAS_AGENT_INPUT_SCHEMAS["team-prompt-adapter"]
   ),
   taskVariant("long-book-decomposition", DecompositionTaskInputSchema),
   taskVariant("long-material-guide", LongMaterialGuideTaskInputSchema),
@@ -170,6 +211,31 @@ export const ExtrasAgentResolvedTaskSchema = z.discriminatedUnion("agentId", [
     "style-comparison",
     StyleComparisonProfileSchema,
     EXTRAS_AGENT_INPUT_SCHEMAS["style-comparison"]
+  ),
+  resolvedVariant(
+    "imitation-writing",
+    ImitationWritingProfileSchema,
+    EXTRAS_AGENT_INPUT_SCHEMAS["imitation-writing"]
+  ),
+  resolvedVariant(
+    "character-theater",
+    CharacterTheaterProfileSchema,
+    CharacterTheaterResolvedInputSchema
+  ),
+  resolvedVariant(
+    "brainhole-studio",
+    BrainholeStudioProfileSchema,
+    EXTRAS_AGENT_INPUT_SCHEMAS["brainhole-studio"]
+  ),
+  resolvedVariant(
+    "story-graph-builder",
+    StoryGraphBuilderProfileSchema,
+    StoryGraphBuilderResolvedInputSchema
+  ),
+  resolvedVariant(
+    "team-prompt-adapter",
+    TeamPromptAdapterProfileSchema,
+    EXTRAS_AGENT_INPUT_SCHEMAS["team-prompt-adapter"]
   ),
   resolvedVariant(
     "long-book-decomposition",

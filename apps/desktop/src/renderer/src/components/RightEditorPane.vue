@@ -1,5 +1,9 @@
 <script setup lang="ts">
-import { createScopedTranslator, t as translate } from "../i18n";
+import {
+  captureManuscriptAuditEditViewport,
+  type ManuscriptAuditEdit
+} from "../composables/manuscriptAuditEdit";
+import { createScopedTranslator, locale, t as translate } from "../i18n";
 import {
   computed,
   defineAsyncComponent,
@@ -76,9 +80,15 @@ import { useBodyTextFormatting } from "../composables/useBodyTextFormatting";
 import { catalogBodyTextKind } from "../utils/bodyTextTarget";
 import EditorPaneToggle from "./EditorPaneToggle.vue";
 import CatalogEditorFooterMeta from "./CatalogEditorFooterMeta.vue";
-import EditorDocumentMetadata from "./EditorDocumentMetadata.vue";
-import EditorSearchHighlight from "./EditorSearchHighlight.vue";
-import EditableMarkdownPreview from "./EditableMarkdownPreview.vue";
+const EditorDocumentMetadata = defineAsyncComponent(
+  () => import("./EditorDocumentMetadata.vue")
+);
+const EditorSearchHighlight = defineAsyncComponent(
+  () => import("./EditorSearchHighlight.vue")
+);
+const EditableMarkdownPreview = defineAsyncComponent(
+  () => import("./EditableMarkdownPreview.vue")
+);
 import { countDocumentCharacters } from "../utils/bookImageText";
 import {
   applyMarkdownSourceEdit,
@@ -89,7 +99,9 @@ import {
   useBookImageResolver
 } from "../composables/bookImageContext";
 import { useBookImageInsertion } from "../composables/useBookImageInsertion";
-import PreviewOutlinePopover from "./PreviewOutlinePopover.vue";
+const PreviewOutlinePopover = defineAsyncComponent(
+  () => import("./PreviewOutlinePopover.vue")
+);
 import { AcademicReferenceCardBar } from "./lazyAppComponents";
 import { academicTreeT } from "./academic/academicTreeLabels";
 
@@ -196,6 +208,35 @@ const {
 const { resetToDefault, setViewMode, viewMode } = useTextViewMode({
   defaultMode: () => props.defaultViewMode
 });
+const ManuscriptAuditPanel = defineAsyncComponent(
+  () => import("./ManuscriptAuditPanel.vue")
+);
+const WorkspaceLaunchpad = defineAsyncComponent(
+  () => import("./WorkspaceLaunchpad.vue")
+);
+const isEmptyWorkspace = computed(
+  () => props.document.id === "writer-empty-workspace"
+);
+const auditPanelOpen = ref(false);
+const auditButtonLabel = computed(() =>
+  locale.value.startsWith("en") ? "Audit" : "成稿体检"
+);
+
+function handleAuditUpdateContent(
+  nextContent: string,
+  edit: ManuscriptAuditEdit
+): void {
+  const viewport = captureManuscriptAuditEditViewport(edit, {
+    input: () => editorInput.value,
+    preview: () => richMarkdownEditorAt(documentPreview.value),
+    documentKey: () => activeScrollMemoryKey.value
+  });
+  const delta = recordProgrammaticChange(nextContent, viewport.selection);
+  viewport.preserveSelectionBeforeRender();
+  updateContent(nextContent, delta);
+  void viewport.restore();
+}
+
 const {
   findPanelElement,
   findInput,
@@ -797,303 +838,338 @@ onBeforeUnmount(() => {
   <aside
     class="editor-pane"
     :class="{
-      'has-file-tabs': showDraftFileTabs || $slots['related-files']
+      'has-file-tabs':
+        !isEmptyWorkspace && (showDraftFileTabs || $slots['related-files']),
+      'is-launchpad': isEmptyWorkspace
     }"
     :data-workspace-type="document.workspaceType"
     :aria-label="t('textContent')"
   >
-    <nav
-      v-if="showDraftFileTabs || $slots['related-files']"
-      class="editor-file-tabs-bar"
-      @wheel="handleHorizontalOverflowWheel"
-    >
-      <div
-        class="draft-file-tabs"
-        role="tablist"
-        :aria-label="
-          $slots['related-files']
-            ? document.title
-            : t('valueFile', { arg0: draftUnitLabel })
-        "
-      >
-        <slot v-if="$slots['related-files']" name="related-files" />
-        <template v-else-if="document.workspaceType === 'academic'">
-          <button
-            type="button"
-            role="tab"
-            :title="academicTreeT('briefHint')"
-            :aria-selected="document.draftFileKind === 'brief'"
-            :class="{ 'is-active': document.draftFileKind === 'brief' }"
-            @click="emit('selectDraftFile', 'brief')"
-          >
-            {{ academicTreeT("tabBrief") }}
-          </button>
-          <button
-            type="button"
-            role="tab"
-            :aria-selected="document.draftFileKind === 'body'"
-            :class="{ 'is-active': document.draftFileKind === 'body' }"
-            @click="emit('selectDraftFile', 'body')"
-          >
-            {{ academicTreeT("tabBody") }}
-          </button>
-          <button
-            type="button"
-            role="tab"
-            :title="academicTreeT('stateHint')"
-            :aria-selected="document.draftFileKind === 'state'"
-            :class="{ 'is-active': document.draftFileKind === 'state' }"
-            @click="emit('selectDraftFile', 'state')"
-          >
-            {{ academicTreeT("tabState") }}
-          </button>
-        </template>
-        <template v-else>
-          <button
-            type="button"
-            role="tab"
-            :aria-selected="document.draftFileKind === 'body'"
-            :class="{ 'is-active': document.draftFileKind === 'body' }"
-            @click="emit('selectDraftFile', 'body')"
-          >
-            {{ t("manuscript") }}
-          </button>
-          <button
-            type="button"
-            role="tab"
-            :title="t('stateDescription')"
-            :aria-selected="document.draftFileKind === 'character-state'"
-            :class="{
-              'is-active': document.draftFileKind === 'character-state'
-            }"
-            @click="emit('selectDraftFile', 'character-state')"
-          >
-            {{ t("characterState") }}
-          </button>
-        </template>
-      </div>
-    </nav>
-
-    <div class="editor-toolbar">
-      <div
-        class="editor-toolbar-actions"
-        @wheel="handleHorizontalOverflowWheel"
-      >
-        <slot name="toolbar-start" />
-        <span
-          v-if="Boolean($slots['toolbar-start'])"
-          class="toolbar-separator"
+    <template v-if="isEmptyWorkspace">
+      <div class="editor-toolbar is-launchpad-toolbar">
+        <div class="toolbar-spacer" />
+        <EditorPaneToggle
+          :right-pane="rightPane"
+          :right-pane-collapsed="rightPaneCollapsed"
+          @collapse="emit('collapse')"
+          @toggle-right="emit('toggleRight')"
         />
-        <div class="view-tabs" role="tablist" :aria-label="t('textView')">
-          <button
-            type="button"
-            role="tab"
-            :aria-selected="viewMode === 'edit'"
-            :class="{ 'is-active': viewMode === 'edit' }"
-            @click="selectViewMode('edit')"
-          >
-            {{ t("edit") }}
-          </button>
-          <button
-            type="button"
-            role="tab"
-            :aria-selected="viewMode === 'preview'"
-            :class="{ 'is-active': viewMode === 'preview' }"
-            @click="selectViewMode('preview')"
-          >
-            {{ t("preview") }}
-          </button>
-        </div>
-        <span class="toolbar-separator" />
-        <div
-          class="editor-text-tools"
-          role="group"
-          :aria-label="t('textActions')"
-        >
-          <EditorTextTools
-            :can-undo="canUndo"
-            :can-redo="canRedo"
-            :find-panel-open="findPanelOpen"
-            :find-panel-mode="findPanelMode"
-            :version-visible="versionVisible"
-            :format-visible="bodyFormatVisible"
-            :format-disabled="bodyFormatDisabled || formatAllPending"
-            :format-label="
-              document.workspaceType === 'short' ||
-              document.workspaceType === 'script'
-                ? t('formatAllManuscriptBodies')
-                : undefined
-            "
-            @undo="undo"
-            @redo="redo"
-            @toggle-find="toggleFindPanel"
-            @format="handleFormatBody"
-            @versions="versionOpen = true"
-          />
-          <PreviewOutlinePopover
-            v-if="viewMode === 'preview'"
-            icon-only
-            :content="content"
-            :preview-element="documentPreview"
-            :document-key="activeScrollMemoryKey"
-          />
-        </div>
       </div>
-      <EditorPaneToggle
-        :right-pane="rightPane"
+      <WorkspaceLaunchpad
         :right-pane-collapsed="rightPaneCollapsed"
-        @collapse="emit('collapse')"
         @toggle-right="emit('toggleRight')"
       />
-
-      <EditorFindReplacePanel
-        v-if="findPanelOpen"
-        v-model:find-panel-element="findPanelElement"
-        v-model:find-input="findInput"
-        v-model:search-query="searchQuery"
-        v-model:replacement-text="replacementText"
-        v-model:entry-search-query="entrySearchQuery"
-        :find-panel-mode="findPanelMode"
-        :search-result-label="searchResultLabel"
-        :current-read-only="editorReadOnly"
-        :entry-search-results="entrySearchResults"
-        :active-entry-search-index="activeEntrySearchIndex"
-        :entry-search-pending="entrySearchPending"
-        :entry-search-result-label="entrySearchResultLabel"
-        @find-input="handleFindInput"
-        @find-match="findMatch"
-        @close="dismissFindPanel"
-        @replace-current="replaceCurrentMatch"
-        @replace-all="replaceAllMatches"
-        @entry-search-input="handleEntrySearchInput"
-        @move-entry-search="moveActiveEntrySearchResult"
-        @select-entry-search="selectEntrySearchResult"
-      />
-    </div>
-
-    <AcademicReferenceCardBar
-      v-if="document.academicDocKind === 'reference_card'"
-      :document="document"
-      :locked="locked"
-    />
-
-    <div
-      class="editor-document"
-      :class="{
-        'is-readonly': document.readOnly,
-        'without-metadata': document.domain === 'creation'
-      }"
-    >
-      <EditorDocumentMetadata
-        v-if="document.domain !== 'creation'"
-        :document="document"
-        :title="title"
-        :content="content"
-        :bound-to-current-book="boundToCurrentBook"
-        :locked="locked"
-        @change="applyLibraryMetadata"
-      />
-
-      <slot name="document-heading">
-        <input
-          v-if="isLibraryOverview"
-          :value="
-            translate(
-              document.domain === 'skill'
-                ? 'workspace.catalogWorkspace.libraryDescription'
-                : 'workspace.catalogWorkspace.libraryIntroduction'
-            )
+    </template>
+    <template v-else>
+      <nav
+        v-if="showDraftFileTabs || $slots['related-files']"
+        class="editor-file-tabs-bar"
+        @wheel="handleHorizontalOverflowWheel"
+      >
+        <div
+          class="draft-file-tabs"
+          role="tablist"
+          :aria-label="
+            $slots['related-files']
+              ? document.title
+              : t('valueFile', { arg0: draftUnitLabel })
           "
-          class="document-title-input"
-          readonly
-          :aria-label="t('documentTitle')"
-        />
-        <input
-          v-else
-          v-model="title"
-          class="document-title-input"
-          :readonly="isTitleReadOnly"
-          :aria-label="t('documentTitle')"
-          @input="markDirty"
-          @compositionstart="editorComposition.start"
-          @compositionend="handleTitleCompositionEnd"
-        />
-      </slot>
+        >
+          <slot v-if="$slots['related-files']" name="related-files" />
+          <template v-else-if="document.workspaceType === 'academic'">
+            <button
+              type="button"
+              role="tab"
+              :title="academicTreeT('briefHint')"
+              :aria-selected="document.draftFileKind === 'brief'"
+              :class="{ 'is-active': document.draftFileKind === 'brief' }"
+              @click="emit('selectDraftFile', 'brief')"
+            >
+              {{ academicTreeT("tabBrief") }}
+            </button>
+            <button
+              type="button"
+              role="tab"
+              :aria-selected="document.draftFileKind === 'body'"
+              :class="{ 'is-active': document.draftFileKind === 'body' }"
+              @click="emit('selectDraftFile', 'body')"
+            >
+              {{ academicTreeT("tabBody") }}
+            </button>
+            <button
+              type="button"
+              role="tab"
+              :title="academicTreeT('stateHint')"
+              :aria-selected="document.draftFileKind === 'state'"
+              :class="{ 'is-active': document.draftFileKind === 'state' }"
+              @click="emit('selectDraftFile', 'state')"
+            >
+              {{ academicTreeT("tabState") }}
+            </button>
+          </template>
+          <template v-else>
+            <button
+              type="button"
+              role="tab"
+              :aria-selected="document.draftFileKind === 'body'"
+              :class="{ 'is-active': document.draftFileKind === 'body' }"
+              @click="emit('selectDraftFile', 'body')"
+            >
+              {{ t("manuscript") }}
+            </button>
+            <button
+              type="button"
+              role="tab"
+              :title="t('stateDescription')"
+              :aria-selected="document.draftFileKind === 'character-state'"
+              :class="{
+                'is-active': document.draftFileKind === 'character-state'
+              }"
+              @click="emit('selectDraftFile', 'character-state')"
+            >
+              {{ t("characterState") }}
+            </button>
+          </template>
+        </div>
+      </nav>
 
-      <EditorSearchHighlight
-        v-if="viewMode === 'edit'"
-        :content="content"
-        :matches="searchMatches"
-        :active-index="currentMatchIndex"
-        :visible="findPanelOpen"
-      >
-        <textarea
-          ref="editorInput"
-          :value="editorComposition.valueForRender(content, editorInput)"
-          class="document-editor transient-scrollbar"
-          :readonly="document.readOnly || locked"
-          :aria-label="t('textEditor')"
-          spellcheck="false"
-          @beforeinput="handleEditorBeforeInput"
-          @input="handleEditorInput"
-          @compositionstart="handleEditorCompositionStart"
-          @compositionend="handleEditorCompositionEnd"
-          @keydown="handleEditorKeydown"
-          @contextmenu="handleEditorContextMenu"
-          @scroll="handleDocumentScroll"
+      <div class="editor-toolbar">
+        <div
+          class="editor-toolbar-actions"
+          @wheel="handleHorizontalOverflowWheel"
+        >
+          <slot name="toolbar-start" />
+          <span
+            v-if="Boolean($slots['toolbar-start'])"
+            class="toolbar-separator"
+          />
+          <div class="view-tabs" role="tablist" :aria-label="t('textView')">
+            <button
+              type="button"
+              role="tab"
+              :aria-selected="viewMode === 'edit'"
+              :class="{ 'is-active': viewMode === 'edit' }"
+              @click="selectViewMode('edit')"
+            >
+              {{ t("edit") }}
+            </button>
+            <button
+              type="button"
+              role="tab"
+              :aria-selected="viewMode === 'preview'"
+              :class="{ 'is-active': viewMode === 'preview' }"
+              @click="selectViewMode('preview')"
+            >
+              {{ t("preview") }}
+            </button>
+          </div>
+          <span class="toolbar-separator" />
+          <div
+            class="editor-text-tools"
+            role="group"
+            :aria-label="t('textActions')"
+          >
+            <EditorTextTools
+              :can-undo="canUndo"
+              :can-redo="canRedo"
+              :find-panel-open="findPanelOpen"
+              :find-panel-mode="findPanelMode"
+              :version-visible="versionVisible"
+              :format-visible="bodyFormatVisible"
+              :format-disabled="bodyFormatDisabled || formatAllPending"
+              :format-label="
+                document.workspaceType === 'short' ||
+                document.workspaceType === 'script'
+                  ? t('formatAllManuscriptBodies')
+                  : undefined
+              "
+              @undo="undo"
+              @redo="redo"
+              @toggle-find="toggleFindPanel"
+              @format="handleFormatBody"
+              @versions="versionOpen = true"
+            />
+            <PreviewOutlinePopover
+              v-if="viewMode === 'preview'"
+              icon-only
+              :content="content"
+              :preview-element="documentPreview"
+              :document-key="activeScrollMemoryKey"
+            />
+            <button
+              type="button"
+              class="editor-audit-toggle"
+              :class="{ 'is-active': auditPanelOpen }"
+              @click="auditPanelOpen = !auditPanelOpen"
+            >
+              {{ auditButtonLabel }}
+            </button>
+          </div>
+        </div>
+        <EditorPaneToggle
+          :right-pane="rightPane"
+          :right-pane-collapsed="rightPaneCollapsed"
+          @collapse="emit('collapse')"
+          @toggle-right="emit('toggleRight')"
         />
-      </EditorSearchHighlight>
-      <article
-        v-else
-        ref="documentPreview"
-        class="document-preview transient-scrollbar"
-        @contextmenu="handlePreviewContextMenu"
-        @scroll="handleDocumentScroll"
-      >
-        <EditableMarkdownPreview
-          :content="content"
-          :document-key="activeScrollMemoryKey"
-          :editable="!editorReadOnly"
-          :resolve-image="resolveImage"
-          :empty-text="t('noContentYet')"
-          annotate-headings
-          @edit="applyPreviewEdit"
-          @keydown="handleEditorKeydown"
-          @composition-change="handlePreviewCompositionChange"
-          @undo="undo"
-          @redo="redo"
-        />
-      </article>
-    </div>
 
-    <footer
-      class="editor-footer"
-      :title="locked ? (lockedLabel ?? t('agentRunningReadOnly')) : undefined"
-    >
-      <CatalogEditorFooterMeta
-        :document="document"
+        <EditorFindReplacePanel
+          v-if="findPanelOpen"
+          v-model:find-panel-element="findPanelElement"
+          v-model:find-input="findInput"
+          v-model:search-query="searchQuery"
+          v-model:replacement-text="replacementText"
+          v-model:entry-search-query="entrySearchQuery"
+          :find-panel-mode="findPanelMode"
+          :search-result-label="searchResultLabel"
+          :current-read-only="editorReadOnly"
+          :entry-search-results="entrySearchResults"
+          :active-entry-search-index="activeEntrySearchIndex"
+          :entry-search-pending="entrySearchPending"
+          :entry-search-result-label="entrySearchResultLabel"
+          @find-input="handleFindInput"
+          @find-match="findMatch"
+          @close="dismissFindPanel"
+          @replace-current="replaceCurrentMatch"
+          @replace-all="replaceAllMatches"
+          @entry-search-input="handleEntrySearchInput"
+          @move-entry-search="moveActiveEntrySearchResult"
+          @select-entry-search="selectEntrySearchResult"
+        />
+      </div>
+
+      <ManuscriptAuditPanel
+        v-if="auditPanelOpen"
         :content="content"
-        :character-count="characterCount"
-        :recommended-content-length="recommendedContentLength"
-        :is-library-document="isLibraryDocument"
-        :is-library-overview="isLibraryOverview"
-        :content-exceeds-recommended-length="contentExceedsRecommendedLength"
-        :auto-save-enabled="autoSaveEnabled"
+        :read-only="editorReadOnly"
+        @close="auditPanelOpen = false"
+        @update-content="handleAuditUpdateContent"
       />
-      <button
-        v-if="!autoSaveEnabled"
-        class="save-button"
-        type="button"
-        :disabled="
-          document.readOnly || locked || saving || manualSaving || !dirty
-        "
-        @mousedown.prevent
-        @click="save"
+
+      <AcademicReferenceCardBar
+        v-if="document.academicDocKind === 'reference_card'"
+        :document="document"
+        :locked="locked"
+      />
+
+      <div
+        class="editor-document"
+        :class="{
+          'is-readonly': document.readOnly,
+          'without-metadata': document.domain === 'creation'
+        }"
       >
-        <AppIcon name="save" :size="14" />
-        {{ manualSaving ? t("saving") : t("saveNow") }}
-      </button>
-    </footer>
+        <EditorDocumentMetadata
+          v-if="document.domain !== 'creation'"
+          :document="document"
+          :title="title"
+          :content="content"
+          :bound-to-current-book="boundToCurrentBook"
+          :locked="locked"
+          @change="applyLibraryMetadata"
+        />
+
+        <slot name="document-heading">
+          <input
+            v-if="isLibraryOverview"
+            :value="
+              translate(
+                document.domain === 'skill'
+                  ? 'workspace.catalogWorkspace.libraryDescription'
+                  : 'workspace.catalogWorkspace.libraryIntroduction'
+              )
+            "
+            class="document-title-input"
+            readonly
+            :aria-label="t('documentTitle')"
+          />
+          <input
+            v-else
+            v-model="title"
+            class="document-title-input"
+            :readonly="isTitleReadOnly"
+            :aria-label="t('documentTitle')"
+            @input="markDirty"
+            @compositionstart="editorComposition.start"
+            @compositionend="handleTitleCompositionEnd"
+          />
+        </slot>
+
+        <EditorSearchHighlight
+          v-if="viewMode === 'edit'"
+          :content="content"
+          :matches="searchMatches"
+          :active-index="currentMatchIndex"
+          :visible="findPanelOpen"
+        >
+          <textarea
+            ref="editorInput"
+            :value="editorComposition.valueForRender(content, editorInput)"
+            class="document-editor transient-scrollbar"
+            :readonly="document.readOnly || locked"
+            :aria-label="t('textEditor')"
+            spellcheck="false"
+            @beforeinput="handleEditorBeforeInput"
+            @input="handleEditorInput"
+            @compositionstart="handleEditorCompositionStart"
+            @compositionend="handleEditorCompositionEnd"
+            @keydown="handleEditorKeydown"
+            @contextmenu="handleEditorContextMenu"
+            @scroll="handleDocumentScroll"
+          />
+        </EditorSearchHighlight>
+        <article
+          v-else
+          ref="documentPreview"
+          class="document-preview transient-scrollbar"
+          @contextmenu="handlePreviewContextMenu"
+          @scroll="handleDocumentScroll"
+        >
+          <EditableMarkdownPreview
+            :content="content"
+            :document-key="activeScrollMemoryKey"
+            :editable="!editorReadOnly"
+            :resolve-image="resolveImage"
+            :empty-text="t('noContentYet')"
+            annotate-headings
+            @edit="applyPreviewEdit"
+            @keydown="handleEditorKeydown"
+            @composition-change="handlePreviewCompositionChange"
+            @undo="undo"
+            @redo="redo"
+          />
+        </article>
+      </div>
+
+      <footer
+        class="editor-footer"
+        :title="locked ? (lockedLabel ?? t('agentRunningReadOnly')) : undefined"
+      >
+        <CatalogEditorFooterMeta
+          :document="document"
+          :content="content"
+          :character-count="characterCount"
+          :recommended-content-length="recommendedContentLength"
+          :is-library-document="isLibraryDocument"
+          :is-library-overview="isLibraryOverview"
+          :content-exceeds-recommended-length="contentExceedsRecommendedLength"
+          :auto-save-enabled="autoSaveEnabled"
+        />
+        <button
+          v-if="!autoSaveEnabled"
+          class="save-button"
+          type="button"
+          :disabled="
+            document.readOnly || locked || saving || manualSaving || !dirty
+          "
+          @mousedown.prevent
+          @click="save"
+        >
+          <AppIcon name="save" :size="14" />
+          {{ manualSaving ? t("saving") : t("saveNow") }}
+        </button>
+      </footer>
+    </template>
   </aside>
 </template>
 

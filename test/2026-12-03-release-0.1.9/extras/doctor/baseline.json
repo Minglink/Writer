@@ -1,0 +1,39 @@
+{
+  "phase": "before-fix",
+  "build": "pnpm dev renderer and desktop main",
+  "steps": {
+    "conflictRetained": true,
+    "legacyPreviewTruncated": true,
+    "legacyWriteEnabled": true,
+    "legacyTailLost": true,
+    "before": {
+      "chars": 12965,
+      "hash": "047a75b9d550b0948dcead0c5d5a34e666e86974c1997b622077bbb3543e7c85"
+    },
+    "after": {
+      "chars": 12379,
+      "hash": "86bf4a49a8f2867e28e7bc46dc1778311f1f41fba943af7a5fe511e2c4573573"
+    },
+    "page": {
+      "nextOffset": 12000,
+      "totalCharacters": 12965
+    },
+    "display": {
+      "app": "Writer",
+      "vp": [
+        1000,
+        680
+      ],
+      "outer": [
+        1216,
+        808
+      ],
+      "theme": "dark",
+      "fonts": "16px",
+      "title": "图谱与提示词台",
+      "shell": "desktop-shell is-right-collapsed is-editor-agent-layout",
+      "rails": []
+    }
+  },
+  "errors": []
+}

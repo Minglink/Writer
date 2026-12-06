@@ -38,7 +38,7 @@ export const DEFAULT_SEARCH_CONTEXT_CHARACTERS = 80;
 export const MAX_SEARCH_SCANNED_CHARACTERS = 1024 * 1024;
 export const UNICODE_PAGE_INDEX_STRIDE = 4 * 1024;
 export const DOCUMENT_READ_CACHE_MAX_COST = 128 * 1024 * 1024;
-export const DOCUMENT_READ_CACHE_MAX_ENTRIES = 8;
+export const DOCUMENT_READ_CACHE_MAX_ENTRIES = 8192;
 export const MIGRATION_EVIDENCE_WORLD_ID_PREFIX = "world_migration-evidence-";
 
 export const EMPTY_LINKED_MATERIALS = {
@@ -196,6 +196,7 @@ export class LongDocumentConflictError extends Error {
 export interface WriteLongDocumentInput {
   fileId: string;
   content: string;
+  expectedRevision?: string;
   expectedUpdatedAt?: string;
 }
 

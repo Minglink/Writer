@@ -12,6 +12,15 @@
   color: var(--text-primary);
 }
 
+.editor-pane.is-launchpad {
+  grid-template-rows: minmax(40px, auto) minmax(0, 1fr);
+}
+
+.editor-toolbar.is-launchpad-toolbar {
+  border-bottom-color: transparent;
+  background: transparent;
+}
+
 .editor-pane.has-file-tabs {
   grid-template-rows:
     minmax(42px, auto) minmax(40px, auto)
@@ -173,6 +182,36 @@
   flex-shrink: 0;
 }
 
+.editor-audit-toggle {
+  height: 27px;
+  padding: 0 9px;
+  border-radius: 6px;
+  border: 1px solid var(--theme-line-soft);
+  background: var(--surface-main);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 540;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+}
+
+.editor-audit-toggle:hover:not(.is-active) {
+  border-color: var(--theme-line);
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.editor-audit-toggle.is-active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--theme-line));
+  font-weight: 600;
+}
+
 .view-tabs,
 .draft-file-tabs {
   display: flex;
@@ -191,7 +230,7 @@
   padding: 0 9px;
   border-radius: 5px;
   background: transparent;
-  color: var(--text-tertiary);
+  color: color-mix(in srgb, var(--text-secondary) 80%, var(--text-primary));
   font-size: 0.714286rem;
   white-space: nowrap;
   cursor: pointer;

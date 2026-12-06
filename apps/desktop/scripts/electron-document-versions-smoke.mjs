@@ -43,7 +43,7 @@ try {
           cwd: repository,
           env: {
             ...process.env,
-            ELECTRON_RUN_AS_NODE: "",
+            ELECTRON_RUN_AS_NODE: undefined,
             ELECTRON_RENDERER_URL: "",
             WRITER_SMOKE: "0",
             WRITER_STORAGE_SMOKE: "",

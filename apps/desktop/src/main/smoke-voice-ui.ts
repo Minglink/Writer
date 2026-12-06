@@ -4,8 +4,7 @@ import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
 
-type VoiceUiStep =
-  "settings" | "chat-recording" | "chat-transcribing" | "chat-finish";
+type VoiceUiStep = "chat-recording" | "chat-transcribing" | "chat-finish";
 
 /** Serialized into the real Renderer; Chromium supplies the smoke microphone. */
 async function voiceUiStep(step: VoiceUiStep) {
@@ -48,17 +47,6 @@ async function voiceUiStep(step: VoiceUiStep) {
     button.scrollIntoView({ block: "center", inline: "nearest" });
     button.click();
   }
-  async function buttonText(root: string, text: string): Promise<void> {
-    const button = await until(
-      () =>
-        [
-          ...document.querySelectorAll<HTMLButtonElement>(`${root} button`)
-        ].find((node) => !node.disabled && node.textContent?.trim() === text),
-      text
-    );
-    button.scrollIntoView({ block: "center", inline: "nearest" });
-    button.click();
-  }
   async function waitForRecording(root: string): Promise<void> {
     await until(
       () => selector(`${root} .voice-input-bar.is-recording`),
@@ -78,58 +66,9 @@ async function voiceUiStep(step: VoiceUiStep) {
     );
   }
 
-  if (step === "settings") {
-    const before = (await api.voice.getUsage()).map(
-      (record) => record.requestId
-    );
-    if (!selector(".settings-page")) {
-      if (!selector("#account-menu")) await click(".account-identity-button");
-      await click(
-        '#account-menu button[role="menuitem"]:not(.account-sign-in-button)'
-      );
-    }
-    await buttonText(".settings-nav", "语音模型");
-    await until(() => {
-      return [
-        ...document.querySelectorAll<HTMLButtonElement>(
-          ".settings-content button"
-        )
-      ].some(
-        (button) =>
-          !button.disabled && button.textContent?.trim() === "开始录音测试"
-      );
-    }, "voice settings loaded");
-    ensure(
-      selector('.voice-usage[aria-labelledby="voice-usage-title"]'),
-      "independent usage panel missing"
-    );
-    await buttonText(".settings-content", "开始录音测试");
-    await waitForRecording(".settings-content");
-    await click('.settings-content button[aria-label="停止录音并识别"]');
-    await until(
-      () =>
-        selector<HTMLTextAreaElement>(
-          '[aria-label="语音识别测试结果"]'
-        )?.value.includes("语音输入测试"),
-      "settings transcription"
-    );
-    ensure(
-      !selector(".settings-content .voice-input-bar"),
-      "test recorder did not return to idle"
-    );
-    const after = (await api.voice.getUsage()).map(
-      (record) => record.requestId
-    );
-    ensure(
-      after.filter((requestId) => !before.includes(requestId)).length === 1,
-      "settings transcription was not recorded in voice usage"
-    );
-    return { usage: after };
-  }
-
   const root = ".chat-assistant-composer";
   if (step === "chat-recording") {
-    await click(".settings-back");
+    if (selector(".settings-page")) await click(".settings-back");
     const more = await until(
       () => selector<HTMLButtonElement>('button[data-nav-id="more"]'),
       "more features"
@@ -235,14 +174,6 @@ export async function runVoiceUiSmoke(window: BrowserWindow) {
       `(${voiceUiStep.toString()})(${JSON.stringify(step)})`,
       true
     ) as Promise<{ usage: string[] }>;
-  const settings = await run("settings");
-  await window.webContents.executeJavaScript(
-    `document.querySelector('.settings-content').scrollIntoView({block:'start'});`
-  );
-  await writeFile(
-    join(tmpdir(), "writer-voice-settings.png"),
-    (await window.capturePage()).toPNG()
-  );
   const recording = await run("chat-recording");
   await writeFile(
     join(tmpdir(), "writer-voice-recording.png"),
@@ -254,12 +185,9 @@ export async function runVoiceUiSmoke(window: BrowserWindow) {
     (await window.capturePage()).toPNG()
   );
   const finished = await run("chat-finish");
-  const unchanged = (current: string[]) =>
-    JSON.stringify(current) === JSON.stringify(settings.usage);
   if (
-    !unchanged(recording.usage) ||
-    !unchanged(transcribing.usage) ||
-    finished.usage.filter((requestId) => !settings.usage.includes(requestId))
+    JSON.stringify(recording.usage) !== JSON.stringify(transcribing.usage) ||
+    finished.usage.filter((requestId) => !recording.usage.includes(requestId))
       .length !== 1
   )
     throw new Error(
@@ -267,7 +195,6 @@ export async function runVoiceUiSmoke(window: BrowserWindow) {
     );
   return {
     status: "ok",
-    settingsTest: true,
     chatDraft: true,
     cancelled: true,
     transcribing: true

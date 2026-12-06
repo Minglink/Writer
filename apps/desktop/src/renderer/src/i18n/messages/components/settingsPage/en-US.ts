@@ -6,7 +6,7 @@ export default {
   workspaceSettings: "Workspace",
   skillLibrarySettings: "Skill library",
   materialLibrarySettings: "Material library",
-  modelsAndUsage: "Models and usage",
+  modelsAndConnections: "Models and connections",
   usage: "Usage",
   subscriptionModels: "Subscription models",
   subscriptionModelsKeywords:

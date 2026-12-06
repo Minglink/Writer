@@ -3632,6 +3632,12 @@ export class FolderCatalogStore {
           sectionId: createdSections[index]!.id
         })
       );
+      const activeSectionIds = new Set(sections.map(({ id }) => id));
+      const retainedCreationOperations = (
+        manifest.draftSectionCreationOperations ?? []
+      ).filter((op) =>
+        op.sections.some(({ sectionId }) => activeSectionIds.has(sectionId))
+      );
       const next = FolderCurrentBookProjectManifestSchema.parse({
         ...manifest,
         revision: manifest.revision + 1,
@@ -3642,14 +3648,14 @@ export class FolderCatalogStore {
           updatedAt: now
         },
         draftSectionCreationOperations: [
-          ...(manifest.draftSectionCreationOperations ?? []),
+          ...retainedCreationOperations,
           {
             operationId: input.operationId,
             requestHash,
             sections: operationSections,
             createdAt: now
           }
-        ].slice(-256)
+        ].slice(-128)
       });
       if (next.bookType === "academic") {
         throw new Error("学术作品不支持短篇/剧本小节创建接口。");

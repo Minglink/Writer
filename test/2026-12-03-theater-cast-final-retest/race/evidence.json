@@ -1,0 +1,366 @@
+{
+  "installed": {
+    "version": "0.1.8.0",
+    "lastWriteTime": "2026-12-03T05:52:52+08:00",
+    "packagedWindow": true
+  },
+  "steps": {
+    "fixture": {
+      "pass": true,
+      "bookA": "longbook_9e457f81",
+      "bookB": "longbook_c6c0d951",
+      "profileAndWorkspaceIsolated": true,
+      "castA": {
+        "count": 1,
+        "mode": [
+          "潮文见证员"
+        ]
+      },
+      "castB": {
+        "count": 0,
+        "mode": []
+      },
+      "initialA": {
+        "sha256": "f79d2de6065e0cf082ff077028437af46d330e208e8942b1b5335b554ae1c581",
+        "bytes": 94
+      },
+      "initialB": {
+        "sha256": "753c26e2b484acdd511ad1ef12c6ad00328ee6ba4cf0d5fe8897b44959985746",
+        "bytes": 73
+      },
+      "display": {
+        "app": "Writer",
+        "vp": [
+          1000,
+          680
+        ],
+        "outer": [
+          0,
+          0
+        ],
+        "theme": "dark",
+        "fonts": "16px",
+        "title": "人物剧场",
+        "shell": "desktop-shell is-right-collapsed is-editor-agent-layout",
+        "rails": []
+      },
+      "markers": {
+        "requestMarker": "QA-CAST-LOADING-DIRECTOR-D431",
+        "personaMarker": "QA-CAST-A-PERSONA-AD71",
+        "worldMarker": "QA-CAST-A-WORLD-E2F0",
+        "bMarker": "QA-CAST-B-WORLD-139D",
+        "foreshadowMarker": "QA-CAST-A-FORESHADOW-C934",
+        "chapterMarker": "QA-CAST-A-LASTCHAPTER-BEA5",
+        "stageMarker": "QA-CAST-LOADING-RESPONSE-2DC0"
+      }
+    },
+    "positiveModelControl": {
+      "pass": true,
+      "markersReceived": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "actualModelRequests": 1,
+      "click": {
+        "x": 900.53125,
+        "y": 579.3125,
+        "hit": true,
+        "disabled": false
+      },
+      "normalResultDisplayed": true
+    },
+    "switchDuringLoadThenOrdinaryButton": {
+      "pass": true,
+      "action": "button",
+      "mode": "独白",
+      "sampled": {
+        "action": "button",
+        "before": {
+          "selectedBook": "[长篇] QA 角色载入 A｜潮壳档案",
+          "selectDisabled": false,
+          "submitDisabled": false,
+          "textAreaDisabled": false,
+          "oldMarkersInUi": [
+            true,
+            true,
+            false,
+            false
+          ],
+          "castCardCount": 1,
+          "contextBlank": false,
+          "directorSentinelPresent": true,
+          "submitText": "发送提问",
+          "focusIsDirector": true
+        },
+        "during": {
+          "selectedBook": "[长篇] QA 角色载入 B｜无卡石钟",
+          "selectDisabled": true,
+          "submitDisabled": true,
+          "textAreaDisabled": false,
+          "oldMarkersInUi": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "castCardCount": 0,
+          "contextBlank": true,
+          "directorSentinelPresent": true,
+          "submitText": "发送提问",
+          "focusIsDirector": true
+        },
+        "afterInvocation": {
+          "selectedBook": "[长篇] QA 角色载入 B｜无卡石钟",
+          "selectDisabled": true,
+          "submitDisabled": true,
+          "textAreaDisabled": false,
+          "oldMarkersInUi": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "castCardCount": 0,
+          "contextBlank": true,
+          "directorSentinelPresent": true,
+          "submitText": "发送提问",
+          "focusIsDirector": true
+        },
+        "clickObserved": 0,
+        "keyObserved": 0,
+        "defaultPrevented": null,
+        "observationAndInvocationMs": 1,
+        "syntheticDomInput": false,
+        "ordinaryButtonClickMethod": true
+      },
+      "afterLoad": {
+        "selectDisabled": false,
+        "selectedBook": "[长篇] QA 角色载入 B｜无卡石钟",
+        "submitDisabled": true,
+        "stageMessageCount": 0,
+        "hasSaveToBook": false,
+        "bWorldLoaded": true,
+        "oldMarkersInUi": 0
+      },
+      "requestsBefore": 1,
+      "requestsAfter": 1,
+      "noSentinelInRequests": true,
+      "actionActuallyAttempted": true,
+      "files": {
+        "aBefore": {
+          "sha256": "f79d2de6065e0cf082ff077028437af46d330e208e8942b1b5335b554ae1c581",
+          "bytes": 94
+        },
+        "aAfter": {
+          "sha256": "f79d2de6065e0cf082ff077028437af46d330e208e8942b1b5335b554ae1c581",
+          "bytes": 94
+        },
+        "bBefore": {
+          "sha256": "753c26e2b484acdd511ad1ef12c6ad00328ee6ba4cf0d5fe8897b44959985746",
+          "bytes": 73
+        },
+        "bAfter": {
+          "sha256": "753c26e2b484acdd511ad1ef12c6ad00328ee6ba4cf0d5fe8897b44959985746",
+          "bytes": 73
+        }
+      }
+    },
+    "switchDuringLoadThenCtrlEnter": {
+      "pass": true,
+      "action": "keyboard",
+      "mode": "酒馆圆桌",
+      "sampled": {
+        "action": "keyboard",
+        "before": {
+          "selectedBook": "[长篇] QA 角色载入 A｜潮壳档案",
+          "selectDisabled": false,
+          "submitDisabled": false,
+          "textAreaDisabled": false,
+          "oldMarkersInUi": [
+            true,
+            true,
+            true,
+            true
+          ],
+          "castCardCount": 1,
+          "contextBlank": false,
+          "directorSentinelPresent": true,
+          "submitText": "开桌共议后续走向",
+          "focusIsDirector": true
+        },
+        "during": {
+          "selectedBook": "[长篇] QA 角色载入 B｜无卡石钟",
+          "selectDisabled": true,
+          "submitDisabled": true,
+          "textAreaDisabled": false,
+          "oldMarkersInUi": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "castCardCount": 0,
+          "contextBlank": true,
+          "directorSentinelPresent": true,
+          "submitText": "开桌共议后续走向",
+          "focusIsDirector": true
+        },
+        "afterInvocation": {
+          "selectedBook": "[长篇] QA 角色载入 B｜无卡石钟",
+          "selectDisabled": true,
+          "submitDisabled": true,
+          "textAreaDisabled": false,
+          "oldMarkersInUi": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "castCardCount": 0,
+          "contextBlank": true,
+          "directorSentinelPresent": true,
+          "submitText": "开桌共议后续走向",
+          "focusIsDirector": true
+        },
+        "clickObserved": 0,
+        "keyObserved": 1,
+        "defaultPrevented": true,
+        "observationAndInvocationMs": 2,
+        "syntheticDomInput": true,
+        "ordinaryButtonClickMethod": false
+      },
+      "afterLoad": {
+        "selectDisabled": false,
+        "selectedBook": "[长篇] QA 角色载入 B｜无卡石钟",
+        "submitDisabled": true,
+        "stageMessageCount": 0,
+        "hasSaveToBook": false,
+        "bWorldLoaded": true,
+        "oldMarkersInUi": 0
+      },
+      "requestsBefore": 1,
+      "requestsAfter": 1,
+      "noSentinelInRequests": true,
+      "actionActuallyAttempted": true,
+      "files": {
+        "aBefore": {
+          "sha256": "f79d2de6065e0cf082ff077028437af46d330e208e8942b1b5335b554ae1c581",
+          "bytes": 94
+        },
+        "aAfter": {
+          "sha256": "f79d2de6065e0cf082ff077028437af46d330e208e8942b1b5335b554ae1c581",
+          "bytes": 94
+        },
+        "bBefore": {
+          "sha256": "753c26e2b484acdd511ad1ef12c6ad00328ee6ba4cf0d5fe8897b44959985746",
+          "bytes": 73
+        },
+        "bAfter": {
+          "sha256": "753c26e2b484acdd511ad1ef12c6ad00328ee6ba4cf0d5fe8897b44959985746",
+          "bytes": 73
+        }
+      }
+    }
+  },
+  "screenshots": {
+    "01-A-positive-model-control.png": {
+      "viewport": [
+        1000,
+        680
+      ],
+      "theme": "dark",
+      "uiFontSize": 16,
+      "rightAgentPane": "collapsed",
+      "viewportKind": "CDP renderer metrics override on installed native window"
+    },
+    "02-A-before-button-race.png": {
+      "viewport": [
+        1000,
+        680
+      ],
+      "theme": "dark",
+      "uiFontSize": 16,
+      "rightAgentPane": "collapsed",
+      "viewportKind": "CDP renderer metrics override on installed native window"
+    },
+    "03-B-after-blocked-button.png": {
+      "viewport": [
+        1000,
+        680
+      ],
+      "theme": "dark",
+      "uiFontSize": 16,
+      "rightAgentPane": "collapsed",
+      "viewportKind": "CDP renderer metrics override on installed native window"
+    },
+    "04-A-before-keyboard-race.png": {
+      "viewport": [
+        1000,
+        680
+      ],
+      "theme": "dark",
+      "uiFontSize": 16,
+      "rightAgentPane": "collapsed",
+      "viewportKind": "CDP renderer metrics override on installed native window"
+    },
+    "05-B-after-blocked-ctrl-enter.png": {
+      "viewport": [
+        1000,
+        680
+      ],
+      "theme": "dark",
+      "uiFontSize": 16,
+      "rightAgentPane": "collapsed",
+      "viewportKind": "CDP renderer metrics override on installed native window"
+    },
+    "06-B-loaded-no-cast.png": {
+      "viewport": [
+        1000,
+        680
+      ],
+      "theme": "dark",
+      "uiFontSize": 16,
+      "rightAgentPane": "collapsed",
+      "viewportKind": "CDP renderer metrics override on installed native window",
+      "selection": {
+        "selected": true,
+        "label": "[长篇] QA 角色载入 B｜无卡石钟",
+        "disabled": false,
+        "summary": "参演角色与作品联动已上场 0 人\n选择长篇/短篇作品自动载入人物卡…\n[长篇] QA 角色载入 B｜无卡石钟\n[长篇] QA 角色载入 A｜潮壳档案\n刷新作品\n+ 新增临时角色\n当前世界观 / 剧情背景（可选，载入作品时自动带入）"
+      }
+    }
+  },
+  "consoleErrors": [],
+  "modelRequestCount": 1,
+  "method": {
+    "button": "One Electron CDP Runtime.evaluate: normal selection change, one Vue Promise microtask, inspect DOM, call regular HTMLElement.click() on the actual control.",
+    "keyboard": "Re-enter A independently. Same selection-flush sequence; focus textarea and dispatch cancelable Ctrl+Enter DOM KeyboardEvent. UI event handler preventDefault and listener confirm delivery.",
+    "artificialCastLoadDelay": false,
+    "disabledControlBypass": false,
+    "overrodeAppApiOrState": false,
+    "model": "Deterministic local model response only; positive baseline verified capture of all four A context markers. Negative request counts observed 1.25 seconds after B completed."
+  },
+  "finalDisplay": {
+    "app": "Writer",
+    "vp": [
+      1000,
+      680
+    ],
+    "outer": [
+      1216,
+      808
+    ],
+    "theme": "dark",
+    "fonts": "16px",
+    "title": "人物剧场",
+    "shell": "desktop-shell is-right-collapsed is-editor-agent-layout",
+    "rails": []
+  },
+  "cleanup": {
+    "testProcessClosed": true,
+    "dedicatedTemporaryProfileAndTestBooksRemoved": true,
+    "localModelServerStopped": true
+  }
+}

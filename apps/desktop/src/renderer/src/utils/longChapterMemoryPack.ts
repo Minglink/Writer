@@ -1,5 +1,13 @@
 import type { LongWorkspaceIndexSnapshot } from "@writer/contracts";
 
+export interface LorebookRadarHit {
+  id: string;
+  kind: "character" | "worldbuilding";
+  label: string;
+  matchedTerm: string;
+  fileId: string | null;
+}
+
 export interface LongChapterMemorySummary {
   currentChapterCardId: string | null;
   currentChapterTitle: string;
@@ -13,7 +21,9 @@ export interface LongChapterMemorySummary {
     id: string;
     title: string;
     status: string;
+    scheduledHere?: boolean;
   }>;
+  lorebookHits: LorebookRadarHit[];
   characterCount: number;
   worldbuildingCategoryCount: number;
 }
@@ -58,7 +68,8 @@ export const BOOK_MEMORY_SNIPPETS: readonly BookMemoryTemplateSnippet[] = [
 
 export function buildLongChapterMemorySummary(
   index: LongWorkspaceIndexSnapshot | null,
-  activeChapterCardId: string | null
+  activeChapterCardId: string | null,
+  liveSearchCorpus = ""
 ): LongChapterMemorySummary {
   if (!index) {
     return {
@@ -71,19 +82,25 @@ export function buildLongChapterMemorySummary(
       previousChapterTitle: null,
       previousHandoffFileId: null,
       openForeshadowings: [],
+      lorebookHits: [],
       characterCount: 0,
       worldbuildingCategoryCount: 0
     };
   }
 
+  const volumeOrder = new Map(index.plot.volumes.map((v) => [v.id, v.order]));
   const orderedCards = [...index.plot.chapterCards].sort((a, b) => {
-    const volA =
-      index.plot.volumes.find((v) => v.id === a.volumeId)?.order ?? 0;
-    const volB =
-      index.plot.volumes.find((v) => v.id === b.volumeId)?.order ?? 0;
+    const volA = volumeOrder.get(a.volumeId) ?? 0;
+    const volB = volumeOrder.get(b.volumeId) ?? 0;
     if (volA !== volB) return volA - volB;
     return a.narrativeOrder - b.narrativeOrder;
   });
+  const globalOrderByChapterId = new Map(
+    orderedCards.map((c, idx) => [c.id, idx])
+  );
+  const placementById = new Map(
+    (index.plot.narrativePlacements ?? []).map((p) => [p.id, p])
+  );
 
   const activeIdx = activeChapterCardId
     ? orderedCards.findIndex((c) => c.id === activeChapterCardId)
@@ -98,14 +115,99 @@ export function buildLongChapterMemorySummary(
     ? index.chapters.find((ch) => ch.chapterCardId === prevCard.id)
     : undefined;
 
-  const openForeshadowings = (index.plot.foreshadowing ?? [])
+  const rankedForeshadowing = (index.plot.foreshadowing ?? [])
     .filter((item) => item.status !== "resolved" && item.status !== "abandoned")
-    .slice(0, 8)
-    .map((item) => ({
-      id: item.id,
-      title: item.title,
-      status: item.status
+    .map((item) => {
+      let scheduledHere = false;
+      let latestBeatOrder = -1;
+      for (const beat of item.beats ?? []) {
+        const beatChId =
+          beat.chapterCardId ??
+          (beat.placementId
+            ? placementById.get(beat.placementId)?.chapterCardId
+            : undefined);
+        if (!beatChId) continue;
+        if (activeCard && beatChId === activeCard.id) scheduledHere = true;
+        const ord = globalOrderByChapterId.get(beatChId) ?? -1;
+        if (activeIdx < 0 || ord <= activeIdx) {
+          if (ord > latestBeatOrder) latestBeatOrder = ord;
+        }
+      }
+      return {
+        id: item.id,
+        title: item.title,
+        status: item.status,
+        scheduledHere,
+        latestBeatOrder
+      };
+    })
+    .sort(
+      (a, b) =>
+        Number(b.scheduledHere) - Number(a.scheduledHere) ||
+        b.latestBeatOrder - a.latestBeatOrder
+    )
+    .slice(0, 10)
+    .map(({ id, title, status, scheduledHere }) => ({
+      id,
+      title,
+      status,
+      ...(scheduledHere ? { scheduledHere: true } : {})
     }));
+
+  const corpus = [activeCard?.title ?? "", liveSearchCorpus].join("\n");
+  const lorebookHits: LorebookRadarHit[] = [];
+  if (corpus.trim().length > 0) {
+    for (const ch of index.characters ?? []) {
+      if (lorebookHits.length >= 8) break;
+      const charName = typeof ch.name === "string" ? ch.name : "";
+      const matched =
+        charName.length >= 1 && corpus.includes(charName)
+          ? charName
+          : (ch.aliases ?? []).find(
+              (alias) =>
+                typeof alias === "string" &&
+                alias.length >= 2 &&
+                corpus.includes(alias)
+            );
+      if (!matched) continue;
+      const charFiles = (index.characterFiles ?? []).find(
+        (entry) => entry.characterId === ch.id
+      );
+      lorebookHits.push({
+        id: ch.id,
+        kind: "character",
+        label: charName || matched,
+        matchedTerm: matched,
+        fileId: charFiles?.coreProfile?.id ?? null
+      });
+    }
+    for (const cat of index.worldbuilding ?? []) {
+      if (lorebookHits.length >= 12) break;
+      if (cat.format === "list") {
+        for (const item of cat.items ?? []) {
+          if (lorebookHits.length >= 12) break;
+          const itemTitle = typeof item.title === "string" ? item.title : "";
+          const tokens = itemTitle
+            .split(/[（()）【[\]】·:：/｜|—\-\s]+/u)
+            .map((t) => t.trim())
+            .filter((t) => t.length >= 2);
+          const candidates =
+            itemTitle.trim().length >= 2
+              ? [itemTitle.trim(), ...tokens]
+              : tokens;
+          const hitToken = candidates.find((tok) => corpus.includes(tok));
+          if (!hitToken) continue;
+          lorebookHits.push({
+            id: item.id,
+            kind: "worldbuilding",
+            label: `${cat.title ?? ""}·${itemTitle}`,
+            matchedTerm: hitToken,
+            fileId: item.file?.id ?? null
+          });
+        }
+      }
+    }
+  }
 
   const isCommitted = Boolean(activeChapter?.commitId);
   const isPendingArchive =
@@ -122,7 +224,8 @@ export function buildLongChapterMemorySummary(
     isCommitted,
     previousChapterTitle: prevCard?.title ?? null,
     previousHandoffFileId: prevChapter?.handoff.id ?? null,
-    openForeshadowings,
+    openForeshadowings: rankedForeshadowing,
+    lorebookHits,
     characterCount: index.characters.length,
     worldbuildingCategoryCount: index.worldbuilding.length
   };

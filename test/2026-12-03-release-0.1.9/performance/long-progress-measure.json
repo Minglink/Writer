@@ -1,0 +1,60 @@
+{
+  "method": "Real synthetic Markdown files on disk; production progress reader executed from source against a locally serialized pagination adapter. Text payload only. Test timings are harness observations.",
+  "baselineSource": "equivalent prior read loop",
+  "chapters": 120,
+  "codePointsPerChapter": 11500,
+  "rows": {
+    "baselineSelection": {
+      "durationMs": 92.71,
+      "payloadCodePoints": 720007,
+      "payloadBytes": 2160021,
+      "bodyReads": 120,
+      "handoffReads": 1,
+      "peakQueuedRequests": 1,
+      "tailReads": 0,
+      "total": 1380000,
+      "sampledChapterCount": 120,
+      "trueTailIncluded": false,
+      "finalHandoffIncluded": true
+    },
+    "currentSelection": {
+      "durationMs": 77.74,
+      "payloadCodePoints": 120,
+      "payloadBytes": 360,
+      "bodyReads": 120,
+      "handoffReads": 0,
+      "peakQueuedRequests": 8,
+      "tailReads": 0,
+      "total": 1380000,
+      "sampledChapterCount": 0,
+      "trueTailIncluded": false,
+      "finalHandoffIncluded": false
+    },
+    "baselineGeneration": {
+      "durationMs": 71.84,
+      "payloadCodePoints": 18124,
+      "payloadBytes": 54372,
+      "bodyReads": 120,
+      "handoffReads": 1,
+      "peakQueuedRequests": 1,
+      "tailReads": 0,
+      "total": 1380000,
+      "sampledChapterCount": 3,
+      "trueTailIncluded": false,
+      "finalHandoffIncluded": true
+    },
+    "currentGeneration": {
+      "durationMs": 69.07,
+      "payloadCodePoints": 10627,
+      "payloadBytes": 31884,
+      "bodyReads": 123,
+      "handoffReads": 1,
+      "peakQueuedRequests": 8,
+      "tailReads": 3,
+      "total": 1380000,
+      "sampledChapterCount": 3,
+      "trueTailIncluded": true,
+      "finalHandoffIncluded": true
+    }
+  }
+}

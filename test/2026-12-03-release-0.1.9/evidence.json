@@ -1,0 +1,39 @@
+{
+  "version": "0.1.9",
+  "date": "2026-12-03",
+  "workspaceTypes": {
+    "created": 5,
+    "reopened": 5,
+    "horizontalOverflowPx": 0,
+    "source": "workspaces/workspace-ui.json"
+  },
+  "accountUi": {
+    "lightStatusContrastBefore": 1.97,
+    "lightStatusContrastAfter": 5.17,
+    "darkStatusContrastBefore": 2.2,
+    "darkStatusContrastAfter": 5.24,
+    "narrowFontSize": 16,
+    "narrowWidth": "1000x680",
+    "overflowPx": 0,
+    "syntheticPlatforms": 9,
+    "syntheticAccounts": 18,
+    "source": "accounts/visual-metrics.json"
+  },
+  "performance": {
+    "firstLaunchFcpMs": 2041,
+    "reloadFcpMs": [256, 304],
+    "shortEditorInputP95Ms": 1.9,
+    "longEditorInputP95Ms": 3.4,
+    "dedupeP95MsBeforeAfter": [52.34, 31.07]
+  },
+  "nativeSmoke": {
+    "bookImages": "passed",
+    "conversation": "passed",
+    "storage": "passed",
+    "i18n": "passed",
+    "documentVersions": "passed",
+    "startupWindow": "passed",
+    "configurationProfile": "passed"
+  },
+  "github": { "pushed": false, "releaseCreated": false }
+}

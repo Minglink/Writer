@@ -30,5 +30,6 @@ export default {
   rename: "重命名",
   deleteTeam: "删除团队",
   disableThisTeamFirst: "请先关闭该团队",
-  boundToBooks: "绑定 {arg0} 部作品"
+  boundToBooks: "绑定 {arg0} 部作品",
+  starterBadge: "新手推荐"
 };

@@ -6,6 +6,7 @@ import {
   subagentCustomModelIds
 } from "../agent-team";
 import { EnvelopeBaseSchema } from "../envelope";
+import { CloudExpertRefSchema } from "../expert-market";
 import { PromptLocaleSchema } from "../prompt-locale";
 import { AcademicAgentProfileSchema } from "../academic-agent-settings";
 import { LibraryAgentProfileSchema } from "../library-agent";
@@ -248,6 +249,8 @@ export const AgentPromptCommandPayloadSchema =
     runtimeConfig: AgentProviderRuntimeConfigSchema.optional(),
     /** Main-resolved language of the system prompt; absent means Chinese. */
     promptLocale: PromptLocaleSchema.optional(),
+    /** Active cloud co-writer metadata resolved by Main for prompt coordination. */
+    activeCloudExpert: CloudExpertRefSchema.optional(),
     /**
      * Main-resolved web search settings, including the key. Present only when
      * search is on and configured; the Renderer never sends or sees it.

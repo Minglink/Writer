@@ -167,7 +167,14 @@ export type WorkspaceFeatureModule =
   | AgentTeamFeatureModule
   | DirectoryFeatureModule
   | {
-      kind: "style-comparison" | "book-identity" | "long-material-pack";
+      kind:
+        | "style-comparison"
+        | "imitation-writing"
+        | "character-theater"
+        | "brainhole-studio"
+        | "story-studio"
+        | "book-identity"
+        | "long-material-pack";
       models: readonly ModelConfig[];
       preferredModelId: string | null;
     }

@@ -19,10 +19,13 @@ import {
 } from "../types/longWorkspace";
 import type { EditorTextReference } from "../types/conversation";
 import {
+  loadLongWritingPosition,
   loadRememberedLongBookSelection,
   rememberLongBookSelection,
   resolveRestoredLongSelection
 } from "../utils/longBookLastPosition";
+import { startLongDocumentOpenPrefetch } from "../utils/longDocumentOpenPrefetch";
+import { markTtfe } from "../utils/ttfeMarks";
 import {
   useLongWorkspaceStore,
   type LongWorkspaceFileContext,
@@ -149,6 +152,11 @@ export function useLongWorkspaceSessionCoordinator<TimerHandle>(
     try {
       const result = await store.ensureBookList(() => api.list());
       if (disposed || !result) return;
+      if (result.books.length > 0) {
+        void import("../components/lazyFeatureImports")
+          .then((features) => features.prefetchLongWorkspaceModule())
+          .catch(() => undefined);
+      }
       catalogRetryAttempts = 0;
       cancelCatalogRetry();
       const currentDiagnosticKeys = new Set(
@@ -264,12 +272,24 @@ export function useLongWorkspaceSessionCoordinator<TimerHandle>(
     context.activateProposalBook(bookId);
     store.activateBook(bookId, requestedSelection, true);
     refresh.invalidate(bookId);
+    const remembered = loadRememberedLongBookSelection(bookId);
+    const prefetchFileId =
+      requestedSelection?.preferredFileId ??
+      remembered?.preferredFileId ??
+      loadLongWritingPosition(bookId)?.fileId;
+    const documentPrefetch = prefetchFileId
+      ? startLongDocumentOpenPrefetch(api, bookId, prefetchFileId)
+      : null;
     try {
       await Promise.all([
         featureDependencies,
         // The store derives navigation only after rejecting stale responses.
-        store.ensureWorkspace(bookId, () => api.getWorkspaceIndex({ bookId }))
+        store.ensureWorkspace(bookId, () => api.getWorkspaceIndex({ bookId })),
+        documentPrefetch
       ]);
+      if (!disposed && state.activeBookId.value === bookId) {
+        markTtfe("index.ready", { bookId });
+      }
       if (
         !disposed &&
         !requestedSelection &&
@@ -281,7 +301,7 @@ export function useLongWorkspaceSessionCoordinator<TimerHandle>(
         const restored = resolveRestoredLongSelection(
           state.activeBookSummary.value,
           state.workspaceIndex.value,
-          loadRememberedLongBookSelection(bookId)
+          remembered
         );
         if (restored) {
           await selectWorkspaceFile(restored);

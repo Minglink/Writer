@@ -16,6 +16,13 @@ import { RevisionAnalysisResultSchema } from "../revision-analysis";
 import { validateAgentEventContext } from "../session/envelopes";
 import { AgentRuntimeRefSchema } from "../session/agent-event-identity";
 import { StyleComparisonResultSchema } from "../style-comparison";
+import { ImitationWritingResultSchema } from "../imitation-writing";
+import { CharacterTheaterResultSchema } from "../character-theater";
+import { BrainholeStudioResultSchema } from "../brainhole-studio";
+import {
+  StoryGraphBuilderResultSchema,
+  TeamPromptAdapterResultSchema
+} from "../story-studio";
 import { ExtrasAgentIdSchema } from "./ids";
 
 const UnitIdSchema = z.string().trim().min(1).max(120);
@@ -61,6 +68,26 @@ export const ExtrasAgentOutputSchema = z.discriminatedUnion("kind", [
   z.object({
     kind: z.literal("style-comparison-result"),
     result: StyleComparisonResultSchema
+  }),
+  z.object({
+    kind: z.literal("imitation-writing-result"),
+    result: ImitationWritingResultSchema
+  }),
+  z.object({
+    kind: z.literal("character-theater-result"),
+    result: CharacterTheaterResultSchema
+  }),
+  z.object({
+    kind: z.literal("brainhole-studio-result"),
+    result: BrainholeStudioResultSchema
+  }),
+  z.object({
+    kind: z.literal("story-graph-builder-result"),
+    result: StoryGraphBuilderResultSchema
+  }),
+  z.object({
+    kind: z.literal("team-prompt-adapter-result"),
+    result: TeamPromptAdapterResultSchema
   }),
   z.object({
     kind: z.literal("long-material-guide"),

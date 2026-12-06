@@ -54,7 +54,93 @@ export interface OAuthLoopbackHandle {
   readonly port: number;
   readonly redirectUri: string;
   readonly waitForCallback: Promise<OAuthLoopbackCallbackResult>;
+  submitManualCallback?: (rawInput: string) => void;
   close(): Promise<void>;
+}
+
+const RAW_AUTH_CODE_PATTERN = /^[\w./~-]{4,2048}$/u;
+
+export function parseManualOAuthCallback(
+  rawInput: string,
+  expectedState: string,
+  defaultCallbackPath = "/callback"
+): OAuthLoopbackCallbackResult {
+  const trimmed = rawInput.trim();
+  if (!trimmed || trimmed.length > 8_192) {
+    throw new SubscriptionError(
+      "subscriptions.invalid_auth_callback",
+      "请输入有效的授权回调链接或授权码。"
+    );
+  }
+  if (
+    !/\s/u.test(trimmed) &&
+    !trimmed.includes("://") &&
+    !trimmed.includes("?")
+  ) {
+    if (!RAW_AUTH_CODE_PATTERN.test(trimmed)) {
+      throw new SubscriptionError(
+        "subscriptions.invalid_auth_callback",
+        "授权码格式无效，请完整复制浏览器地址栏中的回调链接或授权码。"
+      );
+    }
+    return {
+      code: trimmed,
+      state: expectedState,
+      callbackPath: defaultCallbackPath,
+      params: { code: trimmed, state: expectedState }
+    };
+  }
+
+  let parsed: URL;
+  try {
+    parsed = trimmed.includes("://")
+      ? new URL(trimmed)
+      : new URL(
+          trimmed.startsWith("?")
+            ? `http://127.0.0.1${defaultCallbackPath}${trimmed}`
+            : `http://127.0.0.1${defaultCallbackPath}?${trimmed}`
+        );
+  } catch {
+    throw new SubscriptionError(
+      "subscriptions.invalid_auth_callback",
+      "无法解析粘贴的回调链接，请完整复制浏览器地址栏链接。"
+    );
+  }
+
+  const oauthError = parsed.searchParams.get("error");
+  if (oauthError) {
+    throw new SubscriptionError(
+      "subscriptions.auth_denied",
+      "回调链接显示授权已被拒绝或失败，请重新发起登录。"
+    );
+  }
+
+  const state = parsed.searchParams.get("state") ?? "";
+  if (state && state !== expectedState) {
+    throw new SubscriptionError(
+      "subscriptions.invalid_auth_callback",
+      "回调链接的 state 与当前登录会话不匹配，请使用本次打开的登录链接。"
+    );
+  }
+
+  const code = parsed.searchParams.get("code")?.trim() ?? "";
+  if (!code || !RAW_AUTH_CODE_PATTERN.test(code)) {
+    throw new SubscriptionError(
+      "subscriptions.auth_missing_code",
+      "回调链接中未找到有效授权码（code 参数），请确认已在浏览器完成授权。"
+    );
+  }
+
+  const params: Record<string, string> = {};
+  for (const [key, value] of parsed.searchParams.entries()) {
+    params[key] = value;
+  }
+  return {
+    code,
+    state: state || expectedState,
+    callbackPath: parsed.pathname || defaultCallbackPath,
+    params
+  };
 }
 
 const DEFAULT_TIMEOUT_MS = 5 * 60 * 1_000;
@@ -359,6 +445,20 @@ export async function startOAuthLoopbackServer(
     port,
     redirectUri: `http://${redirectHost}:${port}${callbackPath}`,
     waitForCallback,
+    submitManualCallback(rawInput: string): void {
+      if (settled) {
+        throw new SubscriptionError(
+          "subscriptions.auth_session_inactive",
+          "当前登录会话已结束或已收到回调，无需重复提交。"
+        );
+      }
+      const result = parseManualOAuthCallback(
+        rawInput,
+        options.state,
+        callbackPath
+      );
+      settleSuccess(result);
+    },
     async close(): Promise<void> {
       if (!settled) {
         settleFailure(

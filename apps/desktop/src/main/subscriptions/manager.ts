@@ -6,11 +6,13 @@ import {
   SubscriptionAuthProgressPayloadSchema,
   SubscriptionCancelAuthResultSchema,
   SubscriptionModelItemSchema,
+  SubscriptionNetworkDiagnosisResultSchema,
   SubscriptionProviderOverviewSchema,
   SubscriptionScanLocalResultSchema,
   SubscriptionSettingsSnapshotSchema,
   SubscriptionStartAuthResultSchema,
   SubscriptionStateChangedPayloadSchema,
+  SubscriptionSubmitAuthCallbackResultSchema,
   isSubscriptionModel,
   type ModelSettings,
   type SubscriptionAcquiredCredential,
@@ -21,6 +23,8 @@ import {
   type SubscriptionImportLocalInput,
   type SubscriptionImportManualInput,
   type SubscriptionInteractiveAuthMethod,
+  type SubscriptionNetworkDiagnosisResult,
+  type SubscriptionNetworkProbeItem,
   type SubscriptionProviderId,
   type SubscriptionRefreshModelsInput,
   type SubscriptionRefreshQuotaInput,
@@ -36,7 +40,9 @@ import {
   type SubscriptionSettingsSnapshot,
   type SubscriptionStartAuthInput,
   type SubscriptionStartAuthResult,
-  type SubscriptionStateChangedPayload
+  type SubscriptionStateChangedPayload,
+  type SubscriptionSubmitAuthCallbackInput,
+  type SubscriptionSubmitAuthCallbackResult
 } from "@writer/contracts";
 import { createId } from "@writer/shared";
 import { SubscriptionPersistence } from "./persistence";
@@ -81,6 +87,13 @@ export interface SubscriptionEventSink {
   emitStateChanged(payload: SubscriptionStateChangedPayload): void;
 }
 
+export interface SubscriptionProxyStatusInfo {
+  enabled: boolean;
+  mode: "system" | "direct";
+  proxyUrl?: string;
+  source: "env" | "system-pac" | "direct";
+}
+
 export interface SubscriptionAccountManagerOptions {
   registry?: ProviderAdapterRegistry;
   persistence?: SubscriptionPersistence;
@@ -90,6 +103,8 @@ export interface SubscriptionAccountManagerOptions {
   openExternalUrl?: (url: string) => Promise<void>;
   modelStoreSync?: SubscriptionModelStoreSync;
   events?: SubscriptionEventSink;
+  fetcher?: (input: string, init?: RequestInit) => Promise<Response>;
+  getProxyStatus?: () => SubscriptionProxyStatusInfo;
 }
 
 interface ActiveAuthSession {
@@ -136,6 +151,11 @@ export class SubscriptionAccountManager implements SubscriptionCatalogReader {
   private readonly now: () => number;
   private readonly openExternalUrl: (url: string) => Promise<void>;
   private readonly events: SubscriptionEventSink | undefined;
+  private readonly fetcher: (
+    input: string,
+    init?: RequestInit
+  ) => Promise<Response>;
+  private readonly getProxyStatus: () => SubscriptionProxyStatusInfo;
   private modelStoreSync: SubscriptionModelStoreSync | undefined;
   private readonly authSessions = new Map<string, ActiveAuthSession>();
 
@@ -163,6 +183,10 @@ export class SubscriptionAccountManager implements SubscriptionCatalogReader {
       });
     this.modelStoreSync = options.modelStoreSync;
     this.events = options.events;
+    this.fetcher = options.fetcher ?? globalThis.fetch;
+    this.getProxyStatus =
+      options.getProxyStatus ??
+      (() => ({ enabled: false, mode: "direct", source: "direct" }));
   }
 
   attachModelStoreSync(sync: SubscriptionModelStoreSync): void {
@@ -318,7 +342,112 @@ export class SubscriptionAccountManager implements SubscriptionCatalogReader {
         ? { verificationUri: handle.verificationUri }
         : {}),
       ...(handle.userCode ? { userCode: handle.userCode } : {}),
-      ...(handle.expiresAt ? { expiresAt: handle.expiresAt } : {})
+      ...(handle.expiresAt ? { expiresAt: handle.expiresAt } : {}),
+      ...(handle.submitManualCallback ? { supportsManualCallback: true } : {})
+    });
+  }
+
+  async submitAuthCallback(
+    input: SubscriptionSubmitAuthCallbackInput
+  ): Promise<SubscriptionSubmitAuthCallbackResult> {
+    const session = this.authSessions.get(input.authSessionId);
+    if (!session) {
+      throw new SubscriptionError(
+        "subscriptions.auth_session_inactive",
+        "当前登录会话已过期或已完成，请重新发起登录。"
+      );
+    }
+    if (!session.handle.submitManualCallback) {
+      throw new SubscriptionError(
+        "subscriptions.manual_callback_unsupported",
+        "当前登录方式不支持手动粘贴回调链接。"
+      );
+    }
+    await Promise.resolve(
+      session.handle.submitManualCallback(input.callbackInput)
+    );
+    return SubscriptionSubmitAuthCallbackResultSchema.parse({ accepted: true });
+  }
+
+  async diagnoseNetwork(): Promise<SubscriptionNetworkDiagnosisResult> {
+    const proxyStatus = this.getProxyStatus();
+    const targets = [
+      {
+        id: "google-accounts",
+        label: "Google OAuth 认证",
+        url: "https://accounts.google.com/.well-known/openid-configuration",
+        method: "GET"
+      },
+      {
+        id: "antigravity-daily",
+        label: "Antigravity 主节点",
+        url: "https://daily-cloudcode-pa.googleapis.com",
+        method: "HEAD"
+      },
+      {
+        id: "antigravity-fallback",
+        label: "Antigravity 备用节点",
+        url: "https://cloudcode-pa.googleapis.com",
+        method: "HEAD"
+      },
+      {
+        id: "openai-auth",
+        label: "OpenAI / Codex 认证",
+        url: "https://auth.openai.com",
+        method: "HEAD"
+      },
+      {
+        id: "github-auth",
+        label: "GitHub Copilot 认证",
+        url: "https://github.com",
+        method: "HEAD"
+      }
+    ] as const;
+
+    const probes: SubscriptionNetworkProbeItem[] = await Promise.all(
+      targets.map(async (target) => {
+        const started = this.now();
+        const host = new URL(target.url).hostname;
+        try {
+          const response = await this.fetcher(target.url, {
+            method: target.method,
+            redirect: "manual",
+            signal: AbortSignal.timeout(5_000)
+          });
+          const latencyMs = Math.max(0, Math.round(this.now() - started));
+          return {
+            id: target.id,
+            label: target.label,
+            host,
+            reachable: response.status >= 100 && response.status < 500,
+            statusCode: response.status,
+            latencyMs
+          };
+        } catch (error: unknown) {
+          const latencyMs = Math.max(0, Math.round(this.now() - started));
+          const msg =
+            error instanceof Error && error.message
+              ? error.message.slice(0, 200)
+              : "网络连接超时或无法建立 TLS 连接";
+          return {
+            id: target.id,
+            label: target.label,
+            host,
+            reachable: false,
+            latencyMs,
+            error: msg
+          };
+        }
+      })
+    );
+
+    return SubscriptionNetworkDiagnosisResultSchema.parse({
+      proxyEnabled: proxyStatus.enabled,
+      proxyMode: proxyStatus.mode,
+      proxySource: proxyStatus.source,
+      ...(proxyStatus.proxyUrl ? { proxyUrl: proxyStatus.proxyUrl } : {}),
+      checkedAt: new Date(this.now()).toISOString(),
+      probes
     });
   }
 

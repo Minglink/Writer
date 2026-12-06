@@ -6,7 +6,7 @@ export default {
   workspaceSettings: "创作空间",
   skillLibrarySettings: "技能库",
   materialLibrarySettings: "素材库",
-  modelsAndUsage: "模型与用量",
+  modelsAndConnections: "模型与连接",
   usage: "用量",
   subscriptionModels: "订阅模型管理",
   subscriptionModelsKeywords:

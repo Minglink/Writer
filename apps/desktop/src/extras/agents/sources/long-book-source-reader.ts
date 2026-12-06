@@ -17,19 +17,20 @@ import {
 import { createId } from "@writer/shared";
 
 const SUPPORTED_EXTENSIONS = new Set([".txt", ".md", ".markdown"]);
-const CHINESE_NUMBER = "0-9零一二两三四五六七八九十百千万〇○";
+const CHINESE_NUMBER =
+  "0-9０-９零一二两三四五六七八九十百千万廿卅〇○壹贰叁肆伍陆柒捌玖拾佰仟";
 const CHAPTER_HEADING = new RegExp(
-  `^\\s*(第[${CHINESE_NUMBER}]+(?:章|回|节|篇))(?:[\\s:：._—-]*(.{1,80}))?\\s*$`,
+  `^\\s*(?:#{1,4}\\s*)?(?:【|\\[)?\\s*(第[${CHINESE_NUMBER}]+(?:章|回|节|篇|幕|话|集|折))\\s*(?:】|\\])?(?:[\\s:：._—-]*(.{1,80}))?\\s*$`,
   "u"
 );
 const VOLUME_HEADING = new RegExp(
-  `^\\s*(第[${CHINESE_NUMBER}]+(?:卷|部))(?:[\\s:：._—-]*(.{1,80}))?\\s*$`,
+  `^\\s*(?:#{1,3}\\s*)?(?:【|\\[)?\\s*(第[${CHINESE_NUMBER}]+(?:卷|部))\\s*(?:】|\\])?(?:[\\s:：._—-]*(.{1,80}))?\\s*$`,
   "u"
 );
 const SPECIAL_HEADING =
-  /^\s*((?:序章|楔子|引子|前言|后记|尾声|终章|大结局|番外(?:篇|章)?)(?:[\s:：._—-]+.{1,80})?)\s*$/u;
+  /^\s*(?:#{1,4}\s*)?((?:序章|楔子|引子|前言|后记|尾声|终章|大结局|番外(?:篇|章)?)(?:[\s:：._—-]+.{1,80})?)\s*$/u;
 const ENGLISH_HEADING =
-  /^\s*(chapter\s+[0-9ivxlcdm]+)(?:[\s:：._—-]+(.{1,80}))?\s*$/iu;
+  /^\s*(?:#{1,4}\s*)?(chapter\s+[0-9ivxlcdm]+)(?:[\s:：._—-]+(.{1,80}))?\s*$/iu;
 const NUMERIC_HEADING = /^\s*(\d{1,6})(?:[.、\s:：_—-]+(.{1,80}))?\s*$/u;
 const PUBLICATION_TIMESTAMP =
   /^\d{4}-\d{1,2}-\d{1,2}\s*\d{1,2}:\d{2}(?::\d{2})?\s*(?:发表|发布)?$/u;
@@ -41,7 +42,7 @@ interface HeadingCandidate {
   contentStart: number;
   title: string;
   volume?: string;
-  confidence: "strong" | "numeric";
+  confidence: "strong" | "titled_numeric" | "bare_numeric";
 }
 
 interface TextLine {
@@ -119,17 +120,22 @@ function collectHeadings(lines: readonly TextLine[]): HeadingCandidate[] {
       contentStart: line.end + (line.end < lines.at(-1)!.end ? 1 : 0),
       title,
       ...(currentVolume ? { volume: currentVolume } : {}),
-      confidence: numericMatch ? "numeric" : "strong"
+      confidence: numericMatch
+        ? numericMatch[2]?.trim()
+          ? "titled_numeric"
+          : "bare_numeric"
+        : "strong"
     });
     pendingVolumeStart = undefined;
   }
-  const numericCount = candidates.filter(
-    (candidate) => candidate.confidence === "numeric"
+  const bareNumericCount = candidates.filter(
+    (candidate) => candidate.confidence === "bare_numeric"
   ).length;
-  const strongCount = candidates.length - numericCount;
+  const strongOrTitledCount = candidates.length - bareNumericCount;
   return candidates.filter(
     (candidate) =>
-      candidate.confidence === "strong" || numericCount >= 2 || strongCount >= 1
+      candidate.confidence !== "bare_numeric" ||
+      (strongOrTitledCount === 0 && bareNumericCount >= 2)
   );
 }
 

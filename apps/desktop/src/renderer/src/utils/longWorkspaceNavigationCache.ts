@@ -17,6 +17,33 @@ const navigationKeys = new WeakMap<
 >();
 const emptyIndexKeys = new WeakMap<LongBookSummary, string>();
 
+function buildSummaryStamp(book: LongBookSummary): string {
+  const nav = book.navigation;
+  const volStamp = nav.volumes
+    .map((v) => `${v.id}:${v.order}:${v.title}`)
+    .join("|");
+  const arcStamp = nav.arcs
+    .map((a) => `${a.id}:${a.volumeId}:${a.order}:${a.title}`)
+    .join("|");
+  const cardStamp = nav.chapterCards
+    .map(
+      (c) =>
+        `${c.id}:${c.volumeId}:${c.primaryArcId ?? ""}:${c.narrativeOrder}:${c.bodyStatus}:${c.title}`
+    )
+    .join("|");
+  const charTypeStamp = nav.characterTypes
+    .map((t) => `${t.id}:${t.order}:${t.title}`)
+    .join("|");
+  const charStamp = (nav.characters ?? [])
+    .map((c) => `${c.id}:${c.group}:${c.order}:${c.name}`)
+    .join("|");
+  const worldStamp = nav.worldbuilding
+    .map((w) => `${w.id}:${w.format}:${w.order}:${w.title}`)
+    .join("|");
+  const c = nav.counts;
+  return `${book.title}\u0001${volStamp}\u0001${arcStamp}\u0001${cardStamp}\u0001${charTypeStamp}\u0001${charStamp}\u0001${worldStamp}\u0001${c.worldbuildingCategories}:${c.characters}:${c.volumes}:${c.arcs}:${c.chapterCards}:${c.foreshadowingThreads}:${c.committedChapters}`;
+}
+
 function navigationKey(
   book: LongBookSummary,
   index?: LongWorkspaceIndexSnapshot | null
@@ -24,11 +51,7 @@ function navigationKey(
   if (!index) {
     const cached = emptyIndexKeys.get(book);
     if (cached) return cached;
-    const key = JSON.stringify([
-      book.title,
-      { ...book.navigation, updatedAt: undefined },
-      null
-    ]);
+    const key = `${buildSummaryStamp(book)}\u0002null`;
     emptyIndexKeys.set(book, key);
     return key;
   }
@@ -39,47 +62,31 @@ function navigationKey(
   }
   const cached = keysForBook.get(index);
   if (cached) return cached;
-  const navigation = { ...book.navigation, updatedAt: undefined };
-  const key = JSON.stringify([
-    book.title,
-    navigation,
-    index
-      ? {
-          settings: index.featureSettings,
-          world: index.worldbuilding.map((category) => [
-            category.id,
-            category.format,
-            category.format === "list"
-              ? category.items.map(({ id, title, order }) => [id, title, order])
-              : [],
-            category.format === "list"
-              ? category.overview?.id
-              : category.file.id
-          ]),
-          characters: index.characterFiles.map(
-            ({ characterId }) => characterId
-          ),
-          chapters: index.chapters.map((chapter) => [
-            chapter.chapterCardId,
-            chapter.bodyStatus,
-            chapter.commitId,
-            chapter.body.id,
-            chapter.characterState.id,
-            chapter.handoff.id,
-            chapter.foreshadowingChanges.id,
-            chapter.worldReveals?.id,
-            chapter.characterContinuity.map(
-              ({ characterId, currentState, history }) => [
-                characterId,
-                currentState.id,
-                history.id
-              ]
-            )
-          ]),
-          commits: index.ledger.commits
-        }
-      : null
-  ]);
+  const fs = index.featureSettings;
+  const settingsStamp = `${fs.worldbuildingItemLayout ?? ""}:${fs.characterAndContinuityItemLayout ?? ""}:${fs.plotItemLayout ?? ""}`;
+  const worldStamp = index.worldbuilding
+    .map((cat) =>
+      cat.format === "list"
+        ? `${cat.id}:list:${cat.overview?.id ?? ""}:${cat.items.map((i) => `${i.id}:${i.order}:${i.title}`).join(",")}`
+        : `${cat.id}:text:${cat.file.id}`
+    )
+    .join("|");
+  const charFilesStamp = index.characterFiles
+    .map((cf) => cf.characterId)
+    .join(",");
+  const chaptersStamp = index.chapters
+    .map(
+      (ch) =>
+        `${ch.chapterCardId}:${ch.bodyStatus}:${ch.commitId ?? ""}:${ch.body.id}:${ch.characterContinuity.length}`
+    )
+    .join("|");
+  const commitsStamp = index.ledger.commits
+    .map(
+      (cm) =>
+        `${cm.id}:${cm.sequence}:${cm.mode}:${cm.chapterCardId}:${(cm.chapterCardIds ?? []).join(",")}`
+    )
+    .join("|");
+  const key = `${buildSummaryStamp(book)}\u0002${settingsStamp}\u0002${worldStamp}\u0002${charFilesStamp}\u0002${chaptersStamp}\u0002${commitsStamp}`;
   keysForBook.set(index, key);
   return key;
 }

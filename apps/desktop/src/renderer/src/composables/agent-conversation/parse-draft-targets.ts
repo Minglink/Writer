@@ -70,6 +70,12 @@ export function parseStoredDraftSectionCreationTarget(
   ) {
     return undefined;
   }
+  if (
+    value.retryAttempt !== undefined &&
+    !nonnegativeInteger(value.retryAttempt)
+  ) {
+    return undefined;
+  }
   return {
     sections,
     ...(value.createWithContents === true ? { createWithContents: true } : {}),
@@ -81,6 +87,9 @@ export function parseStoredDraftSectionCreationTarget(
       : {}),
     ...(typeof value.acceptedDirectoryRevision === "string"
       ? { acceptedDirectoryRevision: value.acceptedDirectoryRevision }
+      : {}),
+    ...(typeof value.retryAttempt === "number"
+      ? { retryAttempt: value.retryAttempt }
       : {})
   };
 }

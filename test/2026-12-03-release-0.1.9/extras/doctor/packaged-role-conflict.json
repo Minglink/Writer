@@ -1,0 +1,83 @@
+{
+  "test": "角色档案载入后发生索引外正文变更",
+  "profile": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\writer-019-doctor-role-revision-final",
+  "fixture": {
+    "title": "QA 019 角色档案冲突合成书",
+    "role": "林砚",
+    "cid": "character_release_019_revision",
+    "fileId": "file_character_release_019_revision:core-profile",
+    "bookId": "longbook_3d4354a9",
+    "directory": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\writer-019-doctor-role-revision-final\\workspace\\books\\QA 019 角色档案冲突合成书",
+    "roleFile": "long\\characters\\character_release_019_revision\\core-profile.md",
+    "indexFile": "long\\index.json"
+  },
+  "environment": {
+    "installedExe": "C:\\Users\\Administrator\\Desktop\\Writer\\apps\\desktop\\release\\win-unpacked\\Writer.exe",
+    "packagedRenderer": "file:///C:/Users/Administrator/Desktop/Writer/apps/desktop/release/win-unpacked/resources/app.asar/out/renderer/index.html",
+    "writerPort": 19324,
+    "viewportMode": "Electron CDP",
+    "syntheticProject": true,
+    "externalModifyMethod": "Node fs.writeFile directly on synthetic role core-profile.md",
+    "installedBytes": 232351232,
+    "installedMtime": "2026-12-02T22:48:02.784Z",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) @writer/desktop/0.1.9 Chrome/148.0.7778.271 Electron/42.5.0 Safari/537.36",
+    "ui": {
+      "app": "Writer",
+      "vp": [
+        1200,
+        800
+      ],
+      "outer": [
+        1216,
+        808
+      ],
+      "theme": "light",
+      "fonts": "14px",
+      "title": "图谱与提示词台",
+      "shell": "desktop-shell is-right-collapsed is-editor-agent-layout",
+      "rails": []
+    }
+  },
+  "conflict": {
+    "pass": true,
+    "notice": "档案已被修改，请重新载入原设定后再写回。",
+    "sourceStillOriginal": true,
+    "writeButtonRequiresReload": true,
+    "original": {
+      "bytes": 191,
+      "sha256": "8764d66701a886ca818e12a6712786d9e0619a82dcfa6fc48e9f980ac40536aa"
+    },
+    "external": {
+      "bytes": 276,
+      "sha256": "0bcd7dc64f7bdf68c8ae8668f937328535662c437c1240762d77ab9a1d8f7631"
+    },
+    "afterRejection": {
+      "bytes": 276,
+      "sha256": "0bcd7dc64f7bdf68c8ae8668f937328535662c437c1240762d77ab9a1d8f7631"
+    },
+    "indexBefore": {
+      "bytes": 6386,
+      "sha256": "59c6d12db76ebf3d0ff818110b30ea3bdeb6a692a786b106cd4e8720d31b4bed"
+    },
+    "indexAfterExternalChange": {
+      "bytes": 6386,
+      "sha256": "59c6d12db76ebf3d0ff818110b30ea3bdeb6a692a786b106cd4e8720d31b4bed"
+    },
+    "indexAfterRejection": {
+      "bytes": 6386,
+      "sha256": "59c6d12db76ebf3d0ff818110b30ea3bdeb6a692a786b106cd4e8720d31b4bed"
+    }
+  },
+  "recovery": {
+    "pass": true,
+    "reloadedExternalSource": true,
+    "optimizedDraftMatchesDisk": true,
+    "containsExternalMarker": true,
+    "outlineUnchanged": true,
+    "final": {
+      "bytes": 646,
+      "sha256": "9f3933bac905ad62ccc494fc8d4470b4a9f9b3c682ccacb4f1776456a15f7c3d"
+    }
+  },
+  "consoleErrors": []
+}
