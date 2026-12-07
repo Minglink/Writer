@@ -26,7 +26,7 @@ const FALLBACK_SETTINGS: SiteSettings = {
   announcementLink: "/download",
   githubUrl: "https://github.com/Minglink/Writer",
   communityUrl: "https://openorigin.link/",
-  qqGroup: "1139440802",
+  qqGroup: "1138597895",
   allowRegistration: true,
   maxKeysPerBatch: 200
 };

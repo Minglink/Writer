@@ -13,11 +13,11 @@
 [![Agent Kernel](https://img.shields.io/badge/Kernel-DeepSeek_Harness-2F6668?style=flat-square)](./packages/agent-runtime/src/dsh)
 [![Architecture](https://img.shields.io/badge/Electron-五进程安全隔离-40845A?style=flat-square&logo=electron)](./apps/desktop)
 [![License](https://img.shields.io/badge/License-PolyForm_Noncommercial_1.0.0-A94F47?style=flat-square)](./LICENSE)
-[![QQ 交流群](https://img.shields.io/badge/QQ_交流群-1139440802-2F6668?style=flat-square)](#交流与反馈)
+[![QQ 交流群](https://img.shields.io/badge/QQ_交流群-1138597895-2F6668?style=flat-square)](#交流与反馈)
 
 `#订阅账号直连` · `#桌面与安卓双端WebDAV同步` · `#五大创作空间` · `#八百章零卡顿记忆` · `#动态Lorebook实体召回` · `#专家市场76+免费技能` · `#拆书仿写查重` · `#Diff可审阅改稿`
 
-**简体中文** · [English](./README.en.md) · [图文使用教程](./docs/USER_GUIDE.md) · [架构与 AI 交底手册](./docs/ARCHITECTURE_AND_AI_HANDOFF.md) · [Android 手机端仓库](https://github.com/Minglink/Writer-Mobile) · [立即下载 v0.2.2](https://github.com/Minglink/Writer/releases/tag/v0.2.2) · [AI 技术交流论坛](https://openorigin.link/) · [QQ 交流群：1139440802](#交流与反馈)
+**简体中文** · [English](./README.en.md) · [图文使用教程](./docs/USER_GUIDE.md) · [架构与 AI 交底手册](./docs/ARCHITECTURE_AND_AI_HANDOFF.md) · [Android 手机端仓库](https://github.com/Minglink/Writer-Mobile) · [立即下载 v0.2.2](https://github.com/Minglink/Writer/releases/tag/v0.2.2) · [AI 技术交流论坛](https://openorigin.link/) · [QQ 交流群：1138597895](#交流与反馈)
 
 </div>
 
@@ -214,7 +214,7 @@ Writer/
 
 ## 交流与反馈
 
-- **QQ 交流群**：`1139440802`
+- **QQ 交流群**：`1138597895`
 - **AI 技术交流论坛**：[https://openorigin.link/](https://openorigin.link/)
 - **问题反馈 / 功能建议**：[GitHub Issues](https://github.com/Minglink/Writer/issues)
 
@@ -233,6 +233,6 @@ Writer/
 
 **愿每一本用心构思的长篇，都不被琐碎的记忆负担与粗糙的工具辜负。**  
 如果 **Writer** 对你的码字与创作有帮助，欢迎点亮右上角的 **Star** 支持项目持续迭代！  
-[GitHub 主仓库](https://github.com/Minglink/Writer) · [Android 手机端仓库](https://github.com/Minglink/Writer-Mobile) · [Releases 下载](https://github.com/Minglink/Writer/releases) · [问题反馈 (Issues)](https://github.com/Minglink/Writer/issues) · [AI 技术交流论坛](https://openorigin.link/) · QQ 交流群：`1139440802`
+[GitHub 主仓库](https://github.com/Minglink/Writer) · [Android 手机端仓库](https://github.com/Minglink/Writer-Mobile) · [Releases 下载](https://github.com/Minglink/Writer/releases) · [问题反馈 (Issues)](https://github.com/Minglink/Writer/issues) · [AI 技术交流论坛](https://openorigin.link/) · QQ 交流群：`1138597895`
 
 </div>
