@@ -1,10 +1,18 @@
+import { scryptSync } from "node:crypto";
+import { readFile } from "node:fs/promises";
+import { hostname as osHostname, userInfo as osUserInfo } from "node:os";
 import type { SubscriptionQuotaBucket } from "@writer/contracts";
 import { generateOAuthState, generatePkcePair } from "../oauth-loopback";
 import {
+  decryptAes256GcmReadOnly,
   exchangeGoogleLoginCode,
   googleOAuthClient,
+  parseManualGoogleAuthInput,
+  readOsGenericCredentialReadOnly,
   resolveGoogleOAuthClient,
-  type GoogleOAuthClientConfig
+  shouldProbeRealSystemKeychain,
+  type GoogleOAuthClientConfig,
+  type OsCredentialTarget
 } from "./google-oauth";
 import { DEFAULT_SUBSCRIPTION_PROVIDER_METADATA } from "../registry";
 import {
@@ -13,6 +21,7 @@ import {
   type AuthFlowHandle,
   type ImportedAccountResult,
   type LocalCredentialCandidate,
+  type ManualTokenImportInput,
   type QuotaFetchResult,
   type StoredAccountRecord,
   type StoredAccountSecret,
@@ -42,7 +51,37 @@ const GOOGLE_SCOPES = [
   "https://www.googleapis.com/auth/userinfo.email",
   "https://www.googleapis.com/auth/userinfo.profile"
 ].join(" ");
+
 const GEMINI_CLI_CANDIDATE_ID = "gemini-cli:default";
+const GEMINI_CLI_FILE_KEYCHAIN_CANDIDATE_ID = "gemini-cli:file-keychain";
+const GEMINI_CLI_OS_KEYCHAIN_CANDIDATE_ID = "gemini-cli:os-keychain";
+
+const CLOUD_CODE_CLIENT_METADATA = {
+  ideType: "IDE_UNSPECIFIED",
+  platform: "PLATFORM_UNSPECIFIED",
+  pluginType: "GEMINI"
+} as const;
+
+const CLOUD_CODE_ASSIST_HEADERS: Record<string, string> = {
+  "User-Agent": "google-cloud-sdk vscode_cloudshelleditor/0.1",
+  "X-Goog-Api-Client": "gl-node/22.17.0",
+  "Client-Metadata": JSON.stringify(CLOUD_CODE_CLIENT_METADATA)
+};
+
+const GEMINI_CLI_OS_CREDENTIAL_TARGETS: readonly OsCredentialTarget[] = [
+  {
+    winTarget: "gemini-cli-oauth/main-account",
+    macService: "gemini-cli-oauth",
+    macAccount: "main-account",
+    linuxAttrs: ["service", "gemini-cli-oauth", "account", "main-account"]
+  },
+  {
+    winTarget: "gemini-cli-oauth:main-account",
+    macService: "gemini-cli-oauth",
+    macAccount: "main-account",
+    linuxAttrs: ["service", "gemini-cli-oauth", "username", "main-account"]
+  }
+];
 
 export interface GoogleGeminiCliAdapterOptions extends ProviderEnvironmentOptions {
   oauthClient?: GoogleOAuthClientConfig;
@@ -51,6 +90,8 @@ export interface GoogleGeminiCliAdapterOptions extends ProviderEnvironmentOption
   tokenUrl?: string;
   userInfoUrl?: string;
   cloudCodeBaseUrl?: string;
+  hostIdentity?: { hostname: string; username: string };
+  readSystemCredential?: () => Promise<string | undefined>;
 }
 
 export const GEMINI_CLI_BASELINE_MODELS: readonly SubscriptionModelDefinition[] =
@@ -84,6 +125,20 @@ export const GEMINI_CLI_BASELINE_MODELS: readonly SubscriptionModelDefinition[] 
       recommended: false
     }
   ];
+
+interface DiscoveredGeminiCliCandidate {
+  candidateId: string;
+  sourceLabel: string;
+  credsPath: string;
+  accessToken: string;
+  refreshToken?: string;
+  idToken?: string;
+  expiresAt?: string;
+  email?: string;
+  displayName: string;
+  clientId?: string;
+  clientSecret?: string;
+}
 
 function resolveGeminiOAuthClient(
   options: GoogleGeminiCliAdapterOptions,
@@ -161,15 +216,12 @@ async function onboardCodeAssistUser(
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
-          Authorization: `Bearer ${accessToken}`
+          Authorization: `Bearer ${accessToken}`,
+          ...CLOUD_CODE_ASSIST_HEADERS
         },
         body: JSON.stringify({
           tierId,
-          metadata: {
-            ideType: "IDE_UNSPECIFIED",
-            platform: "PLATFORM_UNSPECIFIED",
-            pluginType: "GEMINI"
-          }
+          metadata: CLOUD_CODE_CLIENT_METADATA
         }),
         ...(signal ? { signal } : {})
       }
@@ -203,14 +255,11 @@ async function loadCodeAssistMetadata(
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
-          Authorization: `Bearer ${accessToken}`
+          Authorization: `Bearer ${accessToken}`,
+          ...CLOUD_CODE_ASSIST_HEADERS
         },
         body: JSON.stringify({
-          metadata: {
-            ideType: "IDE_UNSPECIFIED",
-            platform: "PLATFORM_UNSPECIFIED",
-            pluginType: "GEMINI"
-          }
+          metadata: CLOUD_CODE_CLIENT_METADATA
         }),
         ...(signal ? { signal } : {})
       }
@@ -258,9 +307,13 @@ async function loadCodeAssistMetadata(
 function parseCodeAssistQuotaBuckets(raw: unknown): SubscriptionQuotaBucket[] {
   if (!isRecord(raw) || !Array.isArray(raw.buckets)) return [];
   const buckets: SubscriptionQuotaBucket[] = [];
+  const seen = new Set<string>();
   for (const item of raw.buckets) {
     if (!isRecord(item)) continue;
-    const modelId = nonEmptyString(item.modelId) ?? "gemini";
+    const rawModelId = nonEmptyString(item.modelId) ?? "gemini";
+    if (rawModelId.endsWith("_vertex")) continue;
+    if (seen.has(rawModelId)) continue;
+    seen.add(rawModelId);
     const fraction =
       typeof item.remainingFraction === "number" &&
       Number.isFinite(item.remainingFraction)
@@ -268,13 +321,84 @@ function parseCodeAssistQuotaBuckets(raw: unknown): SubscriptionQuotaBucket[] {
         : undefined;
     const resetsAt = toIsoExpiry(item.resetTime);
     buckets.push({
-      id: modelId.slice(0, 80),
-      label: modelId,
+      id: rawModelId.slice(0, 80),
+      label: rawModelId,
       ...(fraction !== undefined ? { remainingPercent: fraction * 100 } : {}),
       ...(resetsAt ? { resetsAt } : {})
     });
   }
   return buckets.slice(0, 20);
+}
+
+async function decryptGeminiCliFileKeychain(
+  ciphertextLine: string,
+  hostIdentity: { hostname: string; username: string }
+): Promise<Record<string, unknown> | undefined> {
+  const parts = ciphertextLine.trim().split(":");
+  if (parts.length !== 3) return undefined;
+  const [ivHex, authTagHex, encryptedHex] = parts;
+  if (!ivHex || !authTagHex || !encryptedHex) return undefined;
+  try {
+    const key = scryptSync(
+      "gemini-cli-oauth",
+      `${hostIdentity.hostname}-${hostIdentity.username}-gemini-cli`,
+      32
+    );
+    const iv = Buffer.from(ivHex, "hex");
+    const cipherAndTag = Buffer.concat([
+      Buffer.from(encryptedHex, "hex"),
+      Buffer.from(authTagHex, "hex")
+    ]);
+    const decrypted = await decryptAes256GcmReadOnly(key, iv, cipherAndTag);
+    if (!decrypted) return undefined;
+    const parsed = JSON.parse(decrypted) as unknown;
+    return isRecord(parsed) ? parsed : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+function resolveDefaultHostIdentity(): { hostname: string; username: string } {
+  try {
+    return {
+      hostname: osHostname(),
+      username: osUserInfo().username
+    };
+  } catch {
+    return {
+      hostname: osHostname(),
+      username: process.env.USERNAME ?? process.env.USER ?? "default"
+    };
+  }
+}
+
+function parseGeminiCredentialPayload(
+  raw: unknown,
+  candidateId: string,
+  sourceLabel: string,
+  credsPath: string,
+  accountsEmail: string | undefined,
+  nowMs: number
+): DiscoveredGeminiCliCandidate | undefined {
+  if (!isRecord(raw)) return undefined;
+  const extracted = parseManualGoogleAuthInput(JSON.stringify(raw), nowMs);
+  if (!extracted) return undefined;
+  if (!extracted.accessToken && !extracted.refreshToken) return undefined;
+  const email = accountsEmail ?? extracted.email;
+  const displayName = extracted.displayName ?? email ?? "Gemini CLI 账号";
+  return {
+    candidateId,
+    sourceLabel,
+    credsPath,
+    accessToken: extracted.accessToken ?? "",
+    ...(extracted.refreshToken ? { refreshToken: extracted.refreshToken } : {}),
+    ...(extracted.idToken ? { idToken: extracted.idToken } : {}),
+    ...(extracted.expiresAt ? { expiresAt: extracted.expiresAt } : {}),
+    ...(email ? { email } : {}),
+    displayName,
+    ...(extracted.clientId ? { clientId: extracted.clientId } : {}),
+    ...(extracted.clientSecret ? { clientSecret: extracted.clientSecret } : {})
+  };
 }
 
 export function createGoogleGeminiCliAdapter(
@@ -288,52 +412,204 @@ export function createGoogleGeminiCliAdapter(
     options.cloudCodeBaseUrl ?? CLOUD_CODE_ASSIST_BASE_URL;
   const meta = DEFAULT_SUBSCRIPTION_PROVIDER_METADATA["google-gemini-cli"];
 
-  const readLocalGeminiData = async () => {
-    const credsPath = resolveHomeSubpath(
-      ctx.homeDir,
-      ".gemini",
-      "oauth_creds.json"
-    );
+  const scanLocalGeminiCandidates = async (): Promise<
+    DiscoveredGeminiCliCandidate[]
+  > => {
     const accountsPath = resolveHomeSubpath(
       ctx.homeDir,
       ".gemini",
       "google_accounts.json"
     );
-    const [credsRaw, accountsRaw] = await Promise.all([
-      readJsonFileReadOnly(credsPath),
-      readJsonFileReadOnly(accountsPath)
-    ]);
-    if (!isRecord(credsRaw)) return undefined;
-    const accessToken = nonEmptyString(credsRaw.access_token);
-    const refreshToken = nonEmptyString(credsRaw.refresh_token);
-    if (!accessToken && !refreshToken) return undefined;
+    const oauthCredsPath = resolveHomeSubpath(
+      ctx.homeDir,
+      ".gemini",
+      "oauth_creds.json"
+    );
+    const fileKeychainPath = resolveHomeSubpath(
+      ctx.homeDir,
+      ".gemini",
+      "gemini-credentials.json"
+    );
 
-    const idToken = nonEmptyString(credsRaw.id_token);
-    const jwtPayload = decodeJwtPayload(idToken);
+    const [accountsRaw, oauthCredsRaw, fileKeychainText] = await Promise.all([
+      readJsonFileReadOnly(accountsPath),
+      readJsonFileReadOnly(oauthCredsPath),
+      readFile(fileKeychainPath, "utf8").catch(() => undefined)
+    ]);
     const accountsEmail = isRecord(accountsRaw)
       ? nonEmptyString(accountsRaw.active)
       : undefined;
-    const email = accountsEmail ?? nonEmptyString(jwtPayload?.email);
-    const displayName =
-      nonEmptyString(jwtPayload?.name) ?? email ?? "Gemini CLI 账号";
-    const expiresAt = toIsoExpiry(credsRaw.expiry_date, ctx.now());
-    const clientId = nonEmptyString(credsRaw.client_id);
-    const clientSecret = nonEmptyString(credsRaw.client_secret);
 
+    const results: DiscoveredGeminiCliCandidate[] = [];
+    const seenKeys = new Set<string>();
+    const pushUnique = (item: DiscoveredGeminiCliCandidate | undefined) => {
+      if (!item) return;
+      const key =
+        item.refreshToken ??
+        item.email?.toLowerCase() ??
+        (item.accessToken || item.candidateId);
+      if (seenKeys.has(key)) return;
+      seenKeys.add(key);
+      results.push(item);
+    };
+
+    pushUnique(
+      parseGeminiCredentialPayload(
+        oauthCredsRaw,
+        GEMINI_CLI_CANDIDATE_ID,
+        "Gemini CLI 本地配置",
+        oauthCredsPath,
+        accountsEmail,
+        ctx.now()
+      )
+    );
+
+    if (fileKeychainText?.trim()) {
+      const decrypted = await decryptGeminiCliFileKeychain(
+        fileKeychainText,
+        options.hostIdentity ?? resolveDefaultHostIdentity()
+      );
+      pushUnique(
+        parseGeminiCredentialPayload(
+          decrypted,
+          GEMINI_CLI_FILE_KEYCHAIN_CANDIDATE_ID,
+          "Gemini CLI 加密凭证库",
+          fileKeychainPath,
+          accountsEmail,
+          ctx.now()
+        )
+      );
+    }
+
+    const osCredReader =
+      options.readSystemCredential ??
+      (shouldProbeRealSystemKeychain(options.homeDir)
+        ? () =>
+            readOsGenericCredentialReadOnly(GEMINI_CLI_OS_CREDENTIAL_TARGETS)
+        : undefined);
+    if (osCredReader) {
+      const rawOsCred = await osCredReader();
+      if (rawOsCred) {
+        try {
+          const parsedOs = JSON.parse(rawOsCred) as unknown;
+          pushUnique(
+            parseGeminiCredentialPayload(
+              parsedOs,
+              GEMINI_CLI_OS_KEYCHAIN_CANDIDATE_ID,
+              "Gemini CLI 系统凭据管理器",
+              "system-keychain://gemini-cli-oauth/main-account",
+              accountsEmail,
+              ctx.now()
+            )
+          );
+        } catch {
+          // Ignore malformed keychain entry.
+        }
+      }
+    }
+
+    return results;
+  };
+
+  const hydrateImportedGeminiCredential = async (
+    local: {
+      accessToken: string;
+      refreshToken?: string;
+      idToken?: string;
+      expiresAt?: string;
+      email?: string;
+      displayName: string;
+      clientId?: string;
+      clientSecret?: string;
+    },
+    source: "local_import" | "manual_token"
+  ): Promise<ImportedAccountResult> => {
+    let accessToken = local.accessToken;
+    let expiresAt = local.expiresAt;
+    const tokenExpired =
+      !accessToken ||
+      (expiresAt !== undefined &&
+        Number.isFinite(Date.parse(expiresAt)) &&
+        Date.parse(expiresAt) <= ctx.now() + 60_000);
+    let didRefresh = false;
+    const runImportRefresh = async (): Promise<void> => {
+      if (!local.refreshToken || didRefresh) return;
+      didRefresh = true;
+      const refreshed = await adapter.refreshSecret(
+        {
+          id: "import_probe",
+          provider: "google-gemini-cli",
+          displayName: local.displayName,
+          source,
+          isPrimary: true,
+          enabled: true,
+          status: "active",
+          consecutiveRateLimits: 0,
+          quotaBuckets: [],
+          createdAt: new Date(ctx.now()).toISOString()
+        },
+        {
+          accessToken: "pending-refresh",
+          refreshToken: local.refreshToken,
+          extra: {
+            ...(local.clientId ? { oauthClientId: local.clientId } : {}),
+            ...(local.clientSecret
+              ? { oauthClientSecret: local.clientSecret }
+              : {})
+          }
+        }
+      );
+      accessToken = refreshed.accessToken;
+      expiresAt = refreshed.expiresAt;
+    };
+    if (tokenExpired && local.refreshToken) {
+      await runImportRefresh();
+    }
+
+    let [userInfo, codeAssist] = accessToken
+      ? await Promise.all([
+          fetchGoogleUserInfo(ctx.fetcher, userInfoUrl, accessToken),
+          loadCodeAssistMetadata(ctx.fetcher, cloudCodeBaseUrl, accessToken)
+        ])
+      : [{}, {}];
+
+    if (!codeAssist.projectId && local.refreshToken && !didRefresh) {
+      try {
+        await runImportRefresh();
+        if (accessToken) {
+          [userInfo, codeAssist] = await Promise.all([
+            fetchGoogleUserInfo(ctx.fetcher, userInfoUrl, accessToken),
+            loadCodeAssistMetadata(ctx.fetcher, cloudCodeBaseUrl, accessToken)
+          ]);
+        }
+      } catch {
+        // Keep originally imported token if proactive refresh fails.
+      }
+    }
+
+    const extra: Record<string, string> = {
+      ...(codeAssist.projectId ? { projectId: codeAssist.projectId } : {}),
+      ...(local.clientId ? { oauthClientId: local.clientId } : {}),
+      ...(local.clientSecret ? { oauthClientSecret: local.clientSecret } : {})
+    };
+
+    const email = userInfo.email ?? local.email;
     return {
-      credsPath,
-      accessToken: accessToken ?? "",
-      ...(refreshToken ? { refreshToken } : {}),
-      ...(idToken ? { idToken } : {}),
-      ...(expiresAt ? { expiresAt } : {}),
+      displayName: userInfo.displayName ?? email ?? local.displayName,
       ...(email ? { email } : {}),
-      displayName,
-      ...(clientId ? { clientId } : {}),
-      ...(clientSecret ? { clientSecret } : {})
+      ...(codeAssist.planTier ? { planTier: codeAssist.planTier } : {}),
+      source,
+      secret: {
+        accessToken,
+        ...(local.refreshToken ? { refreshToken: local.refreshToken } : {}),
+        ...(local.idToken ? { idToken: local.idToken } : {}),
+        ...(expiresAt ? { expiresAt } : {}),
+        ...(Object.keys(extra).length > 0 ? { extra } : {})
+      }
     };
   };
 
-  return {
+  const adapter: SubscriptionProviderAdapter = {
     id: "google-gemini-cli",
     meta,
 
@@ -387,11 +663,12 @@ export function createGoogleGeminiCliAdapter(
           authCtx,
           ctx.fetcher,
           tokenUrl,
-          body
+          body,
+          { "User-Agent": CLOUD_CODE_ASSIST_HEADERS["User-Agent"]! }
         );
         const profileSignal = AbortSignal.any([
           authCtx.signal,
-          AbortSignal.timeout(5_000)
+          AbortSignal.timeout(15_000)
         ]);
         const accessToken = tokenData.access_token as string;
         const refreshToken = nonEmptyString(tokenData.refresh_token);
@@ -453,120 +730,63 @@ export function createGoogleGeminiCliAdapter(
     },
 
     async scanLocalCandidates(): Promise<LocalCredentialCandidate[]> {
-      const local = await readLocalGeminiData();
-      if (!local) return [];
-      return [
-        {
-          candidateId: GEMINI_CLI_CANDIDATE_ID,
-          provider: "google-gemini-cli",
-          displayName: local.displayName,
-          ...(local.email ? { email: local.email } : {}),
-          sourceLabel: "Gemini CLI 本地配置",
-          sourcePathHint: maskPathHint(local.credsPath, ctx.homeDir)
-        }
-      ];
+      const items = await scanLocalGeminiCandidates();
+      return items.map((local) => ({
+        candidateId: local.candidateId,
+        provider: "google-gemini-cli",
+        displayName: local.displayName,
+        ...(local.email ? { email: local.email } : {}),
+        sourceLabel: local.sourceLabel,
+        sourcePathHint: maskPathHint(local.credsPath, ctx.homeDir)
+      }));
     },
 
     async importLocalCandidate(
       candidateId: string
     ): Promise<ImportedAccountResult> {
-      if (candidateId !== GEMINI_CLI_CANDIDATE_ID) {
-        throw new SubscriptionError(
-          "subscriptions.candidate_not_found",
-          "未找到指定的 Gemini CLI 本机凭证。"
-        );
-      }
-      const local = await readLocalGeminiData();
+      const items = await scanLocalGeminiCandidates();
+      const local = items.find((item) => item.candidateId === candidateId);
       if (!local) {
         throw new SubscriptionError(
           "subscriptions.candidate_not_found",
-          "未在本机找到 ~/.gemini/oauth_creds.json 凭证文件。"
+          "未在本机找到指定的 Gemini CLI 凭证。"
         );
       }
-      let accessToken = local.accessToken;
-      let expiresAt = local.expiresAt;
-      const tokenExpired =
-        !accessToken ||
-        (expiresAt !== undefined &&
-          Number.isFinite(Date.parse(expiresAt)) &&
-          Date.parse(expiresAt) <= ctx.now() + 60_000);
-      let didRefresh = false;
-      const runImportRefresh = async (): Promise<void> => {
-        if (!local.refreshToken || didRefresh) return;
-        didRefresh = true;
-        const refreshed = await this.refreshSecret(
-          {
-            id: "import_probe",
-            provider: "google-gemini-cli",
-            displayName: local.displayName,
-            source: "local_import",
-            isPrimary: true,
-            enabled: true,
-            status: "active",
-            consecutiveRateLimits: 0,
-            quotaBuckets: [],
-            createdAt: new Date(ctx.now()).toISOString()
-          },
-          {
-            accessToken: "pending-refresh",
-            refreshToken: local.refreshToken,
-            extra: {
-              ...(local.clientId ? { oauthClientId: local.clientId } : {}),
-              ...(local.clientSecret
-                ? { oauthClientSecret: local.clientSecret }
-                : {})
-            }
-          }
+      return hydrateImportedGeminiCredential(local, "local_import");
+    },
+
+    async importManualToken(
+      input: ManualTokenImportInput
+    ): Promise<ImportedAccountResult> {
+      const parsed = parseManualGoogleAuthInput(input.token, ctx.now());
+      const refreshToken =
+        nonEmptyString(input.refreshToken) ?? parsed?.refreshToken;
+      const accessToken = parsed?.accessToken ?? "";
+      if (!accessToken && !refreshToken) {
+        throw new SubscriptionError(
+          "subscriptions.invalid_manual_token",
+          "请输入有效的 Google Refresh Token（1//...）、Access Token（ya29...）或 Gemini CLI 凭证 JSON。"
         );
-        accessToken = refreshed.accessToken;
-        expiresAt = refreshed.expiresAt;
-      };
-      if (tokenExpired && local.refreshToken) {
-        await runImportRefresh();
       }
-
-      let [userInfo, codeAssist] = accessToken
-        ? await Promise.all([
-            fetchGoogleUserInfo(ctx.fetcher, userInfoUrl, accessToken),
-            loadCodeAssistMetadata(ctx.fetcher, cloudCodeBaseUrl, accessToken)
-          ])
-        : [{}, {}];
-
-      if (!codeAssist.projectId && local.refreshToken && !didRefresh) {
-        try {
-          await runImportRefresh();
-          if (accessToken) {
-            [userInfo, codeAssist] = await Promise.all([
-              fetchGoogleUserInfo(ctx.fetcher, userInfoUrl, accessToken),
-              loadCodeAssistMetadata(ctx.fetcher, cloudCodeBaseUrl, accessToken)
-            ]);
-          }
-        } catch {
-          // Keep originally imported token if proactive refresh fails.
-        }
-      }
-
-      const extra: Record<string, string> = {
-        ...(codeAssist.projectId ? { projectId: codeAssist.projectId } : {}),
-        ...(local.clientId ? { oauthClientId: local.clientId } : {}),
-        ...(local.clientSecret ? { oauthClientSecret: local.clientSecret } : {})
-      };
-
-      return {
-        displayName: userInfo.displayName ?? local.email ?? local.displayName,
-        ...((userInfo.email ?? local.email)
-          ? { email: userInfo.email ?? local.email }
-          : {}),
-        ...(codeAssist.planTier ? { planTier: codeAssist.planTier } : {}),
-        source: "local_import",
-        secret: {
+      const email = nonEmptyString(input.email) ?? parsed?.email;
+      const displayName =
+        nonEmptyString(input.displayName) ??
+        parsed?.displayName ??
+        email ??
+        "Gemini CLI 账号";
+      return hydrateImportedGeminiCredential(
+        {
           accessToken,
-          ...(local.refreshToken ? { refreshToken: local.refreshToken } : {}),
-          ...(local.idToken ? { idToken: local.idToken } : {}),
-          ...(expiresAt ? { expiresAt } : {}),
-          ...(Object.keys(extra).length > 0 ? { extra } : {})
-        }
-      };
+          ...(refreshToken ? { refreshToken } : {}),
+          ...(parsed?.idToken ? { idToken: parsed.idToken } : {}),
+          ...(parsed?.expiresAt ? { expiresAt: parsed.expiresAt } : {}),
+          ...(email ? { email } : {}),
+          displayName,
+          ...(parsed?.clientId ? { clientId: parsed.clientId } : {}),
+          ...(parsed?.clientSecret ? { clientSecret: parsed.clientSecret } : {})
+        },
+        "manual_token"
+      );
     },
 
     async refreshSecret(
@@ -597,7 +817,10 @@ export function createGoogleGeminiCliAdapter(
       }
       const response = await ctx.fetcher(tokenUrl, {
         method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+          "User-Agent": CLOUD_CODE_ASSIST_HEADERS["User-Agent"]!
+        },
         body,
         ...(signal ? { signal } : {})
       });
@@ -661,12 +884,19 @@ export function createGoogleGeminiCliAdapter(
           headers: {
             "Content-Type": "application/json",
             Accept: "application/json",
-            Authorization: `Bearer ${secret.accessToken}`
+            Authorization: `Bearer ${secret.accessToken}`,
+            ...CLOUD_CODE_ASSIST_HEADERS
           },
           body: JSON.stringify(projectId ? { project: projectId } : {}),
           ...(signal ? { signal } : {})
         }
       );
+      if (response.status === 403) {
+        throw new SubscriptionError(
+          "subscriptions.upstream_error",
+          "当前账号未开通 Gemini Code Assist 权限；个人订阅账号请切换至 Google Antigravity。"
+        );
+      }
       if (!response.ok) {
         throwHttpSubscriptionError(response.status, "Google Gemini CLI");
       }
@@ -726,7 +956,11 @@ export function createGoogleGeminiCliAdapter(
         maxTokens?: number
       ) => {
         const cleanId = modelId.trim();
-        if (!cleanId || /embedding|imagen|veo|tts|whisper/iu.test(cleanId)) {
+        if (
+          !cleanId ||
+          cleanId.endsWith("_vertex") ||
+          /embedding|imagen|veo|tts|whisper/iu.test(cleanId)
+        ) {
           return;
         }
         const id = `sub:google-gemini-cli:${cleanId.toLowerCase()}`;
@@ -755,7 +989,8 @@ export function createGoogleGeminiCliAdapter(
         });
       };
 
-      // 1. Try v1internal:fetchAvailableModels (rich model catalog when supported)
+      // 1. Try v1internal:fetchAvailableModels when available; ignore 403 since
+      // Cloud Code Assist standard callers discover models via retrieveUserQuota.
       try {
         const availRes = await ctx.fetcher(
           `${root}/v1internal:fetchAvailableModels`,
@@ -764,14 +999,16 @@ export function createGoogleGeminiCliAdapter(
             headers: {
               "Content-Type": "application/json",
               Accept: "application/json",
-              Authorization: `Bearer ${token}`
+              Authorization: `Bearer ${token}`,
+              ...CLOUD_CODE_ASSIST_HEADERS
             },
             body: JSON.stringify(projectId ? { project: projectId } : {}),
             ...(signal ? { signal } : {})
           }
         );
-        if (availRes.status === 401)
+        if (availRes.status === 401) {
           throwHttpSubscriptionError(401, "Google Gemini CLI");
+        }
         if (availRes.ok) {
           const raw = (await availRes.json()) as unknown;
           if (isRecord(raw) && isRecord(raw.models)) {
@@ -804,10 +1041,10 @@ export function createGoogleGeminiCliAdapter(
         }
       } catch (error) {
         if (error instanceof SubscriptionError || signal?.aborted) throw error;
-        // Older Code Assist deployments only expose quota buckets.
       }
 
-      // Some deployments expose model IDs only in the quota response.
+      // 2. Discover provisioned models from retrieveUserQuota buckets.
+      let sawPermissionDenied = false;
       if (discovered.size === 0) {
         try {
           const quotaRes = await ctx.fetcher(
@@ -817,29 +1054,41 @@ export function createGoogleGeminiCliAdapter(
               headers: {
                 "Content-Type": "application/json",
                 Accept: "application/json",
-                Authorization: `Bearer ${token}`
+                Authorization: `Bearer ${token}`,
+                ...CLOUD_CODE_ASSIST_HEADERS
               },
               body: JSON.stringify(projectId ? { project: projectId } : {}),
               ...(signal ? { signal } : {})
             }
           );
-          if (!quotaRes.ok)
+          if (quotaRes.status === 401) {
+            throwHttpSubscriptionError(401, "Google Gemini CLI");
+          }
+          if (quotaRes.status === 403) {
+            sawPermissionDenied = true;
+          } else if (!quotaRes.ok) {
             throwHttpSubscriptionError(quotaRes.status, "Google Gemini CLI");
-          const quotaRaw = (await quotaRes.json()) as unknown;
-          if (isRecord(quotaRaw) && Array.isArray(quotaRaw.buckets)) {
-            for (const bucket of quotaRaw.buckets) {
-              if (!isRecord(bucket)) continue;
-              const modelId = nonEmptyString(bucket.modelId);
-              if (modelId) registerRemoteModel(modelId);
+          } else {
+            const quotaRaw = (await quotaRes.json()) as unknown;
+            if (isRecord(quotaRaw) && Array.isArray(quotaRaw.buckets)) {
+              for (const bucket of quotaRaw.buckets) {
+                if (!isRecord(bucket)) continue;
+                const modelId = nonEmptyString(bucket.modelId);
+                if (modelId) registerRemoteModel(modelId);
+              }
             }
           }
         } catch (error) {
-          if (error instanceof SubscriptionError || signal?.aborted)
+          if (error instanceof SubscriptionError || signal?.aborted) {
             throw error;
+          }
         }
       }
 
       if (discovered.size === 0) {
+        if (sawPermissionDenied) {
+          return [...GEMINI_CLI_BASELINE_MODELS];
+        }
         throw new SubscriptionError(
           "subscriptions.models_unavailable",
           "未能获取账号的模型目录。"
@@ -865,4 +1114,6 @@ export function createGoogleGeminiCliAdapter(
       };
     }
   };
+
+  return adapter;
 }

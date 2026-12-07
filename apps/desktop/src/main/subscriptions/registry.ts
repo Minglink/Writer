@@ -15,18 +15,18 @@ export const DEFAULT_SUBSCRIPTION_PROVIDER_METADATA: Record<
   "google-gemini-cli": {
     name: "Google Gemini CLI",
     description:
-      "通过 Google 账号 OAuth 或本机 Gemini CLI 凭证接入 Gemini 模型。",
+      "通过 Google 账号 OAuth、本机 Gemini CLI 凭证或手动令牌接入 Gemini 模型。",
     phase: 1,
-    supportedAuthMethods: ["oauth", "local_import"]
+    supportedAuthMethods: ["oauth", "local_import", "manual_token"]
   },
   "google-antigravity": {
     name: "Google Antigravity",
     description:
-      "通过本机 Antigravity / Cockpit-Tools 凭证或 OAuth 接入订阅配额模型。",
+      "通过本机 Antigravity / CLI / Cockpit-Tools 凭证、OAuth 或手动令牌接入订阅配额模型。",
     phase: 1,
     unofficialWarning:
       "当前平台通过社区适配协议接入，仅在本机只读使用凭证；如上游接口调整可能导致短暂不可用。",
-    supportedAuthMethods: ["oauth", "local_import"]
+    supportedAuthMethods: ["oauth", "local_import", "manual_token"]
   },
   "openai-codex": {
     name: "OpenAI Codex (ChatGPT)",

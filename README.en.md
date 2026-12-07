@@ -7,7 +7,7 @@
 *Stay in full command of million-word serials — every foreshadowing thread, character arc, and cliffhanger. Finish a scene at your desk, pick up seamlessly on your phone.*
 
 [![Release](https://img.shields.io/github/v/release/Minglink/Writer?style=flat-square&label=Release&color=8B5E34)](https://github.com/Minglink/Writer/releases/latest)
-[![Windows Download](https://img.shields.io/badge/Windows_x64-Installer_v0.2.1-2C2824?style=flat-square&logo=windows)](https://github.com/Minglink/Writer/releases/tag/v0.2.1)
+[![Windows Download](https://img.shields.io/badge/Windows_x64-Installer_v0.2.2-2C2824?style=flat-square&logo=windows)](https://github.com/Minglink/Writer/releases/tag/v0.2.2)
 [![Android Download](https://img.shields.io/badge/Android-APK_v0.2.1-3D6F56?style=flat-square&logo=android)](https://github.com/Minglink/Writer/releases/tag/v0.2.1)
 [![Mobile Repo](https://img.shields.io/badge/Mobile_Source-Writer--Mobile-6E5A44?style=flat-square&logo=github)](https://github.com/Minglink/Writer-Mobile)
 [![Agent Kernel](https://img.shields.io/badge/Kernel-DeepSeek_Harness-2F6668?style=flat-square)](./packages/agent-runtime/src/dsh)
@@ -15,7 +15,7 @@
 [![License](https://img.shields.io/badge/License-PolyForm_Noncommercial_1.0.0-A94F47?style=flat-square)](./LICENSE)
 [![QQ Group](https://img.shields.io/badge/QQ_Group-1138597895-2F6668?style=flat-square)](#community--support)
 
-[简体中文](./README.md) · **English** · [Illustrated Guide (ZH)](./docs/USER_GUIDE.md) · [Architecture Handoff (ZH)](./docs/ARCHITECTURE_AND_AI_HANDOFF.md) · [Android Repo](https://github.com/Minglink/Writer-Mobile) · [Download v0.2.1](https://github.com/Minglink/Writer/releases/tag/v0.2.1) · [AI Tech Forum](https://openorigin.link/) · [QQ Group: 1138597895](#community--support)
+[简体中文](./README.md) · **English** · [Illustrated Guide (ZH)](./docs/USER_GUIDE.md) · [Architecture Handoff (ZH)](./docs/ARCHITECTURE_AND_AI_HANDOFF.md) · [Android Repo](https://github.com/Minglink/Writer-Mobile) · [Download v0.2.2](https://github.com/Minglink/Writer/releases/tag/v0.2.2) · [AI Tech Forum](https://openorigin.link/) · [QQ Group: 1138597895](#community--support)
 
 </div>
 
@@ -92,9 +92,9 @@ Writer enforces strict process isolation across five Electron processes (**Rende
 
 ## Getting Started
 
-Download the latest `v0.2.1` installers from [**GitHub Releases**](https://github.com/Minglink/Writer/releases/tag/v0.2.1):
+Download the latest `v0.2.2` installers from [**GitHub Releases**](https://github.com/Minglink/Writer/releases/tag/v0.2.2):
 
-- **Windows 10 / 11 (x64)**: [`Writer-0.2.1-win-x64.exe`](https://github.com/Minglink/Writer/releases/download/v0.2.1/Writer-0.2.1-win-x64.exe)
+- **Windows 10 / 11 (x64)**: [`Writer-0.2.2-win-x64.exe`](https://github.com/Minglink/Writer/releases/download/v0.2.2/Writer-0.2.2-win-x64.exe)
 - **Android 7.0+ (`arm64-v8a` / `x86_64`)**: [`Writer-0.2.1-android.apk`](https://github.com/Minglink/Writer/releases/download/v0.2.1/Writer-0.2.1-android.apk) ([Mobile Source Repository](https://github.com/Minglink/Writer-Mobile))
 
 Or run Desktop from source (`Node.js >= 24`, `pnpm >= 11`):

@@ -122,6 +122,7 @@ function createSnapshot(): SubscriptionSettingsSnapshot {
             api: "google-cloud-code-assist",
             reasoning: true,
             defaultThinkingLevel: "medium",
+            thinkingLevelOptions: ["low", "medium", "high"],
             contextWindow: 1_048_576,
             enabled: true,
             recommended: true
@@ -474,7 +475,7 @@ describe("Subscription model settings UI, composable, and wiring", () => {
       modelChangesBeforeRefresh
     );
 
-    // Test model connection passes managedBy: "subscription".
+    // Test model connection passes managedBy: "subscription" with plain IPC-cloneable arrays.
     await controller.testModel(controller.activeProvider.value!.models[0]!);
     expect(modelsTest).toHaveBeenCalledWith(
       expect.objectContaining({
@@ -482,6 +483,7 @@ describe("Subscription model settings UI, composable, and wiring", () => {
         managedBy: "subscription"
       })
     );
+    expect(() => structuredClone(modelsTest.mock.calls[0]?.[0])).not.toThrow();
     expect(toastSuccess).toHaveBeenCalledWith("连接成功");
 
     // Remove account requires explicit confirmation.

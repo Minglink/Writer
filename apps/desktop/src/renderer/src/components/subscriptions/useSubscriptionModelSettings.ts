@@ -726,13 +726,9 @@ export function useSubscriptionModelSettings(
         baseUrl: "",
         reasoning: model.reasoning,
         defaultThinkingLevel: model.defaultThinkingLevel,
-        thinkingLevelOptions: model.thinkingLevelOptions ?? [
-          "minimal",
-          "low",
-          "medium",
-          "high",
-          "xhigh"
-        ],
+        thinkingLevelOptions: model.thinkingLevelOptions
+          ? [...model.thinkingLevelOptions]
+          : ["minimal", "low", "medium", "high", "xhigh"],
         temperatureOptions: [0.1, 0.7, 1],
         managedBy: "subscription",
         ...(model.contextWindow && model.maxTokens

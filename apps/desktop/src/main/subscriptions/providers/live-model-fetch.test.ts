@@ -128,7 +128,7 @@ describe("live remote model pulling across all 9 subscription providers", () => 
     );
     const current = await createGoogleAntigravityAdapter().listModels();
     expect(current.map((model) => model.modelId)).toContain(
-      "gemini-4-hydrogen"
+      "gemini-4-hydrogen-high"
     );
   });
 

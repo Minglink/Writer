@@ -107,4 +107,75 @@ describe("googleAntigravityApi multi-endpoint failover", () => {
       "https://custom-proxy.example.test/v1internal:streamGenerateContent?alt=sse"
     ]);
   });
+
+  it("sends anthropic-beta interleaved-thinking header for Claude thinking models and reserves output tokens for Gemini 3 thinking probes", async () => {
+    const requests: Array<{ headers: Headers; body: Record<string, unknown> }> =
+      [];
+    const fetcher = vi.fn(async (_url: string, init?: RequestInit) => {
+      requests.push({
+        headers: new Headers(init?.headers),
+        body: JSON.parse(String(init?.body ?? "{}")) as Record<string, unknown>
+      });
+      return createSseOk("OK");
+    });
+
+    const api = googleAntigravityApi(fetcher);
+    const context: Context = {
+      messages: [
+        {
+          role: "user",
+          content: [{ type: "text", text: "OK" }],
+          timestamp: Date.now()
+        }
+      ]
+    };
+
+    const claudeModel: Model<Api> = {
+      ...createAntigravityModel(),
+      id: "claude-opus-5-5-high",
+      name: "Claude Opus 5.5 (High)",
+      contextWindow: 1_000_000,
+      maxTokens: 128_000
+    };
+    await api
+      .streamSimple(
+        claudeModel,
+        context as unknown as Parameters<typeof api.streamSimple>[1],
+        {
+          apiKey: "ya29.placeholder",
+          maxTokens: 8,
+          reasoning: "high"
+        }
+      )
+      .result();
+
+    expect(requests[0]?.headers.get("anthropic-beta")).toBe(
+      "interleaved-thinking-2025-05-14"
+    );
+
+    const gemini3Model: Model<Api> = {
+      ...createAntigravityModel(),
+      id: "gemini-3-flash",
+      name: "Gemini 3 Flash",
+      contextWindow: 1_048_576,
+      maxTokens: 65_536
+    };
+    await api
+      .streamSimple(
+        gemini3Model,
+        context as unknown as Parameters<typeof api.streamSimple>[1],
+        {
+          apiKey: "ya29.placeholder",
+          maxTokens: 8,
+          reasoning: "medium"
+        }
+      )
+      .result();
+
+    const innerReq = requests[1]?.body.request as
+      { generationConfig?: { maxOutputTokens?: number } } | undefined;
+    expect(innerReq?.generationConfig?.maxOutputTokens).toBeGreaterThanOrEqual(
+      1_024
+    );
+  });
 });

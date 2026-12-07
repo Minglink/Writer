@@ -1354,6 +1354,20 @@ export class SubscriptionAccountManager implements SubscriptionCatalogReader {
     },
     secret: StoredAccountSecret
   ): Promise<string | undefined> {
+    if (
+      adapter.quotaIncludesModels &&
+      secret.accessToken &&
+      secret.accessToken !== "pending-refresh" &&
+      !isSecretExpiringSoon(secret, this.now())
+    ) {
+      const quotaSynced = await this.refreshAccountQuota(
+        adapter,
+        saved.account
+      ).catch(() => false);
+      if (quotaSynced) {
+        return this.syncModelConfigStore(saved.firstEnabledForProvider);
+      }
+    }
     await this.refreshCachedModels(
       adapter,
       saved.account,

@@ -116,11 +116,21 @@ function buildThinkingConfig(
   const safeLevel = clampReasoning(clamped) ?? "high";
   const resolved = resolveGoogleThinkingLevel(model, safeLevel);
   if (usesGoogleThinkingLevel(model)) {
+    const adjusted =
+      options?.maxTokens !== undefined
+        ? adjustMaxTokensForThinking(
+            options.maxTokens,
+            model.maxTokens,
+            resolved,
+            options.thinkingBudgets
+          ).maxTokens
+        : undefined;
     return {
       thinkingConfig: {
         includeThoughts: true,
         thinkingLevel: toGoogleThinkingLevel(resolved)
-      }
+      },
+      ...(adjusted !== undefined ? { adjustedMaxOutputTokens: adjusted } : {})
     };
   }
   const { maxTokens, thinkingBudget } = adjustMaxTokensForThinking(
@@ -337,6 +347,27 @@ export function streamGoogleSubscription({
         const replacement = await options.onPayload(payload, model);
         if (replacement !== undefined) {
           payload = replacement;
+        }
+      }
+
+      if (mode === "antigravity" && /^claude/iu.test(model.id)) {
+        const hasAnthropicBeta = Object.keys(combinedHeaders).some(
+          (key) => key.toLowerCase() === "anthropic-beta"
+        );
+        const reqObj =
+          typeof payload === "object" && payload !== null
+            ? (payload as Record<string, unknown>).request
+            : undefined;
+        const genCfg =
+          typeof reqObj === "object" && reqObj !== null
+            ? (reqObj as Record<string, unknown>).generationConfig
+            : undefined;
+        const hasThinking =
+          typeof genCfg === "object" &&
+          genCfg !== null &&
+          Boolean((genCfg as Record<string, unknown>).thinkingConfig);
+        if (hasThinking && !hasAnthropicBeta) {
+          combinedHeaders["anthropic-beta"] = "interleaved-thinking-2025-05-14";
         }
       }
 

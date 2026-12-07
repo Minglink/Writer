@@ -39,7 +39,7 @@ import {
   startOAuthLoopbackServer,
   type SubscriptionEventSink
 } from "./subscriptions";
-import { electronRemoteFetch } from "./electron-remote-fetch";
+import { subscriptionRemoteFetch } from "./subscription-remote-fetch";
 import { getNetworkProxyStatus } from "./network-proxy-preference";
 import { ModelUsageStore } from "./model-usage-store";
 import { SoftwareTokenUsageReporter } from "./software-token-usage-reporter";
@@ -65,11 +65,6 @@ interface DesktopServiceOptions {
 export function createDesktopServices(options: DesktopServiceOptions) {
   const { userDataPath, command } = options;
   const configurationPath = options.configurationPath ?? userDataPath;
-  const subscriptionRemoteFetch = (input: string, init?: RequestInit) =>
-    electronRemoteFetch(input, {
-      ...init,
-      credentials: "omit"
-    });
   const subscriptionAccountManager = new SubscriptionAccountManager(
     configurationPath,
     {

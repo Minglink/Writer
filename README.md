@@ -7,7 +7,7 @@
 *不替你喧宾夺主，只陪你稳稳驾驭百万字连载的每一个伏笔、人物与断章钩子——在电脑写完一段，拿起手机继续。*
 
 [![Release](https://img.shields.io/github/v/release/Minglink/Writer?style=flat-square&label=Release&color=8B5E34)](https://github.com/Minglink/Writer/releases/latest)
-[![Windows Download](https://img.shields.io/badge/Windows_x64-下载_v0.2.1_安装包-2C2824?style=flat-square&logo=windows)](https://github.com/Minglink/Writer/releases/tag/v0.2.1)
+[![Windows Download](https://img.shields.io/badge/Windows_x64-下载_v0.2.2_安装包-2C2824?style=flat-square&logo=windows)](https://github.com/Minglink/Writer/releases/tag/v0.2.2)
 [![Android Download](https://img.shields.io/badge/Android-下载_v0.2.1_APK-3D6F56?style=flat-square&logo=android)](https://github.com/Minglink/Writer/releases/tag/v0.2.1)
 [![Mobile Repo](https://img.shields.io/badge/Mobile_Source-Writer--Mobile-6E5A44?style=flat-square&logo=github)](https://github.com/Minglink/Writer-Mobile)
 [![Agent Kernel](https://img.shields.io/badge/Kernel-DeepSeek_Harness-2F6668?style=flat-square)](./packages/agent-runtime/src/dsh)
@@ -17,7 +17,7 @@
 
 `#订阅账号直连` · `#桌面与安卓双端WebDAV同步` · `#五大创作空间` · `#八百章零卡顿记忆` · `#动态Lorebook实体召回` · `#专家市场76+免费技能` · `#拆书仿写查重` · `#Diff可审阅改稿`
 
-**简体中文** · [English](./README.en.md) · [图文使用教程](./docs/USER_GUIDE.md) · [架构与 AI 交底手册](./docs/ARCHITECTURE_AND_AI_HANDOFF.md) · [Android 手机端仓库](https://github.com/Minglink/Writer-Mobile) · [立即下载 v0.2.1](https://github.com/Minglink/Writer/releases/tag/v0.2.1) · [AI 技术交流论坛](https://openorigin.link/) · [QQ 交流群：1138597895](#交流与反馈)
+**简体中文** · [English](./README.en.md) · [图文使用教程](./docs/USER_GUIDE.md) · [架构与 AI 交底手册](./docs/ARCHITECTURE_AND_AI_HANDOFF.md) · [Android 手机端仓库](https://github.com/Minglink/Writer-Mobile) · [立即下载 v0.2.2](https://github.com/Minglink/Writer/releases/tag/v0.2.2) · [AI 技术交流论坛](https://openorigin.link/) · [QQ 交流群：1138597895](#交流与反馈)
 
 </div>
 
@@ -150,11 +150,11 @@
 
 ### 方式一：下载正式版安装包（Windows 桌面端 & Android 手机端）
 
-前往 [**GitHub Releases (v0.2.1)**](https://github.com/Minglink/Writer/releases/tag/v0.2.1) 下载最新安装包：
+前往 [**GitHub Releases (v0.2.2)**](https://github.com/Minglink/Writer/releases/tag/v0.2.2) 下载最新安装包：
 
 | 平台 | 安装包文件 | 说明 |
 | --- | --- | --- |
-| **Windows 10 / 11 (x64)** | [`Writer-0.2.1-win-x64.exe`](https://github.com/Minglink/Writer/releases/download/v0.2.1/Writer-0.2.1-win-x64.exe) | 双击按向导安装，支持客户端内一键检测 GitHub Release 更新并自动升级 |
+| **Windows 10 / 11 (x64)** | [`Writer-0.2.2-win-x64.exe`](https://github.com/Minglink/Writer/releases/download/v0.2.2/Writer-0.2.2-win-x64.exe) | 双击按向导安装，支持客户端内一键检测 GitHub Release 更新并自动升级 |
 | **Android 7.0+ (`arm64-v8a` / `x86_64`)** | [`Writer-0.2.1-android.apk`](https://github.com/Minglink/Writer/releases/download/v0.2.1/Writer-0.2.1-android.apk) | 手机直接安装即用，支持通过坚果云 / WebDAV 与电脑端双向同步全部作品、素材库与技能库（[查看手机端源码](https://github.com/Minglink/Writer-Mobile)） |
 
 **首次打开三步开写：**

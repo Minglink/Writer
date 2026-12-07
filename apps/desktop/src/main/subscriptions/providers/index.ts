@@ -15,13 +15,16 @@ import { createWindsurfAdapter } from "./windsurf";
 export function createPhaseOneSubscriptionAdapters(
   options: ProviderEnvironmentOptions = {}
 ): SubscriptionProviderAdapter[] {
+  const envBundledGeminiClient = googleOAuthClient(
+    import.meta.env.MAIN_VITE_WRITER_GOOGLE_GEMINI_CLIENT_ID,
+    import.meta.env.MAIN_VITE_WRITER_GOOGLE_GEMINI_CLIENT_SECRET
+  );
   return [
     createGoogleGeminiCliAdapter({
       ...options,
-      bundledOAuthClient: googleOAuthClient(
-        import.meta.env.MAIN_VITE_WRITER_GOOGLE_GEMINI_CLIENT_ID,
-        import.meta.env.MAIN_VITE_WRITER_GOOGLE_GEMINI_CLIENT_SECRET
-      )
+      ...(envBundledGeminiClient
+        ? { bundledOAuthClient: envBundledGeminiClient }
+        : {})
     }),
     createGoogleAntigravityAdapter(options),
     createOpenAICodexAdapter(options),
