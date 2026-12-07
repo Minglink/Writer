@@ -13,9 +13,9 @@
 [![Agent Kernel](https://img.shields.io/badge/Kernel-DeepSeek_Harness-2F6668?style=flat-square)](./packages/agent-runtime/src/dsh)
 [![Architecture](https://img.shields.io/badge/Electron-5--Process_Isolated-40845A?style=flat-square&logo=electron)](./apps/desktop)
 [![License](https://img.shields.io/badge/License-PolyForm_Noncommercial_1.0.0-A94F47?style=flat-square)](./LICENSE)
-[![QQ Group](https://img.shields.io/badge/QQ_Group-1138597895-2F6668?style=flat-square)](#community--support)
+[![QQ Group](https://img.shields.io/badge/QQ_Group-1139440802-2F6668?style=flat-square)](#community--support)
 
-[简体中文](./README.md) · **English** · [Illustrated Guide (ZH)](./docs/USER_GUIDE.md) · [Architecture Handoff (ZH)](./docs/ARCHITECTURE_AND_AI_HANDOFF.md) · [Android Repo](https://github.com/Minglink/Writer-Mobile) · [Download v0.2.2](https://github.com/Minglink/Writer/releases/tag/v0.2.2) · [AI Tech Forum](https://openorigin.link/) · [QQ Group: 1138597895](#community--support)
+[简体中文](./README.md) · **English** · [Illustrated Guide (ZH)](./docs/USER_GUIDE.md) · [Architecture Handoff (ZH)](./docs/ARCHITECTURE_AND_AI_HANDOFF.md) · [Android Repo](https://github.com/Minglink/Writer-Mobile) · [Download v0.2.2](https://github.com/Minglink/Writer/releases/tag/v0.2.2) · [AI Tech Forum](https://openorigin.link/) · [QQ Group: 1139440802](#community--support)
 
 </div>
 
@@ -110,7 +110,7 @@ pnpm dev
 
 ## Community & Support
 
-- **QQ Group**: `1138597895`
+- **QQ Group**: `1139440802`
 - **AI Tech Forum**: [https://openorigin.link/](https://openorigin.link/)
 - **Issues & Feedback**: [GitHub Issues](https://github.com/Minglink/Writer/issues)
 

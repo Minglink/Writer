@@ -13,7 +13,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   announcementLink: "/download",
   githubUrl: "https://github.com/Minglink/Writer",
   communityUrl: "https://openorigin.link/",
-  qqGroup: "1138597895",
+  qqGroup: "1139440802",
   allowRegistration: true,
   maxKeysPerBatch: 200
 };
