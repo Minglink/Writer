@@ -1,4 +1,7 @@
 export default {
+  available: "发现新版本",
+  skip: "跳过此版本",
+  later: "24 小时后提醒",
   updates: "版本更新",
   close: "关闭",
   currentVersion: "当前版本",

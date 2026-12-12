@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { announcedVersionStatus } from "./useAnnouncedVersion";
+import {
+  announcedVersionStatus,
+  updateReminderDue
+} from "./useAnnouncedVersion";
 
 describe("announcement version reminders", () => {
   it("shows a reminder and manual download when the update source lags behind the announcement", () => {
@@ -68,5 +71,19 @@ describe("announcement version reminders", () => {
     expect(
       announcedVersionStatus("invalid", "1.5.2", undefined).hasVersionNotice
     ).toBe(false);
+  });
+});
+
+describe("automatic update reminders", () => {
+  it("snoozes only the requested version until the deadline", () => {
+    expect(updateReminderDue("0.2.6", false, "0.2.6:100", 99)).toBe(false);
+    expect(updateReminderDue("0.2.6", false, "0.2.6:100", 100)).toBe(true);
+    expect(updateReminderDue("0.2.7", false, "0.2.6:100", 99)).toBe(true);
+  });
+  it("never suppresses a newer or newly required update after a skip", () => {
+    expect(updateReminderDue("0.2.6", false, "0.2.6:skip", 100)).toBe(false);
+    expect(updateReminderDue("0.2.6", true, "0.2.6:skip", 100)).toBe(true);
+    expect(updateReminderDue("0.2.7", false, "0.2.6:skip", 100)).toBe(true);
+    expect(updateReminderDue("0.2.6", false, "0.2.6:broken", 100)).toBe(true);
   });
 });

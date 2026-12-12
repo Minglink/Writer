@@ -114,6 +114,25 @@ describe("UpdateService install handoff", () => {
     });
   });
 
+  it("does not lose an active download or a retryable installer on automatic checks", async () => {
+    const install = vi.fn().mockImplementationOnce(() => {
+      throw new Error("failed");
+    });
+    const service = new UpdateService(install, options());
+    updaterMocks.listeners.get("download-progress")?.({ percent: 38 });
+    expect(await service.check()).toMatchObject({
+      status: "downloading",
+      percent: 38
+    });
+    updaterMocks.listeners.get("update-downloaded")?.();
+    expect((await service.check()).canInstall).toBe(true);
+    await expect(service.install()).rejects.toThrow("failed");
+    expect((await service.check()).canInstall).toBe(true);
+    await service.install();
+    expect(install).toHaveBeenCalledTimes(2);
+    expect((await service.check()).status).toBe("installing");
+  });
+
   it("stays downloaded when the user declines to install yet", async () => {
     const requestInstall = vi.fn();
     const service = new UpdateService(

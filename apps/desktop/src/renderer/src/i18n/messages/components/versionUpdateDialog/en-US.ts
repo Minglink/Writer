@@ -1,4 +1,7 @@
 export default {
+  available: "Update available",
+  skip: "Skip this version",
+  later: "Remind me in 24 hours",
   updates: "Updates",
   close: "Close",
   currentVersion: "Current version",

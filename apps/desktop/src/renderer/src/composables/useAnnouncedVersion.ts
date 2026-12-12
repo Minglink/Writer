@@ -26,7 +26,85 @@ export function announcedVersionStatus(
   }
 }
 
-export function useAnnouncedVersion(updateState: Ref<UpdateState>) {
+const reminderKey = "writer.update.reminder";
+export function updateReminderDue(
+  version: string,
+  mandatory: boolean,
+  preference: string | null,
+  now: number
+): boolean {
+  const [savedVersion, choice] = preference?.split(":") ?? [];
+  if (version !== savedVersion) return true;
+  if (choice === "skip") return mandatory;
+  return !(Number(choice) > now);
+}
+
+export function useAnnouncedVersion(
+  updateState: Ref<UpdateState>,
+  openReminder: () => boolean
+) {
+  const preference = ref<string | null>(null);
+  let nextCheck = 0;
+  let checking = false;
+  let pending = false;
+  function dismissReminder(skip: boolean) {
+    const { latestVersion, mandatory, status } = updateState.value;
+    pending = false;
+    if (!latestVersion || status !== "available") return;
+    if (!skip && !mandatory && preference.value === latestVersion + ":skip")
+      return;
+    preference.value =
+      latestVersion +
+      ":" +
+      (skip && !mandatory ? "skip" : Date.now() + 86400000);
+    try {
+      localStorage.setItem(reminderKey, preference.value);
+    } catch {
+      /* Session-only when storage is disabled. */
+    }
+  }
+
+  async function checkWhenVisible() {
+    const updates = window.writer?.updates;
+    if (
+      !updates ||
+      disposed ||
+      checking ||
+      document.visibilityState !== "visible"
+    )
+      return;
+    if (Date.now() >= nextCheck) {
+      checking = true;
+      nextCheck = Date.now() + 900000;
+      try {
+        const state = await updates.check();
+        if (disposed) return;
+        updateState.value = state;
+        pending = state.status === "available";
+        if (state.status !== "error") nextCheck = Date.now() + 6 * 3600000;
+      } catch {
+        // A failed background check must not interrupt writing.
+      } finally {
+        checking = false;
+      }
+    }
+    const { status: phase, latestVersion, mandatory } = updateState.value;
+    if (
+      pending &&
+      phase === "available" &&
+      latestVersion &&
+      document.visibilityState === "visible" &&
+      updateReminderDue(
+        latestVersion,
+        mandatory,
+        preference.value,
+        Date.now()
+      ) &&
+      openReminder()
+    )
+      pending = false;
+  }
+
   const announcedVersion = ref<string>();
   const officialDocsUrl = ref<string>();
   const status = computed(() =>
@@ -62,18 +140,17 @@ export function useAnnouncedVersion(updateState: Ref<UpdateState>) {
   function refreshWhenVisible(): void {
     if (document.visibilityState === "visible") {
       void refreshAnnouncedVersion();
+      void checkWhenVisible();
     }
   }
 
   onMounted(() => {
-    void window.writer?.updates
-      ?.getState()
-      .then((state) => {
-        if (!disposed && updateState.value.status === "idle")
-          updateState.value = state;
-      })
-      .catch(() => undefined);
-    void refreshAnnouncedVersion();
+    try {
+      preference.value = localStorage.getItem(reminderKey);
+    } catch {
+      /* Session-only when storage is disabled. */
+    }
+    refreshWhenVisible();
     timer = setInterval(refreshWhenVisible, 60_000);
     window.addEventListener("focus", refreshWhenVisible);
     document.addEventListener("visibilitychange", refreshWhenVisible);
@@ -89,7 +166,19 @@ export function useAnnouncedVersion(updateState: Ref<UpdateState>) {
   return {
     announcedVersion,
     officialDocsUrl,
-    hasVersionNotice: computed(() => status.value.hasVersionNotice),
+    dismissReminder,
+    hasVersionNotice: computed(() => {
+      const current = updateState.value;
+      if (current.canInstall || current.status === "downloading") return true;
+      if (
+        current.latestVersion &&
+        !current.mandatory &&
+        preference.value === current.latestVersion + ":skip" &&
+        !status.value.manualUpdateRequired
+      )
+        return false;
+      return current.status === "available" || status.value.hasVersionNotice;
+    }),
     manualUpdateRequired: computed(() => status.value.manualUpdateRequired),
     refreshAnnouncedVersion
   };

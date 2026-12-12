@@ -103,6 +103,13 @@ export class UpdateService {
   }
 
   check(): Promise<UpdateState> {
+    if (
+      this.state.canInstall ||
+      this.state.status === "downloading" ||
+      this.state.status === "installing"
+    ) {
+      return Promise.resolve(this.getState());
+    }
     if (this.checkPromise) return this.checkPromise;
     this.checkPromise = this.performCheck().finally(() => {
       this.checkPromise = undefined;
@@ -125,6 +132,7 @@ export class UpdateService {
         message: "暂未配置更新推送地址。"
       });
     }
+    this.manifest = undefined;
     this.replaceState({
       status: "checking",
       currentVersion: app.getVersion(),
@@ -143,7 +151,6 @@ export class UpdateService {
         throw new Error(`更新清单请求失败（HTTP ${response.status}）`);
       }
       const manifest = UpdateManifestSchema.parse(await response.json());
-      this.manifest = undefined;
       if (
         !manifest.enabled ||
         compareVersions(manifest.version, app.getVersion()) <= 0
@@ -169,7 +176,6 @@ export class UpdateService {
           compareVersions(app.getVersion(), manifest.minimumSupportedVersion) <
             0
         );
-      this.manifest = manifest;
       const availableState = {
         status: "available" as const,
         currentVersion: app.getVersion(),
@@ -211,6 +217,7 @@ export class UpdateService {
       if (!result.isUpdateAvailable) {
         throw new Error("更新器未能准备可下载的更新，请稍后重试。");
       }
+      this.manifest = manifest;
       return this.replaceState(availableState);
     } catch (error: unknown) {
       return this.replaceState({
@@ -282,7 +289,7 @@ export class UpdateService {
   }
 
   async install(): Promise<void> {
-    if (this.state.status !== "downloaded") {
+    if (!this.state.canInstall) {
       throw new Error("更新尚未下载完成。");
     }
     if (this.confirmingInstall) return;
@@ -292,7 +299,7 @@ export class UpdateService {
     } finally {
       this.confirmingInstall = false;
     }
-    if (this.state.status !== "downloaded") return;
+    if (!this.state.canInstall) return;
     this.patchState({
       status: "installing",
       canDownload: false,

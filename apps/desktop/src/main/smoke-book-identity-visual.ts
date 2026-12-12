@@ -19,9 +19,9 @@ async function identityVisualStep(
   settingsOnly = false
 ) {
   const { pause, until, click } = makeUi();
-  function primaryColor() {
+  function primaryColor(token: string) {
     const sample = document.createElement("span");
-    sample.style.color = "var(--text-primary)";
+    sample.style.color = `var(${token})`;
     document.body.append(sample);
     const color = getComputedStyle(sample).color;
     sample.remove();
@@ -135,9 +135,12 @@ async function identityVisualStep(
         ),
       "generation primary action"
     );
-    if (getComputedStyle(generate).backgroundColor !== primaryColor())
+    const generationColor = primaryColor(
+      theme === "dark" ? "--accent" : "--neutral-solid"
+    );
+    if (getComputedStyle(generate).backgroundColor !== generationColor)
       throw new Error(
-        "Generation primary action does not use the neutral solid background."
+        "Generation primary action does not match the theme primary button."
       );
     const page = document.querySelector<HTMLElement>(".book-identity-page")!;
     page.scrollTop = 0;
@@ -251,7 +254,7 @@ async function identityVisualStep(
   const primaryBackground = getComputedStyle(primary).backgroundColor;
   if (
     primaryBackground === getComputedStyle(cancel).backgroundColor ||
-    primaryBackground !== primaryColor()
+    primaryBackground !== primaryColor("--text-primary")
   )
     throw new Error(
       "Composition primary action does not use a distinct neutral solid background."

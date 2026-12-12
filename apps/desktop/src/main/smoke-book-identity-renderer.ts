@@ -26,8 +26,11 @@ export async function identitySmokeInRenderer(
       ".startup-alert-dialog .startup-alert-close"
     )
     ?.click();
-  if (!document.querySelector('[data-feature-id="book-identity"]'))
-    await click('[data-nav-id="more"]');
+  const more = await until(
+    () => document.querySelector<HTMLButtonElement>('[data-nav-id="more"]'),
+    "more features"
+  );
+  if (more.getAttribute("aria-expanded") !== "true") more.click();
   await click('[data-feature-id="book-identity"]');
   await until(
     () => document.querySelector(".book-identity-page .identity-picker"),

@@ -12,7 +12,13 @@ const props = defineProps<{
   officialDocsUrl?: string | undefined;
   manualUpdateRequired: boolean;
 }>();
-const emit = defineEmits<{ close: []; check: []; download: []; install: [] }>();
+const emit = defineEmits<{
+  close: [];
+  skip: [];
+  check: [];
+  download: [];
+  install: [];
+}>();
 const updateChecking = computed(() => props.updateState.status === "checking");
 const updateDownloading = computed(
   () => props.updateState.status === "downloading"
@@ -47,7 +53,9 @@ function formatBytes(value: number | undefined): string {
         <div>
           <span class="dialog-eyebrow">Writer</span>
           <h2 id="version-update-dialog-title">
-            {{ t("updates") }}
+            {{
+              updateState.status === "available" ? t("available") : t("updates")
+            }}
           </h2>
         </div>
         <button
@@ -143,7 +151,7 @@ function formatBytes(value: number | undefined): string {
             }}
           </p>
           <p
-            v-else-if="updateState.message && updateState.status !== 'error'"
+            v-else-if="updateState.message"
             class="update-status-message"
             :data-status="updateState.status"
           >
@@ -154,6 +162,23 @@ function formatBytes(value: number | undefined): string {
         <ProjectLinksStrip variant="cards" include-secondary />
 
         <div class="dialog-actions">
+          <template v-if="updateState.status === 'available'">
+            <button
+              v-if="!updateState.mandatory"
+              class="dialog-secondary-button"
+              type="button"
+              @click="emit('skip')"
+            >
+              {{ t("skip") }}
+            </button>
+            <button
+              class="dialog-secondary-button"
+              type="button"
+              @click="close"
+            >
+              {{ t("later") }}
+            </button>
+          </template>
           <a
             v-if="manualUpdateRequired && officialDocsUrl"
             class="dialog-primary-button"
@@ -165,7 +190,7 @@ function formatBytes(value: number | undefined): string {
           <button
             v-if="
               manualUpdateRequired ||
-              updateState.status === 'error' ||
+              (updateState.status === 'error' && !updateState.canInstall) ||
               updateState.status === 'not-available' ||
               updateState.status === 'unsupported'
             "
@@ -206,7 +231,10 @@ function formatBytes(value: number | undefined): string {
           </button>
           <button
             v-else-if="
-              !updateChecking && !updateDownloading && !updateInstalling
+              !updateChecking &&
+              !updateDownloading &&
+              !updateInstalling &&
+              updateState.status !== 'available'
             "
             class="dialog-primary-button"
             type="button"

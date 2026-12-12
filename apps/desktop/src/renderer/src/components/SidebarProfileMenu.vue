@@ -99,8 +99,20 @@ const {
   officialDocsUrl,
   hasVersionNotice,
   manualUpdateRequired,
-  refreshAnnouncedVersion
-} = useAnnouncedVersion(updateState);
+  refreshAnnouncedVersion,
+  dismissReminder
+} = useAnnouncedVersion(updateState, () => {
+  if (
+    profileDialog.value ||
+    accountMenuOpen.value ||
+    expertMarketAuthDialogOpen.value ||
+    document.querySelector('[role="dialog"], [role="alertdialog"]') ||
+    document.activeElement?.matches('input,textarea,[contenteditable="true"]')
+  )
+    return false;
+  profileDialog.value = "update";
+  return true;
+});
 const updateInstalling = computed(
   () => updateState.value.status === "installing"
 );
@@ -135,6 +147,7 @@ async function openUpdateDialog(): Promise<void> {
   try {
     updateState.value = await window.writer.updates.getState();
     if (
+      !updateState.value.canInstall &&
       !["downloading", "downloaded", "installing"].includes(
         updateState.value.status
       )
@@ -177,6 +190,7 @@ async function installUpdate(): Promise<void> {
 
 function closeProfileDialog(): void {
   if (profileDialog.value === "update" && updateInstalling.value) return;
+  if (profileDialog.value === "update") dismissReminder(false);
   const restoreFocus = profileDialog.value === "announcement";
   profileDialog.value = null;
   if (restoreFocus) {
@@ -223,7 +237,7 @@ onMounted(() => {
   document.addEventListener("keydown", handleDocumentKeydown);
   unsubscribeUpdates = window.writer?.updates?.subscribe((state) => {
     updateState.value = state;
-    showUpdateError(state);
+    if (profileDialog.value === "update") showUpdateError(state);
   });
 });
 
@@ -375,6 +389,10 @@ onBeforeUnmount(() => {
       :official-docs-url="officialDocsUrl"
       :manual-update-required="manualUpdateRequired"
       @close="closeProfileDialog"
+      @skip="
+        dismissReminder(true);
+        profileDialog = null;
+      "
       @check="checkUpdate"
       @download="downloadUpdate"
       @install="installUpdate"
