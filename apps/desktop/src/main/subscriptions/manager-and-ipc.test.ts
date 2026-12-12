@@ -207,6 +207,69 @@ describe("SubscriptionAccountManager, IPC commands, and Preload boundary", () =>
     );
   });
 
+  it("keeps profiles across restarts and excludes recycled accounts until explicitly enabled", async () => {
+    const root = await mkdtemp(join(tmpdir(), "writer-recycle-"));
+    tempDirs.push(root);
+    const adapter = createMockAdapter();
+    const provider = adapter.id;
+    const open = () =>
+      new SubscriptionAccountManager(root, {
+        registry: new ProviderAdapterRegistry([adapter]),
+        secureStorage: fakeSecureStorage
+      });
+    let manager = open();
+    await manager.scanLocal({ provider });
+    await manager.importLocal({ provider, candidateId: "cand_1" });
+    await manager.importLocal({ provider, candidateId: "cand_2" });
+    const accounts = async () =>
+      (await manager.getState()).providers.find((p) => p.provider === provider)!
+        .accounts;
+    const accountId = (await accounts()).find((a) => a.isPrimary)!.id;
+    const target = { provider, accountId };
+    const account = async () =>
+      (await accounts()).find((a) => a.id === accountId);
+    await manager.updateAccount({
+      ...target,
+      action: "profile",
+      group: "长篇",
+      note: "校稿"
+    });
+    await manager.updateAccount({ ...target, action: "trash" });
+    manager = open();
+    expect(await account()).toMatchObject({
+      group: "长篇",
+      note: "校稿",
+      enabled: false,
+      isPrimary: false,
+      trashed: true
+    });
+    expect((await accounts()).find((a) => a.isPrimary)?.email).toBe(
+      "backup@example.test"
+    );
+    await expect(
+      manager.setAccountEnabled({ ...target, enabled: true })
+    ).rejects.toThrow();
+    await expect(manager.setPrimaryAccount(target)).rejects.toThrow();
+    await expect(
+      manager.importLocal({ provider, candidateId: "cand_1" })
+    ).rejects.toThrow();
+    await manager.updateAccount({ ...target, action: "restore" });
+    expect((await account())?.enabled).toBe(false);
+    await manager.setAccountEnabled({ ...target, enabled: true });
+    expect((await account())?.enabled).toBe(true);
+    await manager.updateAccount({
+      ...target,
+      action: "profile",
+      group: "",
+      note: ""
+    });
+    manager = open();
+    expect((await account())?.note).toBeUndefined();
+    await manager.updateAccount({ ...target, action: "trash" });
+    await manager.removeAccount(target);
+    expect(await account()).toBeUndefined();
+  });
+
   it("keeps unnamed accounts distinct and preserves their expired status when toggled", async () => {
     const root = await mkdtemp(join(tmpdir(), "writer-account-state-"));
     tempDirs.push(root);

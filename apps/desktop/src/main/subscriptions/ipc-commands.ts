@@ -79,6 +79,11 @@ export async function handleSubscriptionCommands(
           await manager.setPrimaryAccount(command.payload)
         );
         break;
+      case "subscriptions.updateAccount":
+        payload = SubscriptionSettingsSnapshotSchema.parse(
+          await manager.updateAccount(command.payload)
+        );
+        break;
       case "subscriptions.setAccountEnabled":
         payload = SubscriptionSettingsSnapshotSchema.parse(
           await manager.setAccountEnabled(command.payload)

@@ -156,6 +156,13 @@ if (!process.versions.electron) {
       "[...document.querySelectorAll('.sub-model-account-row')].find(el=>el.querySelector('.sub-model-account-name')?.textContent.trim()===" +
       q(email) +
       ")";
+    const fill = async (selector, value) => {
+      const field = "document.querySelector(" + q(selector) + ")";
+      await wait(field);
+      await js(
+        `((el) => { el.value = ${q(value)}; el.dispatchEvent(new Event('input',{bubbles:true})); })(${field})`
+      );
+    };
     const rows = "document.querySelectorAll('.sub-model-account-row').length";
     const dlg =
       "document.querySelector(':is([role=dialog],[role=alertdialog])')";
@@ -496,12 +503,68 @@ if (!process.versions.electron) {
             row(a) + ".querySelector('.sub-model-status-dot.is-active')"
           );
         }
-        await click("button", "移除", row(a));
+        if (id === "codebuddy") {
+          await click("button", "分组与备注", row(b));
+          await fill(".sub-model-profile input:first-child", "长篇");
+          await fill(".sub-model-profile input:nth-child(2)", "章节校对");
+          await js(row(b) + ".scrollIntoView({block:'center'})");
+          await shot("02-edit");
+          await click(".sub-model-profile button", "保存");
+          await wait("!document.querySelector('.sub-model-profile')");
+          await click(".sub-model-provider-tab", "全部账号");
+          await wait(rows + "===18");
+          await js(
+            "document.querySelector('.sub-model-provider-bar').scrollIntoView({block:'start'})"
+          );
+          await delay(3500);
+          await shot("03-overview");
+          await js(`(() => {
+            const selects = document.querySelectorAll(".sub-model-account-tools select");
+            for (const [index, value] of ["active", "长篇"].entries()) {
+              selects[index].value = value;
+              selects[index].dispatchEvent(new Event('change', {bubbles:true}));
+            }
+          })()`);
+          await wait(rows + "===1");
+          await fill(".sub-model-account-tools input[type=search]", "校对");
+          await wait(rows + "===1");
+          await wait(
+            "document.querySelector('.sub-model-account-count').textContent.includes('共 1 个')"
+          );
+          await shot("04-search");
+          await click("button", "清除筛选");
+          await wait(rows + "===18");
+          await select(id);
+        }
+        await click("button", "移入回收站", row(a));
+        await wait(rows + "===1");
+        await click(".sub-model-provider-tab", "回收站");
+        await wait(row(a));
+        if (id === "codebuddy") {
+          await fill(".sub-model-account-tools input[type=search]", "primary@");
+          await wait(rows + "===1");
+          await shot("05-trash");
+        }
+        await click("button", "永久删除", row(a));
         await click(":is([role=dialog],[role=alertdialog]) button", "取消");
         await wait("!" + dlg);
+        await click("button", "恢复到已停用", row(a));
+        await wait(rows + "===0");
+        await select(id);
+        await wait(row(a) + ".classList.contains('is-disabled')");
+        if (id === "codebuddy") await shot("06-restored");
+        await click("button", "启用", row(a));
+        await wait("!" + row(a) + ".classList.contains('is-disabled')");
         assert.equal((await accountState(id)).accounts.length, 2);
         await js(row(b) + ".scrollIntoView({block:'center'})");
         await shot(tag + "-02-accounts");
+        if (id === "codebuddy") {
+          await delay(3500);
+          await shot("light-1200x800");
+          await js(
+            "(async()=>{const {settings}=await window.writer.appearance.list();await window.writer.appearance.save({...settings,mode:'dark'})})()"
+          );
+        }
       }
     } else {
       for (const id of providers) {
@@ -511,12 +574,31 @@ if (!process.versions.electron) {
         assert.equal(p.accounts.find((x) => x.isPrimary)?.email, b);
         await wait(rows + "===" + p.accounts.length);
         if (phase === "reopen") {
-          await click("button", "移除", row(a));
+          if (id === "codebuddy") {
+            await js(row(b) + ".scrollIntoView({block:'center'})");
+            await wait("document.documentElement.dataset.theme==='dark'");
+            await delay(3500);
+            await shot("dark-1200x800");
+          }
+          if (id === "codebuddy") {
+            assert.equal(
+              p.accounts.find((x) => x.email === b).note,
+              "章节校对"
+            );
+          }
+          await click("button", "移入回收站", row(a));
+          await wait(rows + "===1");
+          await click(".sub-model-provider-tab", "回收站");
+          await wait(row(a));
+          await click("button", "永久删除", row(a));
           if (id === "cursor") await shot("cursor-03-remove");
+
           await click(
             ":is([role=dialog],[role=alertdialog]) button",
-            "移除账号"
+            "确认永久删除"
           );
+          await wait(rows + "===0");
+          await select(id);
           await wait(rows + "===1");
           assert.equal((await accountState(id)).accounts[0].email, b);
         } else

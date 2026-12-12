@@ -54,19 +54,24 @@ export class SyncRemote {
       const revisions = devices.flatMap(({ commit }) =>
         Object.entries(commit.items)
       );
-      const visible = revisions.filter(
-        ([key, revision]) =>
-          revision.files &&
-          !revisions.some(
-            ([otherKey, other]) =>
-              key === otherKey &&
-              !other.files &&
-              clockIncludes(other.clock, revision.clock)
-          )
-      );
+      const deletions = new Map<string, SyncClock[]>();
+      for (const [key, revision] of revisions) {
+        if (revision.files) continue;
+        const clocks = deletions.get(key) ?? [];
+        clocks.push(revision.clock);
+        deletions.set(key, clocks);
+      }
+      const visible = new Set<string>();
+      for (const [key, revision] of revisions) {
+        if (!revision.files || visible.has(key)) continue;
+        const removed = deletions
+          .get(key)
+          ?.some((clock) => clockIncludes(clock, revision.clock));
+        if (!removed) visible.add(key);
+      }
       result.push({
         ...space,
-        itemCount: new Set(visible.map(([key]) => key)).size,
+        itemCount: visible.size,
         lastUpdatedAt:
           devices
             .map(({ commit }) => commit.createdAt)

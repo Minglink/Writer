@@ -2,20 +2,22 @@
 
 # Writer
 
+**Source version 0.2.4 · Windows and Android**
+
 **A Local-First AI Writing Agent Workbench for Web-Novel & Long-Form Fiction Authors (Windows Desktop + Android Mobile)**
 
 *Stay in full command of million-word serials — every foreshadowing thread, character arc, and cliffhanger. Finish a scene at your desk, pick up seamlessly on your phone.*
 
 [![Release](https://img.shields.io/github/v/release/Minglink/Writer?style=flat-square&label=Release&color=8B5E34)](https://github.com/Minglink/Writer/releases/latest)
-[![Windows Download](https://img.shields.io/badge/Windows_x64-Installer_v0.2.2-2C2824?style=flat-square&logo=windows)](https://github.com/Minglink/Writer/releases/tag/v0.2.2)
-[![Android Download](https://img.shields.io/badge/Android-APK_v0.2.1-3D6F56?style=flat-square&logo=android)](https://github.com/Minglink/Writer/releases/tag/v0.2.1)
+[![Windows Download](https://img.shields.io/badge/Windows_x64-Installer_v0.2.4-2C2824?style=flat-square&logo=windows)](https://github.com/Minglink/Writer/releases/tag/v0.2.4)
+[![Android Download](https://img.shields.io/badge/Android-APK_v0.2.4-3D6F56?style=flat-square&logo=android)](https://github.com/Minglink/Writer/releases/tag/v0.2.4)
 [![Mobile Repo](https://img.shields.io/badge/Mobile_Source-Writer--Mobile-6E5A44?style=flat-square&logo=github)](https://github.com/Minglink/Writer-Mobile)
 [![Agent Kernel](https://img.shields.io/badge/Kernel-DeepSeek_Harness-2F6668?style=flat-square)](./packages/agent-runtime/src/dsh)
 [![Architecture](https://img.shields.io/badge/Electron-5--Process_Isolated-40845A?style=flat-square&logo=electron)](./apps/desktop)
 [![License](https://img.shields.io/badge/License-PolyForm_Noncommercial_1.0.0-A94F47?style=flat-square)](./LICENSE)
 [![QQ Group](https://img.shields.io/badge/QQ_Group-1138597895-2F6668?style=flat-square)](#community--support)
 
-[简体中文](./README.md) · **English** · [Illustrated Guide (ZH)](./docs/USER_GUIDE.md) · [Architecture Handoff (ZH)](./docs/ARCHITECTURE_AND_AI_HANDOFF.md) · [Android Repo](https://github.com/Minglink/Writer-Mobile) · [Download v0.2.2](https://github.com/Minglink/Writer/releases/tag/v0.2.2) · [AI Tech Forum](https://openorigin.link/) · [QQ Group: 1138597895](#community--support)
+[简体中文](./README.md) · **English** · [Illustrated Guide (ZH)](./docs/USER_GUIDE.md) · [Architecture Handoff (ZH)](./docs/ARCHITECTURE_AND_AI_HANDOFF.md) · [Android Repo](https://github.com/Minglink/Writer-Mobile) · [Download v0.2.4](https://github.com/Minglink/Writer/releases/tag/v0.2.4) · [AI Tech Forum](https://openorigin.link/) · [QQ Group: 1138597895](#community--support)
 
 </div>
 
@@ -38,6 +40,18 @@ Writing a million-word serialized web novel is fundamentally different from draf
 **Writer** solves these exact problems — combining local-first UTF-8 Markdown storage, an 800-chapter zero-lag memory & Lorebook engine, a 76+ free open-source **Expert Skill Marketplace**, four dedicated **Creative Studios**, a 6-role **Writers' Room**, direct multi-platform AI subscription login, and byte-level **WebDAV sync between Windows Desktop and Android Mobile**.
 
 ---
+
+## Account management in v0.2.4
+
+- Open Settings → Subscription models → All accounts to search by provider, email, plan, group or note. Review availability and quotas, switch the primary account, or disable an account.
+- On Android, open Settings → Model accounts to add separate API accounts for the same provider. Choose a default for writing. Disabling it clears the default so that drafts stay on the device until you choose another account.
+- The recycle bin keeps encrypted credentials on the device. Restore an account and enable it when ready, or permanently delete it. Android uses the same debug signing certificate as the previous APK.
+
+## Writing and sync improvements in v0.2.3
+
+- The mobile bookshelf previews your current draft. Tap Continue Writing to reopen the last chapter and tab you used in each book.
+- Writer attempts to save pending edits when the app moves to the background. You can retry failed saves, and a failed load preserves the existing file.
+- Mobile checks which files belong in a new WebDAV space and stops uploading if it detects damaged records. Desktop groups sync records by work to avoid repeated comparisons.
 
 ## What's New in v0.2.1
 
@@ -92,10 +106,10 @@ Writer enforces strict process isolation across five Electron processes (**Rende
 
 ## Getting Started
 
-Download the latest `v0.2.2` installers from [**GitHub Releases**](https://github.com/Minglink/Writer/releases/tag/v0.2.2):
+Download the latest `v0.2.4` installers from [**GitHub Releases**](https://github.com/Minglink/Writer/releases/tag/v0.2.4):
 
-- **Windows 10 / 11 (x64)**: [`Writer-0.2.2-win-x64.exe`](https://github.com/Minglink/Writer/releases/download/v0.2.2/Writer-0.2.2-win-x64.exe)
-- **Android 7.0+ (`arm64-v8a` / `x86_64`)**: [`Writer-0.2.1-android.apk`](https://github.com/Minglink/Writer/releases/download/v0.2.1/Writer-0.2.1-android.apk) ([Mobile Source Repository](https://github.com/Minglink/Writer-Mobile))
+- **Windows 10 / 11 (x64)**: [`Writer-0.2.4-win-x64.exe`](https://github.com/Minglink/Writer/releases/download/v0.2.4/Writer-0.2.4-win-x64.exe)
+- **Android 7.0+ (`arm64-v8a` / `x86_64`)**: [`Writer-0.2.4-android.apk`](https://github.com/Minglink/Writer/releases/download/v0.2.4/Writer-0.2.4-android.apk) ([Mobile Source Repository](https://github.com/Minglink/Writer-Mobile))
 
 Or run Desktop from source (`Node.js >= 24`, `pnpm >= 11`):
 

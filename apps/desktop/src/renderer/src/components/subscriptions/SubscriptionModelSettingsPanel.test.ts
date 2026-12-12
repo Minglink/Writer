@@ -349,6 +349,7 @@ describe("Subscription model settings UI, composable, and wiring", () => {
         };
         return state;
       }),
+      updateAccount: vi.fn(async () => state),
       setAccountEnabled: vi.fn(async () => state),
       removeAccount: vi.fn(async ({ accountId }: { accountId: string }) => {
         state = {
@@ -395,13 +396,13 @@ describe("Subscription model settings UI, composable, and wiring", () => {
         proxyEnabled: true,
         proxyMode: "system" as const,
         proxySource: "system-pac" as const,
-        proxyUrl: "http://127.0.0.1:7890",
+        proxyUrl: "https://proxy.example.test",
         checkedAt: "2026-12-06T05:00:00.000Z",
         probes: []
       }))
     };
 
-    const modelsTest = vi.fn(async () => ({
+    const modelsTest = vi.fn<WriterApi["models"]["test"]>(async () => ({
       modelId: "sub:google-gemini-cli:gemini-2.5-pro",
       ok: true,
       message: "连接成功",

@@ -90,9 +90,16 @@ function normalizeStoredAccount(raw: unknown): StoredAccountRecord {
     ...(typeof raw.planTier === "string" && raw.planTier
       ? { planTier: raw.planTier }
       : {}),
+    ...(typeof raw.group === "string" && raw.group
+      ? { group: raw.group.slice(0, 32) }
+      : {}),
+    ...(typeof raw.note === "string" && raw.note
+      ? { note: raw.note.slice(0, 160) }
+      : {}),
+    ...(raw.trashed === true ? { trashed: true } : {}),
     source: source.data,
-    isPrimary: raw.isPrimary,
-    enabled: raw.enabled,
+    isPrimary: raw.trashed !== true && raw.isPrimary,
+    enabled: raw.trashed !== true && raw.enabled,
     status: status.data,
     ...(typeof raw.statusMessage === "string" && raw.statusMessage
       ? { statusMessage: raw.statusMessage }

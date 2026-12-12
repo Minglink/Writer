@@ -9,6 +9,7 @@ import {
   SubscriptionRemoveAccountInputSchema,
   SubscriptionScanLocalInputSchema,
   SubscriptionScanLocalResultSchema,
+  SubscriptionUpdateAccountInputSchema,
   SubscriptionSetAccountEnabledInputSchema,
   SubscriptionSetDefaultModelInputSchema,
   SubscriptionSetModelEnabledInputSchema,
@@ -125,6 +126,18 @@ export const subscriptions: SubscriptionsPreloadApi = {
     return SubscriptionSettingsSnapshotSchema.parse(
       await invokeCommand(
         createEnvelope("subscriptions.setPrimaryAccount", input, {
+          id,
+          correlationId: id
+        })
+      )
+    );
+  },
+  async updateAccount(rawInput) {
+    const input = SubscriptionUpdateAccountInputSchema.parse(rawInput);
+    const id = browserId("cmd_subscriptions_update_account");
+    return SubscriptionSettingsSnapshotSchema.parse(
+      await invokeCommand(
+        createEnvelope("subscriptions.updateAccount", input, {
           id,
           correlationId: id
         })

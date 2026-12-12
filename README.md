@@ -2,13 +2,15 @@
 
 # Writer
 
+**当前源码 v0.2.4 · Windows 与 Android**
+
 **专为网文作家与长篇创作者打造的本地优先 AI 写作 Agent 工作台（Windows 桌面端 + Android 手机端）**
 
 *不替你喧宾夺主，只陪你稳稳驾驭百万字连载的每一个伏笔、人物与断章钩子——在电脑写完一段，拿起手机继续。*
 
 [![Release](https://img.shields.io/github/v/release/Minglink/Writer?style=flat-square&label=Release&color=8B5E34)](https://github.com/Minglink/Writer/releases/latest)
-[![Windows Download](https://img.shields.io/badge/Windows_x64-下载_v0.2.2_安装包-2C2824?style=flat-square&logo=windows)](https://github.com/Minglink/Writer/releases/tag/v0.2.2)
-[![Android Download](https://img.shields.io/badge/Android-下载_v0.2.1_APK-3D6F56?style=flat-square&logo=android)](https://github.com/Minglink/Writer/releases/tag/v0.2.1)
+[![Windows Download](https://img.shields.io/badge/Windows_x64-下载_v0.2.4_安装包-2C2824?style=flat-square&logo=windows)](https://github.com/Minglink/Writer/releases/tag/v0.2.4)
+[![Android Download](https://img.shields.io/badge/Android-下载_v0.2.4_APK-3D6F56?style=flat-square&logo=android)](https://github.com/Minglink/Writer/releases/tag/v0.2.4)
 [![Mobile Repo](https://img.shields.io/badge/Mobile_Source-Writer--Mobile-6E5A44?style=flat-square&logo=github)](https://github.com/Minglink/Writer-Mobile)
 [![Agent Kernel](https://img.shields.io/badge/Kernel-DeepSeek_Harness-2F6668?style=flat-square)](./packages/agent-runtime/src/dsh)
 [![Architecture](https://img.shields.io/badge/Electron-五进程安全隔离-40845A?style=flat-square&logo=electron)](./apps/desktop)
@@ -17,7 +19,7 @@
 
 `#订阅账号直连` · `#桌面与安卓双端WebDAV同步` · `#五大创作空间` · `#八百章零卡顿记忆` · `#动态Lorebook实体召回` · `#专家市场76+免费技能` · `#拆书仿写查重` · `#Diff可审阅改稿`
 
-**简体中文** · [English](./README.en.md) · [图文使用教程](./docs/USER_GUIDE.md) · [架构与 AI 交底手册](./docs/ARCHITECTURE_AND_AI_HANDOFF.md) · [Android 手机端仓库](https://github.com/Minglink/Writer-Mobile) · [立即下载 v0.2.2](https://github.com/Minglink/Writer/releases/tag/v0.2.2) · [AI 技术交流论坛](https://openorigin.link/) · [QQ 交流群：1138597895](#交流与反馈)
+**简体中文** · [English](./README.en.md) · [图文使用教程](./docs/USER_GUIDE.md) · [架构与 AI 交底手册](./docs/ARCHITECTURE_AND_AI_HANDOFF.md) · [Android 手机端仓库](https://github.com/Minglink/Writer-Mobile) · [立即下载 v0.2.4](https://github.com/Minglink/Writer/releases/tag/v0.2.4) · [AI 技术交流论坛](https://openorigin.link/) · [QQ 交流群：1138597895](#交流与反馈)
 
 </div>
 
@@ -41,6 +43,18 @@
 它不是那种输一句话吐三千字行活的“代笔玩具”，而是一套**把项目目录、八百章高速记忆账本、76+ 开源专家技能市场、四大灵感与仿写工坊、6 角色编剧室、主流 AI 订阅账号直连，以及 Windows 桌面端 ↔ Android 手机端无缝同步焊在一起的专业写作工程台**。你的每一个字都以纯正的 UTF-8 Markdown 留在自己设备里，AI 的每一次动笔都必须先递交 Diff 提案、由你拍板定夺。
 
 ---
+
+## v0.2.4 账号管理
+
+- 在「设置 → 订阅模型 → 全部账号」跨平台查找邮箱、名称、套餐、分组和备注，查看状态与配额，切换主账号或停用账号。
+- Android 在「设置 → 模型账号」为同一服务商添加多套 API 账号，选定编剧室与工坊的默认账号。停用默认账号会清空选择，避免自动转发文稿。
+- 回收站保留本机加密凭据，恢复后需手动启用。永久删除会清除本机密钥。APK 沿用上一版 Android Debug 签名证书。
+
+## v0.2.3 写作与同步改进
+
+- 手机书架会显示当前章节和文稿片段。点「继续写作」即可回到上次打开的章节和页签，切换作品后各自保留位置。
+- 手机切到后台时会立即尝试保存。写入失败时可点「重试保存」，本地书案无法读取时会保留原文件。
+- 手机切换 WebDAV 空间后会重新核对待同步内容，遇到损坏的同步记录会停止上传。桌面端按作品汇总同步空间，减少重复比较。
 
 ## v0.2.1 核心亮点与界面实拍
 
@@ -150,12 +164,12 @@
 
 ### 方式一：下载正式版安装包（Windows 桌面端 & Android 手机端）
 
-前往 [**GitHub Releases (v0.2.2)**](https://github.com/Minglink/Writer/releases/tag/v0.2.2) 下载最新安装包：
+前往 [**GitHub Releases (v0.2.4)**](https://github.com/Minglink/Writer/releases/tag/v0.2.4) 下载最新安装包：
 
 | 平台 | 安装包文件 | 说明 |
 | --- | --- | --- |
-| **Windows 10 / 11 (x64)** | [`Writer-0.2.2-win-x64.exe`](https://github.com/Minglink/Writer/releases/download/v0.2.2/Writer-0.2.2-win-x64.exe) | 双击按向导安装，支持客户端内一键检测 GitHub Release 更新并自动升级 |
-| **Android 7.0+ (`arm64-v8a` / `x86_64`)** | [`Writer-0.2.1-android.apk`](https://github.com/Minglink/Writer/releases/download/v0.2.1/Writer-0.2.1-android.apk) | 手机直接安装即用，支持通过坚果云 / WebDAV 与电脑端双向同步全部作品、素材库与技能库（[查看手机端源码](https://github.com/Minglink/Writer-Mobile)） |
+| **Windows 10 / 11 (x64)** | [`Writer-0.2.4-win-x64.exe`](https://github.com/Minglink/Writer/releases/download/v0.2.4/Writer-0.2.4-win-x64.exe) | 双击按向导安装，支持客户端内一键检测 GitHub Release 更新并自动升级 |
+| **Android 7.0+ (`arm64-v8a` / `x86_64`)** | [`Writer-0.2.4-android.apk`](https://github.com/Minglink/Writer/releases/download/v0.2.4/Writer-0.2.4-android.apk) | 手机直接安装即用，支持通过坚果云 / WebDAV 与电脑端双向同步全部作品、素材库与技能库（[查看手机端源码](https://github.com/Minglink/Writer-Mobile)） |
 
 **首次打开三步开写：**
 1. 选择你的本地作品存放目录（纯本地开放 Markdown 文件夹）。

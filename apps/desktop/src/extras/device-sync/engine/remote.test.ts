@@ -1,6 +1,10 @@
 import { createHash } from "node:crypto";
 import { expect, it, vi } from "vitest";
-import { type SyncTransport, syncErrorMessage } from "@writer/contracts";
+import {
+  type SyncRevision,
+  type SyncTransport,
+  syncErrorMessage
+} from "@writer/contracts";
 import { SyncRemote } from "./remote";
 
 function fixture() {
@@ -49,6 +53,48 @@ function fixture() {
     remote: new SyncRemote(transport, { hash, id: () => "test", now: () => "" })
   };
 }
+
+it("按作品去重统计同步空间，仅排除已被删除记录覆盖的版本", async () => {
+  const { remote, transport, commit, files } = fixture();
+  transport.list.mockResolvedValue(["space_test"]);
+  files.set(
+    "spaces/space_test/space.json",
+    JSON.stringify({
+      schemaVersion: 1,
+      id: commit.spaceId,
+      name: "同步空间",
+      createdAt: commit.createdAt
+    })
+  );
+  const book = (
+    id: string,
+    version: number,
+    deleted = false
+  ): SyncRevision => ({
+    kind: "book",
+    id,
+    title: id,
+    clock: { source: version },
+    files: deleted ? null : {}
+  });
+  const device = (id: string, items: Record<string, SyncRevision>) => ({
+    commit: { ...commit, schemaVersion: 1 as const, deviceId: id, items },
+    hash: id
+  });
+  vi.spyOn(remote, "devices").mockResolvedValue([
+    device("phone", {
+      "book:a": book("a", 1),
+      "book:b": book("b", 3),
+      "book:c": book("c", 1)
+    }),
+    device("desktop", {
+      "book:a": book("a", 2, true),
+      "book:b": book("b", 2, true),
+      "book:c": book("c", 2)
+    })
+  ]);
+  expect(await remote.spaces()).toMatchObject([{ itemCount: 2 }]);
+});
 
 it("checks existing devices without creating or writing remote directories", async () => {
   const { remote, transport, commit } = fixture();

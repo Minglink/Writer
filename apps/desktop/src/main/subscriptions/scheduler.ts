@@ -291,9 +291,8 @@ export function normalizeProviderPrimary(
   desiredPrimaryId?: string
 ): StoredAccountRecord[] {
   const providerAccounts = accounts.filter(
-    (account) => account.provider === provider
+    (account) => account.provider === provider && !account.trashed
   );
-  if (providerAccounts.length === 0) return [...accounts];
 
   let chosenPrimaryId: string | undefined;
   if (

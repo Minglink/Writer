@@ -1,6 +1,6 @@
 {
   "name": "@writer/expert-market",
-  "version": "0.1.0",
+  "version": "0.2.4",
   "description": "Writer Expert Marketplace web platform and confidential skill gateway",
   "private": true,
   "type": "module",

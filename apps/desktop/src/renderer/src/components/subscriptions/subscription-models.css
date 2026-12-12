@@ -375,7 +375,7 @@ html[data-theme="dark"] .sub-model-btn.is-primary:hover:not(:disabled) {
 
 .sub-model-account-identity {
   display: grid;
-  flex: 1 1 min(100%, 30rem);
+  flex: 1 1 min(100%, 22rem);
   grid-template-columns: auto minmax(0, 1fr);
   align-items: center;
   gap: 4px 8px;
@@ -968,4 +968,51 @@ html[data-theme="dark"] .sub-model-btn.is-primary:hover:not(:disabled) {
 
 .sub-model-network-probe.is-fail .sub-model-network-probe-meta {
   color: var(--danger, #c43d3d);
+}
+
+.sub-model-account-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.sub-model-account-tools :is(input, select) {
+  min-width: 0;
+  max-width: 100%;
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 1px solid var(--theme-line);
+  border-radius: 8px;
+  background: var(--surface-main);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.857143rem;
+}
+.sub-model-account-tools input {
+  flex: 1 1 15rem;
+}
+.sub-model-account-tools select {
+  max-width: min(100%, 12rem);
+}
+.sub-model-account-tools :is(input, select):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.sub-model-profile {
+  margin: 0;
+}
+.sub-model-profile input:first-child {
+  flex: 1 1 8rem;
+}
+.sub-model-account-count {
+  margin: 0 0 10px;
+  color: var(--text-secondary);
+  font-size: 0.857143rem;
+  line-height: 1.5;
+}
+.sub-model-account-msg,
+.sub-model-account-group {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  white-space: normal;
 }

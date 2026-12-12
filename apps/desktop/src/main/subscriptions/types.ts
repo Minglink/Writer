@@ -65,6 +65,9 @@ export interface StoredAccountRecord {
   displayName: string;
   email?: string;
   planTier?: string;
+  group?: string;
+  note?: string;
+  trashed?: boolean;
   source: SubscriptionAuthMethod;
   isPrimary: boolean;
   enabled: boolean;
@@ -253,6 +256,9 @@ export function toAccountSummary(
     displayName: record.displayName,
     ...(record.email !== undefined ? { email: record.email } : {}),
     ...(record.planTier !== undefined ? { planTier: record.planTier } : {}),
+    ...(record.group ? { group: record.group } : {}),
+    ...(record.note ? { note: record.note } : {}),
+    ...(record.trashed ? { trashed: true } : {}),
     source: record.source,
     isPrimary: record.isPrimary,
     enabled: record.enabled,

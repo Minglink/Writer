@@ -33,6 +33,7 @@ import {
   type SubscriptionRuntimeAuth,
   type SubscriptionScanLocalInput,
   type SubscriptionScanLocalResult,
+  type SubscriptionUpdateAccountInput,
   type SubscriptionSetAccountEnabledInput,
   type SubscriptionSetDefaultModelInput,
   type SubscriptionSetModelEnabledInput,
@@ -552,7 +553,7 @@ export class SubscriptionAccountManager implements SubscriptionCatalogReader {
         (account) =>
           account.provider === input.provider && account.id === input.accountId
       );
-      if (!target) {
+      if (!target || !target.enabled) {
         throw new SubscriptionError(
           "subscriptions.account_not_found",
           "未找到指定的订阅账号。"
@@ -568,6 +569,54 @@ export class SubscriptionAccountManager implements SubscriptionCatalogReader {
         result: undefined
       };
     });
+    this.emitStateChanged({
+      reason: "account_updated",
+      provider: input.provider,
+      accountId: input.accountId
+    });
+    return this.getState();
+  }
+
+  async updateAccount(
+    input: SubscriptionUpdateAccountInput
+  ): Promise<SubscriptionSettingsSnapshot> {
+    await this.persistence.update((state) => {
+      const index = state.accounts.findIndex(
+        (account) =>
+          account.provider === input.provider && account.id === input.accountId
+      );
+      const account = state.accounts[index];
+      if (
+        !account ||
+        Boolean(account.trashed) !== (input.action === "restore")
+      ) {
+        throw new SubscriptionError(
+          "subscriptions.account_not_found",
+          "账号已变更，请刷新后重试。"
+        );
+      }
+      const accounts = [...state.accounts];
+      accounts[index] =
+        input.action === "profile"
+          ? { ...account, group: input.group, note: input.note }
+          : {
+              ...account,
+              enabled: false,
+              isPrimary: false,
+              trashed: input.action === "trash"
+            };
+      return {
+        state: {
+          ...state,
+          accounts:
+            input.action === "profile"
+              ? accounts
+              : normalizeProviderPrimary(accounts, input.provider)
+        },
+        result: undefined
+      };
+    });
+    if (input.action === "trash") await this.syncModelConfigStore(false);
     this.emitStateChanged({
       reason: "account_updated",
       provider: input.provider,
@@ -594,6 +643,12 @@ export class SubscriptionAccountManager implements SubscriptionCatalogReader {
         (account) => account.provider === input.provider && account.enabled
       );
       const current = state.accounts[index]!;
+      if (current.trashed) {
+        throw new SubscriptionError(
+          "subscriptions.account_not_found",
+          "请先从回收站恢复账号。"
+        );
+      }
       const nextAccounts = [...state.accounts];
       nextAccounts[index] = {
         ...current,
@@ -1273,6 +1328,12 @@ export class SubscriptionAccountManager implements SubscriptionCatalogReader {
 
       if (existingIndex >= 0) {
         const existing = nextAccounts[existingIndex]!;
+        if (existing.trashed) {
+          throw new SubscriptionError(
+            "subscriptions.account_trashed",
+            "该账号在回收站中，请先恢复或永久移除。"
+          );
+        }
         accountId = existing.id;
         updated = true;
         const {

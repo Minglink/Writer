@@ -6,6 +6,7 @@ import type {
   SubscriptionRefreshQuotaInput,
   SubscriptionRemoveAccountInput,
   SubscriptionScanLocalInput,
+  SubscriptionUpdateAccountInput,
   SubscriptionSetAccountEnabledInput,
   SubscriptionSetDefaultModelInput,
   SubscriptionSetModelEnabledInput,
@@ -45,6 +46,9 @@ export interface SubscriptionsPreloadApi {
   ): Promise<SubscriptionSettingsSnapshot>;
   setPrimaryAccount(
     input: SubscriptionSetPrimaryAccountInput
+  ): Promise<SubscriptionSettingsSnapshot>;
+  updateAccount(
+    input: SubscriptionUpdateAccountInput
   ): Promise<SubscriptionSettingsSnapshot>;
   setAccountEnabled(
     input: SubscriptionSetAccountEnabledInput

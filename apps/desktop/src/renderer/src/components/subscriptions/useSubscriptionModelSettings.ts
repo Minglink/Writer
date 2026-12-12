@@ -10,6 +10,7 @@ import type {
   SubscriptionProviderOverview,
   SubscriptionSettingsSnapshot,
   SubscriptionStartAuthResult,
+  SubscriptionUpdateAccountInput,
   SystemEventEnvelope,
   WriterApi
 } from "@writer/contracts/renderer";
@@ -579,6 +580,31 @@ export function useSubscriptionModelSettings(
     }
   }
 
+  async function updateAccount(
+    input: SubscriptionUpdateAccountInput
+  ): Promise<boolean> {
+    const key = `update:${input.accountId}`;
+    if (isPending(key)) return false;
+    setPending(key, true);
+    try {
+      applySnapshot(await requireSubscriptionsApi().updateAccount(input));
+      if (input.action === "trash") options.onModelsChanged?.();
+      uiMessage.success(
+        input.action === "profile"
+          ? subT("profileSaved")
+          : input.action === "trash"
+            ? subT("accountTrashed")
+            : subT("accountRestored")
+      );
+      return true;
+    } catch (error: unknown) {
+      uiMessage.error(formatSubscriptionError(error));
+      return false;
+    } finally {
+      setPending(key, false);
+    }
+  }
+
   function requestRemoveAccount(account: SubscriptionAccountSummary): void {
     removeConfirmAccount.value = account;
   }
@@ -869,6 +895,7 @@ export function useSubscriptionModelSettings(
     importSelectedCandidates,
     setPrimaryAccount,
     toggleAccountEnabled,
+    updateAccount,
     requestRemoveAccount,
     cancelRemoveAccount,
     confirmRemoveAccount,

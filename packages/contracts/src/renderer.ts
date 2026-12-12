@@ -805,6 +805,7 @@ export type {
   SubscriptionRefreshQuotaInput,
   SubscriptionRemoveAccountInput,
   SubscriptionScanLocalInput,
+  SubscriptionUpdateAccountInput,
   SubscriptionSetAccountEnabledInput,
   SubscriptionSetDefaultModelInput,
   SubscriptionSetModelEnabledInput,

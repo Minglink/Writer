@@ -276,6 +276,16 @@ describe("subscription contracts and model schema compatibility", () => {
         { provider: "openai-codex", accountId: "acct_1" }
       ],
       [
+        "subscriptions.updateAccount",
+        {
+          provider: "openai-codex",
+          accountId: "acct_1",
+          action: "profile",
+          group: "长篇",
+          note: "主笔"
+        }
+      ],
+      [
         "subscriptions.setAccountEnabled",
         { provider: "openai-codex", accountId: "acct_1", enabled: false }
       ],
@@ -315,6 +325,22 @@ describe("subscription contracts and model schema compatibility", () => {
       ]
     ];
 
+    for (const fields of [
+      { action: "profile", group: "x".repeat(33), note: "" },
+      { action: "profile", group: "", note: "x".repeat(161) },
+      { action: "trash", enabled: true },
+      { action: "restore", note: "unexpected" }
+    ]) {
+      expect(() =>
+        CommandEnvelopeSchema.parse(
+          createEnvelope(
+            "subscriptions.updateAccount",
+            { provider: "openai-codex", accountId: "acct_1", ...fields },
+            { id: "cmd_invalid" }
+          )
+        )
+      ).toThrow();
+    }
     for (const [type, payload] of validCommands) {
       const parsed = CommandEnvelopeSchema.parse(
         createEnvelope(type, payload, { id: "cmd_sub_test" })

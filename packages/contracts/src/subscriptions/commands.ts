@@ -124,6 +124,26 @@ export type SubscriptionSetPrimaryAccountInput = z.infer<
   typeof SubscriptionSetPrimaryAccountInputSchema
 >;
 
+export const SubscriptionUpdateAccountInputSchema = z.discriminatedUnion(
+  "action",
+  [
+    SubscriptionSetPrimaryAccountInputSchema.extend({
+      action: z.literal("profile"),
+      group: z.string().trim().max(32),
+      note: z.string().trim().max(160)
+    }),
+    SubscriptionSetPrimaryAccountInputSchema.extend({
+      action: z.literal("trash")
+    }),
+    SubscriptionSetPrimaryAccountInputSchema.extend({
+      action: z.literal("restore")
+    })
+  ]
+);
+export type SubscriptionUpdateAccountInput = z.infer<
+  typeof SubscriptionUpdateAccountInputSchema
+>;
+
 export const SubscriptionSetAccountEnabledInputSchema = z
   .object({
     provider: SubscriptionProviderIdSchema,
@@ -206,6 +226,7 @@ export const SubscriptionCommandSchemas = [
     "subscriptions.setAccountEnabled",
     SubscriptionSetAccountEnabledInputSchema
   ),
+  envelope("subscriptions.updateAccount", SubscriptionUpdateAccountInputSchema),
   envelope("subscriptions.removeAccount", SubscriptionRemoveAccountInputSchema),
   envelope("subscriptions.refreshQuota", SubscriptionRefreshQuotaInputSchema),
   envelope("subscriptions.refreshModels", SubscriptionRefreshModelsInputSchema),
