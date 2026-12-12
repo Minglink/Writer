@@ -61,11 +61,6 @@ function startLoad(language: "zh-CN" | "en-US"): Promise<void> {
 function finishRequest(index: number, result: Response): void {
   requests[index]!.finish(result);
 }
-/** Lets fetch → validate → register settle before assertions. */
-async function flushLoadChain(): Promise<void> {
-  await new Promise((resolve) => setTimeout(resolve, 0));
-  await new Promise((resolve) => setTimeout(resolve, 0));
-}
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -96,7 +91,7 @@ describe("language resource loading", () => {
       "file:///application/locales/en-US.json"
     ]);
     finishRequest(0, { status: 0, response: messages["en-US"] });
-    await flushLoadChain();
+    await vi.waitFor(() => expect(register).toHaveBeenCalledOnce());
     expect(register).toHaveBeenCalledWith("en-US", messages["en-US"]);
     setAppLanguage("en-US", "zh-CN");
     expect(t("foundation.language")).toBe("Language");
@@ -107,8 +102,7 @@ describe("language resource loading", () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     preloadOtherMessageCatalogs("zh-CN");
     finishRequest(0, "network");
-    await flushLoadChain();
-    expect(warn).toHaveBeenCalledOnce();
+    await vi.waitFor(() => expect(warn).toHaveBeenCalledOnce());
   });
 
   it.each(["network", "timeout"] as const)(
