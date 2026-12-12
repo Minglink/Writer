@@ -2,16 +2,18 @@
   "mandatory": false,
   "enabled": true,
   "minimumSupportedVersion": "0.1.0",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "feedUrl": "https://github.com/Minglink/Writer/releases/latest/download",
-  "publishedAt": "2026-12-12T21:56:52+08:00",
+  "publishedAt": "2026-12-12T23:20:13+08:00",
   "channel": "stable",
   "releaseNotes": [
-    "订阅模型管理新增「全部账号」，可跨九个平台按状态、分组、名称、邮箱、套餐或备注筛选账号，查看配额和最近使用时间。",
-    "新增账号回收站。移入后立即停用并保留本机加密凭据，恢复后需手动启用，永久删除前再次确认。",
-    "优化桌面端同步空间统计。Android 支持多套 API 账号和默认写作账号切换，改进书架筛选、按书续写、后台保存与同步校验。"
+    "Windows 和 Android 启动时自动检查更新。可查看版本说明、24 小时后提醒或跳过当前可选版本。",
+    "Windows 保留后台下载与安装进度，修复安装失败后无法重试的问题。优化长篇纯文本字数统计。",
+    "Android 可在设置中手动检查，下载后校验安装包并打开系统安装器。v0.2.4 及更早的手机版请先手动覆盖安装一次。"
   ],
-  "releasePage": "https://github.com/Minglink/Writer/releases/tag/v0.2.4",
-  "title": "Writer 0.2.4",
-  "schemaVersion": 1
+  "releasePage": "https://github.com/Minglink/Writer/releases/tag/v0.2.5",
+  "title": "Writer 0.2.5",
+  "schemaVersion": 1,
+  "androidSize": 38081166,
+  "androidSha256": "d3bf81a1d27a3362a6b56c32f80b74ccdaa86593732675b1b4ff8ca0116723aa"
 }
