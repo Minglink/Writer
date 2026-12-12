@@ -3,6 +3,20 @@ import { countDocumentCharacters } from "./bookImageText";
 import { createBoundedTextHistory } from "./boundedTextHistory";
 
 describe("document character totals with illustrations", () => {
+  it("counts plain drafts with or without Unicode spacing in UTF-16 units", () => {
+    for (const draft of [
+      "",
+      "纸上远航🌙",
+      "甲　乙\n丙\t丁",
+      "甲\u00a0乙\ufeff丙",
+      "测".repeat(60_000)
+    ]) {
+      expect(countDocumentCharacters(draft)).toBe(
+        draft.replace(/\s/gu, "").length
+      );
+    }
+  });
+
   it("excludes only valid standalone book image references", () => {
     expect(
       countDocumentCharacters(
