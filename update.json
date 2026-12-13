@@ -2,18 +2,18 @@
   "mandatory": false,
   "enabled": true,
   "minimumSupportedVersion": "0.1.0",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "feedUrl": "https://github.com/Minglink/Writer/releases/latest/download",
-  "publishedAt": "2026-12-12T23:20:13+08:00",
+  "publishedAt": "2026-12-14T06:59:09+08:00",
   "channel": "stable",
   "releaseNotes": [
-    "Windows 和 Android 启动时自动检查更新。可查看版本说明、24 小时后提醒或跳过当前可选版本。",
-    "Windows 保留后台下载与安装进度，修复安装失败后无法重试的问题。优化长篇纯文本字数统计。",
-    "Android 可在设置中手动检查，下载后校验安装包并打开系统安装器。v0.2.4 及更早的手机版请先手动覆盖安装一次。"
+    "Windows 全书搜索支持翻页，可立即检索刚写下的内容。修复中文输入、换行和跨章返回时的定位偏差。",
+    "Android 支持逐处替换、批量确认和撤销。恢复旧稿前会自动备份当前内容，同步时保留后续编辑。",
+    "修复 Android 底栏被系统导航遮挡和键盘打开时需重复点击的问题。0.2.4 及更早的手机版请先手动覆盖安装一次。"
   ],
-  "releasePage": "https://github.com/Minglink/Writer/releases/tag/v0.2.5",
-  "title": "Writer 0.2.5",
+  "releasePage": "https://github.com/Minglink/Writer/releases/tag/v0.2.6",
+  "title": "Writer 0.2.6",
   "schemaVersion": 1,
-  "androidSize": 38081166,
-  "androidSha256": "d3bf81a1d27a3362a6b56c32f80b74ccdaa86593732675b1b4ff8ca0116723aa"
+  "androidSize": 38621721,
+  "androidSha256": "a91d2eb5ab6e8cc200d0ce4fb2346b0a2ef6f7e1872be2ad06f3a9b72c8515ee"
 }
