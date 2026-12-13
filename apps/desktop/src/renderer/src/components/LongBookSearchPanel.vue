@@ -5,6 +5,7 @@ import {
   onBeforeUnmount,
   onMounted,
   ref,
+  useId,
   watch
 } from "vue";
 import type {
@@ -32,8 +33,13 @@ const t = registerFeatureMessages("longBookSearch", {
       "输入关键词检索整本书，点击命中项可在当前正文旁原地预览，确认后再打开原文。",
     noResults: "未找到与「{query}」匹配的内容。",
     resultCount: "找到 {count} 处命中",
-    resultCountTruncated: "显示前 {count} 处命中（已截断）",
-    searchFailed: "全书搜索暂时不可用。",
+    pageCount: "第 {page} 页 · {count} 处命中",
+    previous: "上一页",
+    next: "下一页",
+    retry: "重试",
+    searchFailed: "搜索失败，请重试。",
+    saveRequired: "文稿尚未保存，请保存后重试。",
+    preview: "原文预览",
     previewLoading: "正在加载原文片段…",
     previewFailed: "暂时无法加载该片段预览。",
     openOriginal: "打开原文",
@@ -59,8 +65,13 @@ const t = registerFeatureMessages("longBookSearch", {
       "Type a keyword to search the whole book. Click a hit to preview in place without losing your cursor.",
     noResults: 'No matches found for "{query}".',
     resultCount: "{count} matches",
-    resultCountTruncated: "Showing first {count} matches",
-    searchFailed: "Whole-book search is currently unavailable.",
+    pageCount: "Page {page} · {count} matches",
+    previous: "Previous",
+    next: "Next",
+    retry: "Retry",
+    searchFailed: "Search failed. Try again.",
+    saveRequired: "Save your draft before trying again.",
+    preview: "Excerpt preview",
     previewLoading: "Loading excerpt preview…",
     previewFailed: "Unable to load preview excerpt.",
     openOriginal: "Open original",
@@ -76,6 +87,7 @@ const t = registerFeatureMessages("longBookSearch", {
 const props = defineProps<{
   bookId: string;
   initialQuery?: string;
+  prepareSearch?: () => Promise<boolean>;
 }>();
 
 const emit = defineEmits<{
@@ -104,17 +116,26 @@ const SCOPE_OPTIONS: ReadonlyArray<{
 ];
 
 const inputElement = ref<HTMLInputElement | null>(null);
+const resultsElement = ref<HTMLElement | null>(null);
+const previewElement = ref<HTMLElement | null>(null);
+const previewMatchStart = ref(0);
+const snippetCharacters = 180;
+const resultsId = useId();
 const query = ref(props.initialQuery ?? "");
 const scope = ref<LongSearchScope>("all");
 const hits = ref<LongSearchHit[]>([]);
-const truncated = ref(false);
+const pageIndex = ref(0);
+const pageStarts = ref<(string | undefined)[]>([undefined]);
+const failure = ref<{
+  page: number;
+  reason: "searchFailed" | "saveRequired";
+} | null>(null);
 const pending = ref(false);
-const errorText = ref("");
 const activeIndex = ref(0);
 const previewHit = ref<LongSearchHit | null>(null);
 const previewText = ref("");
 const previewLoading = ref(false);
-const previewError = ref("");
+const previewFailed = ref(false);
 
 let debounceTimer: ReturnType<typeof setTimeout> | null = null;
 let requestToken = 0;
@@ -135,34 +156,42 @@ function rootLabel(root: LongWorkspaceRoot): string {
   }
 }
 
-function splitSnippet(
-  snippet: string,
-  needle: string
-): Array<{ text: string; match: boolean }> {
-  const trimmed = needle.trim();
+function compactSnippet(hit: LongSearchHit): string {
+  const before = Math.min(hit.start, snippetCharacters / 2);
+  if (before <= 8) return hit.snippet;
+  return (
+    "…" +
+    Array.from(hit.snippet)
+      .slice(before - 8)
+      .join("")
+  );
+}
+
+type SnippetSegment = { text: string; match: boolean; start?: number };
+
+function splitSnippet(snippet: string, needle: string): SnippetSegment[] {
+  const trimmed = needle.trim().normalize("NFC");
+  snippet = snippet.normalize("NFC");
   if (!trimmed) {
     return [{ text: snippet, match: false }];
   }
-  const lowerSnippet = snippet.toLowerCase();
-  const lowerNeedle = trimmed.toLowerCase();
-  const segments: Array<{ text: string; match: boolean }> = [];
+  const matcher = new RegExp(
+    trimmed.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"),
+    "giu"
+  );
+  const segments: SnippetSegment[] = [];
   let cursor = 0;
-  while (cursor < snippet.length) {
-    const idx = lowerSnippet.indexOf(lowerNeedle, cursor);
-    if (idx < 0) {
-      segments.push({ text: snippet.slice(cursor), match: false });
-      break;
-    }
+  for (const match of snippet.matchAll(matcher)) {
+    const idx = match.index;
     if (idx > cursor) {
       segments.push({ text: snippet.slice(cursor, idx), match: false });
     }
-    segments.push({
-      text: snippet.slice(idx, idx + trimmed.length),
-      match: true
-    });
-    cursor = idx + trimmed.length;
+    segments.push({ text: match[0], match: true, start: idx });
+    cursor = idx + match[0].length;
   }
-  return segments.length > 0 ? segments : [{ text: snippet, match: false }];
+  if (cursor < snippet.length)
+    segments.push({ text: snippet.slice(cursor), match: false });
+  return segments;
 }
 
 const statusText = computed(() => {
@@ -173,84 +202,82 @@ const statusText = computed(() => {
   if (pending.value) {
     return t("searching");
   }
-  if (errorText.value) {
-    return errorText.value;
+  if (failure.value) return t(failure.value.reason);
+  if (pageStarts.value.length > 1) {
+    return t("pageCount", {
+      page: pageIndex.value + 1,
+      count: hits.value.length
+    });
   }
   if (hits.value.length === 0) {
     return t("noResults", { query: trimmed });
   }
-  return truncated.value
-    ? t("resultCountTruncated", { count: String(hits.value.length) })
-    : t("resultCount", { count: String(hits.value.length) });
+  return t("resultCount", { count: String(hits.value.length) });
 });
 
-async function runSearch(): Promise<void> {
+async function runSearch(pageIndexToLoad: number): Promise<void> {
   const trimmed = query.value.trim();
   const token = ++requestToken;
-  if (!trimmed) {
-    hits.value = [];
-    truncated.value = false;
-    pending.value = false;
-    errorText.value = "";
-    activeIndex.value = 0;
-    return;
-  }
   const api = resolveLongWorkspaceApi();
   if (!api?.search) {
-    hits.value = [];
-    truncated.value = false;
     pending.value = false;
-    errorText.value = t("searchFailed");
+    failure.value = { page: pageIndexToLoad, reason: "searchFailed" };
     return;
   }
   pending.value = true;
-  errorText.value = "";
+  failure.value = null;
   try {
+    if (props.prepareSearch) {
+      const ready = await props.prepareSearch();
+      if (token !== requestToken) return;
+      if (!ready) {
+        failure.value = { page: pageIndexToLoad, reason: "saveRequired" };
+        return;
+      }
+    }
     const MAX_UI_HITS = 50;
     const MAX_SCAN_PAGES = 200;
     const collected: typeof hits.value = [];
-    let cursor: string | undefined;
-    let hasMore = false;
-    const seenCursors = new Set<string>();
+    const initial = !hits.value.length;
+    let cursor = pageStarts.value[pageIndexToLoad];
+    const seenCursors = new Set(pageStarts.value.slice(0, pageIndexToLoad + 1));
     for (let page = 0; page < MAX_SCAN_PAGES; page += 1) {
       const result = await api.search({
         bookId: props.bookId,
         query: trimmed,
         scope: scope.value,
         limit: MAX_UI_HITS - collected.length,
-        maxSnippetCharacters: 180,
+        maxSnippetCharacters: snippetCharacters,
         ...(cursor ? { cursor } : {})
       });
       if (token !== requestToken) {
         return;
       }
-      if (result.hits.length > 0) {
-        collected.push(...result.hits);
-        hits.value = [...collected];
-        if (page === 0) activeIndex.value = 0;
-      }
-      if (collected.length >= MAX_UI_HITS) {
-        hasMore = Boolean(result.nextCursor);
-        break;
-      }
-      if (!result.nextCursor || seenCursors.has(result.nextCursor)) {
-        hasMore = false;
-        break;
-      }
-      seenCursors.add(result.nextCursor);
-      cursor = result.nextCursor;
-      hasMore = true;
+      collected.push(...result.hits);
+      if (initial && result.hits.length) hits.value = [...collected];
+      cursor = result.nextCursor ?? undefined;
+      if (seenCursors.has(cursor)) cursor = undefined;
+      if (!cursor || collected.length >= MAX_UI_HITS) break;
+      seenCursors.add(cursor);
     }
+    if (!collected.length && !cursor && pageIndexToLoad > pageIndex.value) {
+      pageStarts.value.splice(pageIndexToLoad);
+      return;
+    }
+    if (!initial) {
+      clearPreview();
+      activeIndex.value = 0;
+      if (resultsElement.value) resultsElement.value.scrollTop = 0;
+    }
+    pageIndex.value = pageIndexToLoad;
+    pageStarts.value.splice(pageIndexToLoad + 1);
+    if (cursor) pageStarts.value.push(cursor);
     hits.value = collected;
-    truncated.value = hasMore || collected.length >= MAX_UI_HITS;
-    if (collected.length === 0) activeIndex.value = 0;
   } catch {
     if (token !== requestToken) {
       return;
     }
-    hits.value = [];
-    truncated.value = false;
-    errorText.value = t("searchFailed");
+    failure.value = { page: pageIndexToLoad, reason: "searchFailed" };
   } finally {
     if (token === requestToken) {
       pending.value = false;
@@ -259,26 +286,27 @@ async function runSearch(): Promise<void> {
 }
 
 function scheduleSearch(immediate = false): void {
+  requestToken += 1;
+  clearPreview();
+  hits.value = [];
+  pageStarts.value = [undefined];
+  pageIndex.value = 0;
+  activeIndex.value = 0;
+  failure.value = null;
+  pending.value = Boolean(query.value.trim());
   if (debounceTimer) {
     clearTimeout(debounceTimer);
     debounceTimer = null;
   }
+  if (!pending.value) return;
   if (immediate) {
-    void runSearch();
+    void runSearch(0);
     return;
   }
   debounceTimer = setTimeout(() => {
     debounceTimer = null;
-    void runSearch();
+    void runSearch(0);
   }, 120);
-}
-
-function setScope(nextScope: LongSearchScope): void {
-  if (scope.value === nextScope) {
-    return;
-  }
-  scope.value = nextScope;
-  scheduleSearch(true);
 }
 
 function clearPreview(): void {
@@ -286,19 +314,19 @@ function clearPreview(): void {
   previewHit.value = null;
   previewText.value = "";
   previewLoading.value = false;
-  previewError.value = "";
+  previewFailed.value = false;
 }
 
 async function openHitPreview(hit: LongSearchHit): Promise<void> {
+  const token = ++previewToken;
   previewHit.value = hit;
-  previewError.value = "";
+  previewFailed.value = false;
   const api = resolveLongWorkspaceApi();
   if (!api?.readDocument) {
-    previewText.value = hit.snippet;
+    previewText.value = compactSnippet(hit);
     previewLoading.value = false;
     return;
   }
-  const token = ++previewToken;
   previewLoading.value = true;
   try {
     const startOffset = Math.max(0, hit.start - 360);
@@ -311,14 +339,24 @@ async function openHitPreview(hit: LongSearchHit): Promise<void> {
     if (token !== previewToken) return;
     const prefix = startOffset > 0 ? "…" : "";
     const suffix = res.nextOffset !== null ? "…" : "";
+    const before = Array.from(res.content)
+      .slice(0, hit.start - startOffset)
+      .join("");
+    previewMatchStart.value =
+      prefix.length + before.trimStart().normalize("NFC").length;
     previewText.value = `${prefix}${res.content.trim()}${suffix}`;
   } catch {
     if (token !== previewToken) return;
-    previewText.value = hit.snippet;
-    previewError.value = t("previewFailed");
+    previewText.value = compactSnippet(hit);
+    previewFailed.value = true;
   } finally {
     if (token === previewToken) {
       previewLoading.value = false;
+      await nextTick();
+      if (token === previewToken)
+        previewElement.value
+          ?.querySelector('mark[aria-current="true"]')
+          ?.scrollIntoView({ block: "nearest" });
     }
   }
 }
@@ -328,27 +366,32 @@ function selectHit(hit: LongSearchHit): void {
 }
 
 function handleKeydown(event: KeyboardEvent): void {
+  if (event.isComposing || event.keyCode === 229 || event.defaultPrevented)
+    return;
   if (event.key === "Escape") {
     event.preventDefault();
     if (previewHit.value) {
       clearPreview();
+      inputElement.value?.focus();
       return;
     }
     emit("close");
     return;
   }
-  if (event.key === "ArrowDown" && hits.value.length > 0) {
+  if (event.target !== inputElement.value || !hits.value.length) return;
+  if (event.key === "ArrowDown" || event.key === "ArrowUp") {
     event.preventDefault();
-    activeIndex.value = (activeIndex.value + 1) % hits.value.length;
-    return;
-  }
-  if (event.key === "ArrowUp" && hits.value.length > 0) {
-    event.preventDefault();
+    const direction = event.key === "ArrowDown" ? 1 : -1;
     activeIndex.value =
-      (activeIndex.value - 1 + hits.value.length) % hits.value.length;
+      (activeIndex.value + direction + hits.value.length) % hits.value.length;
+    void nextTick(() => {
+      resultsElement.value
+        ?.querySelector<HTMLElement>('[aria-selected="true"]')
+        ?.scrollIntoView({ block: "nearest" });
+    });
     return;
   }
-  if (event.key === "Enter" && hits.value.length > 0) {
+  if (event.key === "Enter") {
     const active = hits.value[activeIndex.value] ?? hits.value[0];
     if (active) {
       event.preventDefault();
@@ -364,12 +407,10 @@ function focusInput(): void {
   });
 }
 
-watch(
-  () => props.bookId,
-  () => {
-    scheduleSearch(true);
-  }
-);
+watch(query, () => scheduleSearch(), { flush: "sync" });
+watch([() => props.bookId, scope], () => scheduleSearch(true), {
+  flush: "sync"
+});
 
 onMounted(() => {
   focusInput();
@@ -384,6 +425,7 @@ onBeforeUnmount(() => {
     debounceTimer = null;
   }
   requestToken += 1;
+  previewToken += 1;
 });
 
 defineExpose({
@@ -405,10 +447,14 @@ defineExpose({
           ref="inputElement"
           v-model="query"
           type="search"
+          maxlength="256"
           class="long-book-search-input"
           :placeholder="t('placeholder')"
           :aria-label="t('panelLabel')"
-          @input="scheduleSearch(false)"
+          :aria-controls="hits.length ? resultsId : undefined"
+          :aria-activedescendant="
+            hits.length ? `${resultsId}-${activeIndex}` : undefined
+          "
         />
       </div>
       <button
@@ -431,13 +477,41 @@ defineExpose({
         class="long-book-search-scope"
         :class="{ 'is-active': scope === option.value }"
         :aria-selected="scope === option.value"
-        @click="setScope(option.value)"
+        @click="scope = option.value"
       >
         {{ t(option.labelKey) }}
       </button>
-      <span v-if="statusText" class="long-book-search-status">
+    </div>
+    <div v-if="statusText" class="long-book-search-navigation">
+      <span class="long-book-search-status" role="status">
         {{ statusText }}
       </span>
+      <button
+        v-if="failure"
+        type="button"
+        class="long-book-search-link long-book-search-retry"
+        @click="runSearch(failure.page)"
+      >
+        {{ t("retry") }}
+      </button>
+      <div v-if="pageStarts.length > 1" class="long-book-search-pages">
+        <button
+          type="button"
+          class="long-book-search-link long-book-search-previous"
+          :disabled="pending || pageIndex === 0"
+          @click="runSearch(pageIndex - 1)"
+        >
+          {{ t("previous") }}
+        </button>
+        <button
+          type="button"
+          class="long-book-search-link long-book-search-next"
+          :disabled="pending || pageIndex + 1 >= pageStarts.length"
+          @click="runSearch(pageIndex + 1)"
+        >
+          {{ t("next") }}
+        </button>
+      </div>
     </div>
 
     <div v-if="!query.trim()" class="long-book-search-empty">
@@ -449,9 +523,16 @@ defineExpose({
       class="long-book-search-body"
       :class="{ 'has-preview': previewHit !== null }"
     >
-      <div class="long-book-search-results" role="listbox">
+      <div
+        :id="resultsId"
+        ref="resultsElement"
+        class="long-book-search-results"
+        role="listbox"
+        :aria-label="t('panelLabel')"
+      >
         <button
           v-for="(hit, index) in hits"
+          :id="`${resultsId}-${index}`"
           :key="`${hit.fileId}:${hit.start}:${index}`"
           type="button"
           role="option"
@@ -463,18 +544,26 @@ defineExpose({
               previewHit?.start === hit.start
           }"
           :aria-selected="index === activeIndex"
-          @mouseenter="activeIndex = index"
-          @click="openHitPreview(hit)"
+          @mousemove="activeIndex = index"
+          @click="
+            activeIndex = index;
+            openHitPreview(hit);
+          "
         >
           <div class="long-book-search-hit-head">
             <span class="long-book-search-hit-badge">{{
               rootLabel(hit.root)
             }}</span>
-            <span class="long-book-search-hit-title">{{ hit.title }}</span>
+            <span class="long-book-search-hit-title" :title="hit.title">{{
+              hit.title
+            }}</span>
           </div>
           <p class="long-book-search-hit-snippet">
             <template
-              v-for="(segment, segIdx) in splitSnippet(hit.snippet, query)"
+              v-for="(segment, segIdx) in splitSnippet(
+                compactSnippet(hit),
+                query
+              )"
               :key="segIdx"
             >
               <mark v-if="segment.match" class="long-book-search-mark">{{
@@ -489,21 +578,23 @@ defineExpose({
       <aside
         v-if="previewHit"
         class="long-book-search-preview"
-        aria-label="In-place reference preview"
+        :aria-label="t('preview')"
       >
         <div class="long-book-search-preview-head">
           <div class="long-book-search-hit-head">
             <span class="long-book-search-hit-badge">{{
               rootLabel(previewHit.root)
             }}</span>
-            <strong class="long-book-search-hit-title">{{
-              previewHit.title
-            }}</strong>
+            <strong
+              class="long-book-search-hit-title"
+              :title="previewHit.title"
+              >{{ previewHit.title }}</strong
+            >
           </div>
           <div class="long-book-search-preview-actions">
             <button
               type="button"
-              class="long-book-search-open-btn"
+              class="dialog-primary-button long-book-search-open-btn"
               @click="selectHit(previewHit)"
             >
               {{ t("openOriginal") }}
@@ -522,19 +613,29 @@ defineExpose({
         <p v-if="previewLoading" class="long-book-search-preview-status">
           {{ t("previewLoading") }}
         </p>
-        <p v-else class="long-book-search-preview-content">
+        <p v-else ref="previewElement" class="long-book-search-preview-content">
           <template
             v-for="(segment, segIdx) in splitSnippet(previewText, query)"
             :key="segIdx"
           >
-            <mark v-if="segment.match" class="long-book-search-mark">{{
-              segment.text
-            }}</mark>
+            <mark
+              v-if="segment.match"
+              :aria-current="segment.start === previewMatchStart"
+              class="long-book-search-mark"
+              >{{ segment.text }}</mark
+            >
             <template v-else>{{ segment.text }}</template>
           </template>
         </p>
-        <p v-if="previewError" class="long-book-search-preview-status">
-          {{ previewError }}
+        <p v-if="previewFailed" class="long-book-search-preview-status">
+          {{ t("previewFailed") }}
+          <button
+            type="button"
+            class="long-book-search-link long-book-search-retry"
+            @click="openHitPreview(previewHit)"
+          >
+            {{ t("retry") }}
+          </button>
         </p>
       </aside>
     </div>
@@ -548,6 +649,9 @@ defineExpose({
   container-type: inline-size;
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  max-height: 58vh;
+  overflow-y: auto;
   gap: 8px;
   padding: 10px 14px;
   border-bottom: 1px solid var(--theme-line-soft);
@@ -563,6 +667,7 @@ defineExpose({
 .long-book-search-input-wrap {
   position: relative;
   flex: 1 1 auto;
+  min-width: 0;
   display: flex;
   align-items: center;
 }
@@ -576,7 +681,8 @@ defineExpose({
 
 .long-book-search-input {
   width: 100%;
-  height: 32px;
+  min-width: 0;
+  min-height: 34px;
   padding: 0 10px 0 30px;
   border: 1px solid var(--theme-line);
   border-radius: 7px;
@@ -643,9 +749,40 @@ defineExpose({
   color: var(--accent);
 }
 
-.long-book-search-status {
+.long-book-search-navigation,
+.long-book-search-pages {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.long-book-search-pages {
   margin-left: auto;
-  color: var(--text-tertiary);
+}
+
+.long-book-search-link {
+  padding: 3px 0;
+  background: transparent;
+  border: 0;
+  color: var(--accent);
+  font-size: 0.785714rem;
+  cursor: pointer;
+}
+
+.long-book-search-link:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.long-book-search-link:enabled:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.long-book-search-status {
+  overflow-wrap: anywhere;
+  color: var(--text-secondary);
   font-size: 0.785714rem;
 }
 
@@ -658,6 +795,7 @@ defineExpose({
 .long-book-search-results {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   gap: 4px;
   max-height: 240px;
   overflow-y: auto;
@@ -665,6 +803,7 @@ defineExpose({
 
 .long-book-search-hit {
   display: flex;
+  flex: none;
   flex-direction: column;
   gap: 3px;
   width: 100%;
@@ -714,6 +853,7 @@ defineExpose({
 
 .long-book-search-hit-snippet {
   margin: 0;
+  overflow-wrap: anywhere;
   font-size: 0.785714rem;
   line-height: 1.5;
   color: var(--text-secondary);
@@ -732,6 +872,7 @@ defineExpose({
 
 .long-book-search-body {
   display: grid;
+  flex: none;
   grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   min-width: 0;
@@ -745,20 +886,21 @@ defineExpose({
   .long-book-search-body.has-preview {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  .long-book-search-body.has-preview .long-book-search-results {
+    max-height: 14vh;
+  }
 }
 
 .long-book-search-hit.is-previewing {
-  border-color: var(--accent, #2563eb);
-  background: color-mix(
-    in srgb,
-    var(--accent, #2563eb) 6%,
-    var(--surface-main)
-  );
+  border-color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .long-book-search-preview {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   gap: 8px;
   max-height: 280px;
   padding: 10px 12px;
@@ -770,6 +912,7 @@ defineExpose({
 
 .long-book-search-preview-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
@@ -780,20 +923,9 @@ defineExpose({
 .long-book-search-preview-actions {
   display: inline-flex;
   align-items: center;
+  margin-left: auto;
   gap: 6px;
   flex-shrink: 0;
-}
-
-.long-book-search-open-btn {
-  height: 24px;
-  padding: 0 9px;
-  border: none;
-  border-radius: 6px;
-  background: var(--accent, #2563eb);
-  color: #fff;
-  font-size: 0.75rem;
-  font-weight: 500;
-  cursor: pointer;
 }
 
 .long-book-search-preview-content {

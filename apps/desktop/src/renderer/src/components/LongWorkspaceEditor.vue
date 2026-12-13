@@ -65,6 +65,7 @@ import {
   applyTextareaJumpAnchor,
   captureTextareaJumpAnchor,
   isJumpAnchorReturnable,
+  searchHitTextareaRange,
   type LongReadingJumpAnchor
 } from "../utils/longReadingJumpBack";
 import { captureChapterNoteQuote } from "../utils/longChapterNoteAnchor";
@@ -1120,6 +1121,7 @@ const {
   loadSelectedDocument,
   ensureDocumentsLoaded,
   saveCurrentDocument,
+  prepareBookSearch,
   saveAllChanges
 } = useLongEditorDocumentSession({
   props,
@@ -1975,7 +1977,7 @@ function toggleBookSearchPanel(): void {
   openBookSearchPanel();
 }
 
-function focusSearchHitInEditor(start: number, end: number): void {
+function focusTextareaRange(start: number, end: number): void {
   const input = editorInput.value;
   if (!input) {
     return;
@@ -1988,15 +1990,32 @@ function focusSearchHitInEditor(start: number, end: number): void {
   revealTextareaOffset(input, clampedStart);
 }
 
+function focusSearchHitInEditor(
+  hit: Pick<LongSearchHit, "fileId" | "start" | "end">
+): void {
+  const input = editorInput.value;
+  if (!input || hit.fileId !== currentSelectionFile.value?.file.id) return;
+  const range = searchHitTextareaRange(
+    currentVisibleContent.value,
+    hit.start,
+    hit.end
+  );
+  focusTextareaRange(range.start, range.end);
+}
+
 function handleBookSearchSelect(hit: LongSearchHit): void {
   bookSearchOpen.value = false;
+  pendingJumpBackRestore.value = null;
+  pendingWritingPositionRestore.value = null;
+  pendingSearchHitTarget.value = null;
+  const bookId = props.bookId;
   const currentFileId = currentSelectionFile.value?.file.id ?? null;
   if (currentFileId === hit.fileId) {
     if (viewMode.value !== "edit" && !currentReadOnly.value) {
       setViewMode("edit");
     }
     void nextTick(() => {
-      focusSearchHitInEditor(hit.start, hit.end);
+      if (bookId === props.bookId) focusSearchHitInEditor(hit);
     });
     return;
   }
@@ -2035,14 +2054,26 @@ function dismissJumpBackAnchor(): void {
 }
 
 function scheduleAfterScrollRestore(callback: () => void): void {
+  const bookId = props.bookId;
+  const fileId = currentSelectionFile.value?.file.id;
+  const input = editorInput.value;
+  function restoreIfCurrent() {
+    if (
+      props.bookId === bookId &&
+      currentSelectionFile.value?.file.id === fileId &&
+      editorInput.value === input &&
+      !isDocumentContentBusy.value
+    )
+      callback();
+  }
   void nextTick(() => {
     if (typeof window.requestAnimationFrame === "function") {
       window.requestAnimationFrame(() => {
-        window.requestAnimationFrame(callback);
+        window.requestAnimationFrame(restoreIfCurrent);
       });
       return;
     }
-    callback();
+    restoreIfCurrent();
   });
 }
 
@@ -2053,7 +2084,19 @@ watch(
     editorInput.value
   ],
   ([activeFileId, busy, input]) => {
-    if (!activeFileId || busy || !input) {
+    if (!activeFileId || busy) {
+      return;
+    }
+    if (!input) {
+      if (
+        !currentReadOnly.value &&
+        viewMode.value !== "edit" &&
+        (pendingSearchHitTarget.value?.fileId === activeFileId ||
+          pendingJumpBackRestore.value?.fileId === activeFileId ||
+          pendingWritingPositionRestore.value?.fileId === activeFileId)
+      ) {
+        setViewMode("edit");
+      }
       return;
     }
     const restore = pendingJumpBackRestore.value;
@@ -2089,7 +2132,7 @@ watch(
     if (hitTarget && hitTarget.fileId === activeFileId) {
       pendingSearchHitTarget.value = null;
       scheduleAfterScrollRestore(() => {
-        focusSearchHitInEditor(hitTarget.start, hitTarget.end);
+        focusSearchHitInEditor(hitTarget);
       });
       return;
     }
@@ -2485,7 +2528,7 @@ function handleLocateChapterNoteQuote(range: {
     setViewMode("edit");
   }
   void nextTick(() => {
-    focusSearchHitInEditor(range.start, range.end);
+    focusTextareaRange(range.start, range.end);
   });
 }
 
@@ -3054,6 +3097,7 @@ onBeforeUnmount(() => {
         v-if="bookSearchOpen"
         ref="bookSearchPanel"
         :book-id="bookId"
+        :prepare-search="prepareBookSearch"
         @select="handleBookSearchSelect"
         @close="closeBookSearchPanel"
       />

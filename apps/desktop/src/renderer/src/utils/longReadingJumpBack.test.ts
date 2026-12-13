@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import {
   applyTextareaJumpAnchor,
   captureTextareaJumpAnchor,
+  searchHitTextareaRange,
   isJumpAnchorReturnable
 } from "./longReadingJumpBack";
 
@@ -26,6 +27,35 @@ function createFakeTextarea(
 }
 
 describe("longReadingJumpBack", () => {
+  it.each([
+    ["🌙初雪归来", 1, 3, "初雪"],
+    ["𠮷日🌙初雪❄️", 3, 5, "初雪"],
+    ["床前🌙月光", 2, 4, "🌙月"],
+    ["🌙e\u0301雪", 1, 3, "e\u0301"],
+    ["普通文字", 2, 4, "文字"],
+    ["🌙星光", 1, 80, "星光"],
+    ["🌙星光", 5, 6, ""]
+  ] as const)(
+    "maps search offsets to textarea selection for %s",
+    (text, start, end, selected) => {
+      const range = searchHitTextareaRange(text, start, end);
+      expect(text.slice(range.start, range.end)).toBe(selected);
+      expect(range.end).toBeLessThanOrEqual(text.length);
+    }
+  );
+
+  it("accounts for CRLF normalization in textarea selections", () => {
+    const source = "🌙第一行。\r\n第二行。\r\n初雪终于来了。";
+    const text = source.replaceAll("\r\n", "\n");
+    const { start, end } = searchHitTextareaRange(source, 13, 15);
+    expect(text.slice(start, end)).toBe("初雪");
+    expect(start).toBe(text.indexOf("初雪"));
+    expect(searchHitTextareaRange("🌙\r\n雪", 0, 4)).toEqual({
+      start: 0,
+      end: 4
+    });
+  });
+
   it("captures cursor range and scroll offset from a textarea", () => {
     const textarea = createFakeTextarea(
       "林砚摸到了口袋里那枚发凉的黄铜钥匙。",

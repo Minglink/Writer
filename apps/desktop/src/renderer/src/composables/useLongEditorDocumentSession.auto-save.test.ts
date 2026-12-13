@@ -67,6 +67,7 @@ function setupEditor(editorInput: HTMLTextAreaElement | null = null) {
     nextOffset: null
   }));
   const composition = useEditorComposition();
+  let session!: ReturnType<typeof useLongEditorDocumentSession>;
   let history!: ReturnType<typeof useLongEditorHistory>;
   vi.stubGlobal("window", {
     writer: { long: { writeDocument, readDocument } }
@@ -74,7 +75,7 @@ function setupEditor(editorInput: HTMLTextAreaElement | null = null) {
   const app = renderer.createApp(
     defineComponent({
       setup() {
-        useLongEditorDocumentSession({
+        session = useLongEditorDocumentSession({
           props,
           emit: () => {},
           documentStates,
@@ -134,6 +135,7 @@ function setupEditor(editorInput: HTMLTextAreaElement | null = null) {
   app.mount({});
   return {
     app,
+    session,
     props,
     documentStates,
     file,
@@ -190,6 +192,25 @@ afterEach(() => {
 });
 
 describe("long editor auto-save", () => {
+  it("flushes a pending draft before a whole-book search and honours manual saving", async () => {
+    const editor = setupEditor();
+    expect(await editor.session.prepareBookSearch()).toBe(true);
+    editor.documentStates.value[editor.key]!.content = "孤鹜浮波";
+    expect(await editor.session.prepareBookSearch()).toBe(false);
+    expect(editor.writeDocument).not.toHaveBeenCalled();
+    editor.props.autoSaveEnabled = true;
+    editor.composition.start();
+    expect(await editor.session.prepareBookSearch()).toBe(false);
+    expect(editor.writeDocument).not.toHaveBeenCalled();
+    editor.composition.finish(() => {});
+    expect(await editor.session.prepareBookSearch()).toBe(true);
+    expect(editor.writeDocument).toHaveBeenCalledOnce();
+    expect(editor.documentStates.value[editor.key]!.savedContent).toBe(
+      "孤鹜浮波"
+    );
+    editor.app.unmount();
+  });
+
   it("defers same-file reloads that would make an active IME candidate read-only", async () => {
     const editor = setupEditor();
     editor.selectedFile.value = {

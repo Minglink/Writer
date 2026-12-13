@@ -135,6 +135,7 @@ export function useLongEditorDocumentSession(options: {
     announceSuccess: boolean
   ) => Promise<boolean>;
   saveCurrentDocument: () => Promise<void>;
+  prepareBookSearch: () => Promise<boolean>;
   saveAllChanges: () => Promise<boolean>;
 } {
   const { props, emit } = options;
@@ -871,17 +872,8 @@ export function useLongEditorDocumentSession(options: {
     autoSaveTimer = undefined;
   }
 
-  function scheduleAutoSave(): void {
-    cancelAutoSave();
-    if (
-      disposed ||
-      !props.autoSaveEnabled ||
-      props.locked ||
-      options.isComposing?.value
-    )
-      return;
-    const bookId = props.bookId;
-    const hasDirtyChanges =
+  function hasDirtyChanges(bookId: string): boolean {
+    return (
       Object.entries(documentStates.value).some(
         ([key, state]) =>
           key.startsWith(`${bookId}\u0000`) &&
@@ -893,8 +885,32 @@ export function useLongEditorDocumentSession(options: {
       ) ||
       Object.values(options.plotPointSummaryDrafts.value).some(
         (draft) => draft.content !== draft.savedContent
-      );
-    if (!hasDirtyChanges) return;
+      )
+    );
+  }
+
+  async function prepareBookSearch(): Promise<boolean> {
+    const bookId = props.bookId;
+    if (activeSavePromise && !(await activeSavePromise)) return false;
+    if (disposed || props.bookId !== bookId || options.isComposing?.value)
+      return false;
+    if (!hasDirtyChanges(bookId)) return true;
+    if (!props.autoSaveEnabled || props.locked) return false;
+    cancelAutoSave();
+    return persistAllChanges(false);
+  }
+
+  function scheduleAutoSave(): void {
+    cancelAutoSave();
+    if (
+      disposed ||
+      !props.autoSaveEnabled ||
+      props.locked ||
+      options.isComposing?.value
+    )
+      return;
+    const bookId = props.bookId;
+    if (!hasDirtyChanges(bookId)) return;
     autoSaveTimer = setTimeout(() => {
       autoSaveTimer = undefined;
       void (async () => {
@@ -1133,6 +1149,7 @@ export function useLongEditorDocumentSession(options: {
     ensureDocumentsLoaded,
     saveDocumentState,
     saveCurrentDocument,
+    prepareBookSearch,
     saveAllChanges
   };
 }

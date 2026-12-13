@@ -7,6 +7,26 @@ export interface LongReadingJumpAnchor {
   scrollTop: number;
 }
 
+// Core counts code points. Textareas use UTF-16 and collapse CRLF to LF.
+export function searchHitTextareaRange(
+  text: string,
+  start: number,
+  end: number
+) {
+  let unit = 0;
+  let point = 0;
+  let collapsed = 0;
+  function advanceTo(offset: number) {
+    while (point < offset && unit < text.length) {
+      if (text[unit] === "\n" && text[unit - 1] === "\r") collapsed++;
+      unit += text.codePointAt(unit)! > 0xffff ? 2 : 1;
+      point++;
+    }
+    return unit - collapsed;
+  }
+  return { start: advanceTo(start), end: advanceTo(end) };
+}
+
 export function captureTextareaJumpAnchor(params: {
   bookId: string;
   fileId: string;
