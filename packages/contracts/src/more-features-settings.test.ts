@@ -27,7 +27,8 @@ describe("more features settings", () => {
       "character-theater",
       "brainhole-studio",
       "story-studio",
-      "book-identity"
+      "book-identity",
+      "publish-assistant"
     ]);
     expect(MoreFeaturesSettingsSchema.parse(defaults)).toEqual(defaults);
   });

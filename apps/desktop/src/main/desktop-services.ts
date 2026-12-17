@@ -12,6 +12,7 @@ import { safeStorage, shell } from "electron";
 import { join } from "node:path";
 import { createCloudBackupFeature } from "../extras/cloud-backup/create-service";
 import { createDesktopDeviceSync } from "../extras/device-sync";
+import { createPublishAssistantService } from "../extras/publish-assistant/service";
 import { AgentTeamConfigStore } from "./agent-team-config-store";
 import { AppAlertStore } from "./app-alert-store";
 import { AppearanceService } from "./appearance-service";
@@ -189,6 +190,10 @@ export function createDesktopServices(options: DesktopServiceOptions) {
       command,
       busy: options.busy,
       models: modelConfigStore
+    }),
+    publishAssistantService: createPublishAssistantService({
+      userDataPath,
+      command
     }),
     marketplaceClient,
     expertMarketService: new ExpertMarketService(configurationPath, {

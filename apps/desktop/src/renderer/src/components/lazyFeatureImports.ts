@@ -92,6 +92,8 @@ export const loadSaveConflictDialog = () => import("./SaveConflictDialog.vue");
 export const loadStartupAlertDialog = () => import("./StartupAlertDialog.vue");
 export const loadDeviceSyncPage = () =>
   import("../extras/device-sync/DeviceSyncPage.vue");
+export const loadPublishAssistantPage = () =>
+  import("../extras/publish-assistant/PublishAssistantPage.vue");
 export const loadStyleComparisonPage = () =>
   import("../extras/style-comparison/StyleComparisonPage.vue");
 export const loadImitationWritingPage = () =>

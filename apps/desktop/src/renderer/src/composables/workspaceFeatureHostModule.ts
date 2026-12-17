@@ -104,6 +104,8 @@ export function buildWorkspaceFeatureModule(
           options.actions.prepareDeviceSync?.() ?? Promise.resolve(false),
         refreshSync: () => refreshDeviceSyncFeature(options)
       };
+    case "publish-assistant":
+      return { kind: "publish-assistant" };
     case "cloud-backup":
       return { kind: "cloud-backup" };
     case "mystery-workspace": {

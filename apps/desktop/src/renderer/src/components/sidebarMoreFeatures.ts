@@ -171,6 +171,18 @@ export const moreFeatures: Array<{
       return t("backUpTheWorkspaceAndReferences");
     },
     icon: "archive"
+  },
+  {
+    id: "publish-assistant",
+    get label() {
+      return locale.value.startsWith("en") ? "Publish Assistant" : "平台发布";
+    },
+    get description() {
+      return locale.value.startsWith("en")
+        ? "Clean Markdown, schedule chapters & publish to Fanqie, Qidian, Qimao, JJWXC or custom sites"
+        : "番茄/七猫/起点/晋江/纵横及自定义站点净化排期与防风控批量存稿";
+    },
+    icon: "globe"
   }
 ];
 
@@ -203,7 +215,7 @@ export const MORE_FEATURE_GROUPS = [
   },
   {
     id: "sync",
-    featureIds: ["device-sync", "skill-marketplace"]
+    featureIds: ["device-sync", "publish-assistant", "skill-marketplace"]
   }
 ] as const satisfies readonly {
   id: string;

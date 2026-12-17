@@ -109,6 +109,7 @@ export interface WorkspaceFeatureHostCoordinator {
   openMarketplace(): Promise<void>;
   openAgentTeamMarketplace(): Promise<void>;
   openDeviceSync(): Promise<void>;
+  openPublishAssistant(): Promise<void>;
   openCloudBackup(): Promise<void>;
   loadWorkspaceDirectory(): Promise<void>;
   chooseWorkspaceDirectory(): Promise<void>;

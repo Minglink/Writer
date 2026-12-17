@@ -348,6 +348,7 @@ export interface WriterApi extends TextContextMenuPreloadApi {
       input: import("./device-sync").SyncRequest
     ): Promise<import("./device-sync").SyncResponse>;
   };
+  publishAssistant?: import("./publish-assistant").PublishAssistantPreloadApi;
   cloudBackup: {
     status(): Promise<CloudBackupStatus>;
     previewBackup(): Promise<CloudBackupPreview>;

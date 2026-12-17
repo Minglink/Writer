@@ -873,4 +873,9 @@ export {
   type ExpertMarketVaultItem,
   type ExpertMarketWorkspaceType
 } from "./expert-market";
+export type * from "./publish-assistant";
+export {
+  PUBLISH_ASSISTANT_DEFAULT_CLEAN_OPTIONS,
+  PUBLISH_ASSISTANT_DEFAULT_SCHEDULE
+} from "./publish-assistant";
 export { installZodErrorMap } from "./zod-error-map";

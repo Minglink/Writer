@@ -155,6 +155,9 @@ export const StartupAlertDialog = lazyFeature((features) =>
 export const DeviceSyncPage = lazyFeature((features) =>
   features.loadDeviceSyncPage()
 );
+export const PublishAssistantPage = lazyFeature((features) =>
+  features.loadPublishAssistantPage()
+);
 export const StyleComparisonPage = lazyFeature((features) =>
   features.loadStyleComparisonPage()
 );

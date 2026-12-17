@@ -122,3 +122,4 @@ Get-Item apps/desktop/out/main/index.js | Select-Object LastWriteTime
 | 2026-12-07 | 反重力（Antigravity / agy CLI）与 Google Gemini CLI 登录及模型拉取实机修复 | 对齐 `cockpit-tools` 与官方 `gemini-cli`，修复内置 OAuth、Windows 系统凭据/加密库只读发现、系统代理回退、实时 20 模型与分组配额同步及界面测试 IPC 克隆问题；92 项单测、九平台打包探针、覆盖安装与 6 款真实模型流式实测全通过（7 张前后对比截图）。 | [验收报告](test/2026-12-07-antigravity-gemini-cli-live.md) |
 | 2026-12-12 | Writer 0.2.3 双端本地验收 | 手机按书续写、保存失败重试、双空间模拟同步、Android 17 从 0.2.1 覆盖升级及 Windows x64 安装包首次启动和重开通过。 | [验收报告](test/2026-12-12-writer-023.md) |
 | 2026-12-12 | Writer 0.2.4 双端账号管理 | 九平台 18 个模拟账号、分组筛选与回收站、Windows 打包重开、Android 从 0.2.1 覆盖升级保留默认账号通过。 | [验收报告](test/2026-12-12-accounts-024.md) |
+| 2026-12-18 | 平台发布助手（一期+二期，桌面端与手机端） | 5 大内置平台+自定义站点规则/选择器探测、Markdown 净化与跨日定时排期、可见窗口防风控填充与 SHA-256 台账；桌面全量 1141 文件 7532 测+冒烟+预算通过，手机全量 8 文件 53 测通过，3 张实拍验收通过。 | [验收报告](test/2026-12-18-publish-assistant.md) |

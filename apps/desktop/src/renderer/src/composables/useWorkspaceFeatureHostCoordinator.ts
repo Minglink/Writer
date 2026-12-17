@@ -291,6 +291,12 @@ export function useWorkspaceFeatureHostCoordinator(
     options.view.workspaceMain.value = "device-sync";
   }
 
+  async function openPublishAssistant(): Promise<void> {
+    const generation = beginNavigation();
+    if (!(await canApplyNavigation(generation))) return;
+    options.view.workspaceMain.value = "publish-assistant";
+  }
+
   async function openCloudBackup(): Promise<void> {
     const generation = beginNavigation();
     if (!(await canApplyNavigation(generation))) return;
@@ -397,6 +403,7 @@ export function useWorkspaceFeatureHostCoordinator(
     openMarketplace,
     openAgentTeamMarketplace,
     openDeviceSync,
+    openPublishAssistant,
     openCloudBackup,
     loadWorkspaceDirectory,
     chooseWorkspaceDirectory,

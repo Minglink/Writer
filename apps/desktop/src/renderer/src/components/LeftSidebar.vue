@@ -67,6 +67,7 @@ const props = defineProps<{
     | "agent-team-marketplace"
     | "cloud-backup"
     | "device-sync"
+    | "publish-assistant"
     | undefined;
   marketplaceDisplayName?: string | undefined;
   marketplaceSignedIn?: boolean;
@@ -84,6 +85,7 @@ const emit = defineEmits<{
   openAgentTeamMarketplace: [];
   openCloudBackup: [];
   openDeviceSync: [];
+  openPublishAssistant: [];
   openSettings: [category?: string];
   marketplaceSessionChange: [session: MarketplaceSession];
   marketplaceSignedOut: [session: MarketplaceSession];
@@ -218,6 +220,7 @@ function activateMoreFeature(
     | "agent-team-marketplace"
     | "cloud-backup"
     | "device-sync"
+    | "publish-assistant"
     | "runtime"
 ): void {
   if (id === "chat-assistant") {
@@ -278,6 +281,10 @@ function activateMoreFeature(
   }
   if (id === "device-sync") {
     emit("openDeviceSync");
+    return;
+  }
+  if (id === "publish-assistant") {
+    emit("openPublishAssistant");
     return;
   }
   if (id === "cloud-backup") {

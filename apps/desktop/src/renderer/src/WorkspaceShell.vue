@@ -2626,6 +2626,7 @@ onBeforeUnmount(() => {
       @marketplace-signed-out="featureHost.signedOutOfMarketplace"
       @open-cloud-backup="featureHost.openCloudBackup"
       @open-device-sync="featureHost.openDeviceSync"
+      @open-publish-assistant="featureHost.openPublishAssistant"
       @open-settings="featureHost.openSettings"
       @select-resource="selectResource"
       @book-action="openBookDialog"

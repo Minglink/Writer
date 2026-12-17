@@ -77,6 +77,10 @@ import {
   type createDesktopDeviceSync,
   registerDeviceSyncIpc
 } from "../extras/device-sync";
+import {
+  type PublishAssistantService,
+  registerPublishAssistantIpc
+} from "../extras/publish-assistant/service";
 import { handleRendererStateCommands } from "./ipc/renderer-state-commands";
 import { handleAgentTeamCommands } from "./ipc/agent-team-commands";
 import {
@@ -417,6 +421,7 @@ let expertMarketService: ExpertMarketService | undefined;
 let agentTeamMarketplaceClient: AgentTeamMarketplaceClient | undefined;
 let cloudBackupService: CloudBackupService | undefined;
 let deviceSyncService: ReturnType<typeof createDesktopDeviceSync> | undefined;
+let publishAssistantService: PublishAssistantService | undefined;
 const rendererStateFlush = createRendererStateFlushCoordinator();
 const continuationImportPreviews = new ContinuationImportPreviewRegistry();
 const libraryPackagePreviews =
@@ -1246,6 +1251,10 @@ function registerIpc(): void {
     () => deviceSyncService,
     () => mainWindow,
     () => activeRuns.size > 0
+  );
+  registerPublishAssistantIpc(
+    () => publishAssistantService,
+    () => mainWindow
   );
   registerCloudBackupIpc(
     () => cloudBackupService,
@@ -3094,6 +3103,7 @@ if (!hasSingleInstanceLock) {
       appAlertStore,
       cloudBackupService,
       deviceSyncService,
+      publishAssistantService,
       marketplaceClient,
       expertMarketService,
       agentTeamMarketplaceClient
@@ -3179,6 +3189,7 @@ app.on("window-all-closed", () => {
 });
 
 app.on("before-quit", (event) => {
+  publishAssistantService?.dispose();
   if (shutdownComplete) {
     return;
   }

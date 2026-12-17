@@ -26,6 +26,7 @@ import { analysisApis } from "./analysis-apis";
 import { conversationExport } from "./conversation-export-api";
 import { cloudBackup } from "./cloud-backup-api";
 import { deviceSync } from "./device-sync-api";
+import { publishAssistant } from "./publish-assistant-api";
 import { expertMarket } from "./expert-market-api";
 import { conversationPersistence } from "./conversation-persistence-api";
 import {
@@ -1243,6 +1244,7 @@ const api: WriterApi = {
   agentTeamMarketplace,
 
   deviceSync,
+  publishAssistant,
   cloudBackup,
   bookTemplates,
   catalog: {

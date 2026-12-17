@@ -18,7 +18,8 @@ export type WorkspaceMainView =
   | "marketplace"
   | "agent-team-marketplace"
   | "cloud-backup"
-  | "device-sync";
+  | "device-sync"
+  | "publish-assistant";
 
 export type PrimaryFeature =
   | "directory"
@@ -38,7 +39,8 @@ export type PrimaryFeature =
   | "skill-marketplace"
   | "agent-team-marketplace"
   | "cloud-backup"
-  | "device-sync";
+  | "device-sync"
+  | "publish-assistant";
 
 export function primaryFeatureForView(
   view: WorkspaceMainView
@@ -50,6 +52,7 @@ export function primaryFeatureForView(
       return "skill-marketplace";
     case "agent-team-marketplace":
     case "device-sync":
+    case "publish-assistant":
     case "cloud-backup":
     case "directory":
     case "long-book-analysis":

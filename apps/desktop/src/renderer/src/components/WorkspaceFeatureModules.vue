@@ -29,6 +29,7 @@ import {
   AgentTeamSettingsPanel,
   CloudBackupPage,
   DeviceSyncPage,
+  PublishAssistantPage,
   LongBookAnalysisPage,
   LongBookDecompositionPage,
   LongMaterialPackPage,
@@ -506,6 +507,22 @@ const emit = defineEmits<{
       :refresh-sync="module.refreshSync"
       @refresh-catalog="emit('refreshCatalog')"
     />
+  </main>
+
+  <main
+    v-else-if="module.kind === 'publish-assistant'"
+    class="marketplace-main-view"
+    :aria-label="t('deviceSync')"
+  >
+    <button
+      v-if="leftCollapsed"
+      class="pane-toggle-button"
+      :aria-label="t('expandSidebarLabel')"
+      @click="emit('expandLeft')"
+    >
+      <AppIcon name="panel-left" :size="18" />
+    </button>
+    <PublishAssistantPage />
   </main>
 
   <main

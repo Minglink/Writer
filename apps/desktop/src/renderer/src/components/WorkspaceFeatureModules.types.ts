@@ -119,6 +119,10 @@ export interface DeviceSyncFeatureModule {
   refreshSync(): Promise<void>;
 }
 
+export interface PublishAssistantFeatureModule {
+  kind: "publish-assistant";
+}
+
 export interface CloudBackupFeatureModule {
   kind: "cloud-backup";
 }
@@ -182,5 +186,6 @@ export type WorkspaceFeatureModule =
   | MarketplaceFeatureModule
   | AgentTeamMarketplaceFeatureModule
   | DeviceSyncFeatureModule
+  | PublishAssistantFeatureModule
   | CloudBackupFeatureModule
   | MysteryWorkspaceFeatureModule;

@@ -17,7 +17,8 @@ export const MORE_FEATURE_IDS = [
   "brainhole-studio",
   "story-studio",
   "book-identity",
-  "cloud-backup"
+  "cloud-backup",
+  "publish-assistant"
 ] as const;
 
 const KNOWN_MORE_FEATURE_IDS = new Set<string>(MORE_FEATURE_IDS);
@@ -47,7 +48,8 @@ export function createDefaultMoreFeaturesSettings(): MoreFeaturesSettings {
       id === "brainhole-studio" ||
       id === "story-studio" ||
       id === "book-identity" ||
-      id === "device-sync"
+      id === "device-sync" ||
+      id === "publish-assistant"
   }));
 }
 

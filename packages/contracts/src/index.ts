@@ -98,6 +98,7 @@ export { LibraryManagementScopeSchema } from "./library-management-scope";
 
 export * from "./device-sync";
 export * from "./device-sync-commands";
+export * from "./publish-assistant";
 
 export * from "./conversation-history";
 

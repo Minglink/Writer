@@ -75,7 +75,7 @@ describe("sidebar more features configuration", () => {
         "style-comparison",
         "book-identity"
       ],
-      ["skill-marketplace", "device-sync"]
+      ["skill-marketplace", "device-sync", "publish-assistant"]
     ]);
     expect(
       new Set(grouped.flatMap(({ items }) => items.map(({ id }) => id))).size
