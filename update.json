@@ -2,18 +2,18 @@
   "mandatory": false,
   "enabled": true,
   "minimumSupportedVersion": "0.1.0",
-  "version": "0.2.6",
+  "version": "0.2.7",
   "feedUrl": "https://github.com/Minglink/Writer/releases/latest/download",
-  "publishedAt": "2026-12-14T06:59:09+08:00",
+  "publishedAt": "2026-12-18T02:09:10+08:00",
   "channel": "stable",
   "releaseNotes": [
-    "Windows 全书搜索支持翻页，可立即检索刚写下的内容。修复中文输入、换行和跨章返回时的定位偏差。",
-    "Android 支持逐处替换、批量确认和撤销。恢复旧稿前会自动备份当前内容，同步时保留后续编辑。",
-    "修复 Android 底栏被系统导航遮挡和键盘打开时需重复点击的问题。0.2.4 及更早的手机版请先手动覆盖安装一次。"
+    "Windows 桌面端修复 Google Gemini CLI 内置 OAuth 客户端与在线「专家市场」同包共存，首屏应用 JS 按需懒加载减负约 14.9 KB，补齐回收站账号双语文案。",
+    "Android 手机端升级目录抽屉（含即时章节筛选）、全书检索分页与长章预览 FlatList 虚拟化，新增全书字数引用缓存、网文快捷标点与首行缩进栏及上下篇切章。",
+    "Android 手机端编剧室与创作工坊支持一键停止生成、90 秒超时保护与切书防串写锁，新增 DeepSeek R1、Gemini Flash、OpenRouter 与本地 Ollama 预设。"
   ],
-  "releasePage": "https://github.com/Minglink/Writer/releases/tag/v0.2.6",
-  "title": "Writer 0.2.6",
+  "releasePage": "https://github.com/Minglink/Writer/releases/tag/v0.2.7",
+  "title": "Writer 0.2.7",
   "schemaVersion": 1,
-  "androidSize": 38621721,
-  "androidSha256": "a91d2eb5ab6e8cc200d0ce4fb2346b0a2ef6f7e1872be2ad06f3a9b72c8515ee"
+  "androidSize": 38632941,
+  "androidSha256": "62ff659f1e3bbb0f218eb35a52dca0402a35a46af2676e25f6727080accca205"
 }
