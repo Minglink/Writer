@@ -55,7 +55,7 @@ await build({
 writeFileSync(
   "dist/package.json",
   JSON.stringify(
-    { name: "@writer/expert-market", version: "0.2.0", type: "module" },
+    { name: "@writer/expert-market", version: "0.2.7", type: "module" },
     null,
     2
   ) + "\n",

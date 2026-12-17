@@ -22,7 +22,7 @@ const FALLBACK_SETTINGS: SiteSettings = {
   siteSubtitle: "专为网文作家与长篇创作者打造的本地优先 AI 写作书案工作台",
   announcementEnabled: true,
   announcementText:
-    "作家 Writer v0.2.0 正式版开放下载 · 全新宣纸/炭黑书案工作台、四大灵感创作工坊与「专家市场」同步上线",
+    "作家 Writer v0.2.7 正式版开放下载 · Windows 桌面端与 Android 手机版性能优化上线，支持网文快捷标点栏与双端免流量协同",
   announcementLink: "/download",
   githubUrl: "https://github.com/Minglink/Writer",
   communityUrl: "https://openorigin.link/",

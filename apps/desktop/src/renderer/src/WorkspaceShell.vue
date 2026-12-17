@@ -78,7 +78,7 @@ import { useMysteryShellBridge } from "./composables/useMysteryShellBridge";
 import { useChatAssistant } from "./features/chat-assistant/useChatAssistant";
 import { uiMessage } from "./ui-feedback";
 import { prepareLibraryProjects } from "./composables/libraryProjectPreparation";
-import { useExternalControlBridge } from "./extras/external-control/useExternalControlBridge";
+import { useLazyExternalControlBridge } from "./extras/external-control/useLazyExternalControlBridge";
 import { resourceSections } from "./data/demoWorkspace";
 import { EMPTY_WORKSPACE_DOCUMENT } from "./data/emptyWorkspaceDocument";
 import {
@@ -2256,7 +2256,7 @@ async function locateAcceptedEditProposal(input: {
   }
 }
 
-useExternalControlBridge(
+useLazyExternalControlBridge(
   mysteryBridge.externalControlPorts({
     open: openExternalTarget,
     settingsStore,

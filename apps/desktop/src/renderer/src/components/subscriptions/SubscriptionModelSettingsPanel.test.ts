@@ -13,6 +13,7 @@ import settingsPageSource from "../SettingsPage.vue?raw";
 import panelSource from "./SubscriptionModelSettingsPanel.vue?raw";
 import { settingsSections } from "../settingsCategories";
 import { buildModelSelectOptions } from "../../utils/modelSelectOptions";
+import { locale } from "../../i18n";
 import {
   formatContextWindow,
   formatCountdown,
@@ -279,6 +280,24 @@ describe("Subscription model settings UI, composable, and wiring", () => {
         message: "raw"
       })
     ).toContain("加密存储");
+    expect(
+      formatSubscriptionError({
+        code: "subscriptions.account_trashed",
+        message: "raw"
+      })
+    ).toContain("回收站");
+    const prevLocale = locale.value;
+    locale.value = "en-US";
+    try {
+      expect(
+        formatSubscriptionError({
+          code: "subscriptions.account_trashed",
+          message: "raw"
+        })
+      ).toContain("recycle bin");
+    } finally {
+      locale.value = prevLocale;
+    }
     expect(formatContextWindow(1_048_576)).toBe("1.0M");
     expect(formatContextWindow(272_000)).toBe("272K");
     expect(

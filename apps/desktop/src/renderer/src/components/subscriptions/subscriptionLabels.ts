@@ -178,6 +178,7 @@ export const subT = registerFeatureMessages("subscriptionModels", {
     errPoolExhausted: "当前平台所有启用账号均不可用，请刷新配额或稍后重试。",
     errModelsUnavailable: "未能获取最新模型，仍显示原有目录。",
     errAuthFailed: "登录授权失败或已超时，请重新发起。",
+    errAccountTrashed: "该账号在回收站中，请先恢复或永久移除。",
     errTestFailed: "订阅模型连接测试失败：{reason}",
     countdownSoon: "不到 1 分钟",
     countdownMinutes: "{m} 分钟",
@@ -373,6 +374,8 @@ export const subT = registerFeatureMessages("subscriptionModels", {
     errModelsUnavailable:
       "Could not fetch models. The previous catalog is still available.",
     errAuthFailed: "Authorization failed or timed out. Please try again.",
+    errAccountTrashed:
+      "This account is in the recycle bin. Restore or permanently delete it first.",
     errTestFailed: "Connection test failed: {reason}",
     countdownSoon: "< 1 min",
     countdownMinutes: "{m} min",
@@ -390,7 +393,8 @@ const SUBSCRIPTION_ERROR_KEYS: Readonly<
   "subscriptions.pool_exhausted": "errPoolExhausted",
   "subscriptions.models_unavailable": "errModelsUnavailable",
   "subscriptions.auth_denied": "errAuthFailed",
-  "subscriptions.auth_timeout": "errAuthFailed"
+  "subscriptions.auth_timeout": "errAuthFailed",
+  "subscriptions.account_trashed": "errAccountTrashed"
 };
 
 export function formatSubscriptionError(

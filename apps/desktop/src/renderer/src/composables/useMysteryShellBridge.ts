@@ -6,7 +6,7 @@ import type {
   SystemEventEnvelope
 } from "@writer/contracts";
 import type { BookAgentTeamChoice } from "../components/WorkspaceDialogLayer.types";
-import type { ExternalControlBridgePorts } from "../extras/external-control/useExternalControlBridge";
+import type { ExternalControlBridgePorts } from "../extras/external-control/externalControlPorts";
 import { externalTeamAvailable } from "../extras/external-control/team-availability";
 import { formatError } from "../i18n/errors";
 import type { useSettingsStore } from "../stores/settingsStore";

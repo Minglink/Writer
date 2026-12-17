@@ -65,11 +65,18 @@ jobs:
 
       - name: Build and verify Windows x64 installer
         env:
+          MAIN_VITE_WRITER_APP_MODE: runtime
+          MAIN_VITE_WRITER_PUBLIC_DATA_API_BASE_URL: ${{ secrets.WRITER_PUBLIC_DATA_API_BASE_URL }}
+          MAIN_VITE_WRITER_PUBLIC_DATA_API_KEY: ${{ secrets.WRITER_PUBLIC_DATA_API_KEY }}
+          MAIN_VITE_WRITER_EXPERT_MARKET_BASE_URL: ${{ secrets.WRITER_EXPERT_MARKET_BASE_URL }}
           MAIN_VITE_WRITER_GOOGLE_GEMINI_CLIENT_ID: ${{ secrets.WRITER_GOOGLE_GEMINI_CLIENT_ID }}
           MAIN_VITE_WRITER_GOOGLE_GEMINI_CLIENT_SECRET: ${{ secrets.WRITER_GOOGLE_GEMINI_CLIENT_SECRET }}
         run: |
           if [[ -z "${MAIN_VITE_WRITER_GOOGLE_GEMINI_CLIENT_ID//[[:space:]]/}" ]]; then
             echo "::warning::No approved Gemini OAuth client configured; only the bundled Antigravity login ships"
+          fi
+          if [[ -z "${MAIN_VITE_WRITER_EXPERT_MARKET_BASE_URL//[[:space:]]/}" && -z "${MAIN_VITE_WRITER_PUBLIC_DATA_API_BASE_URL//[[:space:]]/}" ]]; then
+            echo "::warning::No Expert Market base URL secret configured; built-in Expert Market will run in unconfigured offline mode"
           fi
           pnpm pack:win
 

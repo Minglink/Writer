@@ -4,7 +4,7 @@ import type {
   ShortWebNovelPacingMode
 } from "@writer/contracts";
 import { resolveLongBookFrameworkPreset } from "@writer/contracts/renderer";
-import { activeWorkspaceControlPorts } from "../extras/external-control/useExternalControlBridge";
+import { activeWorkspaceControlPorts } from "../extras/external-control/externalControlPorts";
 import { locale } from "../i18n";
 import { useLayoutStore } from "../stores/layoutStore";
 import { useSettingsStore } from "../stores/settingsStore";

@@ -2,22 +2,22 @@
 
 # Writer
 
-**Source version 0.2.5 · Windows and Android**
+**Source version 0.2.7 · Windows and Android**
 
 **A Local-First AI Writing Agent Workbench for Web-Novel & Long-Form Fiction Authors (Windows Desktop + Android Mobile)**
 
 *Stay in full command of million-word serials — every foreshadowing thread, character arc, and cliffhanger. Finish a scene at your desk, pick up seamlessly on your phone.*
 
 [![Release](https://img.shields.io/github/v/release/Minglink/Writer?style=flat-square&label=Release&color=8B5E34)](https://github.com/Minglink/Writer/releases/latest)
-[![Windows Download](https://img.shields.io/badge/Windows_x64-Installer_v0.2.5-2C2824?style=flat-square&logo=windows)](https://github.com/Minglink/Writer/releases/tag/v0.2.5)
-[![Android Download](https://img.shields.io/badge/Android-APK_v0.2.5-3D6F56?style=flat-square&logo=android)](https://github.com/Minglink/Writer/releases/tag/v0.2.5)
+[![Windows Download](https://img.shields.io/badge/Windows_x64-Installer_v0.2.7-2C2824?style=flat-square&logo=windows)](https://github.com/Minglink/Writer/releases/tag/v0.2.7)
+[![Android Download](https://img.shields.io/badge/Android-APK_v0.2.7-3D6F56?style=flat-square&logo=android)](https://github.com/Minglink/Writer/releases/tag/v0.2.7)
 [![Mobile Repo](https://img.shields.io/badge/Mobile_Source-Writer--Mobile-6E5A44?style=flat-square&logo=github)](https://github.com/Minglink/Writer-Mobile)
 [![Agent Kernel](https://img.shields.io/badge/Kernel-DeepSeek_Harness-2F6668?style=flat-square)](./packages/agent-runtime/src/dsh)
 [![Architecture](https://img.shields.io/badge/Electron-5--Process_Isolated-40845A?style=flat-square&logo=electron)](./apps/desktop)
 [![License](https://img.shields.io/badge/License-PolyForm_Noncommercial_1.0.0-A94F47?style=flat-square)](./LICENSE)
 [![QQ Group](https://img.shields.io/badge/QQ_Group-1138597895-2F6668?style=flat-square)](#community--support)
 
-[简体中文](./README.md) · **English** · [Illustrated Guide (ZH)](./docs/USER_GUIDE.md) · [Architecture Handoff (ZH)](./docs/ARCHITECTURE_AND_AI_HANDOFF.md) · [Android Repo](https://github.com/Minglink/Writer-Mobile) · [Download v0.2.5](https://github.com/Minglink/Writer/releases/tag/v0.2.5) · [AI Tech Forum](https://openorigin.link/) · [QQ Group: 1138597895](#community--support)
+[简体中文](./README.md) · **English** · [Illustrated Guide (ZH)](./docs/USER_GUIDE.md) · [Architecture Handoff (ZH)](./docs/ARCHITECTURE_AND_AI_HANDOFF.md) · [Android Repo](https://github.com/Minglink/Writer-Mobile) · [Download v0.2.7](https://github.com/Minglink/Writer/releases/tag/v0.2.7) · [AI Tech Forum](https://openorigin.link/) · [QQ Group: 1138597895](#community--support)
 
 </div>
 
@@ -40,6 +40,11 @@ Writing a million-word serialized web novel is fundamentally different from draf
 **Writer** solves these exact problems — combining local-first UTF-8 Markdown storage, an 800-chapter zero-lag memory & Lorebook engine, a 76+ free open-source **Expert Skill Marketplace**, four dedicated **Creative Studios**, a 6-role **Writers' Room**, direct multi-platform AI subscription login, and byte-level **WebDAV sync between Windows Desktop and Android Mobile**.
 
 ---
+
+## Search, find-and-replace & draft safety in v0.2.6
+
+- **Windows instant full-book search & jump-back**: Paginates results beyond 50 matches, indexes unsaved in-memory edits without forcing auto-save, and fixes IME composition, CRLF line-ending offsets, and cross-chapter return navigation.
+- **Android find-and-replace, pre-restore backup & large-book virtualization**: Adds single/batch replace with undo, automatic backup before snapshot restore, a quick Chinese fiction punctuation bar, virtualized 800+ chapter directory & search lists, prev/next chapter stepping, and abortable AI generation.
 
 ## Update reminders in v0.2.5
 
@@ -113,10 +118,10 @@ Writer enforces strict process isolation across five Electron processes (**Rende
 
 ## Getting Started
 
-Download the latest `v0.2.5` installers from [**GitHub Releases**](https://github.com/Minglink/Writer/releases/tag/v0.2.5):
+Download the latest `v0.2.7` installers from [**GitHub Releases**](https://github.com/Minglink/Writer/releases/tag/v0.2.7):
 
-- **Windows 10 / 11 (x64)**: [`Writer-0.2.5-win-x64.exe`](https://github.com/Minglink/Writer/releases/download/v0.2.5/Writer-0.2.5-win-x64.exe)
-- **Android 7.0+ (`arm64-v8a` / `x86_64`)**: [`Writer-0.2.5-android.apk`](https://github.com/Minglink/Writer/releases/download/v0.2.5/Writer-0.2.5-android.apk) ([Mobile Source Repository](https://github.com/Minglink/Writer-Mobile))
+- **Windows 10 / 11 (x64)**: [`Writer-0.2.7-win-x64.exe`](https://github.com/Minglink/Writer/releases/download/v0.2.7/Writer-0.2.7-win-x64.exe)
+- **Android 7.0+ (`arm64-v8a` / `x86_64`)**: [`Writer-0.2.7-android.apk`](https://github.com/Minglink/Writer/releases/download/v0.2.7/Writer-0.2.7-android.apk) ([Mobile Source Repository](https://github.com/Minglink/Writer-Mobile))
 
 Or run Desktop from source (`Node.js >= 24`, `pnpm >= 11`):
 

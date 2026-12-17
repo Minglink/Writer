@@ -1,16 +1,28 @@
 import type { ConversationHistoryApi } from "@writer/contracts";
-import { loadConversationHistoryRecord } from "../utils/conversationHistoryRecordLoader";
 import { listConversationHistoryIndex } from "../utils/conversationHistoryIndex";
 import type { UseAgentConversationOptions } from "./useAgentConversation";
 
 type Management = NonNullable<UseAgentConversationOptions["historyManagement"]>;
+type RecordLoader =
+  typeof import("../utils/conversationHistoryRecordLoader").loadConversationHistoryRecord;
 
 export function createConversationRegistryHistory(
   api: ConversationHistoryApi,
   key: string
 ) {
-  // Management is opened by the user; restoring the active conversation needs
-  // only the paginated reader, not deletion receipts and recovery orchestration.
+  // Management and full record hydration are loaded asynchronously so initial
+  // shell startup parses only the lightweight index reader.
+  let recordLoader: Promise<RecordLoader> | undefined;
+  function getRecordLoader(): Promise<RecordLoader> {
+    recordLoader ??= import("../utils/conversationHistoryRecordLoader")
+      .then((module) => module.loadConversationHistoryRecord)
+      .catch((error: unknown) => {
+        recordLoader = undefined;
+        throw error;
+      });
+    return recordLoader;
+  }
+
   let management: Promise<Management> | undefined;
   function getManagement(): Promise<Management> {
     management ??= import("./conversationRegistryHistoryManagement")
@@ -27,8 +39,8 @@ export function createConversationRegistryHistory(
     UseAgentConversationOptions,
     "loadHistoryRecord" | "historyManagement"
   > = {
-    loadHistoryRecord: (sessionId) =>
-      loadConversationHistoryRecord(api, key, sessionId),
+    loadHistoryRecord: async (sessionId) =>
+      (await getRecordLoader())(api, key, sessionId),
     historyManagement: {
       delete: async (sessionId) => (await getManagement()).delete(sessionId),
       restore: async (sessionId) => (await getManagement()).restore(sessionId),
@@ -43,7 +55,9 @@ export function createConversationRegistryHistory(
       ? index.activeSessionId!
       : (index.items[0]?.sessionId ?? fallbackSessionId);
     const active = index.items.length
-      ? await loadConversationHistoryRecord(api, key, activeSessionId)
+      ? await (
+          await getRecordLoader()
+        )(api, key, activeSessionId)
       : undefined;
     return { ...index, activeSessionId, ...(active ? { active } : {}) };
   }

@@ -1,15 +1,24 @@
 import type {
   AgentTeamRunMode,
-  WriterApi,
   ExternalAgentRun,
   ExternalWindowRequest,
   ExternalWindowResponse,
   ExternalWindowTarget
 } from "@writer/contracts";
 import type { AgentConversationController } from "../../composables/useAgentConversation";
-import { systemEventCenter } from "../../events/systemEventCenter";
+import {
+  systemEventCenter,
+  type SystemEventOf
+} from "../../events/systemEventCenter";
+import {
+  activeWorkspaceControlPorts,
+  setActiveWorkspaceControlPorts,
+  type ExternalControlBridgePorts
+} from "./externalControlPorts";
 import { createExternalRunRecovery } from "./run-recovery";
 import { trackExternalRun, type TrackedRun } from "./tracked-run";
+
+export { activeWorkspaceControlPorts, type ExternalControlBridgePorts };
 
 const READY_TIMEOUT_MS = 15_000;
 const READY_POLL_MS = 50;
@@ -30,27 +39,6 @@ class BridgeFailure extends Error {
     super(message);
   }
 }
-
-export interface ExternalControlBridgePorts {
-  api(): WriterApi | undefined;
-  open(
-    target: ExternalWindowTarget,
-    options?: { preserveSelection?: boolean }
-  ): Promise<boolean>;
-  /** The conversation shown after opening a target. */
-  conversation(): AgentConversationController | null | undefined;
-  /** Settles once opened conversations have their saved settings back. */
-  conversationsRestored(): Promise<void>;
-  /** Undefined until the team catalog can answer. */
-  teamAvailable(target: ExternalWindowTarget): boolean | undefined;
-  sendReady(): boolean;
-  /** What the composer's send button does for that conversation. */
-  send(): Promise<void>;
-  longEditorHasUnsavedChanges(bookId: string): boolean;
-}
-
-export let activeWorkspaceControlPorts: ExternalControlBridgePorts | null =
-  null;
 
 /** The send path reads the composer, so the message passes through its draft. */
 async function sendThroughComposer(
@@ -77,8 +65,13 @@ async function sendThroughComposer(
  * Carries out what Main asks of the window. Runs go through the same send
  * entry as the composer, so a run cannot behave differently from a user's.
  */
-export function useExternalControlBridge(ports: ExternalControlBridgePorts) {
-  activeWorkspaceControlPorts = ports;
+export function useExternalControlBridge(
+  ports: ExternalControlBridgePorts,
+  options?: {
+    initialEvents?: readonly SystemEventOf<"externalControl.window_request">[];
+  }
+) {
+  setActiveWorkspaceControlPorts(ports);
   const runs = new Map<string, TrackedRun>();
   const recovery = createExternalRunRecovery(ports.api);
   const restoredRuns = new Set<string>();
@@ -391,36 +384,41 @@ export function useExternalControlBridge(ports: ExternalControlBridgePorts) {
     }
   }
 
+  function dispatchWindowRequest(
+    event: SystemEventOf<"externalControl.window_request">
+  ): void {
+    void handle(event.id, event.payload)
+      .then(
+        (result): ExternalWindowResponse => ({
+          requestId: event.id,
+          ok: true,
+          result
+        }),
+        (error: unknown): ExternalWindowResponse => ({
+          requestId: event.id,
+          ok: false,
+          code:
+            error instanceof BridgeFailure ? error.code : "external.not_ready",
+          message:
+            error instanceof BridgeFailure
+              ? error.message
+              : "Writer 窗口没能完成这次操作。"
+        })
+      )
+      .then((response) => respond(response))
+      .catch(() => undefined);
+  }
+
   const unsubscribe = systemEventCenter.subscribe(
     "externalControl.window_request",
-    (event) => {
-      void handle(event.id, event.payload)
-        .then(
-          (result): ExternalWindowResponse => ({
-            requestId: event.id,
-            ok: true,
-            result
-          }),
-          (error: unknown): ExternalWindowResponse => ({
-            requestId: event.id,
-            ok: false,
-            code:
-              error instanceof BridgeFailure
-                ? error.code
-                : "external.not_ready",
-            message:
-              error instanceof BridgeFailure
-                ? error.message
-                : "Writer 窗口没能完成这次操作。"
-          })
-        )
-        .then((response) => respond(response))
-        .catch(() => undefined);
-    }
+    dispatchWindowRequest
   );
+  if (options?.initialEvents?.length) {
+    for (const event of options.initialEvents) dispatchWindowRequest(event);
+  }
   return () => {
     if (activeWorkspaceControlPorts === ports)
-      activeWorkspaceControlPorts = null;
+      setActiveWorkspaceControlPorts(null);
     unsubscribe();
     for (const run of runs.values()) run.dispose();
     runs.clear();

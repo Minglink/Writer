@@ -9,7 +9,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   siteSubtitle: "专为网文作家与长篇创作者打造的本地优先 AI 写作书案工作台",
   announcementEnabled: true,
   announcementText:
-    "作家 Writer v0.2.0 正式版开放下载 · 全新宣纸/炭黑书案工作台、四大灵感创作工坊与「专家市场」同步上线",
+    "作家 Writer v0.2.7 正式版开放下载 · Windows 桌面端与 Android 手机版性能优化上线，支持网文快捷标点栏与双端免流量协同",
   announcementLink: "/download",
   githubUrl: "https://github.com/Minglink/Writer",
   communityUrl: "https://openorigin.link/",
@@ -25,6 +25,54 @@ export const INITIAL_SOFTWARE_RELEASES: ReadonlyArray<
   }
 > = [
   {
+    id: "rel_writer_027",
+    version: "0.2.7",
+    title: "Writer 0.2.7",
+    channel: "stable",
+    winX64Url:
+      "https://github.com/Minglink/Writer/releases/download/v0.2.7/Writer-0.2.7-win-x64.exe",
+    winArm64Url: "",
+    macosUrl: "",
+    androidUrl:
+      "https://github.com/Minglink/Writer/releases/download/v0.2.7/Writer-0.2.7-android.apk",
+    fileSizeText: "102.2 MB",
+    sha256Text:
+      "8edd50068f10f43027bfdcc601c8e204bcc05c7f0a3f081b2cc72aa9d96702cc",
+    releaseNotesMd: [
+      "### 更新内容",
+      "- 桌面端健康修复与首屏减负：修复 Google Gemini CLI 内置 OAuth 客户端与在线「专家市场」同包共存配置，首屏应用 JS 按需懒加载减负约 14.9 KB，补齐回收站账号多语言提示。",
+      "- 手机版长篇性能与码字交互优化：目录树抽屉、全书检索分页与长章预览升级 `FlatList` 虚拟列表，新增全书总字数引用缓存、中文网文书页快捷标点与首行缩进栏、底栏上下篇一键切章，以及编剧室/工坊一键停止生成、90 秒超时保护与切书防串写锁。",
+      "- 官网双端下载同步：支持 Windows 10/11 (x64) 安装包与 Android 7.0+ 手机版 APK 同页直达下载。"
+    ].join("\n"),
+    isLatest: true,
+    publishedAt: "2026-12-17T18:05:11.402Z",
+    downloadCount: 0
+  },
+  {
+    id: "rel_writer_026",
+    version: "0.2.6",
+    title: "Writer 0.2.6",
+    channel: "stable",
+    winX64Url:
+      "https://github.com/Minglink/Writer/releases/download/v0.2.6/Writer-0.2.6-win-x64.exe",
+    winArm64Url: "",
+    macosUrl: "",
+    androidUrl:
+      "https://github.com/Minglink/Writer/releases/download/v0.2.6/Writer-0.2.6-android.apk",
+    fileSizeText: "102.2 MB",
+    sha256Text:
+      "3194b81eb68032e61eef97ec22340f0c61c4e3b8c7d521253ff335ce53d92895",
+    releaseNotesMd: [
+      "### 更新内容",
+      "- 双端发布：提供 Windows 10/11 (x64) 桌面工作台安装包与 Android 手机版 APK，支持局域网扫码免流量整书同步及 `writer.json` + Markdown 便携包互通。",
+      "- 创作空间与双语对齐：新增推理创作空间与多智能体工坊编排，全面对齐中英文（`zh-CN` / `en-US`）界面文案。",
+      "- 订阅直连修复：升级 Google Antigravity 本机数据库账号导入、在线模型目录与配额实时读取，修复 Google Gemini CLI 浏览器授权登录。"
+    ].join("\n"),
+    isLatest: false,
+    publishedAt: "2026-12-13T22:59:09.000Z",
+    downloadCount: 0
+  },
+  {
     id: "rel_writer_020",
     version: "0.2.0",
     title: "Writer 0.2.0",
@@ -32,6 +80,7 @@ export const INITIAL_SOFTWARE_RELEASES: ReadonlyArray<
     winX64Url: "/downloads/Writer-0.2.0-win-x64.exe",
     winArm64Url: "",
     macosUrl: "",
+    androidUrl: "",
     fileSizeText: "102.1 MB",
     sha256Text:
       "a58600a513866f06a8e594039793bb9490162de9f63b2b0e1ae8372cad1d7bcd",
@@ -42,7 +91,7 @@ export const INITIAL_SOFTWARE_RELEASES: ReadonlyArray<
       "- 双端通行证与专家市场协同：桌面端直登官网账号，双向同步已认领 `WEXP` 卡密、云端星标收藏与创作者自建草稿专家，并内置 76+ 项免费开源写作技能免卡密执笔。",
       "- 新增四大灵感与结构工坊：脑洞工坊、仿写工坊（含连续 7 字查重与本地小模型容错）、人物剧场、关系与伏笔图谱及五层雪花大纲。"
     ].join("\n"),
-    isLatest: true,
+    isLatest: false,
     publishedAt: "2026-12-04T12:51:01.209Z",
     downloadCount: 0
   },
@@ -55,6 +104,7 @@ export const INITIAL_SOFTWARE_RELEASES: ReadonlyArray<
       "https://github.com/Minglink/Writer/releases/download/v0.1.8/Writer-0.1.8-win-x64.exe",
     winArm64Url: "",
     macosUrl: "",
+    androidUrl: "",
     fileSizeText: "101.9 MB",
     sha256Text:
       "cdb2a20f98556956dadd304aa9e55f191b2de4621ca7ff44f3f262956b3b5d6d",
@@ -77,6 +127,7 @@ export const INITIAL_SOFTWARE_RELEASES: ReadonlyArray<
       "https://github.com/Minglink/Writer/releases/download/v0.1.7/Writer-0.1.7-win-x64.exe",
     winArm64Url: "",
     macosUrl: "",
+    androidUrl: "",
     fileSizeText: "101.9 MB",
     sha256Text:
       "04860fac8346ed06cc5cfa461b82d8adef71b1926f2d1195d212f3ae4991d611",
@@ -99,6 +150,7 @@ export const INITIAL_SOFTWARE_RELEASES: ReadonlyArray<
       "https://github.com/Minglink/Writer/releases/download/v0.1.5/Writer-0.1.5-win-x64.exe",
     winArm64Url: "",
     macosUrl: "",
+    androidUrl: "",
     fileSizeText: "101.8 MB",
     sha256Text:
       "8f64ef942a4a82a08ffbde5d08e17ddde087fb2cde11700fdce091604083e503",
@@ -120,6 +172,7 @@ export const INITIAL_SOFTWARE_RELEASES: ReadonlyArray<
       "https://github.com/Minglink/Writer/releases/download/v0.1.4/Writer-0.1.4-win-x64.exe",
     winArm64Url: "",
     macosUrl: "",
+    androidUrl: "",
     fileSizeText: "101.8 MB",
     sha256Text:
       "26869fdc31fe241d523f3078c0b25adc48392866a34fa67fe3d7258a5a3abcfd",
@@ -141,6 +194,7 @@ export const INITIAL_SOFTWARE_RELEASES: ReadonlyArray<
       "https://github.com/Minglink/Writer/releases/download/v0.1.2/Writer-0.1.2-win-x64.exe",
     winArm64Url: "",
     macosUrl: "",
+    androidUrl: "",
     fileSizeText: "101.8 MB",
     sha256Text:
       "0ef1c15ff41706ed984e1e2251f023bbe99901e98b1da184c42d9032792079c2",
@@ -162,6 +216,7 @@ export const INITIAL_SOFTWARE_RELEASES: ReadonlyArray<
       "https://github.com/Minglink/Writer/releases/download/v0.1.0/Writer-0.1.0-win-x64.exe",
     winArm64Url: "",
     macosUrl: "",
+    androidUrl: "",
     fileSizeText: "101.8 MB",
     sha256Text:
       "6ede4bf395b4b624885bc22a1a6f4d3469b0b412690d04ea0f879e8eaf298715",

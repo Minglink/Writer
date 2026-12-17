@@ -274,7 +274,11 @@ watch(
             <span>·</span>
             <WriterWordmark />
           </div>
-          <span class="mono-code leaf-serial">ACCOUNT CENTER · v0.2.0</span>
+          <span class="mono-code leaf-serial"
+            >ACCOUNT CENTER · v{{
+              store.latestRelease?.version || "0.2.6"
+            }}</span
+          >
         </div>
 
         <div>

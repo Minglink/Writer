@@ -273,7 +273,7 @@ async function handleToggleFavorite(): Promise<void> {
                 class="btn-ghost btn-small"
                 @click="navigateTo('/download')"
               >
-                下载桌面端 v0.2.0
+                下载桌面端 v{{ store.latestRelease?.version || "0.2.6" }}
               </button>
             </div>
             <div

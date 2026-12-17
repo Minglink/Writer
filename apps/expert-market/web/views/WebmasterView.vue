@@ -105,6 +105,7 @@ const releaseForm = reactive<SoftwareReleaseUpsertInput>({
   winX64Url: "",
   winArm64Url: "",
   macosUrl: "",
+  androidUrl: "",
   fileSizeText: "",
   sha256Text: "",
   releaseNotesMd: "",
@@ -314,6 +315,7 @@ function startNewRelease(): void {
   releaseForm.winX64Url = "";
   releaseForm.winArm64Url = "";
   releaseForm.macosUrl = "";
+  releaseForm.androidUrl = "";
   releaseForm.fileSizeText = "";
   releaseForm.sha256Text = "";
   releaseForm.releaseNotesMd = "";
@@ -330,6 +332,7 @@ function startEditRelease(rel: SoftwareRelease): void {
   releaseForm.winX64Url = rel.winX64Url;
   releaseForm.winArm64Url = rel.winArm64Url;
   releaseForm.macosUrl = rel.macosUrl;
+  releaseForm.androidUrl = rel.androidUrl;
   releaseForm.fileSizeText = rel.fileSizeText;
   releaseForm.sha256Text = rel.sha256Text;
   releaseForm.releaseNotesMd = rel.releaseNotesMd;
@@ -1123,6 +1126,15 @@ onMounted(() => void restoreAdminSession());
                     class="field-input mono-code"
                   />
                 </div>
+              </div>
+
+              <div>
+                <label class="field-label">Android APK 下载链接（选填）</label>
+                <input
+                  v-model="releaseForm.androidUrl"
+                  type="text"
+                  class="field-input mono-code"
+                />
               </div>
 
               <div class="two-col">

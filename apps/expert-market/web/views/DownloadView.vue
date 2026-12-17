@@ -75,10 +75,11 @@ onMounted(() => void loadReleases());
           </span>
         </div>
 
-        <h1 class="serif-heading">下载《作家 · Writer》桌面工作台</h1>
+        <h1 class="serif-heading">下载《作家 · Writer》双端工作台</h1>
         <p class="hero-desc">
           本地优先存储、九大 AI
-          订阅账号直连、百万字防吃书接续包与云端「专家市场」无缝一体。安装后支持客户端内一键检测新版本平滑升级。
+          订阅账号直连、百万字防吃书接续包与云端「专家市场」无缝一体。支持
+          Windows 10/11 桌面端与 Android 手机版局域网扫码免流量协同。
         </p>
 
         <div class="platform-buttons">
@@ -91,6 +92,16 @@ onMounted(() => void loadReleases());
             <small class="mono-code">
               {{ primaryRelease.fileSizeText || "EXE" }}
             </small>
+          </button>
+
+          <button
+            v-if="primaryRelease.androidUrl"
+            type="button"
+            class="btn-ghost btn-dl-main"
+            @click="downloadPlatform(primaryRelease, primaryRelease.androidUrl)"
+          >
+            <span>Android 手机版 APK</span>
+            <small class="mono-code">APK</small>
           </button>
 
           <button
@@ -198,13 +209,23 @@ onMounted(() => void loadReleases());
           <div class="entry-body">
             <div class="entry-head">
               <h2 class="serif-heading">{{ rel.title }}</h2>
-              <button
-                type="button"
-                class="btn-ghost btn-mini"
-                @click="downloadPlatform(rel, rel.winX64Url)"
-              >
-                获取此版本 ({{ rel.downloadCount }})
-              </button>
+              <div class="entry-actions">
+                <button
+                  type="button"
+                  class="btn-ghost btn-mini"
+                  @click="downloadPlatform(rel, rel.winX64Url)"
+                >
+                  获取桌面版 ({{ rel.downloadCount }})
+                </button>
+                <button
+                  v-if="rel.androidUrl"
+                  type="button"
+                  class="btn-ghost btn-mini"
+                  @click="downloadPlatform(rel, rel.androidUrl)"
+                >
+                  Android APK
+                </button>
+              </div>
             </div>
             <div
               class="markdown-prose"
@@ -362,6 +383,12 @@ onMounted(() => void loadReleases());
 .entry-head h2 {
   margin: 0;
   font-size: 20px;
+}
+
+.entry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .btn-mini {

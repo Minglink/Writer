@@ -20,6 +20,7 @@ interface ReleaseRow {
   win_x64_url: string;
   win_arm64_url: string;
   macos_url: string;
+  android_url?: string;
   file_size_text: string;
   sha256_text: string;
   release_notes_md: string;
@@ -38,6 +39,7 @@ function toSoftwareRelease(row: ReleaseRow): SoftwareRelease {
     winX64Url: row.win_x64_url,
     winArm64Url: row.win_arm64_url,
     macosUrl: row.macos_url,
+    androidUrl: row.android_url ?? "",
     fileSizeText: row.file_size_text,
     sha256Text: row.sha256_text,
     releaseNotesMd: row.release_notes_md,
@@ -135,7 +137,7 @@ export class SiteService {
           .prepare(
             `UPDATE software_releases SET
               version = ?, title = ?, channel = ?, win_x64_url = ?, win_arm64_url = ?,
-              macos_url = ?, file_size_text = ?, sha256_text = ?, release_notes_md = ?,
+              macos_url = ?, android_url = ?, file_size_text = ?, sha256_text = ?, release_notes_md = ?,
               is_latest = ?, published_at = ?
              WHERE id = ?`
           )
@@ -146,6 +148,7 @@ export class SiteService {
             input.winX64Url,
             input.winArm64Url,
             input.macosUrl,
+            input.androidUrl,
             input.fileSizeText,
             input.sha256Text,
             input.releaseNotesMd,
@@ -158,9 +161,9 @@ export class SiteService {
           .prepare(
             `INSERT INTO software_releases (
               id, version, title, channel, win_x64_url, win_arm64_url, macos_url,
-              file_size_text, sha256_text, release_notes_md, is_latest, published_at,
-              download_count, created_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?)`
+              android_url, file_size_text, sha256_text, release_notes_md, is_latest,
+              published_at, download_count, created_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?)`
           )
           .run(
             id,
@@ -170,6 +173,7 @@ export class SiteService {
             input.winX64Url,
             input.winArm64Url,
             input.macosUrl,
+            input.androidUrl,
             input.fileSizeText,
             input.sha256Text,
             input.releaseNotesMd,

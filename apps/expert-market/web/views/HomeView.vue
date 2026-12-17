@@ -64,7 +64,7 @@ const STAGE_META: Record<
   "desk-home": {
     code: "01",
     label: "宣纸书案与 11 项工具台",
-    windowTitle: "Writer v0.2.0 — 书案 · 从一句灵感到一部完本作品",
+    windowTitle: "Writer v0.2.6 — 书案 · 从一句灵感到一部完本作品",
     caption:
       "开箱默认展开「灵感与工坊 / 拆书与精修 / 资源与同步」全部 11 项创作能力，配备 3 步开箱引导与男频爽文、女频拉扯、爆款短篇、反套路脑洞一键开书骨架。",
     image: "/showcase/v020-home-light.png"
@@ -73,7 +73,7 @@ const STAGE_META: Record<
     code: "02",
     label: "长篇精修与三层记忆",
     windowTitle:
-      "Writer v0.2.0 — 雾海残灯录 · 第一章（章卡 / 正文 / 接续包 / 笔记与记忆）",
+      "Writer v0.2.6 — 雾海残灯录 · 第一章（章卡 / 正文 / 接续包 / 笔记与记忆）",
     caption:
       "顶部联动切换「章卡 · 正文 · 章末状态 · 下一章接续包」，内嵌本章笔记、本章记忆与本书记忆（AGENTS.md）三层记忆抽屉。",
     image: "/showcase/v020-editor-notes.png"
@@ -81,7 +81,7 @@ const STAGE_META: Record<
   "ai-audit": {
     code: "03",
     label: "成稿体检 · 去 AI 味",
-    windowTitle: "Writer v0.2.0 — 成稿体检（AI 味指数与高频微表情套话标亮）",
+    windowTitle: "Writer v0.2.6 — 成稿体检（AI 味指数与高频微表情套话标亮）",
     caption:
       "本地即时扫描「嘴角勾起一抹」「总而言之」等高频 AI 套话、敏感词与个人禁用词，原文精准标亮并给出具体动作替词一键替换。",
     image: "/showcase/v020-editor-audit.png"
@@ -89,21 +89,21 @@ const STAGE_META: Record<
   studios: {
     code: "04",
     label: "四大灵感与结构工坊",
-    windowTitle: "Writer v0.2.0 — 脑洞工坊 · 仿写工坊 · 人物剧场 · 图谱与大纲",
+    windowTitle: "Writer v0.2.6 — 脑洞工坊 · 仿写工坊 · 人物剧场 · 图谱与大纲",
     caption:
-      "点击上方子页签实时预览 v0.2.0 四座内置创作工坊实机画面：从开书找脑洞、拆范文换皮、试演角色对白到伏笔关系图谱全链路闭环。"
+      "点击上方子页签实时预览四座内置创作工坊实机画面：从开书找脑洞、拆范文换皮、试演角色对白到伏笔关系图谱全链路闭环。"
   },
   "diff-guard": {
     code: "05",
     label: "Diff 审阅门与守恒锁",
-    windowTitle: "Writer v0.2.0 — 智能体改稿对照差异审阅（先审后存原子落盘）",
+    windowTitle: "Writer v0.2.6 — 智能体改稿对照差异审阅（先审后存原子落盘）",
     caption:
       "智能体每次改稿均先生成红绿对照差异，底层数字守恒锁自动核对时刻、银两与物资锚点不被顺手误删，由你审阅确认后再落盘。"
   },
   "night-desk": {
     code: "06",
     label: "炭黑护眼夜间书案",
-    windowTitle: "Writer v0.2.0 — 深色炭黑书案主题（长夜码字低反差调校）",
+    windowTitle: "Writer v0.2.6 — 深色炭黑书案主题（长夜码字低反差调校）",
     caption:
       "告别刺眼纯白与死黑对比，温暖宣纸昼与沉稳炭黑夜双主题无缝切换，盯屏日更万字依旧温润舒适。",
     image: "/showcase/v020-home-dark.png"
@@ -183,7 +183,7 @@ async function triggerLatestDownload(): Promise<void> {
           class="text-action-link"
           @click="navigateTo('/download')"
         >
-          查看全部版本与架构说明
+          Android 手机版与全部版本
         </button>
       </div>
 
@@ -210,7 +210,12 @@ async function triggerLatestDownload(): Promise<void> {
     <!-- Chapter 01: Interactive Workbench Stage -->
     <div class="chapter-divider">
       <span>01 / WORKBENCH EXHIBITION</span>
-      <span>Writer v0.2.0 六维实机工作台展演</span>
+      <span
+        >Writer v{{
+          store.latestRelease?.version || "0.2.6"
+        }}
+        六维实机工作台展演</span
+      >
     </div>
 
     <section class="stage-section">
@@ -404,7 +409,7 @@ async function triggerLatestDownload(): Promise<void> {
           </p>
           <img
             src="/showcase/v020-create-dialog.png"
-            alt="Writer v0.2.0 五大创作空间与新手快速开书预设实机截图"
+            alt="Writer 五大创作空间与新手快速开书预设实机截图"
             class="tile-thumb"
           />
         </article>
@@ -616,7 +621,10 @@ my-novel/
           <h2 class="serif-heading">
             现在安装《作家 · Writer》，或将你的独门技法铸为云端专家
           </h2>
-          <p>支持 Windows 10 / 11 (x64) 开箱即用，内置一键在线检查更新。</p>
+          <p>
+            支持 Windows 10 / 11 (x64) 桌面端与 Android
+            手机版协同，内置一键在线检查更新。
+          </p>
         </div>
         <div class="closing-btns">
           <button type="button" class="btn-ink" @click="triggerLatestDownload">

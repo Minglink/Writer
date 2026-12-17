@@ -30,6 +30,7 @@ CREATE TABLE IF NOT EXISTS software_releases (
   win_x64_url TEXT NOT NULL,
   win_arm64_url TEXT NOT NULL DEFAULT '',
   macos_url TEXT NOT NULL DEFAULT '',
+  android_url TEXT NOT NULL DEFAULT '',
   file_size_text TEXT NOT NULL DEFAULT '',
   sha256_text TEXT NOT NULL DEFAULT '',
   release_notes_md TEXT NOT NULL DEFAULT '',
@@ -302,14 +303,15 @@ export async function openMarketDatabase(options: {
   const releaseCount = sqlite
     .prepare("SELECT COUNT(*) AS count FROM software_releases")
     .get() as { count: number } | undefined;
+  const insertRelease = sqlite.prepare(`
+    INSERT INTO software_releases (
+      id, version, title, channel, win_x64_url, win_arm64_url, macos_url,
+      android_url, file_size_text, sha256_text, release_notes_md, is_latest,
+      published_at, download_count, created_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(version) DO NOTHING
+  `);
   if ((releaseCount?.count ?? 0) === 0) {
-    const insertRelease = sqlite.prepare(`
-      INSERT INTO software_releases (
-        id, version, title, channel, win_x64_url, win_arm64_url, macos_url,
-        file_size_text, sha256_text, release_notes_md, is_latest, published_at,
-        download_count, created_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-    `);
     for (const rel of INITIAL_SOFTWARE_RELEASES) {
       insertRelease.run(
         rel.id,
@@ -319,6 +321,7 @@ export async function openMarketDatabase(options: {
         rel.winX64Url,
         rel.winArm64Url,
         rel.macosUrl,
+        rel.androidUrl,
         rel.fileSizeText,
         rel.sha256Text,
         rel.releaseNotesMd,
@@ -327,6 +330,54 @@ export async function openMarketDatabase(options: {
         rel.downloadCount,
         now
       );
+    }
+  } else {
+    const existingRows = sqlite
+      .prepare("SELECT version, is_latest FROM software_releases")
+      .all() as Array<{ version: string; is_latest: number }>;
+    let highestExisting = "0.0.0";
+    let currentLatest = "0.0.0";
+    for (const row of existingRows) {
+      if (compareSemver(row.version, highestExisting) > 0) {
+        highestExisting = row.version;
+      }
+      if (row.is_latest && compareSemver(row.version, currentLatest) > 0) {
+        currentLatest = row.version;
+      }
+    }
+    for (const rel of INITIAL_SOFTWARE_RELEASES) {
+      if (compareSemver(rel.version, highestExisting) > 0) {
+        insertRelease.run(
+          rel.id,
+          rel.version,
+          rel.title,
+          rel.channel,
+          rel.winX64Url,
+          rel.winArm64Url,
+          rel.macosUrl,
+          rel.androidUrl,
+          rel.fileSizeText,
+          rel.sha256Text,
+          rel.releaseNotesMd,
+          0,
+          rel.publishedAt ?? now,
+          rel.downloadCount,
+          now
+        );
+      }
+    }
+    const latestBuiltin = INITIAL_SOFTWARE_RELEASES.find((rel) => rel.isLatest);
+    if (
+      latestBuiltin &&
+      compareSemver(latestBuiltin.version, highestExisting) > 0 &&
+      compareSemver(latestBuiltin.version, currentLatest) > 0
+    ) {
+      sqlite
+        .prepare(
+          "UPDATE software_releases SET is_latest = CASE WHEN version = ? THEN 1 ELSE 0 END"
+        )
+        .run(latestBuiltin.version);
+      refreshLegacyDefaultAnnouncement(sqlite, now);
     }
   }
 
@@ -422,7 +473,62 @@ async function seedShowcaseExperts(
   });
 }
 
+function compareSemver(left: string, right: string): number {
+  const parse = (v: string) =>
+    v
+      .trim()
+      .replace(/^v/iu, "")
+      .split(/[^0-9]+/u)
+      .slice(0, 3)
+      .map((n) => Number.parseInt(n || "0", 10) || 0);
+  const [la = 0, lb = 0, lc = 0] = parse(left);
+  const [ra = 0, rb = 0, rc = 0] = parse(right);
+  if (la !== ra) return la - ra;
+  if (lb !== rb) return lb - rb;
+  return lc - rc;
+}
+
+function refreshLegacyDefaultAnnouncement(
+  sqlite: DatabaseSync,
+  now: string
+): void {
+  const row = sqlite
+    .prepare(
+      "SELECT value_json FROM site_settings WHERE key = 'global' LIMIT 1"
+    )
+    .get() as { value_json: string } | undefined;
+  if (!row) return;
+  try {
+    const parsed = JSON.parse(row.value_json) as Record<string, unknown>;
+    if (
+      typeof parsed.announcementText === "string" &&
+      parsed.announcementText.startsWith("作家 Writer v0.2.0 正式版开放下载")
+    ) {
+      parsed.announcementText = DEFAULT_SITE_SETTINGS.announcementText;
+      sqlite
+        .prepare(
+          "UPDATE site_settings SET value_json = ?, updated_at = ? WHERE key = 'global'"
+        )
+        .run(JSON.stringify(parsed), now);
+    }
+  } catch {
+    // Keep existing site_settings untouched on malformed JSON.
+  }
+}
+
 function ensureSchemaColumns(sqlite: DatabaseSync): void {
+  const releaseCols = new Set(
+    (
+      sqlite.prepare("PRAGMA table_info(software_releases)").all() as Array<{
+        name: string;
+      }>
+    ).map((c) => c.name)
+  );
+  if (!releaseCols.has("android_url")) {
+    sqlite.exec(
+      "ALTER TABLE software_releases ADD COLUMN android_url TEXT NOT NULL DEFAULT '';"
+    );
+  }
   const userCols = new Set(
     (
       sqlite.prepare("PRAGMA table_info(users)").all() as Array<{
