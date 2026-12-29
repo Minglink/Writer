@@ -220,6 +220,20 @@ CREATE TABLE IF NOT EXISTS expert_favorites (
 );
 CREATE INDEX IF NOT EXISTS idx_favorites_user_created
   ON expert_favorites(user_id, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS agent_team_stats (
+  team_id TEXT PRIMARY KEY,
+  download_count INTEGER NOT NULL DEFAULT 0,
+  like_count INTEGER NOT NULL DEFAULT 0,
+  updated_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS agent_team_likes (
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  team_id TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  PRIMARY KEY (user_id, team_id)
+);
 `;
 
 export function syncExpertFtsRow(

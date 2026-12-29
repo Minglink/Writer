@@ -3,6 +3,7 @@ import { computed, ref } from "vue";
 export type RouteName =
   | "home"
   | "market"
+  | "teams"
   | "verify"
   | "expert-detail"
   | "download"
@@ -50,6 +51,7 @@ export const activeRoute = computed<ResolvedRoute>(() => {
 
   if (path === "/") return { name: "home" };
   if (path === "/market") return { name: "market" };
+  if (path === "/teams" || path === "/agent-teams") return { name: "teams" };
   if (path === "/verify" || path === "/my-keys") return { name: "verify" };
   if (path === "/download") return { name: "download" };
   if (path === "/workspace" || path === "/studio") {

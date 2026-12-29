@@ -15,6 +15,7 @@ import {
 } from "./agent-team-catalog";
 import { AcademicAgentTeamSettingsSchema } from "./academic-agent-team";
 import { LongAgentTeamSettingsSchema } from "./long-agent-team";
+import { MysteryAgentTeamSettingsSchema } from "./mystery/agent-team";
 import {
   MarketplaceLikeResultSchema,
   MarketplaceStatusSchema
@@ -39,7 +40,8 @@ export const AgentTeamMarketplaceSettingsSchema = z.discriminatedUnion(
     AgentTeamSettingsSchema,
     ScriptAgentTeamSettingsSchema,
     LongAgentTeamSettingsSchema,
-    AcademicAgentTeamSettingsSchema
+    AcademicAgentTeamSettingsSchema,
+    MysteryAgentTeamSettingsSchema
   ]
 );
 export type AgentTeamMarketplaceSettings = z.infer<

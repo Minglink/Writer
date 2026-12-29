@@ -5,6 +5,7 @@ import ToastHost from "./components/ToastHost.vue";
 import WriterWordmark from "./components/WriterWordmark.vue";
 import { activeRoute, navigateTo } from "./router";
 import { useMarketStore } from "./stores/marketStore";
+import AgentTeamsView from "./views/AgentTeamsView.vue";
 import AuthView from "./views/AuthView.vue";
 import DownloadView from "./views/DownloadView.vue";
 import ExpertDetailView from "./views/ExpertDetailView.vue";
@@ -35,6 +36,7 @@ onMounted(() => {
     <div class="app-body">
       <HomeView v-if="activeRoute.name === 'home'" />
       <GalleryView v-else-if="activeRoute.name === 'market'" />
+      <AgentTeamsView v-else-if="activeRoute.name === 'teams'" />
       <VerifyKeyView v-else-if="activeRoute.name === 'verify'" />
       <DownloadView v-else-if="activeRoute.name === 'download'" />
       <ExpertDetailView
@@ -86,6 +88,9 @@ onMounted(() => {
           <h4 class="mono-code">EXPERT MARKET</h4>
           <a href="/market" @click.prevent="navigateTo('/market')">
             浏览专家市场
+          </a>
+          <a href="/teams" @click.prevent="navigateTo('/teams')">
+            免费智能体团队广场
           </a>
           <a href="/verify" @click.prevent="navigateTo('/verify')">
             卡密真伪与余量查验

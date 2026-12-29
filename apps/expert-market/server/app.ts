@@ -38,6 +38,7 @@ import {
   SlidingRateLimiter
 } from "./http-helpers";
 import { handleAdminRoutes } from "./routes/admin-routes";
+import { handleAgentTeamRoutes } from "./routes/agent-team-routes";
 import {
   handleExpertStreamRun,
   handleOpenAiCompatibleExpertProxy
@@ -186,6 +187,22 @@ export function createMarketServer(options: CreateMarketAppOptions): Server {
           url,
           limiter: webSearchLimiter,
           fetcher: options.fetcher
+        })
+      ) {
+        return;
+      }
+
+      if (
+        await handleAgentTeamRoutes({
+          req,
+          res,
+          method,
+          pathname,
+          url,
+          db: sqlite,
+          currentViewer,
+          requireAuth,
+          limiter: downloadLimiter
         })
       ) {
         return;

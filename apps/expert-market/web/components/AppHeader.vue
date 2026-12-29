@@ -87,6 +87,13 @@ async function handleSignOut(): Promise<void> {
             专家市场
           </a>
           <a
+            href="/teams"
+            :class="{ active: activeRoute.name === 'teams' }"
+            @click.prevent="navigateTo('/teams')"
+          >
+            智能体团队
+          </a>
+          <a
             href="/verify"
             :class="{ active: activeRoute.name === 'verify' }"
             @click.prevent="navigateTo('/verify')"

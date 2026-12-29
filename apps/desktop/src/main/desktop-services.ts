@@ -49,6 +49,11 @@ import { UpdateService } from "./update-service";
 import { WorkspaceAgentConfigStore } from "./workspace-agent-config-store";
 import { WorkspaceDirectoryStore } from "./workspace-directory-store";
 import { installationDirectory } from "./installation-directory-guard";
+import {
+  WRITER_EXPERT_MARKET_BASE_URL,
+  WRITER_PUBLIC_DATA_API_BASE_URL,
+  WRITER_PUBLIC_DATA_API_CONFIGURED
+} from "./writer-public-data-config";
 
 interface DesktopServiceOptions {
   userDataPath: string;
@@ -110,6 +115,9 @@ export function createDesktopServices(options: DesktopServiceOptions) {
   });
   const agentTeamConfigStore = new AgentTeamConfigStore(configurationPath);
   const marketplaceClient = new MarketplaceClient(configurationPath, {
+    baseUrl: WRITER_PUBLIC_DATA_API_CONFIGURED
+      ? WRITER_PUBLIC_DATA_API_BASE_URL
+      : WRITER_EXPERT_MARKET_BASE_URL,
     loadCatalogSnapshot: async () => {
       const id = createId("cmd_marketplace_snapshot");
       const result = await command(

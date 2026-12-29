@@ -112,7 +112,7 @@ export async function installAgentTeamPackage(
   }
   const data = await readFile(sourcePath);
   const fileName = basename(sourcePath, extname(sourcePath))
-    .replace(/\.writer-team$/i, "")
+    .replace(/\.(?:writer-team|deepwrite-team|dw-preset)$/i, "")
     .trim()
     .slice(0, AGENT_TEAM_PROFILE_NAME_MAX_LENGTH);
   const profile =

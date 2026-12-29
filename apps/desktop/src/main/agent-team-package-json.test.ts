@@ -150,4 +150,36 @@ describe("agent team JSON files", () => {
       expect(() => readAgentTeamPackageJson(json(value))).toThrow();
     }
   });
+
+  it("imports compatible third-party deepwrite-agent-team and generic multi-member JSONs", () => {
+    const dwTeam = {
+      format: "deepwrite-agent-team",
+      version: 1,
+      team: {
+        name: "第三方剧本杀团队",
+        workspace_type: "jubensha",
+        members: [
+          {
+            id: "clue_guard",
+            name: "线索守门员",
+            description: "核查防剧透",
+            system_prompt: "只读核查每幕线索是否提前泄露。",
+            mode: "readonly"
+          },
+          {
+            name: "分幕编剧",
+            prompt: "按单人视角写出高沉浸分幕独白。"
+          }
+        ]
+      }
+    };
+    const imported = readAgentTeamPackageJson(json(dwTeam));
+    expect(imported.workspaceType).toBe("mystery");
+    expect(imported.name).toBe("第三方剧本杀团队");
+    expect(imported.settings.teams[0]?.subagents).toHaveLength(2);
+    expect(imported.settings.teams[0]?.subagents[0]?.agentMode).toBe(
+      "pure-read"
+    );
+    expect(imported.settings.teams[0]?.subagents[1]?.id).toBe("member_2");
+  });
 });
