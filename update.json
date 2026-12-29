@@ -2,19 +2,19 @@
   "mandatory": false,
   "enabled": true,
   "minimumSupportedVersion": "0.1.0",
-  "version": "0.2.10",
+  "version": "0.2.11",
   "feedUrl": "https://github.com/Minglink/Writer/releases/latest/download",
-  "publishedAt": "2026-12-30T02:16:30+08:00",
+  "publishedAt": "2026-12-30T04:30:30+08:00",
   "channel": "stable",
   "releaseNotes": [
-    "彻底修复「专家市场服务端地址尚未配置」与图形验证码卡死在「加载中…」：内置官方兜底域名 https://aisup.lat、补齐发版配置，验证码失败支持一键点击重试与清晰报错。",
-    "双端上线免配 Key「官方免费联网搜索」（开箱即用）：香港服务端（https://aisup.lat）新增免费联网检索与网页正文提取网关；桌面端默认启用，手机端 AI 协写新增「🌐 联网搜索」一键开关并展示引用来源。",
-    "软件市场扩充至 120 项免费开源写作技能（28 个 MIT / Apache-2.0 仓库，覆盖长篇网文、短剧漫剧、拆书扫榜、36 节拍熔炉、冰山精修、三层去 AI 味、防吃书审稿），手机端资料库新增「免费市场」页签支持检索与一键收录。",
-    "手机端「双端同步」页接入官网通行证登录 / 注册（原生渲染 4 位图形验证码、16 位恢复密钥备份、云端资产同步），配合 WebDAV 双向文稿同步实现双端全打通。"
+    "上线「免费开源智能体团队广场」（18 支旗舰多角色写文团，共 79 席子智能体，全面覆盖长篇小说 6 支 / 爆款短篇 3 支 / 竖屏短剧与 AI 漫剧 3 支 / 剧本杀 3 支 / 学术写作 3 支），官网新增 https://aisup.lat/teams 广场页并支持下载 .writer-team.json。",
+    "桌面端内置「智能体团队广场」直连 https://aisup.lat 一键安装全部 5 类空间团队；团队导入器升级兼容第三方团队 JSON 格式（如 .deepwrite-team.json / 标准 members 配置）。",
+    "Android 手机端资料库新增「智能体团队」页签，支持按空间筛选、展开查看成员职责与一键导入全团角色到技能库（AI 协写即刻挂载，并经 WebDAV 与电脑端双向同步）。",
+    "完整保留 120 项免费开源写作技能、免配 Key 官方免费联网搜索与官网通行证双端协同。"
   ],
-  "releasePage": "https://github.com/Minglink/Writer/releases/tag/v0.2.10",
-  "title": "Writer 0.2.10",
+  "releasePage": "https://github.com/Minglink/Writer/releases/tag/v0.2.11",
+  "title": "Writer 0.2.11",
   "schemaVersion": 1,
-  "androidSize": 38750909,
-  "androidSha256": "00cd4b8b2a060e28934418aac4a93eff26fefce185a058b1961138c0495d75df"
+  "androidSize": 38759457,
+  "androidSha256": "64987ad893be23a608d2e9a6df036e38446f86441948d00e604b582a98a04147"
 }
