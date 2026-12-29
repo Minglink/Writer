@@ -2,18 +2,18 @@
   "mandatory": false,
   "enabled": true,
   "minimumSupportedVersion": "0.1.0",
-  "version": "0.2.8",
+  "version": "0.2.9",
   "feedUrl": "https://github.com/Minglink/Writer/releases/latest/download",
-  "publishedAt": "2026-12-18T03:01:20+08:00",
+  "publishedAt": "2026-12-30T01:21:45+08:00",
   "channel": "stable",
   "releaseNotes": [
-    "桌面端新增「平台发布助手」（一期+二期）：内置番茄小说、七猫中文网、起点作家专区、晋江文学城、纵横中文网 5 大平台规则，支持自定义站点规则编辑、实时页面 CSS 选择器探测与 JSON 导出。",
-    "桌面端支持 Markdown 语法净化、段首双全角缩进、字数与引号闭合预检、跨日多时段防乱序定时排期、可见持久化 Electron 窗口防风控串行填充（遇登录/滑块/弹窗自动暂停交由作者手动处理）及 SHA-256 原子发布台账。",
-    "Android 手机端工坊新增「平台发布」标签页，同步支持 5 大内置平台 + 自定义站点、Markdown 净化排版、定时排期预检、一键复制标题/正文/批量发布包、直达作家后台与本地发布台账。"
+    "官网与专家市场后端全面迁移至香港三网精品专线并启用永久 HTTPS 域名 https://aisup.lat（62 位用户、76+ 专家及全部历史数据无损迁移，国内平均延迟约 40ms）。",
+    "桌面端内置服务端点切换为 https://aisup.lat，旧机已配置透明反代与自动跳转，老版本客户端可平滑升级。",
+    "Android 手机端补齐九大 AI 订阅账号直登（ChatGPT / OpenAI Codex、Google Antigravity、Google Gemini CLI、GitHub Copilot、Claude Code、Kiro、Cursor、Windsurf、CodeBuddy），支持浏览器 PKCE OAuth、GitHub 8 位设备码与 JSON 凭证导入，加密保存并自动刷新令牌与挂载写作模型。"
   ],
-  "releasePage": "https://github.com/Minglink/Writer/releases/tag/v0.2.8",
-  "title": "Writer 0.2.8",
+  "releasePage": "https://github.com/Minglink/Writer/releases/tag/v0.2.9",
+  "title": "Writer 0.2.9",
   "schemaVersion": 1,
-  "androidSize": 38661433,
-  "androidSha256": "046834a6f49372344ae6cbf2418e0077048283b76466145a2b2e588df340e2c7"
+  "androidSize": 38715749,
+  "androidSha256": "6e87b432bac1b447500726f8cbdea4fb2ec408adc607b517f9e6c1863169e477"
 }
