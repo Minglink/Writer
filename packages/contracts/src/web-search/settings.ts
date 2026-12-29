@@ -72,6 +72,7 @@ function paramsShape<Id extends (typeof WEB_SEARCH_PROVIDER_IDS)[number]>(
  */
 function profileSchema<Extra extends z.ZodRawShape>(extra: Extra) {
   return z.discriminatedUnion("providerId", [
+    z.strictObject({ ...paramsShape("writer"), ...extra }),
     z.strictObject({ ...paramsShape("deepseek"), ...extra }),
     z.strictObject({ ...paramsShape("tavily"), ...extra }),
     z.strictObject({ ...paramsShape("exa"), ...extra }),
@@ -96,6 +97,10 @@ export type WebSearchProfileParams = z.infer<
  * unknown fields, so a file written by a newer version still opens.
  */
 export const WebSearchStoredProfileSchema = z.discriminatedUnion("providerId", [
+  z.object({
+    ...paramsShape("writer"),
+    keySource: WebSearchKeySourceSchema.optional()
+  }),
   z.object({
     ...paramsShape("deepseek"),
     keySource: WebSearchKeySourceSchema.optional()

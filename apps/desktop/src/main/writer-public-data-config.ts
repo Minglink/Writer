@@ -1,4 +1,5 @@
 const UNCONFIGURED_PUBLIC_DATA_ORIGIN = "https://writer-public-data.invalid";
+const DEFAULT_EXPERT_MARKET_ORIGIN = "https://aisup.lat";
 
 function configuredValue(name: keyof ImportMetaEnv): string {
   const bundledValue = import.meta.env[name];
@@ -40,7 +41,8 @@ export const WRITER_PUBLIC_DATA_API_CONFIGURED =
 
 export const WRITER_EXPERT_MARKET_BASE_URL = normalizeBaseUrl(
   configuredValue("MAIN_VITE_WRITER_EXPERT_MARKET_BASE_URL") ||
-    configuredValue("MAIN_VITE_WRITER_PUBLIC_DATA_API_BASE_URL")
+    configuredValue("MAIN_VITE_WRITER_PUBLIC_DATA_API_BASE_URL") ||
+    DEFAULT_EXPERT_MARKET_ORIGIN
 );
 
 export const WRITER_EXPERT_MARKET_CONFIGURED =

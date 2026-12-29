@@ -16,11 +16,11 @@ import {
 const CONFIG = "config/web-search.json";
 
 describe("WebSearchService settings", () => {
-  it("starts enabled with DeepSeek defaults and no key", async () => {
+  it("starts enabled with Writer free search defaults and resolves runtime without a key", async () => {
     const { service } = await setup();
     expect(await service.getSettings()).toEqual({
       enabled: true,
-      activeProviderId: "deepseek",
+      activeProviderId: "writer",
       perRunCallLimit: 20,
       profiles: WEB_SEARCH_PROVIDER_IDS.map((providerId) => ({
         providerId,
@@ -28,7 +28,13 @@ describe("WebSearchService settings", () => {
         hasApiKey: false
       }))
     });
-    expect(await service.resolveRuntime()).toBeUndefined();
+    expect(await service.resolveRuntime()).toEqual({
+      providerId: "writer",
+      baseUrl: WEB_SEARCH_PROVIDERS.writer.defaultBaseUrl,
+      apiKey: "",
+      maxResults: 8,
+      perRunCallLimit: 20
+    });
   });
 
   it("saves the key encrypted and reads it back after a restart", async () => {
@@ -41,7 +47,7 @@ describe("WebSearchService settings", () => {
         ]
       })
     );
-    expect(saved.profiles[0]).toEqual({
+    expect(saved.profiles.find((p) => p.providerId === "deepseek")).toEqual({
       providerId: "deepseek",
       maxResults: 5,
       hasApiKey: true,
@@ -69,7 +75,9 @@ describe("WebSearchService settings", () => {
         profiles: [{ providerId: "deepseek", maxResults: 6, apiKey: "  " }]
       })
     );
-    expect(kept.profiles[0]).toMatchObject({
+    expect(
+      kept.profiles.find((p) => p.providerId === "deepseek")
+    ).toMatchObject({
       maxResults: 6,
       hasApiKey: true,
       keySource: { kind: "manual" }
@@ -80,7 +88,7 @@ describe("WebSearchService settings", () => {
         profiles: [{ providerId: "deepseek", maxResults: 6, clearApiKey: true }]
       })
     );
-    expect(cleared.profiles[0]).toEqual({
+    expect(cleared.profiles.find((p) => p.providerId === "deepseek")).toEqual({
       providerId: "deepseek",
       maxResults: 6,
       hasApiKey: false
@@ -95,7 +103,9 @@ describe("WebSearchService settings", () => {
       settingsInput({ enabled: false, profiles: [] })
     );
     expect(next.enabled).toBe(false);
-    expect(next.profiles[0]).toMatchObject({ hasApiKey: true });
+    expect(
+      next.profiles.find((p) => p.providerId === "deepseek")
+    ).toMatchObject({ hasApiKey: true });
   });
 
   it("rejects invalid input without touching the file", async () => {
@@ -127,7 +137,9 @@ describe("WebSearchService settings", () => {
     expect((await service.setEnabled(false)).enabled).toBe(false);
     expect(await service.resolveRuntime()).toBeUndefined();
     const enabled = await service.setEnabled(true);
-    expect(enabled.profiles[0]).toMatchObject({ hasApiKey: true });
+    expect(
+      enabled.profiles.find((p) => p.providerId === "deepseek")
+    ).toMatchObject({ hasApiKey: true });
     expect((await service.resolveRuntime())?.apiKey).toBe(SEARCH_KEY);
   });
 

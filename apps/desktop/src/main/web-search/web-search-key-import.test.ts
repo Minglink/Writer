@@ -136,7 +136,9 @@ describe("web search key import", () => {
       providerId: "deepseek",
       sourceModelId: "m_work"
     });
-    expect(imported.profiles[0]!.keySource).toMatchObject({
+    expect(
+      imported.profiles.find((p) => p.providerId === "deepseek")!.keySource
+    ).toMatchObject({
       kind: "model",
       modelId: "m_work"
     });
@@ -155,6 +157,10 @@ describe("web search key import", () => {
         service.importKey({ providerId: "deepseek", sourceModelId })
       ).rejects.toThrow("所选模型已不符合导入条件");
     }
-    expect((await service.getSettings()).profiles[0]!.hasApiKey).toBe(false);
+    expect(
+      (await service.getSettings()).profiles.find(
+        (p) => p.providerId === "deepseek"
+      )!.hasApiKey
+    ).toBe(false);
   });
 });

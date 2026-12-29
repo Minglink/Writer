@@ -5,10 +5,12 @@ import {
 import { deepSeekWebSearchClient } from "./providers/deepseek";
 import { additionalSearchApiClient } from "./providers/additional-search-apis";
 import { searchApiClient } from "./providers/search-apis";
+import { writerWebSearchClient } from "./providers/writer";
 import type { WebSearchProviderClient } from "./types";
 
 /** A new search provider registers its client here; the type checks the table is complete. */
 export const WEB_SEARCH_CLIENTS = {
+  writer: writerWebSearchClient,
   deepseek: deepSeekWebSearchClient,
   tavily: searchApiClient("tavily"),
   exa: searchApiClient("exa"),

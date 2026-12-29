@@ -1,5 +1,6 @@
 import { computed, reactive, ref, watch } from "vue";
 import {
+  DEFAULT_WEB_SEARCH_PROVIDER_ID,
   WEB_SEARCH_PER_RUN_CALL_LIMIT_MAX,
   WEB_SEARCH_PER_RUN_CALL_LIMIT_MIN,
   webSearchProvider,
@@ -30,7 +31,7 @@ export function useWebSearchSettings() {
   const settings = ref<WebSearchSettings | null>(null);
   const status = useWebSearchStatusStore();
   const draft = reactive<WebSearchDraft>({
-    activeProviderId: "deepseek",
+    activeProviderId: DEFAULT_WEB_SEARCH_PROVIDER_ID,
     maxResults: 8,
     baseUrl: "",
     perRunCallLimit: 20,

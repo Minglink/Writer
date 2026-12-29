@@ -3,10 +3,12 @@ export default {
   keywords:
     "web search internet online DeepSeek Tavily Exa Brave Bocha Zhipu Serper SerpApi SearchAPI Search1API SearXNG",
   intro:
-    "Gives agents in the writing space, material library and skill library, and their subagents, a web search tool. Search queries are sent to the selected search service and billed by it.",
+    "Gives agents in the writing space, material library and skill library, and their subagents, a web search tool. Uses Writer Free Search by default with no API key required, or switch to DeepSeek, Tavily, Bocha, or other providers.",
   serviceTitle: "Search service",
   enable: "Enable web search",
   provider: "Search provider",
+  providerWriter: "Writer Free Search (No Key Required)",
+  providerNameWriter: "Writer Search",
   providerDeepseek: "DeepSeek Search",
   providerNameDeepseek: "DeepSeek",
   providerTavily: "Tavily",

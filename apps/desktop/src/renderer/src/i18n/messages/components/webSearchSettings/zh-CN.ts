@@ -3,10 +3,12 @@ export default {
   keywords:
     "联网 搜索 网络 DeepSeek Tavily Exa Brave 博查 智谱 Serper SerpApi SearchAPI Search1API SearXNG web search",
   intro:
-    "为创作空间、素材库、技能库的智能体及其子智能体提供联网搜索工具。搜索词会发送到所选搜索服务，并按该服务计费。",
+    "为创作空间、素材库、技能库的智能体及其子智能体提供联网搜索工具。默认使用官方免费联网搜索（免配 Key），也可按需切换至 DeepSeek、Tavily、博查等第三方搜索服务。",
   serviceTitle: "搜索服务",
   enable: "启用联网搜索",
   provider: "搜索源",
+  providerWriter: "官方免费联网搜索（免配 Key）",
+  providerNameWriter: "官方免费搜索",
   providerDeepseek: "DeepSeek 搜索",
   providerNameDeepseek: "DeepSeek",
   providerTavily: "Tavily",

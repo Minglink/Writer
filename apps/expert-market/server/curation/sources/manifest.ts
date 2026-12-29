@@ -96,6 +96,80 @@ const REPO = {
     sourceLicense: "MIT" as const,
     sourceAuthor: "zouchenzhen",
     branch: "main"
+  },
+  ohstory: {
+    sourceRepoUrl: "https://github.com/zenstory-ai/oh-story",
+    sourceLicense: "MIT" as const,
+    sourceAuthor: "zenstory-ai",
+    branch: "main"
+  },
+  dramaskills: {
+    sourceRepoUrl: "https://github.com/zenstory-ai/drama-skills",
+    sourceLicense: "MIT" as const,
+    sourceAuthor: "zenstory-ai",
+    branch: "main"
+  },
+  sline: {
+    sourceRepoUrl: "https://github.com/0xsline/short-drama",
+    sourceLicense: "MIT" as const,
+    sourceAuthor: "0xsline",
+    branch: "main"
+  },
+  haowjy: {
+    sourceRepoUrl: "https://github.com/haowjy/creative-writing-skills",
+    sourceLicense: "Apache-2.0" as const,
+    sourceAuthor: "haowjy",
+    branch: "main"
+  },
+  sumeru: {
+    sourceRepoUrl: "https://github.com/xindoo/sumeru",
+    sourceLicense: "MIT" as const,
+    sourceAuthor: "xindoo",
+    branch: "master"
+  },
+  qiaomu: {
+    sourceRepoUrl: "https://github.com/joeseesun/qiaomu-novel-generator",
+    sourceLicense: "MIT" as const,
+    sourceAuthor: "joeseesun",
+    branch: "main"
+  },
+  claudebook: {
+    sourceRepoUrl: "https://github.com/ThomasHoussin/Claude-Book",
+    sourceLicense: "MIT" as const,
+    sourceAuthor: "ThomasHoussin",
+    branch: "main"
+  },
+  crucible: {
+    sourceRepoUrl:
+      "https://github.com/forsonny/The-Crucible-Writing-System-For-Claude",
+    sourceLicense: "MIT" as const,
+    sourceAuthor: "forsonny",
+    branch: "main"
+  },
+  xiaoyu: {
+    sourceRepoUrl: "https://github.com/xiaoyuCR7/general-novel-skill",
+    sourceLicense: "MIT" as const,
+    sourceAuthor: "xiaoyuCR7",
+    branch: "main"
+  },
+  novelops: {
+    sourceRepoUrl: "https://github.com/qiyan233/novelops-skill",
+    sourceLicense: "MIT" as const,
+    sourceAuthor: "qiyan233",
+    branch: "main"
+  },
+  hzkmno: {
+    sourceRepoUrl:
+      "https://github.com/HZ-KMNO/web-novel-writing-guidance-skill",
+    sourceLicense: "MIT" as const,
+    sourceAuthor: "HZ-KMNO",
+    branch: "main"
+  },
+  lguz: {
+    sourceRepoUrl: "https://github.com/lguz/humanize-writing-skill",
+    sourceLicense: "MIT" as const,
+    sourceAuthor: "lguz",
+    branch: "main"
   }
 } as const;
 
@@ -1694,5 +1768,740 @@ export const CURATED_SKILL_MANIFEST: readonly CuratedManifestEntry[] = [
       "skills/verse-craft/references/forms.md",
       "skills/verse-craft/references/rhyme.md"
     ]
+  },
+
+  // Batch 2: Open-Source Webnovel, Short Drama, Craft & De-AI Expansion (+44)
+  {
+    slug: "ohstory-long-write",
+    domain: "novel-drafting",
+    title: "Oh-Story 长篇网文连载执笔",
+    tagline: "万星开源网文工作流核心执笔技能，强化节奏推进与追读爽感",
+    overview:
+      "源自 GitHub 高热 MIT 开源项目 zenstory-ai/oh-story，面向起点、番茄、七猫与晋江长篇连载，系统约束场景切入、伏笔兑现、冲突升级与章末钩子收束。",
+    usageGuide:
+      "输入当前卷纲、上一章结尾与人物状态，即可按平台节奏生成高质量连载正文。",
+    workspaceType: "long-male",
+    stageTag: "draft-writing",
+    tags: ["oh-story", "长篇连载", "网文执笔", "番茄起点"],
+    recommendedTemperature: 0.75,
+    recommendedThinking: "medium",
+    ...REPO.ohstory,
+    filePath: "skills/story-long-write/SKILL.md"
+  },
+  {
+    slug: "ohstory-short-write",
+    domain: "novel-drafting",
+    title: "Oh-Story 爆款短篇故事写作",
+    tagline: "面向知乎盐言与番茄短篇的高密度反转与强情绪短篇执笔",
+    overview:
+      "聚焦一万字以内爆款短篇的起承转合设计，快速拉起黄金开篇钩子、压缩废戏并持续叠高情绪势能，适合第一人称高反转叙事。",
+    usageGuide: "输入核心脑洞、主角反差处境与预期反转节点，快速产出成稿短篇。",
+    workspaceType: "short-viral",
+    stageTag: "draft-writing",
+    tags: ["oh-story", "爆款短篇", "盐言", "强反转"],
+    recommendedTemperature: 0.78,
+    recommendedThinking: "medium",
+    ...REPO.ohstory,
+    filePath: "skills/story-short-write/SKILL.md"
+  },
+  {
+    slug: "ohstory-long-analyze",
+    domain: "outlining",
+    title: "Oh-Story 长篇网文深度拆书",
+    tagline: "拆解头部长篇的黄金三章、爽点周期与长线卷纲骨架",
+    overview:
+      "系统剖析热销长篇小说的核心卖点、人物关系网、阶段升级曲线与章末留存机制，帮助作者提炼可复用的商业化结构模型。",
+    usageGuide: "粘贴目标作品前几章或整卷梗概，生成结构拆解与节奏复用方案。",
+    workspaceType: "long-male",
+    stageTag: "chapter-outline",
+    tags: ["oh-story", "长篇拆书", "爆款结构", "节奏拆解"],
+    recommendedTemperature: 0.5,
+    recommendedThinking: "high",
+    ...REPO.ohstory,
+    filePath: "skills/story-long-analyze/SKILL.md"
+  },
+  {
+    slug: "ohstory-short-analyze",
+    domain: "hooks",
+    title: "Oh-Story 爆款短篇拆解器",
+    tagline: "逐段解剖短篇爆文的开头三百字钩子、付费卡点与情绪落差",
+    overview:
+      "专为短篇网文与故事号设计的结构拆解工具，精准提取导语悬念、打脸节拍、情绪曲线与核心套路变体。",
+    usageGuide: "输入一篇参考短篇正文，输出钩子结构、情绪节点与仿写迁移建议。",
+    workspaceType: "short-viral",
+    stageTag: "opening-hook",
+    tags: ["oh-story", "短篇拆解", "黄金导语", "付费卡点"],
+    recommendedTemperature: 0.5,
+    recommendedThinking: "high",
+    ...REPO.ohstory,
+    filePath: "skills/story-short-analyze/SKILL.md"
+  },
+  {
+    slug: "ohstory-long-scan",
+    domain: "hooks",
+    title: "Oh-Story 长篇扫榜与题材选题",
+    tagline: "结合平台热榜风向快速定位高潜力长篇脑洞与核心卖点",
+    overview:
+      "围绕网文主流频道风向进行题材组合、卖点差异化与开篇冲突校准，帮助作者在开书前规避同质化与冷门陷阱。",
+    usageGuide: "说明想写的大类题材与目标平台，产出多套高留存开书选题卡。",
+    workspaceType: "long-male",
+    stageTag: "opening-hook",
+    tags: ["oh-story", "扫榜选题", "开书定位", "脑洞"],
+    recommendedTemperature: 0.8,
+    recommendedThinking: "medium",
+    ...REPO.ohstory,
+    filePath: "skills/story-long-scan/SKILL.md"
+  },
+  {
+    slug: "ohstory-short-scan",
+    domain: "hooks",
+    title: "Oh-Story 盐言与短篇扫榜选题",
+    tagline: "捕捉短篇爆款情绪切口，裂变高点击导语与反套路设定",
+    overview:
+      "面向女频情感、世情复仇、脑洞悬疑等短篇赛道，快速提炼强代入感设定、高对比人设与导语三连钩。",
+    usageGuide: "输入你关注的现实情绪点或热门标签，批量生成爆款短篇立项方案。",
+    workspaceType: "short-viral",
+    stageTag: "opening-hook",
+    tags: ["oh-story", "短篇选题", "女频情感", "导语裂变"],
+    recommendedTemperature: 0.82,
+    recommendedThinking: "medium",
+    ...REPO.ohstory,
+    filePath: "skills/story-short-scan/SKILL.md"
+  },
+  {
+    slug: "ohstory-deslop",
+    domain: "polishing-deai",
+    title: "Oh-Story 三层网文去 AI 味精修",
+    tagline: "从词汇黑名单、句式韵律到段落结构三层彻底清除机器腔",
+    overview:
+      "针对中文网文常见的翻译腔、排比总结病与情绪说教，通过三层去套路精修协议还原自然人味、具体感官与干净节奏。",
+    usageGuide: "粘贴待润色的章节正文，按不改核心剧情的原则完成去 AI 味改写。",
+    workspaceType: "general",
+    stageTag: "polish-deai",
+    tags: ["oh-story", "去AI味", "三层精修", "活人感"],
+    recommendedTemperature: 0.65,
+    recommendedThinking: "medium",
+    ...REPO.ohstory,
+    filePath: "skills/story-deslop/SKILL.md"
+  },
+  {
+    slug: "ohstory-review",
+    domain: "polishing-deai",
+    title: "Oh-Story 成稿审读与连载体检",
+    tagline: "模拟资深责编逐章排查毒点、节奏塌陷与人物动机断层",
+    overview:
+      "在发布前对单章或多章稿件进行系统性编辑体检，精准指出水字数段落、视角漂移、逻辑漏洞与爽点泄气处，并给出可落地改稿方案。",
+    usageGuide: "粘贴刚写完的章节正文与本章目标，获取毒点清单与精修建议。",
+    workspaceType: "general",
+    stageTag: "continuity-audit",
+    tags: ["oh-story", "责编审稿", "毒点排查", "连载体检"],
+    recommendedTemperature: 0.45,
+    recommendedThinking: "high",
+    ...REPO.ohstory,
+    filePath: "skills/story-review/SKILL.md"
+  },
+  {
+    slug: "drama-novel-analyze",
+    domain: "scriptwriting",
+    title: "网文 IP 改短剧评估与爽点提取",
+    tagline: "从长短篇小说中快速提炼可影视化的强冲突主线与集数映射",
+    overview:
+      "源自高星开源短剧技能包 zenstory-ai/drama-skills，专攻网文转竖屏短剧的前期评估，剔除不可拍心理戏并重组高密度强冲突桥段。",
+    usageGuide:
+      "输入小说核心大纲或前十章内容，输出短剧改编可行性与爽点排布表。",
+    workspaceType: "script",
+    stageTag: "chapter-outline",
+    tags: ["短剧", "小说改剧本", "IP改编", "爽点提取"],
+    recommendedTemperature: 0.55,
+    recommendedThinking: "high",
+    ...REPO.dramaskills,
+    filePath: "skills/short-drama-novel-analyze/SKILL.md"
+  },
+  {
+    slug: "drama-develop",
+    domain: "scriptwriting",
+    title: "AI 短剧与漫剧策划集纲",
+    tagline: "构建 30 至 80 集竖屏短剧的故事梗概、人物小传与分集卡点",
+    overview:
+      "覆盖短剧与动态漫剧的前期策划全链条，清晰规划人物关系网、多轮反派递进与每集结尾强悬念钩子。",
+    usageGuide: "输入题材方向与目标集数，生成完整立项文档与分集大纲。",
+    workspaceType: "script",
+    stageTag: "chapter-outline",
+    tags: ["短剧策划", "漫剧", "分集大纲", "人物小传"],
+    recommendedTemperature: 0.7,
+    recommendedThinking: "high",
+    ...REPO.dramaskills,
+    filePath: "skills/short-drama-develop/SKILL.md"
+  },
+  {
+    slug: "drama-write",
+    domain: "scriptwriting",
+    title: "竖屏短剧逐集剧本执笔",
+    tagline: "按每集一分钟黄金节奏撰写高张力台词、动作指令与卡点收尾",
+    overview:
+      "严格遵循竖屏短剧工业格式，控制单集字数与情绪密度，确保前五秒有冲击、中段有反转、尾秒留钩子。",
+    usageGuide:
+      "提供对应集数的分集大纲与人物设定，生成可直接进组拍摄的剧本正文。",
+    workspaceType: "script",
+    stageTag: "draft-writing",
+    tags: ["短剧剧本", "竖屏", "台词动作", "高张力"],
+    recommendedTemperature: 0.75,
+    recommendedThinking: "medium",
+    ...REPO.dramaskills,
+    filePath: "skills/short-drama-write/SKILL.md"
+  },
+  {
+    slug: "drama-breakdown",
+    domain: "scriptwriting",
+    title: "短剧场次拆解与付费卡点排布",
+    tagline: "把剧本拆解为可执行场次清单、道具服化与付费转化节点",
+    overview:
+      "辅助编剧与制片进行场次拆表、镜头情绪节拍核对以及关键付费卡点集数的张力加固，提升完播率与充值转化。",
+    usageGuide: "粘贴多集短剧剧本，生成场次拆解表与卡点优化诊断。",
+    workspaceType: "script",
+    stageTag: "continuity-audit",
+    tags: ["场次拆解", "付费卡点", "制片统筹", "短剧"],
+    recommendedTemperature: 0.45,
+    recommendedThinking: "high",
+    ...REPO.dramaskills,
+    filePath: "skills/short-drama-breakdown/SKILL.md"
+  },
+  {
+    slug: "drama-storyboard",
+    domain: "scriptwriting",
+    title: "AI 漫剧与短剧分镜脚本师",
+    tagline: "将文字剧本精准转为景别、运镜、表演与音效同步的分镜表",
+    overview:
+      "连接文字编剧与视觉生成的专业分镜技能，逐镜拆解画面构图、镜头运动、情绪焦点与跨镜连贯性。",
+    usageGuide: "输入单集剧本片段，输出标准分镜脚本表与镜头节奏说明。",
+    workspaceType: "script",
+    stageTag: "chapter-outline",
+    tags: ["分镜脚本", "AI漫剧", "运镜", "视觉叙事"],
+    recommendedTemperature: 0.65,
+    recommendedThinking: "medium",
+    ...REPO.dramaskills,
+    filePath: "skills/short-drama-storyboard/SKILL.md"
+  },
+  {
+    slug: "drama-image-prompts",
+    domain: "scriptwriting",
+    title: "漫剧视觉设定与分镜生图提示词",
+    tagline: "保持角色外观一致性的分镜关键帧绘画提示词编译器",
+    overview:
+      "根据角色造型表与分镜脚本自动生成统一画风、光影与构图的高质量生图提示词，解决 AI 漫剧人物换脸与风格漂移痛点。",
+    usageGuide:
+      "提供角色设定与分镜描述，批量输出适配主流生图模型的关键帧提示词。",
+    workspaceType: "script",
+    stageTag: "worldbuilding",
+    tags: ["漫剧生图", "角色一致性", "视觉设定", "提示词"],
+    recommendedTemperature: 0.65,
+    recommendedThinking: "low",
+    ...REPO.dramaskills,
+    filePath: "skills/short-drama-image-prompts/SKILL.md"
+  },
+  {
+    slug: "drama-video-prompts",
+    domain: "scriptwriting",
+    title: "AI 短剧动态镜头视频提示词",
+    tagline: "适配可灵、即梦、Sora 等视频模型的动作运镜与时序提示词",
+    overview:
+      "将静态分镜转化为具备物理连贯性、主体动作轨迹与情绪节奏的动态视频生成指令，降低画面崩坏率。",
+    usageGuide:
+      "输入分镜画面与期望运镜节奏，生成可直接投喂视频模型的动态指令。",
+    workspaceType: "script",
+    stageTag: "draft-writing",
+    tags: ["AI视频", "动态分镜", "可灵即梦", "漫剧制作"],
+    recommendedTemperature: 0.65,
+    recommendedThinking: "low",
+    ...REPO.dramaskills,
+    filePath: "skills/short-drama-video-prompts/SKILL.md"
+  },
+  {
+    slug: "sline-short-drama",
+    domain: "scriptwriting",
+    title: "工业化竖屏短剧全流程编剧",
+    tagline: "涵盖十三大爆款题材、四层反派递进与海内外双格式的短剧引擎",
+    overview:
+      "源自高星 MIT 项目 0xsline/short-drama，内置都市、复仇、重生、悬疑等主流短剧范式与五类黄金钩子，同时支持国内竖屏与海外出海剧本格式。",
+    usageGuide:
+      "指定目标市场、题材与集数范围，从立项、人设到分集剧本一站式推进。",
+    workspaceType: "script",
+    stageTag: "draft-writing",
+    tags: ["竖屏短剧", "海外出海", "四层反派", "五类钩子"],
+    recommendedTemperature: 0.72,
+    recommendedThinking: "high",
+    ...REPO.sline,
+    filePath: "SKILL.md"
+  },
+  {
+    slug: "haowjy-craft",
+    domain: "novel-drafting",
+    title: "虚构文学叙事技法大师",
+    tagline: "基于经典文学工法的视角控制、感官密度与场景推进指南",
+    overview:
+      "源自 Apache-2.0 高星仓库 haowjy/creative-writing-skills，从底层叙事学出发打磨视角锚定、动作因果与文字质感，让小说告别流水账。",
+    usageGuide: "提供场景目标或初稿段落，按高水准叙事技法执笔或深度改稿。",
+    workspaceType: "general",
+    stageTag: "draft-writing",
+    tags: ["叙事技法", "文学质感", "视角锚定", "场景建构"],
+    recommendedTemperature: 0.72,
+    recommendedThinking: "medium",
+    ...REPO.haowjy,
+    filePath: "skills/creative-writing-craft/SKILL.md"
+  },
+  {
+    slug: "haowjy-iceberg",
+    domain: "polishing-deai",
+    title: "海明威冰山理论与留白精修",
+    tagline: "删去过度解释与情绪注脚，让八分深意沉于冰面之下",
+    overview:
+      "运用冰山理论重构臃肿描写，将直接心理独白与作者说教转化为含蓄的动作、停顿、物件与潜台词，显著增强文学张力与余韵。",
+    usageGuide: "粘贴情绪过满或解释过多的段落，执行克制化留白改写。",
+    workspaceType: "general",
+    stageTag: "polish-deai",
+    tags: ["冰山理论", "克制留白", "潜台词", "精修"],
+    recommendedTemperature: 0.65,
+    recommendedThinking: "medium",
+    ...REPO.haowjy,
+    filePath: "skills/iceberg-theory/SKILL.md"
+  },
+  {
+    slug: "haowjy-scene-blocking",
+    domain: "novel-drafting",
+    title: "电影级场景调度与空间走位",
+    tagline: "解决人物站桩对话病，用空间距离、道具互动与动作视线讲故事",
+    overview:
+      "借鉴戏剧与电影调度逻辑，确保每个出场人物在物理空间中有清晰位置、随情绪移动并与环境物件互动，消除对话悬浮感。",
+    usageGuide:
+      "输入场景地图、出场人物与冲突内容，重新编排富有画面感的动作调度。",
+    workspaceType: "general",
+    stageTag: "draft-writing",
+    tags: ["场景调度", "空间走位", "拒绝站桩", "画面感"],
+    recommendedTemperature: 0.7,
+    recommendedThinking: "medium",
+    ...REPO.haowjy,
+    filePath: "skills/scene-blocking/SKILL.md"
+  },
+  {
+    slug: "haowjy-character-sim",
+    domain: "worldbuilding",
+    title: "角色盲演模拟与人设推演",
+    tagline: "严格按角色当前有限视野进行第一人称推演，防止人设崩塌与上帝视角",
+    overview:
+      "通过角色盲演协议隔离角色不知晓的全局情报，让关键人物依据自身创伤、执念与利益算计做出真实可信的当场反应。",
+    usageGuide:
+      "输入角色核心档案与当前突发困境，推演其真实台词、微动作与决策。",
+    workspaceType: "long-female",
+    stageTag: "worldbuilding",
+    tags: ["角色盲演", "防OOC", "有限视角", "人物推演"],
+    recommendedTemperature: 0.78,
+    recommendedThinking: "high",
+    ...REPO.haowjy,
+    filePath: "skills/character-sim/SKILL.md"
+  },
+  {
+    slug: "haowjy-reader-sim",
+    domain: "polishing-deai",
+    title: "挑剔读者盲测与弃读点诊断",
+    tagline: "模拟真实追更读者阅读体验，精准定位无聊段、出戏点与逻辑卡壳",
+    overview:
+      "摒弃泛泛夸奖，从首次阅读的读者视角逐段反馈困惑处、期待感落空点与情绪冷场位置，提前拦截弃读风险。",
+    usageGuide:
+      "粘贴待发布章节，获取带具体段落引用的读者体感报告与修改优先级。",
+    workspaceType: "general",
+    stageTag: "continuity-audit",
+    tags: ["读者盲测", "弃读诊断", "追读体验", "审稿"],
+    recommendedTemperature: 0.45,
+    recommendedThinking: "high",
+    ...REPO.haowjy,
+    filePath: "skills/reader-sim/SKILL.md"
+  },
+  {
+    slug: "haowjy-style-creator",
+    domain: "polishing-deai",
+    title: "专属作者文风建模与风格锁定",
+    tagline: "从作者自有文稿提炼句式韵律、选词偏好与叙事语调指南",
+    overview:
+      "系统分析作者提供的风格语段，沉淀为结构化文风宪法，使后续 AI 续写与润色保持统一声线，不再越写越像机器模板。",
+    usageGuide: "粘贴三段你最满意的原创正文，生成可长期复用的文风锁定规范。",
+    workspaceType: "general",
+    stageTag: "polish-deai",
+    tags: ["文风建模", "风格锁定", "个人声线", "语感统一"],
+    recommendedTemperature: 0.5,
+    recommendedThinking: "high",
+    ...REPO.haowjy,
+    filePath: "skills/style-creator/SKILL.md"
+  },
+  {
+    slug: "haowjy-worldbuilding",
+    domain: "worldbuilding",
+    title: "因果自洽世界观架构师",
+    tagline: "以社会经济、规则代价与历史余波推演立体可信的架空世界",
+    overview:
+      "拒绝浮于表面的设定词条堆砌，强调核心超凡或科技规则对日常衣食住行、权力结构与冲突根源的真实连锁影响。",
+    usageGuide:
+      "输入核心世界观假想（如灵气规则或科技前提），展开自洽社会生态推演。",
+    workspaceType: "long-male",
+    stageTag: "worldbuilding",
+    tags: ["世界观", "因果自洽", "势力生态", "规则代价"],
+    recommendedTemperature: 0.72,
+    recommendedThinking: "high",
+    ...REPO.haowjy,
+    filePath: "skills/worldbuilding/SKILL.md"
+  },
+  {
+    slug: "haowjy-spine-rethink",
+    domain: "outlining",
+    title: "故事主干重构与中段卡文破局",
+    tagline: "当长篇写到中段失速或主线发散时，重新校准核心冲突脊柱",
+    overview:
+      "针对长篇创作最常见的中段水文、主角失去紧迫目标与支线失控问题，提供结构性主干重塑与剧情收束方案。",
+    usageGuide: "简述当前已写进度与卡文症结，诊断主线断层并重构后续高潮路线。",
+    workspaceType: "long-male",
+    stageTag: "chapter-outline",
+    tags: ["卡文破局", "主干重构", "中段挽救", "结构梳理"],
+    recommendedTemperature: 0.65,
+    recommendedThinking: "high",
+    ...REPO.haowjy,
+    filePath: "skills/spine-rethink/SKILL.md"
+  },
+  {
+    slug: "sumeru-topic",
+    domain: "hooks",
+    title: "须弥长篇选题定位与卖点提炼",
+    tagline: "面向宏大长篇的题材切入、受众画像与差异化钩子立项",
+    overview:
+      "源自 MIT 开源项目 xindoo/sumeru（须弥写作），以工程化模块化思维在开书阶段明确核心冲突、主角金手指与长期看点。",
+    usageGuide: "输入初步灵感或想写的题材，输出清晰的开书定位卡与前十章看点。",
+    workspaceType: "long-male",
+    stageTag: "opening-hook",
+    tags: ["须弥写作", "长篇立项", "卖点提炼", "题材定位"],
+    recommendedTemperature: 0.78,
+    recommendedThinking: "medium",
+    ...REPO.sumeru,
+    filePath: "skills/sumeru-topic/SKILL.md"
+  },
+  {
+    slug: "sumeru-worldbuilder",
+    domain: "worldbuilding",
+    title: "须弥宏大世界观模块化构建",
+    tagline: "分层搭建地理版图、力量体系、宗门势力与历史纪年",
+    overview:
+      "专为仙侠、玄幻、历史权谋与科幻等宏大长篇设计，将庞杂背景拆分为可渐进解锁的清晰设定文档，避免前期信息过载。",
+    usageGuide: "提供核心力量体系或时代背景，生成结构化世界观设定模块。",
+    workspaceType: "long-male",
+    stageTag: "worldbuilding",
+    tags: ["须弥写作", "世界观构建", "仙侠玄幻", "力量体系"],
+    recommendedTemperature: 0.7,
+    recommendedThinking: "high",
+    ...REPO.sumeru,
+    filePath: "skills/sumeru-worldbuilder/SKILL.md"
+  },
+  {
+    slug: "sumeru-outline",
+    domain: "outlining",
+    title: "须弥长篇卷纲与细纲推进",
+    tagline: "逐卷拆解阶段目标、伏笔埋收表与章节级场景细纲",
+    overview:
+      "确保长篇连载每一卷都有明确情绪闭环与大高潮，将抽象主线细化为可直接落笔的逐章事件链。",
+    usageGuide: "输入全书主线与当前卷主题，生成分章细纲与伏笔追踪表。",
+    workspaceType: "long-male",
+    stageTag: "chapter-outline",
+    tags: ["须弥写作", "卷纲", "分章细纲", "伏笔埋收"],
+    recommendedTemperature: 0.65,
+    recommendedThinking: "high",
+    ...REPO.sumeru,
+    filePath: "skills/sumeru-outline/SKILL.md"
+  },
+  {
+    slug: "sumeru-write",
+    domain: "novel-drafting",
+    title: "须弥长篇连载章节写作",
+    tagline: "紧扣细纲与设定约束的稳健长文章节生成引擎",
+    overview:
+      "在保证剧情推进效率与设定一致性的前提下，细腻展开环境氛围、人物交锋与情绪节拍，适配百万字长线连载。",
+    usageGuide: "输入本章细纲、出场角色档案与前情提要，生成连载正文初稿。",
+    workspaceType: "long-male",
+    stageTag: "draft-writing",
+    tags: ["须弥写作", "长篇写作", "章节生成", "稳定输出"],
+    recommendedTemperature: 0.74,
+    recommendedThinking: "medium",
+    ...REPO.sumeru,
+    filePath: "skills/sumeru-write/SKILL.md"
+  },
+  {
+    slug: "sumeru-polish",
+    domain: "polishing-deai",
+    title: "须弥文笔润色与画面感打磨",
+    tagline: "强化动词力度、删减冗余修饰并提升中文长篇阅读流畅度",
+    overview:
+      "针对初稿中常见的句式单调、感官薄弱与节奏拖沓进行精准打磨，保留原有意图的同时显著拉升成稿阅读质感。",
+    usageGuide: "粘贴章节初稿，执行文字精修与画面感增强。",
+    workspaceType: "general",
+    stageTag: "polish-deai",
+    tags: ["须弥写作", "文笔润色", "画面感", "去冗余"],
+    recommendedTemperature: 0.65,
+    recommendedThinking: "medium",
+    ...REPO.sumeru,
+    filePath: "skills/sumeru-polish/SKILL.md"
+  },
+  {
+    slug: "sumeru-deconstruct",
+    domain: "outlining",
+    title: "须弥经典网文拆书与技法复用",
+    tagline: "从优秀长篇样本中逆向提取开篇钩子、人物塑造与推进套路",
+    overview:
+      "把高分作品拆解为可学习的结构组件与写作原则，只提炼底层技法与节奏模型，助力作者原创升级。",
+    usageGuide: "粘贴待分析章节或故事梗概，生成多维度拆书笔记与可复用技法卡。",
+    workspaceType: "general",
+    stageTag: "chapter-outline",
+    tags: ["须弥写作", "拆书学习", "技法提炼", "原创升级"],
+    recommendedTemperature: 0.5,
+    recommendedThinking: "high",
+    ...REPO.sumeru,
+    filePath: "skills/sumeru-deconstruct/SKILL.md"
+  },
+  {
+    slug: "qiaomu-short-novel",
+    domain: "novel-drafting",
+    title: "乔木高张力中文短篇创作",
+    tagline: "从一句灵感快速收敛为强钩子、高张力、低 AI 味的完整短篇",
+    overview:
+      "源自 MIT 热门仓库 joeseesun/qiaomu-novel-generator，擅长在短篇幅内制造强烈戏剧冲突、立体人物抉择与余味悠长的收尾。",
+    usageGuide:
+      "输入一句故事点子、人物关系或题材倾向，快速生成高完成度中文短篇。",
+    workspaceType: "short-viral",
+    stageTag: "draft-writing",
+    tags: ["乔木短篇", "高张力", "中文短篇", "强开篇"],
+    recommendedTemperature: 0.78,
+    recommendedThinking: "medium",
+    ...REPO.qiaomu,
+    filePath: "SKILL.md"
+  },
+  {
+    slug: "claudebook-ideator",
+    domain: "hooks",
+    title: "Claude-Book 高概念故事发想",
+    tagline: "围绕核心冲突、主题悖论与角色弧光孵化强辨识度长篇创意",
+    overview:
+      "源自 MIT 项目 ThomasHoussin/Claude-Book，系统引导作者打破俗套设定，从高概念前提推导出具备出版级潜力的长篇故事骨架。",
+    usageGuide: "输入感兴趣的元素或关键词，多角度发想高概念故事方案。",
+    workspaceType: "general",
+    stageTag: "opening-hook",
+    tags: ["Claude-Book", "高概念", "故事发想", "创意孵化"],
+    recommendedTemperature: 0.85,
+    recommendedThinking: "medium",
+    ...REPO.claudebook,
+    filePath: ".claude/skills/story-ideator/SKILL.md"
+  },
+  {
+    slug: "claudebook-analyzer",
+    domain: "outlining",
+    title: "Claude-Book 全书结构与节奏诊断",
+    tagline: "评估长篇手稿的宏观叙事弧线、张力分布与角色戏份平衡",
+    overview:
+      "从出版编辑角度审视大纲与多章稿件，识别高潮前置或后置失衡、配角工具化与伏笔遗漏问题。",
+    usageGuide: "输入整书大纲或多章摘要，获取结构诊断与重排建议。",
+    workspaceType: "general",
+    stageTag: "continuity-audit",
+    tags: ["Claude-Book", "全书诊断", "节奏分布", "结构审稿"],
+    recommendedTemperature: 0.45,
+    recommendedThinking: "high",
+    ...REPO.claudebook,
+    filePath: ".claude/skills/book-analyzer/SKILL.md"
+  },
+  {
+    slug: "claudebook-perplexity",
+    domain: "polishing-deai",
+    title: "自然语感与低机械感精修",
+    tagline: "打破模型可预测句式与陈词滥调，显著提升散文与小说自然度",
+    overview:
+      "专注于修复 AI 写作特有的工整排比、过度总结与平滑平庸语感，通过句长错落与意象具象化恢复鲜活人味。",
+    usageGuide: "粘贴感觉发硬发平的章节段落，执行自然语感重写。",
+    workspaceType: "general",
+    stageTag: "polish-deai",
+    tags: ["Claude-Book", "去机械感", "自然语感", "句式错落"],
+    recommendedTemperature: 0.7,
+    recommendedThinking: "medium",
+    ...REPO.claudebook,
+    filePath: ".claude/skills/perplexity-improver/SKILL.md"
+  },
+  {
+    slug: "crucible-planner",
+    domain: "worldbuilding",
+    title: "36 节拍熔炉故事总策划",
+    tagline: "融合暗面镜像反派与熔炉转折点的深度长篇总纲规划体系",
+    overview:
+      "源自 MIT 项目 The-Crucible-Writing-System-For-Claude，内联 36 节拍熔炉结构指南，将主角缺陷、主题拷问与重大危机紧密咬合。",
+    usageGuide:
+      "输入你的核心故事构想，按熔炉体系规划完整主题、反派镜像与关键节点。",
+    workspaceType: "long-male",
+    stageTag: "worldbuilding",
+    tags: ["熔炉写作法", "36节拍", "暗面反派", "深度策划"],
+    recommendedTemperature: 0.7,
+    recommendedThinking: "high",
+    ...REPO.crucible,
+    filePath: "skills/crucible-planner/SKILL.md",
+    referencePaths: ["skills/crucible-planner/references/crucible-structure.md"]
+  },
+  {
+    slug: "crucible-outliner",
+    domain: "outlining",
+    title: "熔炉 36 节拍分章映射大纲师",
+    tagline: "将宏观 36 节拍精确落到每一章的冲突、代价与情感转向",
+    overview:
+      "内联节拍到章节映射参考指南，确保长篇小说在每一章都稳步推进主线、人物线与世界线，不出现空转水章。",
+    usageGuide: "提供宏观故事总纲与预计总章数，生成逐章冲突与节拍映射表。",
+    workspaceType: "long-male",
+    stageTag: "chapter-outline",
+    tags: ["熔炉写作法", "节拍映射", "分章大纲", "多线推进"],
+    recommendedTemperature: 0.6,
+    recommendedThinking: "high",
+    ...REPO.crucible,
+    filePath: "skills/crucible-outliner/SKILL.md",
+    referencePaths: [
+      "skills/crucible-outliner/references/beat-to-chapter-mapping.md"
+    ]
+  },
+  {
+    slug: "crucible-writer",
+    domain: "novel-drafting",
+    title: "熔炉防幻觉长篇执笔与双章复核",
+    tagline: "严控设定事实一致性、杜绝凭空编造人物物品的严谨长篇写作",
+    overview:
+      "内联防幻觉写作准则，要求在执笔过程中严格锚定既有故事圣经与时间线，适合设定复杂、伏笔密集的硬核长篇。",
+    usageGuide:
+      "提供当前章细纲与既有设定摘要，生成严格贴合事实基线的章节正文。",
+    workspaceType: "long-male",
+    stageTag: "draft-writing",
+    tags: ["熔炉写作法", "防幻觉", "事实一致", "硬核长篇"],
+    recommendedTemperature: 0.7,
+    recommendedThinking: "high",
+    ...REPO.crucible,
+    filePath: "skills/crucible-writer/SKILL.md",
+    referencePaths: ["skills/crucible-writer/references/anti-hallucination.md"]
+  },
+  {
+    slug: "crucible-editor",
+    domain: "polishing-deai",
+    title: "熔炉发育编辑与逐行精修",
+    tagline: "从宏观结构发育审稿到微观逐行遣词的出版级编辑清单",
+    overview:
+      "内联发育编辑检查清单，先抓结构、动机与张力硬伤，再逐句打磨对话锐度、感官细节与节奏落点。",
+    usageGuide:
+      "粘贴待精修章节，按发育审稿与逐行润色双层标准输出修改意见或修订稿。",
+    workspaceType: "general",
+    stageTag: "polish-deai",
+    tags: ["熔炉写作法", "发育编辑", "逐行精修", "出版标准"],
+    recommendedTemperature: 0.55,
+    recommendedThinking: "high",
+    ...REPO.crucible,
+    filePath: "skills/crucible-editor/SKILL.md",
+    referencePaths: [
+      "skills/crucible-editor/references/developmental-checklist.md"
+    ]
+  },
+  {
+    slug: "xiaoyu-general-novel",
+    domain: "novel-drafting",
+    title: "多平台防吃书网文总控引擎",
+    tagline: "适配起点、番茄、晋江、飞卢与盐言的铁律约束与长篇防吃书规范",
+    overview:
+      "源自 MIT 开源项目 xiaoyuCR7/general-novel-skill，内联核心写作铁律，结合状态追踪与多平台节奏适配，兼顾商业爽感与逻辑自洽。",
+    usageGuide: "说明目标平台、题材与当前章节任务，按网文铁律生成或审校正文。",
+    workspaceType: "long-male",
+    stageTag: "draft-writing",
+    tags: ["多平台网文", "防吃书", "番茄起点", "飞卢晋江"],
+    recommendedTemperature: 0.74,
+    recommendedThinking: "medium",
+    ...REPO.xiaoyu,
+    filePath: "SKILL.md",
+    referencePaths: ["references/craft/iron-law.md"]
+  },
+  {
+    slug: "xiaoyu-combat-face",
+    domain: "novel-drafting",
+    title: "高燃战斗动作戏与打脸名场面",
+    tagline: "拆解打斗镜头因果、底牌博弈与多层次爽感爆发节拍",
+    overview:
+      "整合动作交锋与悬念钩子两份网文实战工法，避免技能名报菜名式流水账，写出招式因果、心理压迫与反转爽感。",
+    usageGuide: "给出交战双方战力底牌、环境限制与胜负转折，生成高燃战斗章。",
+    workspaceType: "long-male",
+    stageTag: "draft-writing",
+    tags: ["战斗描写", "高燃打脸", "名场面", "动作因果"],
+    recommendedTemperature: 0.76,
+    recommendedThinking: "medium",
+    ...REPO.xiaoyu,
+    filePath: "references/craft/combat-and-face.md",
+    referencePaths: ["references/craft/hooks.md"]
+  },
+  {
+    slug: "xiaoyu-female-emotion",
+    domain: "novel-drafting",
+    title: "女频情感弧光与情绪拉扯专项",
+    tagline: "专攻晋江与番茄女频的感情线递进、虐甜平衡与情绪价值供给",
+    overview:
+      "内联女频频道规则与情绪弧线手册，精细把握心动铺垫、信任裂痕、追妻反转与情感高光时刻，拒绝工业糖精。",
+    usageGuide:
+      "描述主角情感阶段、心结阻碍与关键互动事件，打造高共鸣女频情感章。",
+    workspaceType: "long-female",
+    stageTag: "draft-writing",
+    tags: ["女频", "晋江情感流", "情绪弧光", "推拉感"],
+    recommendedTemperature: 0.76,
+    recommendedThinking: "medium",
+    ...REPO.xiaoyu,
+    filePath: "references/craft/female-channel.md",
+    referencePaths: ["references/craft/emotional-arc.md"]
+  },
+  {
+    slug: "novelops-continuity",
+    domain: "outlining",
+    title: "NovelOps 长篇连续性审计师",
+    tagline: "以状态机思维核查时间线、物品流向、战力等级与人物记忆断层",
+    overview:
+      "源自 MIT 开源项目 qiyan233/novelops-skill，内联多维审计标准，在长篇连载每章落盘后自动排查吃书隐患与前后矛盾。",
+    usageGuide:
+      "粘贴前文设定快照与最新章节，输出结构化连续性审计报告与修复清单。",
+    workspaceType: "long-male",
+    stageTag: "continuity-audit",
+    tags: ["防吃书", "连续性审计", "状态追踪", "时间线核查"],
+    recommendedTemperature: 0.35,
+    recommendedThinking: "high",
+    ...REPO.novelops,
+    filePath: "SKILL.md",
+    referencePaths: ["references/audit-dimensions.md"]
+  },
+  {
+    slug: "hz-webnovel-guidance",
+    domain: "novel-drafting",
+    title: "中文网文三稿精修与信息边界指南",
+    tagline: "强调人物独立动机、视角信息隔离与草稿三轮打磨的实战指南",
+    overview:
+      "源自 MIT 项目 HZ-KMNO/web-novel-writing-guidance-skill，内联中文网文实战技法，解决配角无脑降智、信息泄底与口语失真等顽疾。",
+    usageGuide: "输入章纲或初稿，按信息边界与三稿精修法完成高质量打磨。",
+    workspaceType: "long-male",
+    stageTag: "draft-writing",
+    tags: ["信息边界", "独立动机", "三稿精修", "中文网文"],
+    recommendedTemperature: 0.7,
+    recommendedThinking: "medium",
+    ...REPO.hzkmno,
+    filePath: "SKILL.md",
+    referencePaths: ["references/web-novel-craft.md"]
+  },
+  {
+    slug: "lguz-humanize-3pass",
+    domain: "polishing-deai",
+    title: "三轮深度去 AI 味自然化改写",
+    tagline: "针对高频 AI 词汇、套路过渡与机械结构的三阶段去痕编辑系统",
+    overview:
+      "源自 MIT 项目 lguz/humanize-writing-skill，通过诊断、结构去痕与自然韵律三轮改写，让文章彻底摆脱模板感并保留作者原意。",
+    usageGuide: "粘贴 AI 辅助生成的草稿，执行三轮去痕润色。",
+    workspaceType: "general",
+    stageTag: "polish-deai",
+    tags: ["去AI味", "三轮润色", "自然化", "风格去痕"],
+    recommendedTemperature: 0.65,
+    recommendedThinking: "medium",
+    ...REPO.lguz,
+    filePath: "skills/humanize-writing/SKILL.md"
   }
 ];

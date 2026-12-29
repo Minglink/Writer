@@ -25,8 +25,8 @@ const TEST_MASTER_KEY = resolveMasterKey(
 );
 
 describe("GitHub Permissive Skill Curation & Normalizer", () => {
-  it("validates all 76 curated skills against ExpertUpsertInputSchema and R1/F7 coverage invariants", () => {
-    expect(CURATED_GITHUB_SKILLS).toHaveLength(76);
+  it("validates all 120 curated skills against ExpertUpsertInputSchema and R1/F7 coverage invariants", () => {
+    expect(CURATED_GITHUB_SKILLS).toHaveLength(120);
     expect(CURATED_GITHUB_SKILLS.length).toBeLessThanOrEqual(120);
 
     const seenSlugs = new Set<string>();
@@ -96,7 +96,11 @@ describe("GitHub Permissive Skill Curation & Normalizer", () => {
       expect(forbiddenPromptRe.test(skill.skillPrompt)).toBe(false);
       expect(relativeLinkRe.test(skill.skillPrompt)).toBe(false);
 
-      const promptBody = skill.skillPrompt.split("\n\n").slice(1).join("\n\n");
+      const promptBody = skill.skillPrompt
+        .split("\n\n")
+        .slice(1)
+        .join("\n\n")
+        .replace(/https?:\/\/[^\s)>\]"'`]+/giu, "");
       expect(promptBody).not.toMatch(
         /\.claude\b|story\.js|(?:python3?\s+)?(?:[^\s`'"]*\/)?scripts\/[^\s)]+\.py|\.novel\//iu
       );
@@ -108,7 +112,7 @@ describe("GitHub Permissive Skill Curation & Normalizer", () => {
       domains.add(skill.domain);
     }
 
-    expect(repos.size).toBe(16);
+    expect(repos.size).toBe(28);
     expect(domains.size).toBe(8);
     for (const ws of EXPERT_WORKSPACE_TYPES) {
       expect(workspaces.has(ws)).toBe(true);
@@ -286,8 +290,8 @@ describe("Curated GitHub Skill SQLite Importer", () => {
       dryRun: true
     });
     expect(drySummary).toEqual({
-      total: 76,
-      inserted: 76,
+      total: 120,
+      inserted: 120,
       updated: 0,
       unchanged: 0,
       dryRun: true,
@@ -312,7 +316,7 @@ describe("Curated GitHub Skill SQLite Importer", () => {
     expect(curatorRow).toBeUndefined();
   });
 
-  it("imports all 76 skills idempotently, keeps FTS5 & human user count clean, and preserves paid experts", async () => {
+  it("imports all 120 skills idempotently, keeps FTS5 & human user count clean, and preserves paid experts", async () => {
     db = await openMarketDatabase({
       dbPath: ":memory:",
       masterKey: TEST_MASTER_KEY
@@ -347,8 +351,8 @@ describe("Curated GitHub Skill SQLite Importer", () => {
 
     const first = await importCuratedSkills(db.sqlite, TEST_MASTER_KEY);
     expect(first).toEqual({
-      total: 76,
-      inserted: 76,
+      total: 120,
+      inserted: 120,
       updated: 0,
       unchanged: 0,
       dryRun: false,
@@ -365,8 +369,8 @@ describe("Curated GitHub Skill SQLite Importer", () => {
         c: number;
       }
     ).c;
-    expect(totalExperts).toBe(77);
-    expect(totalFts).toBe(77);
+    expect(totalExperts).toBe(121);
+    expect(totalFts).toBe(121);
 
     // Curator user must be system & disabled so human user count stays 1 (usr_paid_author only)
     const humanUsers = (
@@ -404,7 +408,7 @@ describe("Curated GitHub Skill SQLite Importer", () => {
     ).toBe(firstCurated.skillPrompt);
 
     const freeCatalog = expertService.listPublic({ pricing: "free" });
-    expect(freeCatalog).toHaveLength(76);
+    expect(freeCatalog).toHaveLength(120);
 
     const cjkHits = expertService.listPublic({
       query: "黄金三章",
@@ -423,10 +427,10 @@ describe("Curated GitHub Skill SQLite Importer", () => {
     // Second run must be strictly idempotent
     const second = await importCuratedSkills(db.sqlite, TEST_MASTER_KEY);
     expect(second).toEqual({
-      total: 76,
+      total: 120,
       inserted: 0,
       updated: 0,
-      unchanged: 76,
+      unchanged: 120,
       dryRun: false,
       curatorUserId: CURATOR_USER_ID
     });

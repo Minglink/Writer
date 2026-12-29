@@ -43,6 +43,7 @@ import {
   handleOpenAiCompatibleExpertProxy
 } from "./routes/execution-handler";
 import { handleClientPiExpertStream } from "./routes/pi-stream-handler";
+import { handlePublicWebSearchRoutes } from "./routes/web-search-routes";
 import { AuthService } from "./services/auth-service";
 import { DomainService } from "./services/domain-service";
 import { ExpertService } from "./services/expert-service";
@@ -86,6 +87,7 @@ export function createMarketServer(options: CreateMarketAppOptions): Server {
   const adminAuthLimiter = new SlidingRateLimiter(60_000, 12);
   const keyCheckLimiter = new SlidingRateLimiter(60_000, 80);
   const downloadLimiter = new SlidingRateLimiter(60_000, 6);
+  const webSearchLimiter = new SlidingRateLimiter(60_000, 40);
 
   function verifyCaptchaIfNeeded(
     captchaToken: string | undefined,
@@ -172,6 +174,20 @@ export function createMarketServer(options: CreateMarketAppOptions): Server {
 
       if (method === "GET" && pathname === "/api/health") {
         sendJson(res, 200, { ok: true, service: "writer-official-portal" });
+        return;
+      }
+
+      if (
+        await handlePublicWebSearchRoutes({
+          req,
+          res,
+          method,
+          pathname,
+          url,
+          limiter: webSearchLimiter,
+          fetcher: options.fetcher
+        })
+      ) {
         return;
       }
 

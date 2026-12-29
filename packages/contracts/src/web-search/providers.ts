@@ -8,6 +8,7 @@ import { isWriterSiteOfficialModel } from "../model-configuration";
  * adapter; `satisfies Record<…>` keeps each table complete.
  */
 export const WEB_SEARCH_PROVIDER_IDS = [
+  "writer",
   "deepseek",
   "tavily",
   "exa",
@@ -23,7 +24,7 @@ export const WEB_SEARCH_PROVIDER_IDS = [
 export const WebSearchProviderIdSchema = z.enum(WEB_SEARCH_PROVIDER_IDS);
 export type WebSearchProviderId = z.infer<typeof WebSearchProviderIdSchema>;
 
-export const DEFAULT_WEB_SEARCH_PROVIDER_ID: WebSearchProviderId = "deepseek";
+export const DEFAULT_WEB_SEARCH_PROVIDER_ID: WebSearchProviderId = "writer";
 
 /** Which saved custom models may lend their API key to a search provider. */
 export interface WebSearchKeyImportRule {
@@ -51,6 +52,16 @@ export interface WebSearchProviderDescriptor {
 }
 
 export const WEB_SEARCH_PROVIDERS = {
+  writer: {
+    id: "writer",
+    defaultBaseUrl: "https://aisup.lat",
+    maxResultsCap: 20,
+    defaultMaxResults: 8,
+    queryMaxChars: 400,
+    requiresApiKey: false,
+    supportsFetch: true,
+    fetchUrlMaxChars: 8192
+  },
   deepseek: {
     id: "deepseek",
     defaultBaseUrl: "https://api.deepseek.com",

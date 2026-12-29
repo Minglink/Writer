@@ -25,6 +25,7 @@ type MessageKey = Parameters<typeof webSearchT>[0];
 
 /** A new provider adds its messages and one entry to each table. */
 const PROVIDER_LABEL_KEYS: Record<WebSearchProviderId, MessageKey> = {
+  writer: "providerWriter",
   deepseek: "providerDeepseek",
   tavily: "providerTavily",
   exa: "providerExa",
@@ -38,6 +39,7 @@ const PROVIDER_LABEL_KEYS: Record<WebSearchProviderId, MessageKey> = {
   searxng: "providerSearxng"
 };
 const PROVIDER_NAME_KEYS: Record<WebSearchProviderId, MessageKey> = {
+  writer: "providerNameWriter",
   deepseek: "providerNameDeepseek",
   tavily: "providerNameTavily",
   exa: "providerNameExa",

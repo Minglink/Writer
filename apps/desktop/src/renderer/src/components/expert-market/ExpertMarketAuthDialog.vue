@@ -52,6 +52,7 @@ const copy = computed(() =>
         captchaPlaceholder: "4-char code",
         captchaAlt: "Security captcha",
         captchaLoading: "Loading…",
+        captchaRetry: "Tap to retry",
         captchaRefresh: "Refresh",
         rememberLabel: "Keep signed in for 30 days (encrypted locally)",
         submitLogin: "Sign In & Sync Cloud Assets",
@@ -114,6 +115,7 @@ const copy = computed(() =>
         captchaPlaceholder: "输入右侧 4 位字符",
         captchaAlt: "图形安全验证码",
         captchaLoading: "加载中…",
+        captchaRetry: "点击重试",
         captchaRefresh: "换一张",
         rememberLabel: "30 天保持登录（会话令牌经本机系统级加密存储）",
         submitLogin: "立即登录并同步云端资产",
@@ -164,6 +166,7 @@ const captchaToken = ref("");
 const captchaSvgDataUrl = ref("");
 const captchaAnswer = ref("");
 const loadingCaptcha = ref(false);
+const captchaError = ref<string | null>(null);
 
 const busy = ref(false);
 const issuedRecoveryCode = ref<string | null>(null);
@@ -202,16 +205,30 @@ function requireExpertMarketApi() {
   return api;
 }
 
+function normalizeAuthError(error: unknown): string {
+  const raw =
+    error instanceof Error && error.message.trim()
+      ? error.message.trim()
+      : copy.value.offlineError;
+  return raw.replace(
+    /^Error invoking remote method '[^']+':\s*(?:Error:\s*)?/u,
+    ""
+  );
+}
+
 async function loadCaptcha(): Promise<void> {
   if (expertMarketAccount.value) return;
   loadingCaptcha.value = true;
+  captchaError.value = null;
   captchaAnswer.value = "";
   try {
     const res = await requireExpertMarketApi().captcha();
     captchaToken.value = res.captchaToken;
     captchaSvgDataUrl.value = res.svgDataUrl;
-  } catch {
-    // Allow retry when server comes back online.
+  } catch (error: unknown) {
+    captchaToken.value = "";
+    captchaSvgDataUrl.value = "";
+    captchaError.value = normalizeAuthError(error);
   } finally {
     loadingCaptcha.value = false;
   }
@@ -276,9 +293,7 @@ async function handleSubmit(): Promise<void> {
       }
     }
   } catch (error: unknown) {
-    uiMessage.error(
-      error instanceof Error ? error.message : copy.value.offlineError
-    );
+    uiMessage.error(normalizeAuthError(error));
     await loadCaptcha();
   } finally {
     busy.value = false;
@@ -664,7 +679,10 @@ onBeforeUnmount(() => {
                       :src="captchaSvgDataUrl"
                       :alt="copy.captchaAlt"
                     />
-                    <span v-else>{{ copy.captchaLoading }}</span>
+                    <span v-else-if="loadingCaptcha">{{
+                      copy.captchaLoading
+                    }}</span>
+                    <span v-else>{{ copy.captchaRetry }}</span>
                   </button>
                   <button
                     type="button"
@@ -675,6 +693,9 @@ onBeforeUnmount(() => {
                     {{ copy.captchaRefresh }}
                   </button>
                 </div>
+                <small v-if="captchaError" class="em-error-text">
+                  {{ captchaError }}
+                </small>
               </div>
 
               <label v-if="authTab === 'login'" class="em-check-label">
