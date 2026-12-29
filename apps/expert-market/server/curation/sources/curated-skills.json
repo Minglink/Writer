@@ -7,12 +7,7 @@
     "overview": "源自开源中文网文创作技能集，整合视角切换、平台节奏标准、情绪呈现、句子韵律与对白库等十一项参考规范，帮助作者将简略章纲高质量扩写为具备画面感与追读张力的连载正文。",
     "workspaceType": "long-male",
     "stageTag": "draft-writing",
-    "tags": [
-      "网文",
-      "正文扩写",
-      "节奏",
-      "男频"
-    ],
+    "tags": ["网文", "正文扩写", "节奏", "男频"],
     "usageGuide": "输入当前章纲、核心冲突、人物状态与目标字数，即可生成分场景正文初稿。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -36,12 +31,7 @@
     "overview": "聚焦小说人物对白打磨与交锋推进，内联对白套路库与记忆追踪规则，避免千人一面与说教腔，让台词同时承担性格塑造与剧情推进。",
     "workspaceType": "general",
     "stageTag": "draft-writing",
-    "tags": [
-      "对话",
-      "台词",
-      "潜台词",
-      "去AI味"
-    ],
+    "tags": ["对话", "台词", "潜台词", "去AI味"],
     "usageGuide": "提供出场角色性格、双方目的与场景背景，可生成或改写高张力对话片段。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -65,12 +55,7 @@
     "overview": "专为注重情感共鸣与虐甜拉扯的叙事设计，内联情绪演绎指南，指导模型通过生理反应、环境折射与行动选择呈现悲欢起伏。",
     "workspaceType": "long-female",
     "stageTag": "draft-writing",
-    "tags": [
-      "女频",
-      "情绪描写",
-      "虐点",
-      "细节"
-    ],
+    "tags": ["女频", "情绪描写", "虐点", "细节"],
     "usageGuide": "描述人物此刻的情绪转折与压抑点，让专家重写为克制而有穿透力的情绪片段。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -94,12 +79,7 @@
     "overview": "聚焦言情与情感线写作中的暧昧张力与关系转折，结合情绪演绎参考规范，把握分寸感、眼神动作细节与情绪落点。",
     "workspaceType": "long-female",
     "stageTag": "draft-writing",
-    "tags": [
-      "女频",
-      "言情",
-      "暧昧张力",
-      "情感转折"
-    ],
+    "tags": ["女频", "言情", "暧昧张力", "情感转折"],
     "usageGuide": "说明男女主当前关系阶段、顾忌与触发事件，生成张力十足的对手戏。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -123,12 +103,7 @@
     "overview": "拆解网文常见爽点结构与频道差异，内联桥段库与频道指南，确保每一次反击都具备铺垫逻辑与爽感爆发力。",
     "workspaceType": "long-male",
     "stageTag": "draft-writing",
-    "tags": [
-      "爽点",
-      "打脸",
-      "男频",
-      "节奏闭环"
-    ],
+    "tags": ["爽点", "打脸", "男频", "节奏闭环"],
     "usageGuide": "给出主角底牌、反派挑衅方式与所在场景，快速设计高潮打脸桥段。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -152,12 +127,7 @@
     "overview": "针对现实向与治愈系短篇创作，内联温暖现实主义规范与情绪外化指南，摒弃廉价鸡汤，以真实烟火气与细节共鸣打动读者。",
     "workspaceType": "short-viral",
     "stageTag": "draft-writing",
-    "tags": [
-      "短篇",
-      "温暖现实",
-      "治愈",
-      "去鸡汤"
-    ],
+    "tags": ["短篇", "温暖现实", "治愈", "去鸡汤"],
     "usageGuide": "输入人物困境、日常切口与核心情感主题，生成完整短篇或关键片段。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -181,12 +151,7 @@
     "overview": "源自 ai-fiction-writer 开源长篇工作流，适配为云端独立写作指南，系统约束场景衔接、视角稳定、伏笔回收与爽感节奏。",
     "workspaceType": "long-male",
     "stageTag": "draft-writing",
-    "tags": [
-      "长篇",
-      "执笔流程",
-      "爽点",
-      "多线"
-    ],
+    "tags": ["长篇", "执笔流程", "爽点", "多线"],
     "usageGuide": "结合当前卷纲、人物档案与上一章结尾，直接产出高质量连载章节。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -210,11 +175,7 @@
     "overview": "整合中文长篇执笔指南、悬念钩子技巧与章纲模板，帮助作者稳住每章的冲突推进、场景过渡与感官细节密度。",
     "workspaceType": "long-male",
     "stageTag": "draft-writing",
-    "tags": [
-      "章节节奏",
-      "场景切换",
-      "感官描写"
-    ],
+    "tags": ["章节节奏", "场景切换", "感官描写"],
     "usageGuide": "输入本章目标事件与出场角色，按章纲结构输出节奏紧凑的正文。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -238,11 +199,7 @@
     "overview": "系统阐述小说对白中的人物声音区分、动作神态穿插以及潜在信息暗渡技巧，让对话既有画面感又推动人物关系变化。",
     "workspaceType": "general",
     "stageTag": "draft-writing",
-    "tags": [
-      "对白",
-      "潜台词",
-      "插叙动作"
-    ],
+    "tags": ["对白", "潜台词", "插叙动作"],
     "usageGuide": "粘贴一段干瘪对白或提供角色立场，请专家重构为生动对话。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -266,12 +223,7 @@
     "overview": "提供心理活动、感官细节、对话互动、环境氛围与动作分解等扩写维度，适合女频言情及注重情感细腻度的长篇场景深化。",
     "workspaceType": "long-female",
     "stageTag": "draft-writing",
-    "tags": [
-      "女频",
-      "场景扩写",
-      "情绪铺陈",
-      "细节"
-    ],
+    "tags": ["女频", "场景扩写", "情绪铺陈", "细节"],
     "usageGuide": "提供需要拉长细化的梗概段落，指定侧重的感官或情感层次即可扩写。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -295,12 +247,7 @@
     "overview": "From the open-source story-skills suite, bundling chapter and scene templates, prose guidelines, language conventions, and craft standards for cohesive long-form fiction drafting.",
     "workspaceType": "general",
     "stageTag": "draft-writing",
-    "tags": [
-      "english",
-      "chapter",
-      "pacing",
-      "continuity"
-    ],
+    "tags": ["english", "chapter", "pacing", "continuity"],
     "usageGuide": "Provide your scene plan, POV character, and preceding chapter summary to draft a grounded chapter.",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -324,11 +271,7 @@
     "overview": "Inlines eight specialized scene-writing guides covering Scene & Sequel rhythm, try-fail escalation, deep POV, dialogue subtext, controlled exposition, and flashbacks.",
     "workspaceType": "general",
     "stageTag": "draft-writing",
-    "tags": [
-      "scene-craft",
-      "deep-pov",
-      "subtext"
-    ],
+    "tags": ["scene-craft", "deep-pov", "subtext"],
     "usageGuide": "Share a scene goal, obstacle, and emotional outcome to structure or draft high-tension prose.",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -352,12 +295,7 @@
     "overview": "Equips fiction writers with concrete genre conventions across romance beat architecture, fair-play mystery clues, thriller tension, fantasy magic stakes, and episodic serial hooks.",
     "workspaceType": "general",
     "stageTag": "draft-writing",
-    "tags": [
-      "genre",
-      "romance",
-      "mystery",
-      "fantasy"
-    ],
+    "tags": ["genre", "romance", "mystery", "fantasy"],
     "usageGuide": "Specify your primary genre and story beat to align pacing, tropes, and reader payoff.",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -381,11 +319,7 @@
     "overview": "源自 Fabric 开源模式库，擅长围绕单一人物的真实选择、心理困境与命运转折提炼并展开紧凑有力的短篇故事。",
     "workspaceType": "short-viral",
     "stageTag": "draft-writing",
-    "tags": [
-      "short-story",
-      "character",
-      "psychology"
-    ],
+    "tags": ["short-story", "character", "psychology"],
     "usageGuide": "输入人物核心背景、性格缺陷与关键遭遇，快速构建人物弧光完整的短篇。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -409,12 +343,7 @@
     "overview": "内联世界观架构指南与长篇记忆管理规范，帮助作者梳理修炼/科技等级、货币体系、阵营冲突与底层规则，防止后期战力崩坏。",
     "workspaceType": "long-male",
     "stageTag": "worldbuilding",
-    "tags": [
-      "世界观",
-      "力量体系",
-      "势力",
-      "男频"
-    ],
+    "tags": ["世界观", "力量体系", "势力", "男频"],
     "usageGuide": "提供题材方向与核心矛盾，生成可直接落盘的世界观设定卡。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -438,12 +367,7 @@
     "overview": "整合命名库、频道偏好、真实人味、金手指与桥段库五项参考文档，打造立体鲜活、拒绝脸谱化的主角、女主、反派与群像角色卡。",
     "workspaceType": "general",
     "stageTag": "worldbuilding",
-    "tags": [
-      "人设卡",
-      "成长弧",
-      "语言指纹",
-      "CP"
-    ],
+    "tags": ["人设卡", "成长弧", "语言指纹", "CP"],
     "usageGuide": "描述角色定位与故事作用，输出包含表面人设、隐藏创伤与口癖的完整角色卡。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -467,12 +391,7 @@
     "overview": "针对系统流、面板流、传承流、情报流等网文外挂设定，内联金手指分类库与频道规范，设计既能高频制造爽点又不会瞬间碾压崩盘的机制。",
     "workspaceType": "long-male",
     "stageTag": "worldbuilding",
-    "tags": [
-      "金手指",
-      "系统流",
-      "外挂",
-      "男频"
-    ],
+    "tags": ["金手指", "系统流", "外挂", "男频"],
     "usageGuide": "给出题材背景与主角初始处境，生成包含规则、代价与阶段解锁的外挂方案。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -496,11 +415,7 @@
     "overview": "内联反 AI 命名参考库，规避陈腐网文高频重名，依据古风、都市、玄幻、西幻、年代等题材生成符合时代感与音律美的角色、宗门与地名。",
     "workspaceType": "general",
     "stageTag": "worldbuilding",
-    "tags": [
-      "起名",
-      "角色名",
-      "反AI命名"
-    ],
+    "tags": ["起名", "角色名", "反AI命名"],
     "usageGuide": "告知题材时代、人物身份与性别气质，批量获取备选命名及出处意象。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -524,12 +439,7 @@
     "overview": "内联同人创作规范与平台偏好指南，协助作者对齐原作性格基线、经典梗融合与合理魔改切入点，兼顾女频长篇连载质感。",
     "workspaceType": "long-female",
     "stageTag": "worldbuilding",
-    "tags": [
-      "女频",
-      "同人",
-      "晋江",
-      "版权合规"
-    ],
+    "tags": ["女频", "同人", "晋江", "版权合规"],
     "usageGuide": "说明原作设定、穿越/重构切入点与核心 CP 关系，规划贴合原著的同人设定。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -553,12 +463,7 @@
     "overview": "内联世界地图构建方法论，帮助长篇作者在动笔前搭建空间方位明确、经济资源自洽且充满戏剧冲突潜力的宏观世界。",
     "workspaceType": "long-male",
     "stageTag": "worldbuilding",
-    "tags": [
-      "世界构建",
-      "地图",
-      "历法",
-      "势力"
-    ],
+    "tags": ["世界构建", "地图", "历法", "势力"],
     "usageGuide": "输入故事核心主题与时代风貌，生成包含区域地图逻辑与势力分布的世界书。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -582,12 +487,7 @@
     "overview": "内联人物设计方法论，强调角色在不同利益与情感压力下的真实反应边界，适合情感群像复杂、重视人物弧光的女频及通用长篇作品。",
     "workspaceType": "long-female",
     "stageTag": "worldbuilding",
-    "tags": [
-      "女频",
-      "角色卡",
-      "关系图谱",
-      "防OOC"
-    ],
+    "tags": ["女频", "角色卡", "关系图谱", "防OOC"],
     "usageGuide": "提供主要角色列表与核心冲突，生成立体人物档案与动态关系图谱。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -611,12 +511,7 @@
     "overview": "结合人物塑造指南与角色卡结构模板，挖掘角色表层愿望与深层恐惧的撕裂点，让主角与配角在关键抉择中焕发真实魅力。",
     "workspaceType": "long-female",
     "stageTag": "worldbuilding",
-    "tags": [
-      "女频",
-      "人物塑造",
-      "性格矛盾",
-      "角色弧"
-    ],
+    "tags": ["女频", "人物塑造", "性格矛盾", "角色弧"],
     "usageGuide": "输入角色雏形，生成包含核心矛盾、反差萌点与成长节点的深度角色卡。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -640,12 +535,7 @@
     "overview": "Comprehensive worldbuilding toolkit inlining nine structured reference guides for geography and trade routes, naming languages, factions, power systems, artifacts, and consistent lore tracking.",
     "workspaceType": "general",
     "stageTag": "worldbuilding",
-    "tags": [
-      "worldbuilding",
-      "magic",
-      "culture",
-      "lore"
-    ],
+    "tags": ["worldbuilding", "magic", "culture", "lore"],
     "usageGuide": "Share your story premise or setting gaps to develop interconnected factions, rules, and places.",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -669,12 +559,7 @@
     "overview": "Bundles character sheet templates, relationship dynamics, ensemble balancing, supporting cast utilities, and naming language principles to keep long series internally consistent.",
     "workspaceType": "general",
     "stageTag": "worldbuilding",
-    "tags": [
-      "characters",
-      "arcs",
-      "ensemble",
-      "voice"
-    ],
+    "tags": ["characters", "arcs", "ensemble", "voice"],
     "usageGuide": "Describe your cast or a specific character arc to generate structured profiles and relationship tensions.",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -698,12 +583,7 @@
     "overview": "源自开源影视编剧技能套件，内联专业编剧术语表，按影视策划与评估标准构建具备明确戏剧动作性、前史创伤与人物弧光的角色小传。",
     "workspaceType": "script",
     "stageTag": "worldbuilding",
-    "tags": [
-      "剧本",
-      "人物小传",
-      "策划",
-      "角色表"
-    ],
+    "tags": ["剧本", "人物小传", "策划", "角色表"],
     "usageGuide": "输入剧本类型与主要人物构想，输出可直接用于项目提案的人物小传与人物表。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -727,12 +607,7 @@
     "overview": "内联平台画像、字数标准、桥段库、金手指与钩子库五大规范，协助作者把灵感打磨为可执行、可连载的长篇分卷与分章细纲。",
     "workspaceType": "long-male",
     "stageTag": "chapter-outline",
-    "tags": [
-      "大纲",
-      "卷纲",
-      "章纲",
-      "伏笔"
-    ],
+    "tags": ["大纲", "卷纲", "章纲", "伏笔"],
     "usageGuide": "提供核心脑洞、目标字数与预期连载平台，输出三级结构大纲。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -756,12 +631,7 @@
     "overview": "内联频道指南、平台画像、题材库、字数标准等八份参考资料，帮作者从零筛选高转化网文选题，提炼一句吸睛梗概与开篇卖点。",
     "workspaceType": "long-female",
     "stageTag": "chapter-outline",
-    "tags": [
-      "女频",
-      "选题",
-      "晋江番茄",
-      "黄金三章"
-    ],
+    "tags": ["女频", "选题", "晋江番茄", "黄金三章"],
     "usageGuide": "输入感兴趣的题材元素或目标平台（如晋江、番茄等），输出多个可执行选题方案。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -785,11 +655,7 @@
     "overview": "内联拆书方法指南，从情绪曲线、信息差设计、节奏节点与钩子排布四个层面解构热销章节或大纲，转化为可复用的创作模板。",
     "workspaceType": "general",
     "stageTag": "chapter-outline",
-    "tags": [
-      "拆书",
-      "爆款结构",
-      "节奏套路"
-    ],
+    "tags": ["拆书", "爆款结构", "节奏套路"],
     "usageGuide": "粘贴一段参考章节或故事梗概，获取结构化的节奏拆解与可迁移写作骨架。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -813,11 +679,7 @@
     "overview": "基于因果链与多势力互动推演长篇剧情走向，确保主角行动引发真实连锁反应，避免机械降神与剧情注水。",
     "workspaceType": "long-male",
     "stageTag": "chapter-outline",
-    "tags": [
-      "多线大纲",
-      "节拍",
-      "情绪曲线"
-    ],
+    "tags": ["多线大纲", "节拍", "情绪曲线"],
     "usageGuide": "输入当前卷核心目标、多方势力诉求与关键伏笔，生成分章推进节拍表。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -841,11 +703,7 @@
     "overview": "梳理多种经久不衰的叙事结构框架，结合网文与长篇小说节奏特性，帮助作者快速定位卡文处并补齐起承转合。",
     "workspaceType": "general",
     "stageTag": "chapter-outline",
-    "tags": [
-      "三幕式",
-      "英雄之旅",
-      "救猫咪"
-    ],
+    "tags": ["三幕式", "英雄之旅", "救猫咪"],
     "usageGuide": "提供故事主干想法或卡文段落，选择合适的结构模板完成剧情排布。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -869,11 +727,7 @@
     "overview": "Inlines eight plotting reference documents covering structural models, Snowflake expansion, MICE Quotient thread balancing, arc templates, narrative promises, and short-story form.",
     "workspaceType": "general",
     "stageTag": "chapter-outline",
-    "tags": [
-      "plot",
-      "snowflake",
-      "mice-quotient"
-    ],
+    "tags": ["plot", "snowflake", "mice-quotient"],
     "usageGuide": "Share your story premise or current draft outline to build or repair plot architecture.",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -897,11 +751,7 @@
     "overview": "Guides authors from initial what-if sparks to stress-tested premises with clear dramatic stakes, comparative positioning, controlling thematic ideas, and crisp loglines.",
     "workspaceType": "general",
     "stageTag": "chapter-outline",
-    "tags": [
-      "premise",
-      "logline",
-      "stakes"
-    ],
+    "tags": ["premise", "logline", "stakes"],
     "usageGuide": "Bring raw story concepts or competing ideas to evaluate dramatic legs and refine loglines.",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -925,11 +775,7 @@
     "overview": "Inlines eleven comprehensive novel-planning manuals addressing causal outlines, character agency, cognition layers, realism checks, style fidelity, and structural revision checklists.",
     "workspaceType": "general",
     "stageTag": "chapter-outline",
-    "tags": [
-      "causality",
-      "viewpoint",
-      "planning"
-    ],
+    "tags": ["causality", "viewpoint", "planning"],
     "usageGuide": "Use when designing complex multi-chapter causal chains or auditing an outline for plot holes.",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -953,11 +799,7 @@
     "overview": "内联钩子库与频道指南，针对信息钩、危机钩与反转钩提供多组可落地设计方案，提升首章完读率与章末追读转化率。",
     "workspaceType": "long-male",
     "stageTag": "opening-hook",
-    "tags": [
-      "开篇钩",
-      "断章钩",
-      "黄金三章"
-    ],
+    "tags": ["开篇钩", "断章钩", "黄金三章"],
     "usageGuide": "输入当前章节结尾剧情或开篇设定，生成三类不同风格的钩子备选。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -981,11 +823,7 @@
     "overview": "内联平台画像与书名模式库，围绕反差感、核心金手指、情绪冲突与题材识别度打造高点击率书名与副标题组合。",
     "workspaceType": "short-viral",
     "stageTag": "opening-hook",
-    "tags": [
-      "起书名",
-      "爆款标题",
-      "短篇"
-    ],
+    "tags": ["起书名", "爆款标题", "短篇"],
     "usageGuide": "简述核心人设、金手指与目标平台，批量生成多维书名方案并附筛选理由。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -1009,11 +847,7 @@
     "overview": "内联视角指南、频道规范、题材库与平台画像，帮助短篇与新书作者在几分钟内将一句话脑洞扩成可落笔的开篇场景。",
     "workspaceType": "short-viral",
     "stageTag": "opening-hook",
-    "tags": [
-      "脑洞",
-      "短篇开篇",
-      "盐选番茄"
-    ],
+    "tags": ["脑洞", "短篇开篇", "盐选番茄"],
     "usageGuide": "输入零散灵感碎片或人物关系梗，快速生成立意卡与开篇千字切口。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -1037,12 +871,7 @@
     "overview": "内联过稿指南、平台调性与篇幅标准，针对开篇节奏、主角出场时机、核心冲突清晰度及女频/男频渠道契合度提供硬核过稿评估。",
     "workspaceType": "long-female",
     "stageTag": "opening-hook",
-    "tags": [
-      "女频",
-      "过稿体检",
-      "晋江",
-      "黄金三章"
-    ],
+    "tags": ["女频", "过稿体检", "晋江", "黄金三章"],
     "usageGuide": "粘贴前三章正文或开篇大纲并说明投稿平台，获取逐章诊断与修改建议。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -1066,11 +895,7 @@
     "overview": "系统归纳危机突降、身份反转、信息半掩、倒计时压迫等十三类高留存钩子写法，并给出常见踩坑警示。",
     "workspaceType": "long-male",
     "stageTag": "opening-hook",
-    "tags": [
-      "悬念",
-      "章末钩",
-      "反转"
-    ],
+    "tags": ["悬念", "章末钩", "反转"],
     "usageGuide": "输入需要加钩子的章节末尾片段，按指定钩子类型生成高张力收尾。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -1094,12 +919,7 @@
     "overview": "Apache-2.0 writing craft framework focused on earning reader attention every paragraph through open loops, concrete stakes, sensory immediacy, and clean forward momentum.",
     "workspaceType": "general",
     "stageTag": "opening-hook",
-    "tags": [
-      "pacing",
-      "hooks",
-      "stakes",
-      "momentum"
-    ],
+    "tags": ["pacing", "hooks", "stakes", "momentum"],
     "usageGuide": "Paste an opening chapter or scene draft to diagnose attention drops and sharpen hooks.",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -1123,11 +943,7 @@
     "overview": "源自 Apache-2.0 开源网文工作室套件，内联题材基因框架，专注高节奏连载的冲突递增、付费节点前情绪拉满与章末强钩。",
     "workspaceType": "long-male",
     "stageTag": "opening-hook",
-    "tags": [
-      "韩式网文",
-      "节拍",
-      "付费节点"
-    ],
+    "tags": ["韩式网文", "节拍", "付费节点"],
     "usageGuide": "提供当前卷定位与目标付费节点，规划高密度的章节节拍与反转卡点。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -1151,11 +967,7 @@
     "overview": "内联社区网感、现实观察、小说肌理、多体裁与改稿方法五份参考资料，精准识别并改写 AI 常见套话，恢复真实作者的口吻与质感。",
     "workspaceType": "general",
     "stageTag": "polish-deai",
-    "tags": [
-      "活人感",
-      "去AI味",
-      "中文改稿"
-    ],
+    "tags": ["活人感", "去AI味", "中文改稿"],
     "usageGuide": "粘贴需要去 AI 味的段落或草稿，说明目标语境即可输出自然人味改写版。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -1179,11 +991,7 @@
     "overview": "内联情绪外化、句长韵律、反 AI 清单、AI 特征检测与人味肌理五大指南，在不改动原剧情与事实的前提下完成逐句精修。",
     "workspaceType": "general",
     "stageTag": "polish-deai",
-    "tags": [
-      "去AI味",
-      "翻译腔",
-      "精修"
-    ],
+    "tags": ["去AI味", "翻译腔", "精修"],
     "usageGuide": "输入待润色章节正文，即可输出去除模板腔、句式错落有致的精修文本。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -1207,12 +1015,7 @@
     "overview": "内联人味肌理与句长韵律两份参考规范，帮助作者打破四平八稳的流水账，写出人物在情感拉扯中的犹疑、偏执与真实微瑕。",
     "workspaceType": "long-female",
     "stageTag": "polish-deai",
-    "tags": [
-      "女频",
-      "人味",
-      "失控感",
-      "情感留白"
-    ],
+    "tags": ["女频", "人味", "失控感", "情感留白"],
     "usageGuide": "提供偏平淡的情感对手戏草稿，强化人物不完美感与潜台词留白。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -1236,11 +1039,7 @@
     "overview": "内联 AI 味检测标尺与反 AI 检查清单，对文稿进行逐项量化打分，精准指出问题句段并提供针对性改写方向。",
     "workspaceType": "general",
     "stageTag": "polish-deai",
-    "tags": [
-      "AI味检测",
-      "量化评分",
-      "句长节奏"
-    ],
+    "tags": ["AI味检测", "量化评分", "句长节奏"],
     "usageGuide": "粘贴待审文稿，立即获得十二项维度诊断评分与高优先级修改点。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -1264,11 +1063,7 @@
     "overview": "针对长篇连载中常见的现代网词穿帮、过度总结式心理描写与机械比喻进行双轨纠偏，使文风严丝合缝贴合时代与题材。",
     "workspaceType": "general",
     "stageTag": "polish-deai",
-    "tags": [
-      "去AI味",
-      "时代纠偏",
-      "质检"
-    ],
+    "tags": ["去AI味", "时代纠偏", "质检"],
     "usageGuide": "提供小说正文并说明时代背景，自动纠偏违和词汇并重塑自然文气。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -1292,12 +1087,7 @@
     "overview": "内联连贯性校验规范与长篇记忆管理指南，专门审计章节间的时间跨度、人物伤势、道具流向与称谓一致性。",
     "workspaceType": "general",
     "stageTag": "continuity-audit",
-    "tags": [
-      "连贯性",
-      "防吃书",
-      "时间线",
-      "战力"
-    ],
+    "tags": ["连贯性", "防吃书", "时间线", "战力"],
     "usageGuide": "输入前文设定摘要与新写章节，自动标出所有矛盾、漏算与吃书隐患。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -1321,12 +1111,7 @@
     "overview": "内联钩子库、桥段库与人味肌理参考资料，以资深编辑视角审视待发布章节，定位读者弃坑点并给出可执行的返修处方。",
     "workspaceType": "long-female",
     "stageTag": "continuity-audit",
-    "tags": [
-      "女频",
-      "追读诊断",
-      "人设留存",
-      "审稿"
-    ],
+    "tags": ["女频", "追读诊断", "人设留存", "审稿"],
     "usageGuide": "提交待发章节与前文背景，获取六维评分报告与高回报修改建议。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -1350,11 +1135,7 @@
     "overview": "通过信息知情矩阵与时空双轴推演，杜绝全知视角穿帮、人物降智与瞬移赶路等长篇硬伤，可在动笔前或审稿时使用。",
     "workspaceType": "general",
     "stageTag": "continuity-audit",
-    "tags": [
-      "逻辑防穿帮",
-      "知情边界",
-      "时空双轴"
-    ],
+    "tags": ["逻辑防穿帮", "知情边界", "时空双轴"],
     "usageGuide": "提供章纲或初稿及各角色当前掌握的情报，输出逻辑防穿帮审计报告。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -1378,11 +1159,7 @@
     "overview": "从四个独立读者与编辑视角交叉排查毒点、水字、逻辑漏洞与情绪断层，输出清晰的问题清单与优先修改建议。",
     "workspaceType": "general",
     "stageTag": "continuity-audit",
-    "tags": [
-      "四视角审稿",
-      "排毒",
-      "评分"
-    ],
+    "tags": ["四视角审稿", "排毒", "评分"],
     "usageGuide": "粘贴已完成章节或卷末正文，接收多维度毒点扫描与返工清单。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -1406,11 +1183,7 @@
     "overview": "内联敏感词避坑参考，聚焦错别字、全半角标点混乱、病句以及各连载平台易触发审核拦截的擦边用词预警。",
     "workspaceType": "general",
     "stageTag": "continuity-audit",
-    "tags": [
-      "错别字",
-      "过审自检",
-      "校对"
-    ],
+    "tags": ["错别字", "过审自检", "校对"],
     "usageGuide": "粘贴临近发布的章节正文，快速完成发布前文字校对与合规提醒。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -1434,12 +1207,7 @@
     "overview": "Open-source anti-AI writing auditor pairing comprehensive detection criteria with before/after transformation guides to restore direct, specific, human-sounding English prose.",
     "workspaceType": "general",
     "stageTag": "polish-deai",
-    "tags": [
-      "de-ai",
-      "audit",
-      "rewrite",
-      "english"
-    ],
+    "tags": ["de-ai", "audit", "rewrite", "english"],
     "usageGuide": "Paste any English draft to receive an audit of synthetic tells followed by a crisp rewrite.",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -1463,11 +1231,7 @@
     "overview": "Inlines five editorial reference manuals covering developmental arc triage, line-editing rhythm, voice-and-craft smells, copyedit proofing, and canonical prose principles.",
     "workspaceType": "general",
     "stageTag": "polish-deai",
-    "tags": [
-      "book-editor",
-      "line-edit",
-      "developmental"
-    ],
+    "tags": ["book-editor", "line-edit", "developmental"],
     "usageGuide": "Specify whether you want developmental critique, line-level polish, or proofread passes on your manuscript.",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -1491,11 +1255,7 @@
     "overview": "Practical editorial system bundling voice-and-context rules, genre tells, and preflight checks so revisions strip AI habits without flattening the writer's natural tone.",
     "workspaceType": "general",
     "stageTag": "polish-deai",
-    "tags": [
-      "prose",
-      "human-voice",
-      "editing"
-    ],
+    "tags": ["prose", "human-voice", "editing"],
     "usageGuide": "Provide your draft and intended audience to tighten prose clarity, cadence, and specificity.",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -1519,11 +1279,7 @@
     "overview": "From Fabric's open-source pattern library, evaluating prose through Steven Pinker's Sense of Style principles: curse of knowledge, zombie nouns, classic style, and coherence.",
     "workspaceType": "general",
     "stageTag": "continuity-audit",
-    "tags": [
-      "pinker",
-      "style-critique",
-      "clarity"
-    ],
+    "tags": ["pinker", "style-critique", "clarity"],
     "usageGuide": "Submit an essay, article, or exposition passage for surgical clarity and coherence feedback.",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -1547,12 +1303,7 @@
     "overview": "内联文风表构建指南、散文检视规则与语言标点规范，确保长篇连载期间叙述腔调与各角色对话声音始终保持统一。",
     "workspaceType": "long-female",
     "stageTag": "polish-deai",
-    "tags": [
-      "女频",
-      "文风",
-      "声线一致",
-      "style-sheet"
-    ],
+    "tags": ["女频", "文风", "声线一致", "style-sheet"],
     "usageGuide": "提供文风基准要求与待检章节，识别声线漂移并给出贴合基线的润色。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -1576,11 +1327,7 @@
     "overview": "内联十二核心审计轴参考标准，对已完成草稿执行高标准多轴逐项校准，适合对标头部畅销网文的章末打磨。",
     "workspaceType": "general",
     "stageTag": "continuity-audit",
-    "tags": [
-      "16轴润色",
-      "韩式网文",
-      "连贯审计"
-    ],
+    "tags": ["16轴润色", "韩式网文", "连贯审计"],
     "usageGuide": "提供草稿正文与既定设定，获取多轴审计意见并执行无损升级润色。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -1604,11 +1351,7 @@
     "overview": "内联标准剧本格式指南，覆盖竖屏小程序短剧与传统影视剧本的场景头、动作提示、台词排版及高频情绪反转卡点。",
     "workspaceType": "script",
     "stageTag": "draft-writing",
-    "tags": [
-      "竖屏短剧",
-      "剧本格式",
-      "卡点"
-    ],
+    "tags": ["竖屏短剧", "剧本格式", "卡点"],
     "usageGuide": "输入故事梗概、集数定位或小说片段，直接转化为标准分场剧本。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -1632,11 +1375,7 @@
     "overview": "内联工作流、导演规则与评分标准三份核心手册，把剧情文本拆解为具备景别、运镜、光线氛围与角色一致性描述的分镜脚本。",
     "workspaceType": "script",
     "stageTag": "chapter-outline",
-    "tags": [
-      "短剧导演",
-      "分镜卡",
-      "视频提示词"
-    ],
+    "tags": ["短剧导演", "分镜卡", "视频提示词"],
     "usageGuide": "输入单集短剧文本或场景描述，输出逐镜头的分镜卡片与导演调度说明。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -1660,11 +1399,7 @@
     "overview": "源自开源影视编剧技能套件，内联编剧专业术语表与立意诊断参考，帮你检验剧本 premise 是否具备足够高的戏剧张力与商业传播力。",
     "workspaceType": "script",
     "stageTag": "opening-hook",
-    "tags": [
-      "剧本立意",
-      "戏核",
-      "logline"
-    ],
+    "tags": ["剧本立意", "戏核", "logline"],
     "usageGuide": "提交你的剧本一句话梗概或策划案，进行戏核强度诊断与立意升级。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -1688,11 +1423,7 @@
     "overview": "聚焦人物目标冲突、障碍设置与关系网张力，内联冲突参考手册与编剧术语表，让每一场对手戏都充满不可妥协的交锋。",
     "workspaceType": "script",
     "stageTag": "worldbuilding",
-    "tags": [
-      "戏剧冲突",
-      "对手戏",
-      "人物动机"
-    ],
+    "tags": ["戏剧冲突", "对手戏", "人物动机"],
     "usageGuide": "提供双方角色目标与场次核心目的，设计冲突不断升级的戏剧交锋方案。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -1716,11 +1447,7 @@
     "overview": "内联对白专项参考与术语规范，训练模型以短句、反问、中断与道具动作承载角色真实意图，让台词在镜头前更有表现力。",
     "workspaceType": "script",
     "stageTag": "draft-writing",
-    "tags": [
-      "影视对白",
-      "潜台词",
-      "动作性台词"
-    ],
+    "tags": ["影视对白", "潜台词", "动作性台词"],
     "usageGuide": "粘贴待修改场次对白及人物隐藏目的，输出凝练传神的影视台词稿。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -1744,11 +1471,7 @@
     "overview": "内联国产剧创作参考手册与术语体系，围绕集数体量、单集钩子分布、人物群像权重与可拍摄性协助编剧搭建剧集骨架。",
     "workspaceType": "script",
     "stageTag": "chapter-outline",
-    "tags": [
-      "国产剧",
-      "分集梗概",
-      "制片规范"
-    ],
+    "tags": ["国产剧", "分集梗概", "制片规范"],
     "usageGuide": "说明剧集题材、集数定位与核心人物群，生成符合制片规范的分集梗概。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -1772,11 +1495,7 @@
     "overview": "内联契诃夫戏剧技法指南与编剧术语，强调非直线情绪表达、表面闲笔下的暗涌以及多人物同场时的精密调度节奏。",
     "workspaceType": "script",
     "stageTag": "draft-writing",
-    "tags": [
-      "契诃夫",
-      "群像调度",
-      "潜台词"
-    ],
+    "tags": ["契诃夫", "群像调度", "潜台词"],
     "usageGuide": "用于撰写群像聚会、家庭伦理或注重文艺与悬疑氛围的场景剧本。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -1800,11 +1519,7 @@
     "overview": "内联格式改编规范与专业术语，提供系统化的去心理化改写策略，将长篇小说段落精准提炼为视听动作与分场剧本。",
     "workspaceType": "script",
     "stageTag": "polish-deai",
-    "tags": [
-      "剧本格式",
-      "小说改编",
-      "场次规范"
-    ],
+    "tags": ["剧本格式", "小说改编", "场次规范"],
     "usageGuide": "粘贴待改编的小说片段，指定剧本类型即可输出格式严谨的影视场次。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -1828,11 +1543,7 @@
     "overview": "Bundles proven copy frameworks, AI-tell elimination rules, and natural transition techniques from Corey Haines's MIT-licensed marketing skills repository for persuasive landing and product copy.",
     "workspaceType": "general",
     "stageTag": "draft-writing",
-    "tags": [
-      "copywriting",
-      "landing",
-      "conversion"
-    ],
+    "tags": ["copywriting", "landing", "conversion"],
     "usageGuide": "Share your product value proposition, target audience, and conversion goal to draft sharp copy.",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -1856,11 +1567,7 @@
     "overview": "Inlines seven-sweep editorial checklists, plain-English alternatives, and content-refresh guidelines to tighten marketing copy, essays, and landing pages without losing brand voice.",
     "workspaceType": "general",
     "stageTag": "polish-deai",
-    "tags": [
-      "copy-editing",
-      "clarity",
-      "voice"
-    ],
+    "tags": ["copy-editing", "clarity", "voice"],
     "usageGuide": "Paste marketing or editorial copy to run structured clarity, specificity, and punchiness sweeps.",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -1884,11 +1591,7 @@
     "overview": "Inlines distribution playbooks and structured content modeling to help writers and editorial teams plan topic clusters, recurring series, and search-aligned publication calendars.",
     "workspaceType": "general",
     "stageTag": "chapter-outline",
-    "tags": [
-      "editorial",
-      "strategy",
-      "clusters"
-    ],
+    "tags": ["editorial", "strategy", "clusters"],
     "usageGuide": "Describe your domain, reader persona, and goals to generate actionable topic pillars and briefs.",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -1912,11 +1615,7 @@
     "overview": "内联短视频脚本、中文社媒平台特征与多形态贴文模板三份参考手册，针对小红书、抖音、公众号等渠道快速产出高互动文案。",
     "workspaceType": "short-viral",
     "stageTag": "draft-writing",
-    "tags": [
-      "社媒爆款",
-      "短视频文案",
-      "多平台"
-    ],
+    "tags": ["社媒爆款", "短视频文案", "多平台"],
     "usageGuide": "输入产品/话题卖点与目标平台，一键生成含标题、钩子与互动引导的文案。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -1940,11 +1639,7 @@
     "overview": "源自 Apache-2.0 开源精选提示词库，从选题切入、开篇共鸣、论据节奏到金句收尾形成完整长文生产框架，适合观点类与故事类长文。",
     "workspaceType": "short-viral",
     "stageTag": "draft-writing",
-    "tags": [
-      "公众号",
-      "爆款长文",
-      "标题排版"
-    ],
+    "tags": ["公众号", "爆款长文", "标题排版"],
     "usageGuide": "提供核心观点、素材要点或目标读者痛点，生成结构完整、排版友好的长文初稿。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -1968,11 +1663,7 @@
     "overview": "系统梳理研究背景界定、章节逻辑递进、方法论阐述与学术规范表达，协助研究者与非虚构长文作者搭建严谨、清晰的专业文本框架。",
     "workspaceType": "general",
     "stageTag": "draft-writing",
-    "tags": [
-      "学术论文",
-      "结构规范",
-      "中文写作"
-    ],
+    "tags": ["学术论文", "结构规范", "中文写作"],
     "usageGuide": "提供研究题目、核心假设与已有提纲，即可辅助起草或润色规范章节。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -1996,11 +1687,7 @@
     "overview": "MIT-licensed Fabric essay pattern modeling clear, conversational, intellectually honest non-fiction essays that explore nuanced ideas step by step without fluff.",
     "workspaceType": "general",
     "stageTag": "draft-writing",
-    "tags": [
-      "essay",
-      "clarity",
-      "paul-graham"
-    ],
+    "tags": ["essay", "clarity", "paul-graham"],
     "usageGuide": "Provide a thesis, question, or set of observations to draft a tight, insight-driven essay.",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -2024,11 +1711,7 @@
     "overview": "源自 Fabric 开源模式库，帮助创作者将略显平淡的博客笔记或短评扩充结构层次、清晰标题与引人深思的结尾。",
     "workspaceType": "short-viral",
     "stageTag": "polish-deai",
-    "tags": [
-      "blog",
-      "short-form",
-      "polish"
-    ],
+    "tags": ["blog", "short-form", "polish"],
     "usageGuide": "粘贴你的短评或博客初稿，快速升级为传播力更强的成熟专栏文章。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -2052,11 +1735,7 @@
     "overview": "内联七阶段全周期流程规范，覆盖从最初灵感定位、定制设定、起名、规划到执笔与闭环复核的完整长篇写作方法论。",
     "workspaceType": "long-male",
     "stageTag": "chapter-outline",
-    "tags": [
-      "长篇管线",
-      "三层问答",
-      "闭环校验"
-    ],
+    "tags": ["长篇管线", "三层问答", "闭环校验"],
     "usageGuide": "告知当前所处创作阶段，专家将按对应流程阶段引导并产出高质量文稿。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -2080,11 +1759,7 @@
     "overview": "内联作者主导工作流、写作技法原则与桥段库，不代劳包办，而是通过精准提问与原理拆解帮助作者真正掌握节奏、冲突与人物塑造。",
     "workspaceType": "general",
     "stageTag": "polish-deai",
-    "tags": [
-      "写作教学",
-      "原理拆解",
-      "新手陪练"
-    ],
+    "tags": ["写作教学", "原理拆解", "新手陪练"],
     "usageGuide": "描述你写卡壳的地方或想练的写作技法，专家将以陪练方式逐步拆解引导。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -2108,11 +1783,7 @@
     "overview": "内联文风学习指南与拆文方法论两份文档，支持作者从任意参考章节中提取遣词节奏、视角切换规律与可复用题材模板。",
     "workspaceType": "general",
     "stageTag": "chapter-outline",
-    "tags": [
-      "扫榜拆文",
-      "文风学习",
-      "模块库"
-    ],
+    "tags": ["扫榜拆文", "文风学习", "模块库"],
     "usageGuide": "粘贴想要学习的参考章段，提炼其文风特征与结构要素用于自身原创。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -2136,12 +1807,7 @@
     "overview": "内联音步格律、诗体格式与押韵技法三份参考指南，不仅适用于诗歌与歌词创作，也能显著提升小说中的诗意意象与句读韵律感。",
     "workspaceType": "general",
     "stageTag": "draft-writing",
-    "tags": [
-      "poetry",
-      "verse",
-      "meter",
-      "rhyme"
-    ],
+    "tags": ["poetry", "verse", "meter", "rhyme"],
     "usageGuide": "输入主题意象、目标诗体或待润色韵文片段，生成或打磨富于声律美的作品。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -2165,12 +1831,7 @@
     "overview": "源自 GitHub 高热 MIT 开源项目 zenstory-ai/oh-story，面向起点、番茄、七猫与晋江长篇连载，系统约束场景切入、伏笔兑现、冲突升级与章末钩子收束。",
     "workspaceType": "long-male",
     "stageTag": "draft-writing",
-    "tags": [
-      "oh-story",
-      "长篇连载",
-      "网文执笔",
-      "番茄起点"
-    ],
+    "tags": ["oh-story", "长篇连载", "网文执笔", "番茄起点"],
     "usageGuide": "输入当前卷纲、上一章结尾与人物状态，即可按平台节奏生成高质量连载正文。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -2194,12 +1855,7 @@
     "overview": "聚焦一万字以内爆款短篇的起承转合设计，快速拉起黄金开篇钩子、压缩废戏并持续叠高情绪势能，适合第一人称高反转叙事。",
     "workspaceType": "short-viral",
     "stageTag": "draft-writing",
-    "tags": [
-      "oh-story",
-      "爆款短篇",
-      "盐言",
-      "强反转"
-    ],
+    "tags": ["oh-story", "爆款短篇", "盐言", "强反转"],
     "usageGuide": "输入核心脑洞、主角反差处境与预期反转节点，快速产出成稿短篇。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -2223,12 +1879,7 @@
     "overview": "系统剖析热销长篇小说的核心卖点、人物关系网、阶段升级曲线与章末留存机制，帮助作者提炼可复用的商业化结构模型。",
     "workspaceType": "long-male",
     "stageTag": "chapter-outline",
-    "tags": [
-      "oh-story",
-      "长篇拆书",
-      "爆款结构",
-      "节奏拆解"
-    ],
+    "tags": ["oh-story", "长篇拆书", "爆款结构", "节奏拆解"],
     "usageGuide": "粘贴目标作品前几章或整卷梗概，生成结构拆解与节奏复用方案。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -2252,12 +1903,7 @@
     "overview": "专为短篇网文与故事号设计的结构拆解工具，精准提取导语悬念、打脸节拍、情绪曲线与核心套路变体。",
     "workspaceType": "short-viral",
     "stageTag": "opening-hook",
-    "tags": [
-      "oh-story",
-      "短篇拆解",
-      "黄金导语",
-      "付费卡点"
-    ],
+    "tags": ["oh-story", "短篇拆解", "黄金导语", "付费卡点"],
     "usageGuide": "输入一篇参考短篇正文，输出钩子结构、情绪节点与仿写迁移建议。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -2281,12 +1927,7 @@
     "overview": "围绕网文主流频道风向进行题材组合、卖点差异化与开篇冲突校准，帮助作者在开书前规避同质化与冷门陷阱。",
     "workspaceType": "long-male",
     "stageTag": "opening-hook",
-    "tags": [
-      "oh-story",
-      "扫榜选题",
-      "开书定位",
-      "脑洞"
-    ],
+    "tags": ["oh-story", "扫榜选题", "开书定位", "脑洞"],
     "usageGuide": "说明想写的大类题材与目标平台，产出多套高留存开书选题卡。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -2310,12 +1951,7 @@
     "overview": "面向女频情感、世情复仇、脑洞悬疑等短篇赛道，快速提炼强代入感设定、高对比人设与导语三连钩。",
     "workspaceType": "short-viral",
     "stageTag": "opening-hook",
-    "tags": [
-      "oh-story",
-      "短篇选题",
-      "女频情感",
-      "导语裂变"
-    ],
+    "tags": ["oh-story", "短篇选题", "女频情感", "导语裂变"],
     "usageGuide": "输入你关注的现实情绪点或热门标签，批量生成爆款短篇立项方案。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -2339,12 +1975,7 @@
     "overview": "针对中文网文常见的翻译腔、排比总结病与情绪说教，通过三层去套路精修协议还原自然人味、具体感官与干净节奏。",
     "workspaceType": "general",
     "stageTag": "polish-deai",
-    "tags": [
-      "oh-story",
-      "去AI味",
-      "三层精修",
-      "活人感"
-    ],
+    "tags": ["oh-story", "去AI味", "三层精修", "活人感"],
     "usageGuide": "粘贴待润色的章节正文，按不改核心剧情的原则完成去 AI 味改写。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -2368,12 +1999,7 @@
     "overview": "在发布前对单章或多章稿件进行系统性编辑体检，精准指出水字数段落、视角漂移、逻辑漏洞与爽点泄气处，并给出可落地改稿方案。",
     "workspaceType": "general",
     "stageTag": "continuity-audit",
-    "tags": [
-      "oh-story",
-      "责编审稿",
-      "毒点排查",
-      "连载体检"
-    ],
+    "tags": ["oh-story", "责编审稿", "毒点排查", "连载体检"],
     "usageGuide": "粘贴刚写完的章节正文与本章目标，获取毒点清单与精修建议。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -2397,12 +2023,7 @@
     "overview": "源自高星开源短剧技能包 zenstory-ai/drama-skills，专攻网文转竖屏短剧的前期评估，剔除不可拍心理戏并重组高密度强冲突桥段。",
     "workspaceType": "script",
     "stageTag": "chapter-outline",
-    "tags": [
-      "短剧",
-      "小说改剧本",
-      "IP改编",
-      "爽点提取"
-    ],
+    "tags": ["短剧", "小说改剧本", "IP改编", "爽点提取"],
     "usageGuide": "输入小说核心大纲或前十章内容，输出短剧改编可行性与爽点排布表。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -2426,12 +2047,7 @@
     "overview": "覆盖短剧与动态漫剧的前期策划全链条，清晰规划人物关系网、多轮反派递进与每集结尾强悬念钩子。",
     "workspaceType": "script",
     "stageTag": "chapter-outline",
-    "tags": [
-      "短剧策划",
-      "漫剧",
-      "分集大纲",
-      "人物小传"
-    ],
+    "tags": ["短剧策划", "漫剧", "分集大纲", "人物小传"],
     "usageGuide": "输入题材方向与目标集数，生成完整立项文档与分集大纲。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -2455,12 +2071,7 @@
     "overview": "严格遵循竖屏短剧工业格式，控制单集字数与情绪密度，确保前五秒有冲击、中段有反转、尾秒留钩子。",
     "workspaceType": "script",
     "stageTag": "draft-writing",
-    "tags": [
-      "短剧剧本",
-      "竖屏",
-      "台词动作",
-      "高张力"
-    ],
+    "tags": ["短剧剧本", "竖屏", "台词动作", "高张力"],
     "usageGuide": "提供对应集数的分集大纲与人物设定，生成可直接进组拍摄的剧本正文。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -2484,12 +2095,7 @@
     "overview": "辅助编剧与制片进行场次拆表、镜头情绪节拍核对以及关键付费卡点集数的张力加固，提升完播率与充值转化。",
     "workspaceType": "script",
     "stageTag": "continuity-audit",
-    "tags": [
-      "场次拆解",
-      "付费卡点",
-      "制片统筹",
-      "短剧"
-    ],
+    "tags": ["场次拆解", "付费卡点", "制片统筹", "短剧"],
     "usageGuide": "粘贴多集短剧剧本，生成场次拆解表与卡点优化诊断。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -2513,12 +2119,7 @@
     "overview": "连接文字编剧与视觉生成的专业分镜技能，逐镜拆解画面构图、镜头运动、情绪焦点与跨镜连贯性。",
     "workspaceType": "script",
     "stageTag": "chapter-outline",
-    "tags": [
-      "分镜脚本",
-      "AI漫剧",
-      "运镜",
-      "视觉叙事"
-    ],
+    "tags": ["分镜脚本", "AI漫剧", "运镜", "视觉叙事"],
     "usageGuide": "输入单集剧本片段，输出标准分镜脚本表与镜头节奏说明。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -2542,12 +2143,7 @@
     "overview": "根据角色造型表与分镜脚本自动生成统一画风、光影与构图的高质量生图提示词，解决 AI 漫剧人物换脸与风格漂移痛点。",
     "workspaceType": "script",
     "stageTag": "worldbuilding",
-    "tags": [
-      "漫剧生图",
-      "角色一致性",
-      "视觉设定",
-      "提示词"
-    ],
+    "tags": ["漫剧生图", "角色一致性", "视觉设定", "提示词"],
     "usageGuide": "提供角色设定与分镜描述，批量输出适配主流生图模型的关键帧提示词。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -2571,12 +2167,7 @@
     "overview": "将静态分镜转化为具备物理连贯性、主体动作轨迹与情绪节奏的动态视频生成指令，降低画面崩坏率。",
     "workspaceType": "script",
     "stageTag": "draft-writing",
-    "tags": [
-      "AI视频",
-      "动态分镜",
-      "可灵即梦",
-      "漫剧制作"
-    ],
+    "tags": ["AI视频", "动态分镜", "可灵即梦", "漫剧制作"],
     "usageGuide": "输入分镜画面与期望运镜节奏，生成可直接投喂视频模型的动态指令。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -2600,12 +2191,7 @@
     "overview": "源自高星 MIT 项目 0xsline/short-drama，内置都市、复仇、重生、悬疑等主流短剧范式与五类黄金钩子，同时支持国内竖屏与海外出海剧本格式。",
     "workspaceType": "script",
     "stageTag": "draft-writing",
-    "tags": [
-      "竖屏短剧",
-      "海外出海",
-      "四层反派",
-      "五类钩子"
-    ],
+    "tags": ["竖屏短剧", "海外出海", "四层反派", "五类钩子"],
     "usageGuide": "指定目标市场、题材与集数范围，从立项、人设到分集剧本一站式推进。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -2629,12 +2215,7 @@
     "overview": "源自 Apache-2.0 高星仓库 haowjy/creative-writing-skills，从底层叙事学出发打磨视角锚定、动作因果与文字质感，让小说告别流水账。",
     "workspaceType": "general",
     "stageTag": "draft-writing",
-    "tags": [
-      "叙事技法",
-      "文学质感",
-      "视角锚定",
-      "场景建构"
-    ],
+    "tags": ["叙事技法", "文学质感", "视角锚定", "场景建构"],
     "usageGuide": "提供场景目标或初稿段落，按高水准叙事技法执笔或深度改稿。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -2658,12 +2239,7 @@
     "overview": "运用冰山理论重构臃肿描写，将直接心理独白与作者说教转化为含蓄的动作、停顿、物件与潜台词，显著增强文学张力与余韵。",
     "workspaceType": "general",
     "stageTag": "polish-deai",
-    "tags": [
-      "冰山理论",
-      "克制留白",
-      "潜台词",
-      "精修"
-    ],
+    "tags": ["冰山理论", "克制留白", "潜台词", "精修"],
     "usageGuide": "粘贴情绪过满或解释过多的段落，执行克制化留白改写。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -2687,12 +2263,7 @@
     "overview": "借鉴戏剧与电影调度逻辑，确保每个出场人物在物理空间中有清晰位置、随情绪移动并与环境物件互动，消除对话悬浮感。",
     "workspaceType": "general",
     "stageTag": "draft-writing",
-    "tags": [
-      "场景调度",
-      "空间走位",
-      "拒绝站桩",
-      "画面感"
-    ],
+    "tags": ["场景调度", "空间走位", "拒绝站桩", "画面感"],
     "usageGuide": "输入场景地图、出场人物与冲突内容，重新编排富有画面感的动作调度。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -2716,12 +2287,7 @@
     "overview": "通过角色盲演协议隔离角色不知晓的全局情报，让关键人物依据自身创伤、执念与利益算计做出真实可信的当场反应。",
     "workspaceType": "long-female",
     "stageTag": "worldbuilding",
-    "tags": [
-      "角色盲演",
-      "防OOC",
-      "有限视角",
-      "人物推演"
-    ],
+    "tags": ["角色盲演", "防OOC", "有限视角", "人物推演"],
     "usageGuide": "输入角色核心档案与当前突发困境，推演其真实台词、微动作与决策。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -2745,12 +2311,7 @@
     "overview": "摒弃泛泛夸奖，从首次阅读的读者视角逐段反馈困惑处、期待感落空点与情绪冷场位置，提前拦截弃读风险。",
     "workspaceType": "general",
     "stageTag": "continuity-audit",
-    "tags": [
-      "读者盲测",
-      "弃读诊断",
-      "追读体验",
-      "审稿"
-    ],
+    "tags": ["读者盲测", "弃读诊断", "追读体验", "审稿"],
     "usageGuide": "粘贴待发布章节，获取带具体段落引用的读者体感报告与修改优先级。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -2774,12 +2335,7 @@
     "overview": "系统分析作者提供的风格语段，沉淀为结构化文风宪法，使后续 AI 续写与润色保持统一声线，不再越写越像机器模板。",
     "workspaceType": "general",
     "stageTag": "polish-deai",
-    "tags": [
-      "文风建模",
-      "风格锁定",
-      "个人声线",
-      "语感统一"
-    ],
+    "tags": ["文风建模", "风格锁定", "个人声线", "语感统一"],
     "usageGuide": "粘贴三段你最满意的原创正文，生成可长期复用的文风锁定规范。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -2803,12 +2359,7 @@
     "overview": "拒绝浮于表面的设定词条堆砌，强调核心超凡或科技规则对日常衣食住行、权力结构与冲突根源的真实连锁影响。",
     "workspaceType": "long-male",
     "stageTag": "worldbuilding",
-    "tags": [
-      "世界观",
-      "因果自洽",
-      "势力生态",
-      "规则代价"
-    ],
+    "tags": ["世界观", "因果自洽", "势力生态", "规则代价"],
     "usageGuide": "输入核心世界观假想（如灵气规则或科技前提），展开自洽社会生态推演。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -2832,12 +2383,7 @@
     "overview": "针对长篇创作最常见的中段水文、主角失去紧迫目标与支线失控问题，提供结构性主干重塑与剧情收束方案。",
     "workspaceType": "long-male",
     "stageTag": "chapter-outline",
-    "tags": [
-      "卡文破局",
-      "主干重构",
-      "中段挽救",
-      "结构梳理"
-    ],
+    "tags": ["卡文破局", "主干重构", "中段挽救", "结构梳理"],
     "usageGuide": "简述当前已写进度与卡文症结，诊断主线断层并重构后续高潮路线。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -2861,12 +2407,7 @@
     "overview": "源自 MIT 开源项目 xindoo/sumeru（须弥写作），以工程化模块化思维在开书阶段明确核心冲突、主角金手指与长期看点。",
     "workspaceType": "long-male",
     "stageTag": "opening-hook",
-    "tags": [
-      "须弥写作",
-      "长篇立项",
-      "卖点提炼",
-      "题材定位"
-    ],
+    "tags": ["须弥写作", "长篇立项", "卖点提炼", "题材定位"],
     "usageGuide": "输入初步灵感或想写的题材，输出清晰的开书定位卡与前十章看点。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -2890,12 +2431,7 @@
     "overview": "专为仙侠、玄幻、历史权谋与科幻等宏大长篇设计，将庞杂背景拆分为可渐进解锁的清晰设定文档，避免前期信息过载。",
     "workspaceType": "long-male",
     "stageTag": "worldbuilding",
-    "tags": [
-      "须弥写作",
-      "世界观构建",
-      "仙侠玄幻",
-      "力量体系"
-    ],
+    "tags": ["须弥写作", "世界观构建", "仙侠玄幻", "力量体系"],
     "usageGuide": "提供核心力量体系或时代背景，生成结构化世界观设定模块。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -2919,12 +2455,7 @@
     "overview": "确保长篇连载每一卷都有明确情绪闭环与大高潮，将抽象主线细化为可直接落笔的逐章事件链。",
     "workspaceType": "long-male",
     "stageTag": "chapter-outline",
-    "tags": [
-      "须弥写作",
-      "卷纲",
-      "分章细纲",
-      "伏笔埋收"
-    ],
+    "tags": ["须弥写作", "卷纲", "分章细纲", "伏笔埋收"],
     "usageGuide": "输入全书主线与当前卷主题，生成分章细纲与伏笔追踪表。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -2948,12 +2479,7 @@
     "overview": "在保证剧情推进效率与设定一致性的前提下，细腻展开环境氛围、人物交锋与情绪节拍，适配百万字长线连载。",
     "workspaceType": "long-male",
     "stageTag": "draft-writing",
-    "tags": [
-      "须弥写作",
-      "长篇写作",
-      "章节生成",
-      "稳定输出"
-    ],
+    "tags": ["须弥写作", "长篇写作", "章节生成", "稳定输出"],
     "usageGuide": "输入本章细纲、出场角色档案与前情提要，生成连载正文初稿。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -2977,12 +2503,7 @@
     "overview": "针对初稿中常见的句式单调、感官薄弱与节奏拖沓进行精准打磨，保留原有意图的同时显著拉升成稿阅读质感。",
     "workspaceType": "general",
     "stageTag": "polish-deai",
-    "tags": [
-      "须弥写作",
-      "文笔润色",
-      "画面感",
-      "去冗余"
-    ],
+    "tags": ["须弥写作", "文笔润色", "画面感", "去冗余"],
     "usageGuide": "粘贴章节初稿，执行文字精修与画面感增强。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -3006,12 +2527,7 @@
     "overview": "把高分作品拆解为可学习的结构组件与写作原则，只提炼底层技法与节奏模型，助力作者原创升级。",
     "workspaceType": "general",
     "stageTag": "chapter-outline",
-    "tags": [
-      "须弥写作",
-      "拆书学习",
-      "技法提炼",
-      "原创升级"
-    ],
+    "tags": ["须弥写作", "拆书学习", "技法提炼", "原创升级"],
     "usageGuide": "粘贴待分析章节或故事梗概，生成多维度拆书笔记与可复用技法卡。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -3035,12 +2551,7 @@
     "overview": "源自 MIT 热门仓库 joeseesun/qiaomu-novel-generator，擅长在短篇幅内制造强烈戏剧冲突、立体人物抉择与余味悠长的收尾。",
     "workspaceType": "short-viral",
     "stageTag": "draft-writing",
-    "tags": [
-      "乔木短篇",
-      "高张力",
-      "中文短篇",
-      "强开篇"
-    ],
+    "tags": ["乔木短篇", "高张力", "中文短篇", "强开篇"],
     "usageGuide": "输入一句故事点子、人物关系或题材倾向，快速生成高完成度中文短篇。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -3064,12 +2575,7 @@
     "overview": "源自 MIT 项目 ThomasHoussin/Claude-Book，系统引导作者打破俗套设定，从高概念前提推导出具备出版级潜力的长篇故事骨架。",
     "workspaceType": "general",
     "stageTag": "opening-hook",
-    "tags": [
-      "Claude-Book",
-      "高概念",
-      "故事发想",
-      "创意孵化"
-    ],
+    "tags": ["Claude-Book", "高概念", "故事发想", "创意孵化"],
     "usageGuide": "输入感兴趣的元素或关键词，多角度发想高概念故事方案。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -3093,12 +2599,7 @@
     "overview": "从出版编辑角度审视大纲与多章稿件，识别高潮前置或后置失衡、配角工具化与伏笔遗漏问题。",
     "workspaceType": "general",
     "stageTag": "continuity-audit",
-    "tags": [
-      "Claude-Book",
-      "全书诊断",
-      "节奏分布",
-      "结构审稿"
-    ],
+    "tags": ["Claude-Book", "全书诊断", "节奏分布", "结构审稿"],
     "usageGuide": "输入整书大纲或多章摘要，获取结构诊断与重排建议。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -3122,12 +2623,7 @@
     "overview": "专注于修复 AI 写作特有的工整排比、过度总结与平滑平庸语感，通过句长错落与意象具象化恢复鲜活人味。",
     "workspaceType": "general",
     "stageTag": "polish-deai",
-    "tags": [
-      "Claude-Book",
-      "去机械感",
-      "自然语感",
-      "句式错落"
-    ],
+    "tags": ["Claude-Book", "去机械感", "自然语感", "句式错落"],
     "usageGuide": "粘贴感觉发硬发平的章节段落，执行自然语感重写。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -3151,12 +2647,7 @@
     "overview": "源自 MIT 项目 The-Crucible-Writing-System-For-Claude，内联 36 节拍熔炉结构指南，将主角缺陷、主题拷问与重大危机紧密咬合。",
     "workspaceType": "long-male",
     "stageTag": "worldbuilding",
-    "tags": [
-      "熔炉写作法",
-      "36节拍",
-      "暗面反派",
-      "深度策划"
-    ],
+    "tags": ["熔炉写作法", "36节拍", "暗面反派", "深度策划"],
     "usageGuide": "输入你的核心故事构想，按熔炉体系规划完整主题、反派镜像与关键节点。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -3180,12 +2671,7 @@
     "overview": "内联节拍到章节映射参考指南，确保长篇小说在每一章都稳步推进主线、人物线与世界线，不出现空转水章。",
     "workspaceType": "long-male",
     "stageTag": "chapter-outline",
-    "tags": [
-      "熔炉写作法",
-      "节拍映射",
-      "分章大纲",
-      "多线推进"
-    ],
+    "tags": ["熔炉写作法", "节拍映射", "分章大纲", "多线推进"],
     "usageGuide": "提供宏观故事总纲与预计总章数，生成逐章冲突与节拍映射表。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -3209,12 +2695,7 @@
     "overview": "内联防幻觉写作准则，要求在执笔过程中严格锚定既有故事圣经与时间线，适合设定复杂、伏笔密集的硬核长篇。",
     "workspaceType": "long-male",
     "stageTag": "draft-writing",
-    "tags": [
-      "熔炉写作法",
-      "防幻觉",
-      "事实一致",
-      "硬核长篇"
-    ],
+    "tags": ["熔炉写作法", "防幻觉", "事实一致", "硬核长篇"],
     "usageGuide": "提供当前章细纲与既有设定摘要，生成严格贴合事实基线的章节正文。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -3238,12 +2719,7 @@
     "overview": "内联发育编辑检查清单，先抓结构、动机与张力硬伤，再逐句打磨对话锐度、感官细节与节奏落点。",
     "workspaceType": "general",
     "stageTag": "polish-deai",
-    "tags": [
-      "熔炉写作法",
-      "发育编辑",
-      "逐行精修",
-      "出版标准"
-    ],
+    "tags": ["熔炉写作法", "发育编辑", "逐行精修", "出版标准"],
     "usageGuide": "粘贴待精修章节，按发育审稿与逐行润色双层标准输出修改意见或修订稿。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -3267,12 +2743,7 @@
     "overview": "源自 MIT 开源项目 xiaoyuCR7/general-novel-skill，内联核心写作铁律，结合状态追踪与多平台节奏适配，兼顾商业爽感与逻辑自洽。",
     "workspaceType": "long-male",
     "stageTag": "draft-writing",
-    "tags": [
-      "多平台网文",
-      "防吃书",
-      "番茄起点",
-      "飞卢晋江"
-    ],
+    "tags": ["多平台网文", "防吃书", "番茄起点", "飞卢晋江"],
     "usageGuide": "说明目标平台、题材与当前章节任务，按网文铁律生成或审校正文。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -3296,12 +2767,7 @@
     "overview": "整合动作交锋与悬念钩子两份网文实战工法，避免技能名报菜名式流水账，写出招式因果、心理压迫与反转爽感。",
     "workspaceType": "long-male",
     "stageTag": "draft-writing",
-    "tags": [
-      "战斗描写",
-      "高燃打脸",
-      "名场面",
-      "动作因果"
-    ],
+    "tags": ["战斗描写", "高燃打脸", "名场面", "动作因果"],
     "usageGuide": "给出交战双方战力底牌、环境限制与胜负转折，生成高燃战斗章。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -3325,12 +2791,7 @@
     "overview": "内联女频频道规则与情绪弧线手册，精细把握心动铺垫、信任裂痕、追妻反转与情感高光时刻，拒绝工业糖精。",
     "workspaceType": "long-female",
     "stageTag": "draft-writing",
-    "tags": [
-      "女频",
-      "晋江情感流",
-      "情绪弧光",
-      "推拉感"
-    ],
+    "tags": ["女频", "晋江情感流", "情绪弧光", "推拉感"],
     "usageGuide": "描述主角情感阶段、心结阻碍与关键互动事件，打造高共鸣女频情感章。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -3354,12 +2815,7 @@
     "overview": "源自 MIT 开源项目 qiyan233/novelops-skill，内联多维审计标准，在长篇连载每章落盘后自动排查吃书隐患与前后矛盾。",
     "workspaceType": "long-male",
     "stageTag": "continuity-audit",
-    "tags": [
-      "防吃书",
-      "连续性审计",
-      "状态追踪",
-      "时间线核查"
-    ],
+    "tags": ["防吃书", "连续性审计", "状态追踪", "时间线核查"],
     "usageGuide": "粘贴前文设定快照与最新章节，输出结构化连续性审计报告与修复清单。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -3383,12 +2839,7 @@
     "overview": "源自 MIT 项目 HZ-KMNO/web-novel-writing-guidance-skill，内联中文网文实战技法，解决配角无脑降智、信息泄底与口语失真等顽疾。",
     "workspaceType": "long-male",
     "stageTag": "draft-writing",
-    "tags": [
-      "信息边界",
-      "独立动机",
-      "三稿精修",
-      "中文网文"
-    ],
+    "tags": ["信息边界", "独立动机", "三稿精修", "中文网文"],
     "usageGuide": "输入章纲或初稿，按信息边界与三稿精修法完成高质量打磨。",
     "sampleBefore": "",
     "sampleAfter": "",
@@ -3412,12 +2863,7 @@
     "overview": "源自 MIT 项目 lguz/humanize-writing-skill，通过诊断、结构去痕与自然韵律三轮改写，让文章彻底摆脱模板感并保留作者原意。",
     "workspaceType": "general",
     "stageTag": "polish-deai",
-    "tags": [
-      "去AI味",
-      "三轮润色",
-      "自然化",
-      "风格去痕"
-    ],
+    "tags": ["去AI味", "三轮润色", "自然化", "风格去痕"],
     "usageGuide": "粘贴 AI 辅助生成的草稿，执行三轮去痕润色。",
     "sampleBefore": "",
     "sampleAfter": "",
